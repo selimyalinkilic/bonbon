@@ -1,0 +1,23 @@
+/* Story chrome only. Everything visual inside stories comes from the Bonbon tokens. */
+.bb-story-root {
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: 1rem;
+  background: var(--bb-bg, Canvas);
+  color: var(--bb-ink, CanvasText);
+  font: var(--bb-text-body, 15px/22px system-ui, sans-serif);
+}
+
+.bb-story-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.bb-story-pane {
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 2px solid var(--bb-line, CanvasText);
+  background: var(--bb-bg, Canvas);
+  color: var(--bb-ink, CanvasText);
+}
