@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Nightly: full three-browser matrix (pull requests run Chromium only).
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+  # Remote cache stays disabled: no TURBO_TOKEN / TURBO_TEAM are set anywhere.
+  # Read by playwright.config.ts: Chromium only on pull requests and pushes, all three nightly.
+  BONBON_BROWSERS: ${{ github.event_name == 'schedule' && 'chromium,firefox,webkit' || 'chromium' }}
+
+# Every job below is defined now. Jobs for packages that do not exist yet pass trivially:
+# turbo skips tasks a package does not define, and the Playwright runs use --pass-with-no-tests.
+jobs:
+  static:
+    name: lint, typecheck, ownership, privacy, secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:tools
+      - name: Work package ownership
+        run: pnpm check-ownership
+      - name: Privacy guard
+        # Generic rules always run. The private pattern list comes from a repository secret once
+        # the repository is public; when absent the guard prints a notice and skips that part.
+        run: pnpm guard:privacy
+        env:
+          BONBON_GUARD_PATTERNS: ${{ secrets.BONBON_GUARD_PATTERNS }}
+      - name: Secret scan (gitleaks) on the diff
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            range="origin/${{ github.base_ref }}..HEAD"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            range="${{ github.event.before }}..${{ github.sha }}"
+          else
+            range="-1"
+          fi
+          docker run --rm -v "$PWD:/repo" --entrypoint sh ghcr.io/gitleaks/gitleaks:v8.28.0 -c \
+            "git config --global --add safe.directory /repo && gitleaks detect --source /repo --config /repo/.gitleaks.toml --redact --no-banner --log-opts=\"$range\""
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      # Order is enforced by turbo: tokens, icons, core, codegen, wrappers, email, storybook static.
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+          if-no-files-found: ignore
+
+  unit:
+    name: unit (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(github.event_name == 'schedule' && '["chromium","firefox","webkit"]' || '["chromium"]') }}
+    env:
+      BONBON_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm test:unit
+
+  storybook-test:
+    name: storybook-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:storybook
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps $(echo "$BONBON_BROWSERS" | tr ',' ' ')
+      - name: Run e2e and a11y projects (the visual project has its own job)
+        run: |
+          args=""
+          for b in $(echo "$BONBON_BROWSERS" | tr ',' ' '); do args="$args --project=$b"; done
+          pnpm exec playwright test --pass-with-no-tests $args
+
+  visual:
+    name: visual (Chromium, Playwright container)
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm exec playwright test --project=visual --pass-with-no-tests
+        env:
+          BONBON_BROWSERS: chromium
+
+  ssr:
+    name: ssr
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm test:ssr
+
+  email:
+    name: email
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm test:email
+
+  size:
+    name: size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm size
+
+  wrappers:
+    name: wrappers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm wrappers

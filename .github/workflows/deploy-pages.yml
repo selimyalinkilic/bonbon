@@ -1,0 +1,45 @@
+name: Deploy Pages
+
+# Present but DISABLED while the repository is private (docs/PLAN.md section 17.3).
+# Storybook and docs deploys turn on when the repository variable BONBON_PUBLIC is "true".
+# While private, the static Storybook build is a CI artifact only (see ci.yml, job "build").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  deploy:
+    if: ${{ vars.BONBON_PUBLIC == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - name: Assemble site (docs at the root, Storybook under /storybook)
+        run: |
+          mkdir -p _site
+          if [ -d apps/docs/dist ]; then cp -r apps/docs/dist/. _site/; fi
+          if [ -d apps/storybook/storybook-static ]; then mkdir -p _site/storybook && cp -r apps/storybook/storybook-static/. _site/storybook/; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

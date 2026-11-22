@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "bonbon-ui",
+      "@bonbon-ui/tokens",
+      "@bonbon-ui/icons",
+      "@bonbon-ui/testing",
+      "@bonbon-ui/email",
+      "@bonbon-ui/react",
+      "@bonbon-ui/vue",
+      "@bonbon-ui/svelte",
+      "@bonbon-ui/angular",
+      "@bonbon-ui/solid",
+      "@bonbon-ui/cli"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["storybook", "@bonbon-ui/playground", "@bonbon-ui/docs"]
+}
