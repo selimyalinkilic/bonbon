@@ -1,0 +1,62 @@
+{
+  "name": "bonbon-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bonbon: framework-agnostic Web Components UI library (monorepo root).",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/REPO"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "build": "turbo run build",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
+    "test": "pnpm test:tools && turbo run test",
+    "test:tools": "tsx --test \"tools/**/*.test.ts\"",
+    "test:unit": "turbo run test:unit",
+    "test:storybook": "turbo run test:storybook",
+    "test:e2e": "playwright test",
+    "test:ssr": "turbo run test:ssr",
+    "test:email": "turbo run test:email",
+    "size": "turbo run size",
+    "wrappers": "turbo run wrappers",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "guard:privacy": "tsx tools/scripts/privacy-guard.ts",
+    "check-ownership": "tsx tools/scripts/check-ownership.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm --if-present guard:privacy --staged",
+    "commit-msg": "pnpm --if-present guard:privacy --message \"$1\""
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@eslint/js": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-lit": "catalog:",
+    "eslint-plugin-lit-a11y": "catalog:",
+    "eslint-plugin-wc": "catalog:",
+    "globals": "catalog:",
+    "prettier": "catalog:",
+    "simple-git-hooks": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

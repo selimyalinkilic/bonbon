@@ -1,0 +1,8 @@
+design/
+docs/PLAN.md
+docs/PLAN.tr.md
+pnpm-lock.yaml
+dist/
+storybook-static/
+coverage/
+.turbo/

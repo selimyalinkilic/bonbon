@@ -6,3 +6,14 @@ dist/
 .DS_Store
 storybook-static/
 coverage/
+.turbo/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Private guard patterns (never commit; see .guard-patterns.example)
+.guard-patterns
+
+# Generated barrels (WP-03)
+packages/core/src/index.ts
+packages/testing/src/index.ts
