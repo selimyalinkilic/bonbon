@@ -37,8 +37,8 @@
     "release": "pnpm build && changeset publish"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm --if-present guard:privacy --staged",
-    "commit-msg": "pnpm --if-present guard:privacy --message \"$1\""
+    "pre-commit": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --staged || test ! -f tools/scripts/privacy-guard.ts",
+    "commit-msg": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --message \"$1\" || test ! -f tools/scripts/privacy-guard.ts"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",
