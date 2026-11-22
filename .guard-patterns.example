@@ -1,0 +1,14 @@
+# Private guard patterns for `pnpm guard:privacy` (docs/PLAN.md section 17.1).
+#
+# Copy this file to `.guard-patterns` (untracked, listed in .gitignore) and replace the
+# placeholders with the real identifiers you must never publish. One regular expression per
+# line, matched case-insensitively. Blank lines and lines starting with # are ignored.
+#
+# CI can supply the same list through the BONBON_GUARD_PATTERNS environment variable
+# (newline separated). The guard never prints a matched pattern, only "private pattern #n"
+# with the file and line.
+#
+# Placeholders (not real identifiers):
+ZZ-EXAMPLE-COMPANY
+\bZZ-EXAMPLE-PERSON\b
+zz-example-host\.\w+
