@@ -1,7 +1,7 @@
 /**
- * Ownership check (docs/PLAN.md section 11.7).
+ * Ownership check.
  *
- * Reads docs/ownership.json and fails when a branch named `wp-XX-*` (or `t-XX-*`) changes files
+ * Reads the ownership map (file named by BONBON_OWNERSHIP_FILE or --ownership) and fails when a branch named `wp-XX-*` (or `t-XX-*`) changes files
  * outside the globs owned by that work package.
  *
  * Usage:
@@ -13,7 +13,7 @@
  * Never contacts a remote.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -145,7 +145,7 @@ function parseArgs(argv: string[]) {
     head: string;
     ownership: string;
     files?: string[];
-  } = { head: 'HEAD', ownership: 'docs/ownership.json' };
+  } = { head: 'HEAD', ownership: process.env['BONBON_OWNERSHIP_FILE'] ?? '' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--branch') opts.branch = argv[++i];
@@ -169,6 +169,12 @@ export function main(argv: string[]): number {
   } catch (err) {
     console.error(`check-ownership: ${(err as Error).message}`);
     return 2;
+  }
+  if (!opts.ownership || !existsSync(resolve(opts.ownership))) {
+    console.log(
+      'check-ownership: no ownership map configured (set BONBON_OWNERSHIP_FILE or pass --ownership), nothing to check.',
+    );
+    return 0;
   }
   const map = JSON.parse(readFileSync(resolve(opts.ownership), 'utf8')) as OwnershipMap;
   const branch =

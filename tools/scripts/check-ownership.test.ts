@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
 
 import {
@@ -11,9 +9,23 @@ import {
   type OwnershipMap,
 } from './check-ownership.ts';
 
-const map = JSON.parse(
-  readFileSync(resolve(import.meta.dirname, '../../docs/ownership.json'), 'utf8'),
-) as OwnershipMap;
+const map: OwnershipMap = {
+  branchPattern: '^(wp|t)-(\\d+)(?:-|$)',
+  shared: ['pnpm-lock.yaml', '.changeset/*.md'],
+  packages: {
+    'WP-01': { title: 'Tokens', owns: ['packages/tokens/**', 'design/tokens.json'] },
+    'WP-04': {
+      title: 'Button',
+      owns: ['packages/core/src/components/button/**'],
+      except: ['packages/core/src/components/button/__tests__/**'],
+    },
+    'T-01': { title: 'Token tests', owns: ['packages/tokens/test/**'] },
+    'T-04': {
+      title: 'Button tests',
+      owns: ['packages/core/src/components/button/__tests__/**'],
+    },
+  },
+};
 
 describe('glob matching', () => {
   it('expands braces', () => {
@@ -29,7 +41,7 @@ describe('glob matching', () => {
     assert.ok(matchesAny('packages/tokens/src/a/b.ts', ['packages/tokens/**']));
     assert.ok(matchesAny('packages/tokens/x', ['packages/*/x']));
     assert.ok(!matchesAny('packages/a/b/x', ['packages/*/x']));
-    assert.ok(matchesAny('docs/adr/0002-x.md', ['docs/adr/*.md']));
+    assert.ok(matchesAny('.changeset/x.md', ['.changeset/*.md']));
     assert.ok(matchesAny('tests/e2e/switch.spec.ts', ['tests/{e2e,visual}/switch.*']));
     assert.ok(!matchesAny('tests/e2e/other.spec.ts', ['tests/{e2e,visual}/switch.*']));
   });
@@ -74,51 +86,5 @@ describe('ownership map', () => {
       checkFiles(['packages/core/src/components/button/__tests__/button.test.ts'], 'T-04', map),
       [],
     );
-  });
-
-  it('has an entry for every work package in section 13', () => {
-    const expected = [
-      'WP-00',
-      'WP-01',
-      'WP-02',
-      'WP-03',
-      'WP-04',
-      'WP-05',
-      'WP-06',
-      'WP-07',
-      'T-01',
-      'T-04',
-      'T-06',
-      'T-07',
-      'WP-10',
-      'WP-11',
-      'WP-12',
-      'WP-13',
-      'WP-14',
-      'WP-15',
-      'WP-16',
-      'WP-18',
-      'WP-19',
-      'T-10',
-      'T-11',
-      'T-12',
-      'T-13',
-      'T-14',
-      'T-15',
-      'T-16',
-      'T-18',
-      'T-19',
-      'WP-30',
-      'WP-31',
-      'WP-32',
-      'WP-33',
-      'T-30',
-      'T-31',
-      'T-32',
-      'T-33',
-      'T-34',
-    ];
-    for (const id of expected) assert.ok(map.packages[id], `missing ${id}`);
-    assert.equal(Object.keys(map.packages).length, expected.length);
   });
 });

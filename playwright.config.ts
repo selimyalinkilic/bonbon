@@ -1,5 +1,5 @@
 /**
- * Playwright root config (docs/PLAN.md section 12): e2e, visual and a11y suites run against the
+ * Playwright root config: e2e, visual and a11y suites run against the
  * playground app. Baselines live in tests/__screenshots__ and are produced in the official
  * Playwright container (see .github/workflows/visual-update.yml).
  *

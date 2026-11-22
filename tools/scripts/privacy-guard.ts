@@ -1,5 +1,5 @@
 /**
- * Privacy guard (docs/PLAN.md section 17.1), exposed as `pnpm guard:privacy`.
+ * Privacy guard, exposed as `pnpm guard:privacy`.
  *
  * Scans tracked files (or the staged set, or the whole history) for
  *   1. generic rules: absolute home paths, internal hostnames, private IPs, stray e-mail

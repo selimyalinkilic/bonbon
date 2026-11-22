@@ -1,4 +1,4 @@
-# gitleaks configuration (docs/PLAN.md section 17.1). Runs on every pull request diff in CI and
+# gitleaks configuration. Runs on every pull request diff in CI and
 # over the full history in the go-public checklist. Uses the built-in rule set.
 title = "Bonbon gitleaks config"
 

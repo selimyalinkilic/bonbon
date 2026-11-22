@@ -33,10 +33,10 @@ export default tseslint.config(
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      // No decorators anywhere (docs/PLAN.md section 0 and 11.3).
+      // No decorators anywhere.
       'no-restricted-syntax': [
         'error',
-        { selector: 'Decorator', message: 'Decorators are not used in Bonbon (see PLAN.md 11.3).' },
+        { selector: 'Decorator', message: 'Decorators are not used in Bonbon.' },
       ],
     },
   },

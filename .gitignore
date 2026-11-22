@@ -17,3 +17,4 @@ playwright-report/
 # Generated barrels (WP-03)
 packages/core/src/index.ts
 packages/testing/src/index.ts
+

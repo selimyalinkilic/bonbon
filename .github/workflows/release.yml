@@ -1,6 +1,6 @@
 name: Release
 
-# Present but DISABLED while the repository is private (docs/PLAN.md section 17.3).
+# Present but DISABLED while the repository is private.
 # It turns on when the repository variable BONBON_PUBLIC is set to "true" (go-public checklist).
 on:
   push:

@@ -1,6 +1,6 @@
 name: Deploy Pages
 
-# Present but DISABLED while the repository is private (docs/PLAN.md section 17.3).
+# Present but DISABLED while the repository is private.
 # Storybook and docs deploys turn on when the repository variable BONBON_PUBLIC is "true".
 # While private, the static Storybook build is a CI artifact only (see ci.yml, job "build").
 on:

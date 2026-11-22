@@ -5,8 +5,7 @@ Bonbon is an open-source, framework-agnostic web UI library: Web Components with
 dark mode built in, wrappers for React, Vue, Svelte, Angular and Solid generated from the
 Custom Elements Manifest.
 
-Status: scaffold only. The implementation plan is in [`docs/PLAN.md`](docs/PLAN.md) and the
-design source is in [`design/`](design/).
+Status: scaffold only. The design source is in [`design/`](design/).
 
 ## Development
 

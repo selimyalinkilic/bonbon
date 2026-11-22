@@ -1,4 +1,4 @@
-# Private guard patterns for `pnpm guard:privacy` (docs/PLAN.md section 17.1).
+# Private guard patterns for `pnpm guard:privacy`.
 #
 # Copy this file to `.guard-patterns` (untracked, listed in .gitignore) and replace the
 # placeholders with the real identifiers you must never publish. One regular expression per

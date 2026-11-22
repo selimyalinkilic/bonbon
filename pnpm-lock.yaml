@@ -225,7 +225,7 @@ catalogs:
       specifier: ~5.1.1
       version: 5.1.1
 
-pnpmfileChecksum: sha256-biNHZuC7VpGhWySYG4V03GIrEJSMqhmrrXuGgi47G4M=
+pnpmfileChecksum: sha256-yc67hYKz1NZ5blLm4hPR95dVdRsfcFp+rmK9pzxLJIw=
 
 importers:
 
@@ -282,6 +282,34 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.1(@types/node@24.19.2)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+
+  apps/docs: {}
+
+  apps/playground: {}
+
+  apps/storybook: {}
+
+  packages/angular: {}
+
+  packages/cli: {}
+
+  packages/core: {}
+
+  packages/email: {}
+
+  packages/icons: {}
+
+  packages/react: {}
+
+  packages/solid: {}
+
+  packages/svelte: {}
+
+  packages/testing: {}
+
+  packages/tokens: {}
+
+  packages/vue: {}
 
 packages:
 

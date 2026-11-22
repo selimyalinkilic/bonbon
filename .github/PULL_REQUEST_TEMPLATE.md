@@ -8,4 +8,3 @@
 - [ ] `pnpm lint && pnpm typecheck && pnpm build` pass
 - [ ] `pnpm guard:privacy` passes (no personal data, internal hostnames, local paths or tokens)
 - [ ] A changeset is added when a published package changes
-- [ ] Deviations from `docs/PLAN.md` are recorded as an ADR in `docs/adr/`

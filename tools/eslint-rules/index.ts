@@ -1,5 +1,5 @@
 /**
- * Custom ESLint rules for Bonbon (docs/PLAN.md section 3.2 item 6 and section 11.3).
+ * Custom ESLint rules for Bonbon.
  *
  * bonbon/no-literal-duration: inside `css` tagged templates every duration must come from the
  * motion tokens (`var(--bb-dur*)`, `var(--bb-ease*)`). Literal times are an error, except the

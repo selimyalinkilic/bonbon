@@ -1,7 +1,6 @@
 # Contributing to Bonbon
 
-Thanks for helping. The binding rules are in [`docs/PLAN.md`](docs/PLAN.md): section 0 (decisions),
-section 11 (conventions) and the work package you are working on in section 13.
+Thanks for helping. The workflow and conventions are below.
 
 ## Setup
 
@@ -14,12 +13,11 @@ pnpm build && pnpm lint && pnpm typecheck && pnpm test
 
 - Work on a branch named `wp-XX-short-name` (or `t-XX-short-name` for test packages).
   `pnpm check-ownership` fails when a branch changes files outside the paths its work package
-  owns (`docs/ownership.json`).
+  owns (it reads the map named in `BONBON_OWNERSHIP_FILE` and is skipped when that is unset).
 - TypeScript, strict, ESM only, `.js` extensions in relative imports, no default exports, no
   decorators. Styles use tokens only; literal durations in `css` templates are a lint error.
 - Commits follow Conventional Commits (`feat(switch): add indeterminate state`).
 - Packages that are published need a changeset (`pnpm changeset`).
-- Record a deviation from the plan as a short ADR in `docs/adr/`.
 
 ## Privacy
 

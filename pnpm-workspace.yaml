@@ -4,7 +4,7 @@ packages:
   - tools/*
   - examples/*
 
-# Versions per docs/PLAN.md section 0 (assumed versions), pinned with ~ (patch range).
+# Versions pinned with ~ (patch range).
 # Packages reference them as "catalog:". Only WP-00 edits this file (section 11.6).
 catalog:
   lit: ~3.3.3
@@ -53,7 +53,7 @@ catalog:
   svelte: ~5.59.0
   '@angular/core': ~22.3.0
   solid-js: ~2.0.3
-  # Tooling not listed in the plan (see docs/adr/0001-record-architecture.md)
+  # Tooling not listed in the plan
   eslint: ~9.39.5
   '@eslint/js': ~9.39.5
   typescript-eslint: ~8.73.0
