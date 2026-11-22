@@ -7,6 +7,9 @@ import { describe, it } from 'node:test';
 
 import { ALLOW_MARKER, compilePrivatePatterns, parsePatterns, scanText } from './privacy-guard.ts';
 
+// Synthetic private identifier, assembled at runtime so no fixed string sits in the repository.
+const FAKE = ['QQ', 'SYNTH', 'ORG'].join('-');
+
 // Samples are assembled at runtime so this file never contains a real-looking match itself.
 const slash = '/';
 const samples = {
@@ -51,12 +54,12 @@ describe('privacy guard built-in rules', () => {
 
 describe('privacy guard private patterns', () => {
   it('parses patterns, ignoring comments and blank lines', () => {
-    assert.deepEqual(parsePatterns('# c\n\nZZ-FAKE-ORG\n  foo  \n'), ['ZZ-FAKE-ORG', 'foo']);
+    assert.deepEqual(parsePatterns(`# c\n\n${FAKE}\n  foo  \n`), [FAKE, 'foo']);
   });
 
   it('reports only the pattern number', () => {
-    const pats = compilePrivatePatterns(['unrelated', 'ZZ-FAKE-ORG']);
-    const f = findings('we work with zz-fake-org here', pats);
+    const pats = compilePrivatePatterns(['unrelated', FAKE]);
+    const f = findings(`we work with ${FAKE.toLowerCase()} here`, pats);
     assert.equal(f.length, 1);
     assert.equal(f[0]?.what, 'private pattern #2');
   });
@@ -86,13 +89,13 @@ describe('privacy guard command line', () => {
     const dir = mkdtempSync(join(tmpdir(), 'guard-'));
     const git = (...a: string[]) => execFileSync('git', a, { cwd: dir, stdio: 'ignore' });
     git('init', '-q');
-    writeFileSync(join(dir, 'a.txt'), 'hello ZZ-FAKE-ORG world\n');
+    writeFileSync(join(dir, 'a.txt'), `hello ${FAKE} world\n`);
     git('add', 'a.txt');
 
-    const bad = run(dir, { BONBON_GUARD_PATTERNS: 'ZZ-FAKE-ORG' });
+    const bad = run(dir, { BONBON_GUARD_PATTERNS: FAKE });
     assert.equal(bad.status, 1);
     assert.match(bad.stderr, /a\.txt:1\s+private pattern #1/);
-    assert.doesNotMatch(bad.stdout + bad.stderr, /ZZ-FAKE-ORG/);
+    assert.doesNotMatch(bad.stdout + bad.stderr, new RegExp(FAKE));
 
     const clean = run(dir, { BONBON_GUARD_PATTERNS: 'ZZ-OTHER' });
     assert.equal(clean.status, 0);
