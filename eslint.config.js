@@ -1,0 +1,76 @@
+import js from '@eslint/js';
+import globals from 'globals';
+import lit from 'eslint-plugin-lit';
+import litA11y from 'eslint-plugin-lit-a11y';
+import wc from 'eslint-plugin-wc';
+import tseslint from 'typescript-eslint';
+
+// Node strips the types of this .ts module natively (Node >= 22.18).
+import { plugin as bonbon } from './tools/eslint-rules/index.ts';
+
+const componentFiles = ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts'];
+
+export default tseslint.config(
+  {
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/storybook-static/**',
+      '**/coverage/**',
+      '**/.turbo/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
+      'design/**',
+      'docs/**',
+      'tools/scripts/templates/**',
+    ],
+  },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    languageOptions: { globals: { ...globals.node } },
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+    rules: {
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // No decorators anywhere (docs/PLAN.md section 0 and 11.3).
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Decorator', message: 'Decorators are not used in Bonbon (see PLAN.md 11.3).' },
+      ],
+    },
+  },
+  {
+    // Component and app sources: browser code, Lit/WC rules, Bonbon rules.
+    files: componentFiles,
+    languageOptions: { globals: { ...globals.browser } },
+    plugins: { bonbon },
+    rules: {
+      'bonbon/no-literal-duration': 'error',
+      // No default exports (icon modules are exempt below).
+      'no-restricted-exports': ['error', { restrictDefaultExports: { direct: true, named: true } }],
+    },
+  },
+  {
+    files: componentFiles,
+    ...lit.configs['flat/recommended'],
+  },
+  {
+    files: componentFiles,
+    ...wc.configs['flat/recommended'],
+  },
+  {
+    files: componentFiles,
+    plugins: { 'lit-a11y': litA11y },
+    rules: litA11y.configs.recommended.rules,
+  },
+  {
+    files: ['packages/icons/src/**/*.ts'],
+    rules: { 'no-restricted-exports': 'off' },
+  },
+  {
+    // Test files may use any global and are not component code.
+    files: ['**/*.test.ts', '**/__tests__/**', 'tests/**', '**/*.stories.ts'],
+    rules: { 'bonbon/no-literal-duration': 'off' },
+  },
+);
