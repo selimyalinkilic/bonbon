@@ -1,0 +1,14 @@
+{
+  "name": "@bonbon-ui/svelte",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Svelte types and helpers (generated).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/REPO",
+    "directory": "packages/svelte"
+  }
+}

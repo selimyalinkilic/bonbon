@@ -1,0 +1,14 @@
+{
+  "name": "@bonbon-ui/testing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Playwright helpers and matchers for the Bonbon test contract.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/REPO",
+    "directory": "packages/testing"
+  }
+}

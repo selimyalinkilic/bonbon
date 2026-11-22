@@ -1,0 +1,14 @@
+{
+  "name": "bonbon-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web Components core: all bb-* elements, motion primitives, SSR helpers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/REPO",
+    "directory": "packages/core"
+  }
+}
