@@ -1,0 +1,280 @@
+<title>Bonbon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dar sütun, kalın çerçeveli yüzeyler, sert ofset gölgeler. Hareket tokenları tek yerde. */
+:root {
+  --bg: #F7F1FB;
+  --surface: #FFFFFF;
+  --ink: #2B2640;
+  --muted: #675F82;
+  --line: #2B2640;
+  --shadow-c: #2B2640;
+  --accent: #CDB8FF;
+  --on-accent: #2B2640;
+  --radius: 10px;
+  --sh: 4px;
+  --dur: .42s;
+  --ease: linear(0, .35 8%, .9 20%, 1.12 30%, 1.06 38%, .98 48%, 1.01 60%, 1);
+  --f-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  interpolate-size: allow-keywords;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1B1730; --surface: #272142; --ink: #ECEDEF; --muted: #A0A4AC;
+    --line: #E3E4E8; --shadow-c: #E3E4E8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1B1730; --surface: #272142; --ink: #ECEDEF; --muted: #A0A4AC;
+  --line: #E3E4E8; --shadow-c: #E3E4E8; color-scheme: dark;
+}
+:root[data-motion="soft"] { --dur: .75s; --ease: linear(0, .1 8%, .42 20%, .78 34%, 1.03 50%, 1.04 58%, 1 72%, 1); }
+:root[data-motion="calm"] { --dur: .3s; --ease: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { :root, :root[data-motion] { --dur: .01s; } }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .09; z-index: 5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.wrap {
+  max-width: 980px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(34px, 7vw, 60px)/1.02 var(--f-display); letter-spacing: -.02em; margin: 14px 0 14px; text-wrap: balance; max-width: 15ch; }
+.lead { max-width: 60ch; color: var(--muted); margin: 0 0 8px; }
+.note { font: 400 12px/1.5 var(--f-mono); color: var(--muted); margin: 0 0 32px; }
+
+.panel, .card {
+  background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 20px; min-width: 0;
+}
+.panel { box-shadow: var(--sh) var(--sh) 0 var(--shadow-c); margin-bottom: 28px; display: grid; gap: 20px 32px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.span { grid-column: 1 / -1; }
+.label { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; }
+
+/* Button */
+.btn {
+  font: 600 15px/1 var(--f-body); color: var(--on-accent); background: var(--accent);
+  padding: 13px 20px; border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer;
+  box-shadow: var(--sh) var(--sh) 0 var(--shadow-c); transform: translate(0, 0);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.btn.ghost { background: var(--surface); color: var(--ink); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: calc(var(--sh) + 1px) calc(var(--sh) + 1px) 0 var(--shadow-c); }
+.btn:active { transform: translate(var(--sh), var(--sh)); box-shadow: 0 0 0 var(--shadow-c); transition-duration: calc(var(--dur) * .25); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: var(--sh) var(--sh) 0 var(--shadow-c); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Switch */
+.switch {
+  width: 58px; height: 32px; padding: 0; position: relative; cursor: pointer; flex: none;
+  border: 2px solid var(--line); border-radius: 999px; background: var(--bg);
+  box-shadow: var(--sh) var(--sh) 0 var(--shadow-c); transform: translate(0, 0);
+  transition: background-color .2s, transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.switch:hover { transform: translate(-1px, -1px); box-shadow: calc(var(--sh) + 1px) calc(var(--sh) + 1px) 0 var(--shadow-c); }
+.switch:active { transform: translate(var(--sh), var(--sh)); box-shadow: 0 0 0 var(--shadow-c); transition-duration: .2s, calc(var(--dur) * .25), calc(var(--dur) * .25); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch .thumb {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); transition: transform var(--dur) var(--ease);
+}
+.switch[aria-checked="true"] .thumb { transform: translateX(26px); background: var(--on-accent); }
+.switch:active .thumb { width: 28px; }
+.switch[aria-checked="true"]:active .thumb { transform: translateX(20px); }
+.switch .thumb { transition: transform var(--dur) var(--ease), width calc(var(--dur) * .5) var(--ease); }
+
+/* Checkbox */
+.check { display: flex; gap: 12px; align-items: center; cursor: pointer; position: relative; }
+.check input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.box {
+  width: 26px; height: 26px; flex: none; border: 2px solid var(--line); background: var(--bg);
+  border-radius: calc(var(--radius) * .5); box-shadow: 2px 2px 0 var(--shadow-c);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color .15s;
+}
+.box svg { display: block; width: 100%; height: 100%; }
+.box path { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: square; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .25s ease-out; }
+.check:active .box { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow-c); }
+.check input:checked + .box { background: var(--accent); }
+.check input:checked + .box path { stroke-dashoffset: 0; }
+.check input:focus-visible + .box { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Segmented */
+.seg {
+  --n: 3; --i: 0; display: inline-grid; grid-template-columns: repeat(var(--n), auto); position: relative;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 3px; max-width: 100%;
+}
+.seg::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px;
+  width: calc((100% - 6px) / var(--n)); border-radius: calc(var(--radius) - 4px); background: var(--ink);
+  transform: translateX(calc(var(--i) * 100%)); transition: transform var(--dur) var(--ease);
+}
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { position: relative; padding: 9px 14px; text-align: center; cursor: pointer; font: 500 12px/1 var(--f-mono); letter-spacing: .04em; transition: color .2s; }
+.seg input:checked + label { color: var(--bg); }
+.seg input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 2px; }
+.seg:has(input:nth-of-type(2):checked) { --i: 1; }
+.seg:has(input:nth-of-type(3):checked) { --i: 2; }
+
+/* Accordion */
+details { border: 2px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+details + details { margin-top: 12px; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size var(--dur) var(--ease), content-visibility var(--dur) allow-discrete; }
+details[open]::details-content { block-size: auto; }
+summary { list-style: none; cursor: pointer; padding: 14px 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 500 22px/1 var(--f-mono); transition: transform var(--dur) var(--ease); }
+details[open] summary::after { transform: rotate(135deg); }
+details p { margin: 0; padding: 0 16px 16px; color: var(--muted); max-width: 56ch; }
+
+/* Playground controls */
+.swatches { display: flex; gap: 12px; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; box-shadow: 2px 2px 0 var(--shadow-c); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.sw:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow-c); }
+.sw[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.code { font: 400 12.5px/1.7 var(--f-mono); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0; overflow-x: auto; white-space: pre; }
+.code b { color: var(--on-accent); background: var(--accent); font-weight: 500; padding: 1px 6px; border-radius: 4px; }
+.fine { color: var(--muted); font-size: 13px; margin: 12px 0 0; max-width: 62ch; }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Bonbon · saf CSS hareket · önizleme</div>
+  <h1>Her etkileşim yerine oturur.</h1>
+  <p class="lead">Bonbon, pastel renkleri sert çerçeve ve basınca çöken yüzeylerle birleştiren bir UI kütüphanesi taslağı. Aşağıdaki her şey tıklanabilir. Hareket, JS animasyon kütüphanesi olmadan CSS <code>linear()</code> eğrileriyle çalışıyor.</p>
+  <p class="note">Bu gerçek kütüphane değil, yönü göstermek için hazırlanmış bir önizleme.</p>
+
+  <section class="panel" aria-label="Tema ayarları">
+    <div>
+      <span class="label">Hareket karakteri</span>
+      <div class="seg" id="motion" role="radiogroup" aria-label="Hareket karakteri">
+        <input type="radio" name="motion" id="m1" value="mechanical" checked><label for="m1">Mekanik</label>
+        <input type="radio" name="motion" id="m2" value="soft"><label for="m2">Yumuşak</label>
+        <input type="radio" name="motion" id="m3" value="calm"><label for="m3">Sakin</label>
+      </div>
+    </div>
+    <div>
+      <span class="label">Vurgu rengi</span>
+      <div class="swatches" id="swatches">
+        <button class="sw" style="background:#CDB8FF" data-c="#CDB8FF" data-on="#2B2640" aria-label="Lila" aria-pressed="true"></button>
+        <button class="sw" style="background:#AEEBD0" data-c="#AEEBD0" data-on="#2B2640" aria-label="Nane" aria-pressed="false"></button>
+        <button class="sw" style="background:#FFCDB5" data-c="#FFCDB5" data-on="#2B2640" aria-label="Şeftali" aria-pressed="false"></button>
+        <button class="sw" style="background:#FFE79A" data-c="#FFE79A" data-on="#2B2640" aria-label="Tereyağı" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div>
+      <label class="label" for="radius">Köşe yuvarlaklığı</label>
+      <input type="range" id="radius" min="0" max="24" value="10">
+    </div>
+    <div>
+      <label class="label" for="depth">Gölge derinliği</label>
+      <input type="range" id="depth" min="0" max="10" value="4">
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <span class="label">Buton</span>
+      <div class="row">
+        <button class="btn">Kaydet</button>
+        <button class="btn ghost">Vazgeç</button>
+        <button class="btn" disabled>Devre dışı</button>
+      </div>
+      <p class="fine">Basılı tutunca buton gölgesine çöker, bırakınca geri yaylanır.</p>
+    </section>
+
+    <section class="card">
+      <span class="label">Switch ve checkbox</span>
+      <div class="row" style="margin-bottom:18px">
+        <button class="switch" id="sw1" role="switch" aria-checked="true" aria-labelledby="sw1l" data-testid="notifications" data-state="on"><span class="thumb"></span></button>
+        <span id="sw1l">Bildirimler</span>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="cb1" data-testid="terms" data-state="unchecked">
+        <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <span>Kullanım şartlarını kabul ediyorum</span>
+      </label>
+    </section>
+
+    <section class="card span">
+      <span class="label">Accordion · JS yok</span>
+      <details id="faq1" data-testid="faq-1" data-state="closed">
+        <summary>Tema nasıl özelleştirilir?</summary>
+        <p>Renk, köşe, gölge ve hareket birer CSS değişkenidir. Yukarıdaki ayarlar sadece bu değişkenleri değiştiriyor, bileşen koduna dokunmuyor.</p>
+      </details>
+      <details id="faq2" data-testid="faq-2" data-state="closed">
+        <summary>Hangi framework'lerde çalışır?</summary>
+        <p>Çekirdek Web Component. React, Vue, Svelte ve Angular için sarmalayıcılar otomatik üretilir.</p>
+      </details>
+      <details id="faq3" data-testid="faq-3" data-state="closed">
+        <summary>Hareketi kapatabilir miyim?</summary>
+        <p>Sistem "hareketi azalt" ayarı açıksa tüm süreler tek yerden sıfıra iner. Ayrıca "Sakin" karakteri aşım yapmaz.</p>
+      </details>
+    </section>
+
+    <section class="card span">
+      <span class="label">Test sözleşmesi · canlı</span>
+      <pre class="code" id="contract" aria-live="polite"></pre>
+      <p class="fine">Her bileşen kararlı bir <code>data-testid</code> ve <code>data-state</code> yayınlar. Yukarıdaki switch'e, checkbox'a ve accordion'a dokunun, bu kutu anında güncellenir.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var sw = document.getElementById('sw1');
+  var cb = document.getElementById('cb1');
+  var faqs = [].slice.call(document.querySelectorAll('details'));
+  var out = document.getElementById('contract');
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function render() {
+    var lines = [];
+    lines.push('<b>switch</b>    testid="notifications"  state="' + sw.dataset.state + '"');
+    lines.push('<b>checkbox</b>  testid="terms"          state="' + cb.dataset.state + '"');
+    faqs.forEach(function (d) {
+      lines.push('<b>accordion</b> testid="' + d.dataset.testid + '"         state="' + d.dataset.state + '"');
+    });
+    lines.push('');
+    lines.push(esc("await expect(page.getByTestId('notifications'))"));
+    lines.push(esc("  .toHaveAttribute('data-state', '" + sw.dataset.state + "')"));
+    out.innerHTML = lines.join('\n');
+  }
+
+  document.querySelectorAll('#motion input').forEach(function (r) {
+    r.addEventListener('change', function () { root.dataset.motion = r.value; });
+  });
+  document.querySelectorAll('#swatches .sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#swatches .sw').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      root.style.setProperty('--accent', b.dataset.c);
+      root.style.setProperty('--on-accent', b.dataset.on);
+    });
+  });
+  document.getElementById('radius').addEventListener('input', function (e) { root.style.setProperty('--radius', e.target.value + 'px'); });
+  document.getElementById('depth').addEventListener('input', function (e) { root.style.setProperty('--sh', e.target.value + 'px'); });
+
+  sw.addEventListener('click', function () {
+    var on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', on);
+    sw.dataset.state = on ? 'on' : 'off';
+    render();
+  });
+  cb.addEventListener('change', function () { cb.dataset.state = cb.checked ? 'checked' : 'unchecked'; render(); });
+  faqs.forEach(function (d) {
+    d.addEventListener('toggle', function () { d.dataset.state = d.open ? 'open' : 'closed'; render(); });
+  });
+  render();
+})();
+</script>

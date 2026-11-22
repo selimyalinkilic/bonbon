@@ -1,0 +1,443 @@
+{
+ "grid": 24,
+ "strokeWidth": 2.5,
+ "count": 47,
+ "icons": [
+  {
+   "name": "check",
+   "category": "interface",
+   "tags": [
+    "tik",
+    "onay",
+    "done",
+    "ok"
+   ],
+   "tint": false
+  },
+  {
+   "name": "plus",
+   "category": "interface",
+   "tags": [
+    "ekle",
+    "add",
+    "yeni"
+   ],
+   "tint": false
+  },
+  {
+   "name": "minus",
+   "category": "interface",
+   "tags": [
+    "çıkar",
+    "remove",
+    "azalt"
+   ],
+   "tint": false
+  },
+  {
+   "name": "close",
+   "category": "interface",
+   "tags": [
+    "kapat",
+    "x",
+    "iptal"
+   ],
+   "tint": false
+  },
+  {
+   "name": "menu",
+   "category": "interface",
+   "tags": [
+    "menü",
+    "hamburger"
+   ],
+   "tint": false
+  },
+  {
+   "name": "more",
+   "category": "interface",
+   "tags": [
+    "daha",
+    "fazla",
+    "üç",
+    "nokta"
+   ],
+   "tint": false
+  },
+  {
+   "name": "search",
+   "category": "interface",
+   "tags": [
+    "ara",
+    "bul"
+   ],
+   "tint": false
+  },
+  {
+   "name": "settings",
+   "category": "interface",
+   "tags": [
+    "ayarlar",
+    "slider"
+   ],
+   "tint": false
+  },
+  {
+   "name": "filter",
+   "category": "interface",
+   "tags": [
+    "filtre",
+    "süz"
+   ],
+   "tint": false
+  },
+  {
+   "name": "eye",
+   "category": "interface",
+   "tags": [
+    "göz",
+    "göster"
+   ],
+   "tint": false
+  },
+  {
+   "name": "eye-off",
+   "category": "interface",
+   "tags": [
+    "göz",
+    "gizle"
+   ],
+   "tint": false
+  },
+  {
+   "name": "lock",
+   "category": "interface",
+   "tags": [
+    "kilit",
+    "güvenlik"
+   ],
+   "tint": false
+  },
+  {
+   "name": "link",
+   "category": "interface",
+   "tags": [
+    "bağlantı",
+    "zincir"
+   ],
+   "tint": false
+  },
+  {
+   "name": "external-link",
+   "category": "interface",
+   "tags": [
+    "dış",
+    "bağlantı",
+    "yeni",
+    "sekme"
+   ],
+   "tint": false
+  },
+  {
+   "name": "loader",
+   "category": "interface",
+   "tags": [
+    "yükleniyor",
+    "spinner"
+   ],
+   "tint": false
+  },
+  {
+   "name": "sparkle",
+   "category": "interface",
+   "tags": [
+    "parıltı",
+    "kutlama"
+   ],
+   "tint": false
+  },
+  {
+   "name": "sun",
+   "category": "interface",
+   "tags": [
+    "güneş",
+    "açık",
+    "tema"
+   ],
+   "tint": false
+  },
+  {
+   "name": "moon",
+   "category": "interface",
+   "tags": [
+    "ay",
+    "koyu",
+    "tema"
+   ],
+   "tint": false
+  },
+  {
+   "name": "chevron-down",
+   "category": "arrows",
+   "tags": [
+    "aşağı",
+    "ok"
+   ],
+   "tint": false
+  },
+  {
+   "name": "chevron-up",
+   "category": "arrows",
+   "tags": [
+    "yukarı",
+    "ok"
+   ],
+   "tint": false
+  },
+  {
+   "name": "chevron-left",
+   "category": "arrows",
+   "tags": [
+    "sol",
+    "ok",
+    "geri"
+   ],
+   "tint": false
+  },
+  {
+   "name": "chevron-right",
+   "category": "arrows",
+   "tags": [
+    "sağ",
+    "ok",
+    "ileri"
+   ],
+   "tint": false
+  },
+  {
+   "name": "arrow-up",
+   "category": "arrows",
+   "tags": [
+    "yukarı"
+   ],
+   "tint": false
+  },
+  {
+   "name": "arrow-down",
+   "category": "arrows",
+   "tags": [
+    "aşağı"
+   ],
+   "tint": false
+  },
+  {
+   "name": "arrow-left",
+   "category": "arrows",
+   "tags": [
+    "sol"
+   ],
+   "tint": false
+  },
+  {
+   "name": "arrow-right",
+   "category": "arrows",
+   "tags": [
+    "sağ"
+   ],
+   "tint": false
+  },
+  {
+   "name": "download",
+   "category": "arrows",
+   "tags": [
+    "indir"
+   ],
+   "tint": false
+  },
+  {
+   "name": "upload",
+   "category": "arrows",
+   "tags": [
+    "yükle"
+   ],
+   "tint": false
+  },
+  {
+   "name": "info",
+   "category": "status",
+   "tags": [
+    "bilgi"
+   ],
+   "tint": false
+  },
+  {
+   "name": "alert",
+   "category": "status",
+   "tags": [
+    "uyarı",
+    "dikkat"
+   ],
+   "tint": false
+  },
+  {
+   "name": "circle-check",
+   "category": "status",
+   "tags": [
+    "başarılı",
+    "tamam"
+   ],
+   "tint": false
+  },
+  {
+   "name": "circle-x",
+   "category": "status",
+   "tags": [
+    "hata",
+    "başarısız"
+   ],
+   "tint": false
+  },
+  {
+   "name": "clock",
+   "category": "status",
+   "tags": [
+    "saat",
+    "zaman"
+   ],
+   "tint": false
+  },
+  {
+   "name": "bell",
+   "category": "communication",
+   "tags": [
+    "bildirim",
+    "zil"
+   ],
+   "tint": false
+  },
+  {
+   "name": "mail",
+   "category": "communication",
+   "tags": [
+    "e-posta",
+    "mektup"
+   ],
+   "tint": false
+  },
+  {
+   "name": "send",
+   "category": "communication",
+   "tags": [
+    "gönder",
+    "kağıt",
+    "uçak"
+   ],
+   "tint": false
+  },
+  {
+   "name": "inbox",
+   "category": "communication",
+   "tags": [
+    "gelen",
+    "kutusu"
+   ],
+   "tint": false
+  },
+  {
+   "name": "chat",
+   "category": "communication",
+   "tags": [
+    "mesaj",
+    "sohbet",
+    "yorum"
+   ],
+   "tint": false
+  },
+  {
+   "name": "user",
+   "category": "objects",
+   "tags": [
+    "kullanıcı",
+    "kişi",
+    "profil"
+   ],
+   "tint": false
+  },
+  {
+   "name": "home",
+   "category": "objects",
+   "tags": [
+    "ana",
+    "sayfa",
+    "ev"
+   ],
+   "tint": false
+  },
+  {
+   "name": "heart",
+   "category": "objects",
+   "tags": [
+    "kalp",
+    "beğen",
+    "favori"
+   ],
+   "tint": false
+  },
+  {
+   "name": "star",
+   "category": "objects",
+   "tags": [
+    "yıldız",
+    "favori"
+   ],
+   "tint": false
+  },
+  {
+   "name": "bookmark",
+   "category": "objects",
+   "tags": [
+    "yer",
+    "imi",
+    "kaydet",
+    "sonra",
+    "oku"
+   ],
+   "tint": false
+  },
+  {
+   "name": "trash",
+   "category": "objects",
+   "tags": [
+    "sil",
+    "çöp"
+   ],
+   "tint": false
+  },
+  {
+   "name": "edit",
+   "category": "objects",
+   "tags": [
+    "düzenle",
+    "kalem"
+   ],
+   "tint": false
+  },
+  {
+   "name": "copy",
+   "category": "objects",
+   "tags": [
+    "kopyala"
+   ],
+   "tint": false
+  },
+  {
+   "name": "calendar",
+   "category": "objects",
+   "tags": [
+    "takvim",
+    "tarih"
+   ],
+   "tint": false
+  }
+ ]
+}

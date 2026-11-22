@@ -1,0 +1,14 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": { "v": 1, "at": "2026-11-22T18:40:00Z" },
+  "title": "Bonbon Design System",
+  "namespace": "Bonbon",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": { "readme": "project/README.md", "sections": [] },
+  "lastChange": { "by": "Bonbon contributors", "at": "2026-11-22T18:40:00Z", "via": "manual", "note": "Pastel yön ve Bonbon adı: tokenlar, bileşenler ve kapak yenilendi" }
+}
