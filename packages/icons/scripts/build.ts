@@ -120,7 +120,7 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
     );
     return {
       name: entry.name,
-      tags: [...(entry.tags ?? []), ...(extraTags[entry.name] ?? [])],
+      tags: [...new Set([...(entry.tags ?? []), ...(extraTags[entry.name] ?? [])])],
       categories: entry.category ? [entry.category] : [],
       svg,
       body,
@@ -130,7 +130,7 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
   const byName = new Map(built.map((i) => [i.name, i]));
   const aliasIcons: BuiltIcon[] = Object.entries(aliases).map(([name, target]) => {
     const t = byName.get(target)!;
-    return { ...t, name, alias: target, tags: [...(extraTags[name] ?? []), ...t.tags] };
+    return { ...t, name, alias: target, tags: [...new Set([...(extraTags[name] ?? []), ...t.tags])] };
   });
   const all = [...built, ...aliasIcons].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -173,6 +173,15 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
     `${exportsJs}\nexport type { IconName } from './types.js';\n`,
   );
   writeFileSync(join(outDir, 'types.d.ts'), typeName);
+  // Loader map with literal specifiers: bundlers can statically split one chunk per icon.
+  const loaders = built
+    .map((i) => `  ${JSON.stringify(i.name)}: () => import('./icons/${i.name}.js'),`)
+    .join('\n');
+  writeFileSync(join(outDir, 'loaders.js'), `export const loaders = {\n${loaders}\n};\n`);
+  writeFileSync(
+    join(outDir, 'loaders.d.ts'),
+    `export declare const loaders: Record<string, () => Promise<{ default: { readonly name: string; readonly body: string } }>>;\n`,
+  );
   const entry = (i: BuiltIcon) => ({
     name: i.name,
     tags: i.tags,
