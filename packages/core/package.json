@@ -15,6 +15,7 @@
     "**/*.css",
     "./dist/index.js",
     "./dist/components/**",
+    "./src/components/**",
     "./dist/theme/theme-init.js",
     "./dist/ssr/hydrate-support.js",
     "./dist/cdn/**"
