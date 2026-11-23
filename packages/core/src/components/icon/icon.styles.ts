@@ -163,29 +163,19 @@ export const styles = css`
       scale: 1;
     }
   }
-  @keyframes bb-icon-pulse {
-    50% {
-      opacity: 0.45;
-    }
-  }
 
   /* Reduced motion (data-motion="reduced" or the OS setting): nothing moves, meaning stays. */
+  /* !important: these must beat every trigger/animation rule above, whatever its specificity. */
   :host([data-reduced]) [part~='svg'],
   :host([data-reduced]) [part~='svg'] ${SHAPES} {
-    animation: none;
-    transition: none;
-  }
-  :host([data-reduced][animation='spin']${ON}) [part~='svg'] {
-    animation: bb-icon-pulse calc(var(--bb-dur-soft) * 3) ease-in-out infinite;
+    animation: none !important;
+    transition: none !important;
   }
   @media (prefers-reduced-motion: reduce) {
     :host([animation]) [part~='svg'],
     :host([animation]) [part~='svg'] ${SHAPES} {
-      animation: none;
-      transition: none;
-    }
-    :host([animation='spin']${ON}) [part~='svg'] {
-      animation: bb-icon-pulse calc(var(--bb-dur-soft) * 3) ease-in-out infinite;
+      animation: none !important;
+      transition: none !important;
     }
   }
 `;
