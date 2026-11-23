@@ -24,6 +24,8 @@ jobs:
       - run: pnpm exec playwright test --project=visual --update-snapshots --pass-with-no-tests
         env:
           BONBON_BROWSERS: chromium
+      - name: Trust the workspace (the container user differs from the checkout owner)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'test(visual): update baselines'
