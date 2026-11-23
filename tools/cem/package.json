@@ -1,0 +1,17 @@
+{
+  "name": "@bonbon-ui/cem-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Custom Elements Manifest config, bonbon-tags plugin, validator and size check.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "dependencies": {
+    "@wc-toolkit/cem-validator": "catalog:",
+    "@wc-toolkit/jsdoc-tags": "catalog:",
+    "vite": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}
