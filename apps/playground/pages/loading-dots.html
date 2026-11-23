@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-loading-dots</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-sizes">
+        <bb-loading-dots data-testid="dots-sm" size="sm"></bb-loading-dots>
+        <bb-loading-dots data-testid="dots-md" size="md"></bb-loading-dots>
+        <bb-loading-dots data-testid="dots-lg" size="lg"></bb-loading-dots>
+      </section>
+      <section data-testid="story-label">
+        <bb-loading-dots data-testid="dots-labelled" label="Veriler getiriliyor"></bb-loading-dots>
+      </section>
+      <section data-testid="story-dark">
+        <div data-theme="dark" style="padding: 1rem">
+          <bb-loading-dots data-testid="dots-dark"></bb-loading-dots>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
