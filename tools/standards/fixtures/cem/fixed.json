@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2.1.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/x.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BbX",
+          "tagName": "bb-x",
+          "attributes": [{ "name": "variant", "type": { "text": "string" } }]
+        }
+      ]
+    }
+  ]
+}

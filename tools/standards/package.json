@@ -1,0 +1,27 @@
+{
+  "name": "@bonbon-ui/standards",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web standards gates: ESLint standards config, CSS lint, html-validate, CEM schema check, Playwright helpers and the standards runner.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "scripts": {
+    "standards": "tsx run.ts"
+  },
+  "dependencies": {
+    "@eslint/css": "2.0.1",
+    "@playwright/test": "catalog:",
+    "@wc-toolkit/cem-validator": "catalog:",
+    "ajv": "8.20.0",
+    "custom-elements-manifest": "1.0.0",
+    "eslint": "catalog:",
+    "eslint-plugin-lit-a11y": "catalog:",
+    "html-validate": "catalog:",
+    "tsx": "catalog:",
+    "typescript-eslint": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}
