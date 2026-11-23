@@ -37,7 +37,8 @@
     "build": "tsx scripts/build.ts",
     "contrast": "tsx scripts/contrast.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "tsx --test \"test/**/*.test.ts\""
+    "test": "tsx --test \"test/**/*.test.ts\" && pnpm run test:browser",
+    "test:browser": "vitest run --config test/vitest.config.ts"
   },
   "peerDependencies": {
     "@fontsource/figtree": "catalog:",
@@ -58,6 +59,8 @@
   "devDependencies": {
     "@fontsource/figtree": "catalog:",
     "@fontsource/gabarito": "catalog:",
-    "@fontsource/jetbrains-mono": "catalog:"
+    "@fontsource/jetbrains-mono": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "vitest": "catalog:"
   }
 }
