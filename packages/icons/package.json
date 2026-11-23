@@ -23,6 +23,10 @@
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
     },
+    "./loaders.js": {
+      "types": "./dist/loaders.d.ts",
+      "default": "./dist/loaders.js"
+    },
     "./sprite.svg": "./dist/sprite.svg",
     "./svg/*": "./dist/svg/*",
     "./icons.json": "./dist/icons.json",
