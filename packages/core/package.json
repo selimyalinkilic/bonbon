@@ -66,7 +66,8 @@
     "cem": "cem analyze --config ../../tools/cem/custom-elements-manifest.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json",
     "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
     "new:component": "tsx ../../tools/scripts/new-component.ts",
-    "verify:component": "tsx ../../tools/scripts/verify-component.ts"
+    "verify:component": "tsx ../../tools/scripts/verify-component.ts",
+    "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
     "@bonbon-ui/icons": "workspace:*",
@@ -81,9 +82,11 @@
     "@playwright/test": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "@bonbon-ui/tokens": "workspace:*"
