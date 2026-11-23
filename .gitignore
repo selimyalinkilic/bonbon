@@ -18,3 +18,9 @@ playwright-report/
 packages/core/src/index.ts
 packages/testing/src/index.ts
 
+
+# Local-only planning and agent files (kept in a private folder, never committed)
+/docs/
+/PLAN*.md
+/.claude/
+/agents/
