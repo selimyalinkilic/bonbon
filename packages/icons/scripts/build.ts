@@ -63,7 +63,10 @@ export const camel = (name: string): string =>
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 
 /** Optimize one source SVG; throws (with the file name) when the guard rejects it. */
-export function optimizeIcon(name: string, source: string): { svg: string; body: string; viewBox: string } {
+export function optimizeIcon(
+  name: string,
+  source: string,
+): { svg: string; body: string; viewBox: string } {
   let svg: string;
   try {
     svg = optimize(source, { ...svgoConfig, path: `${name}.svg` }).data;
@@ -85,25 +88,36 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
 
   // 1. icons.json and svg/ must match one to one.
   const names = manifest.icons.map((i) => i.name);
-  for (const n of names) if (!KEBAB.test(n)) throw new Error(`icons.json: "${n}" is not kebab-case`);
+  for (const n of names)
+    if (!KEBAB.test(n)) throw new Error(`icons.json: "${n}" is not kebab-case`);
   const files = readdirSync(join(srcDir, 'svg'))
     .filter((f) => f.endsWith('.svg'))
     .map((f) => f.slice(0, -4));
-  for (const n of names) if (!files.includes(n)) throw new Error(`icons.json lists "${n}" but svg/${n}.svg is missing`);
-  for (const f of files) if (!names.includes(f)) throw new Error(`svg/${f}.svg is not listed in icons.json`);
+  for (const n of names)
+    if (!files.includes(n)) throw new Error(`icons.json lists "${n}" but svg/${n}.svg is missing`);
+  for (const f of files)
+    if (!names.includes(f)) throw new Error(`svg/${f}.svg is not listed in icons.json`);
   if (new Set(names).size !== names.length) throw new Error('icons.json has duplicate names');
 
   // Required set (Tier 1): a drawn icon, or a declared alias to one. Fail fast.
-  const missing = REQUIRED.filter((n) => !names.includes(n) && !(aliases[n] && names.includes(aliases[n])));
-  if (missing.length) throw new Error(`required icons missing from design/icons: ${missing.join(', ')}`);
+  const missing = REQUIRED.filter(
+    (n) => !names.includes(n) && !(aliases[n] && names.includes(aliases[n])),
+  );
+  if (missing.length)
+    throw new Error(`required icons missing from design/icons: ${missing.join(', ')}`);
   for (const [alias, target] of Object.entries(aliases)) {
-    if (names.includes(alias)) throw new Error(`alias "${alias}" shadows a drawn icon; remove it from meta/aliases.json`);
-    if (!names.includes(target)) throw new Error(`alias "${alias}" points to unknown icon "${target}"`);
+    if (names.includes(alias))
+      throw new Error(`alias "${alias}" shadows a drawn icon; remove it from meta/aliases.json`);
+    if (!names.includes(target))
+      throw new Error(`alias "${alias}" points to unknown icon "${target}"`);
   }
 
   // 2. Optimize through SVGO + guard.
   const built: BuiltIcon[] = manifest.icons.map((entry) => {
-    const { svg, body, viewBox } = optimizeIcon(entry.name, readFileSync(join(srcDir, 'svg', `${entry.name}.svg`), 'utf8'));
+    const { svg, body, viewBox } = optimizeIcon(
+      entry.name,
+      readFileSync(join(srcDir, 'svg', `${entry.name}.svg`), 'utf8'),
+    );
     return {
       name: entry.name,
       tags: [...(entry.tags ?? []), ...(extraTags[entry.name] ?? [])],
@@ -129,7 +143,8 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
     if (!icon.alias) writeFileSync(join(outDir, 'svg', `${icon.name}.svg`), `${icon.svg}\n`);
     const js = `export default { name: ${JSON.stringify(icon.name)}, body: ${JSON.stringify(icon.body)} };\n`;
     const bytes = Buffer.byteLength(js);
-    if (bytes > MODULE_BUDGET_BYTES) throw new Error(`icons/${icon.name}.js is ${bytes} B (budget ${MODULE_BUDGET_BYTES} B)`);
+    if (bytes > MODULE_BUDGET_BYTES)
+      throw new Error(`icons/${icon.name}.js is ${bytes} B (budget ${MODULE_BUDGET_BYTES} B)`);
     sizes.set(icon.name, bytes);
     writeFileSync(join(outDir, 'icons', `${icon.name}.js`), js);
     writeFileSync(
@@ -148,12 +163,22 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
   const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols}\n</svg>\n`;
   writeFileSync(join(outDir, 'sprite.svg'), sprite);
 
-  const exportsJs = all.map((i) => `export { default as ${camel(i.name)} } from './icons/${i.name}.js';`).join('\n');
+  const exportsJs = all
+    .map((i) => `export { default as ${camel(i.name)} } from './icons/${i.name}.js';`)
+    .join('\n');
   const typeName = `export type IconName =\n${all.map((i) => `  | ${JSON.stringify(i.name)}`).join('\n')};\n`;
   writeFileSync(join(outDir, 'index.js'), `${exportsJs}\n`);
-  writeFileSync(join(outDir, 'index.d.ts'), `${exportsJs}\nexport type { IconName } from './types.js';\n`);
+  writeFileSync(
+    join(outDir, 'index.d.ts'),
+    `${exportsJs}\nexport type { IconName } from './types.js';\n`,
+  );
   writeFileSync(join(outDir, 'types.d.ts'), typeName);
-  const entry = (i: BuiltIcon) => ({ name: i.name, tags: i.tags, categories: i.categories, bytes: sizes.get(i.name) });
+  const entry = (i: BuiltIcon) => ({
+    name: i.name,
+    tags: i.tags,
+    categories: i.categories,
+    bytes: sizes.get(i.name),
+  });
   writeFileSync(
     join(outDir, 'icons.json'),
     `${JSON.stringify(
@@ -178,12 +203,17 @@ function main(argv: string[]): void {
   const outDir = arg('--out', join(pkgRoot, 'dist'));
   try {
     const { icons, spriteBytes } = build(srcDir, outDir);
-    const max = Math.max(...icons.map((i) => readFileSync(join(outDir, 'icons', `${i.name}.js`)).length));
-    console.log(`icons: ${icons.length} modules (largest ${max} B, budget ${MODULE_BUDGET_BYTES} B), sprite ${spriteBytes} B`);
+    const max = Math.max(
+      ...icons.map((i) => readFileSync(join(outDir, 'icons', `${i.name}.js`)).length),
+    );
+    console.log(
+      `icons: ${icons.length} modules (largest ${max} B, budget ${MODULE_BUDGET_BYTES} B), sprite ${spriteBytes} B`,
+    );
   } catch (error) {
     console.error(`icons build failed: ${(error as Error).message}`);
     process.exit(1);
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+  main(process.argv.slice(2));
