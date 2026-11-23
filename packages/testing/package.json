@@ -10,5 +10,33 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/testing"
+  },
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
+    "test": "playwright test"
+  },
+  "peerDependencies": {
+    "@playwright/test": "catalog:"
+  },
+  "devDependencies": {
+    "@bonbon-ui/playground": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }
