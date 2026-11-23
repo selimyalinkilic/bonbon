@@ -61,7 +61,7 @@
   ],
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
-    "build": "pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
     "cem": "cem analyze --config ../../tools/cem/custom-elements-manifest.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json",
     "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
     "new:component": "tsx ../../tools/scripts/new-component.ts",
