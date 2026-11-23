@@ -10,5 +10,79 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/core"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/index.js",
+    "./dist/components/**",
+    "./dist/theme/theme-init.js",
+    "./dist/ssr/hydrate-support.js",
+    "./dist/cdn/**"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "customElements": "dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/internal/index.d.ts",
+      "default": "./dist/internal/index.js"
+    },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "default": "./dist/motion/index.js"
+    },
+    "./ssr": {
+      "types": "./dist/ssr/index.d.ts",
+      "default": "./dist/ssr/index.js"
+    },
+    "./ssr/hydrate-support": {
+      "types": "./dist/ssr/hydrate-support.d.ts",
+      "default": "./dist/ssr/hydrate-support.js"
+    },
+    "./theme-init": {
+      "types": "./dist/theme/theme-init.d.ts",
+      "default": "./dist/theme/theme-init.js"
+    },
+    "./styles/motion.css": "./dist/styles/motion.css",
+    "./cdn": "./dist/cdn/bonbon.js",
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/components/*/index.d.ts",
+      "default": "./dist/components/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
+    "build": "pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
+    "cem": "cem analyze --config ../../tools/cem/custom-elements-manifest.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json",
+    "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
+    "new:component": "tsx ../../tools/scripts/new-component.ts",
+    "verify:component": "tsx ../../tools/scripts/verify-component.ts"
+  },
+  "dependencies": {
+    "lit": "catalog:",
+    "@lit-labs/ssr": "catalog:",
+    "@lit-labs/ssr-client": "catalog:",
+    "@floating-ui/dom": "catalog:"
+  },
+  "devDependencies": {
+    "@bonbon-ui/tokens": "workspace:*",
+    "@custom-elements-manifest/analyzer": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "@bonbon-ui/tokens": "workspace:*"
   }
 }
