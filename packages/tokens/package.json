@@ -38,5 +38,26 @@
     "contrast": "tsx scripts/contrast.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "tsx --test \"test/**/*.test.ts\""
+  },
+  "peerDependencies": {
+    "@fontsource/figtree": "catalog:",
+    "@fontsource/gabarito": "catalog:",
+    "@fontsource/jetbrains-mono": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@fontsource/figtree": {
+      "optional": true
+    },
+    "@fontsource/gabarito": {
+      "optional": true
+    },
+    "@fontsource/jetbrains-mono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource/figtree": "catalog:",
+    "@fontsource/gabarito": "catalog:",
+    "@fontsource/jetbrains-mono": "catalog:"
   }
 }

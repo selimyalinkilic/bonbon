@@ -179,6 +179,15 @@ catalogs:
     '@eslint/js':
       specifier: ~9.39.5
       version: 9.39.5
+    '@fontsource/figtree':
+      specifier: ~5.3.0
+      version: 5.3.0
+    '@fontsource/gabarito':
+      specifier: ~5.3.0
+      version: 5.3.0
+    '@fontsource/jetbrains-mono':
+      specifier: ~5.3.0
+      version: 5.3.0
     '@playwright/test':
       specifier: ~1.65.1
       version: 1.65.1
@@ -372,7 +381,17 @@ importers:
 
   packages/testing: {}
 
-  packages/tokens: {}
+  packages/tokens:
+    devDependencies:
+      '@fontsource/figtree':
+        specifier: 'catalog:'
+        version: 5.3.0
+      '@fontsource/gabarito':
+        specifier: 'catalog:'
+        version: 5.3.0
+      '@fontsource/jetbrains-mono':
+        specifier: 'catalog:'
+        version: 5.3.0
 
   packages/vue: {}
 
@@ -685,6 +704,15 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@fontsource/figtree@5.3.0':
+    resolution: {integrity: sha512-/iTcTXL1eRBGhvD7NN9dnKzXzWqDLVZVEUFI9xIxAC1G/hXU8tCyYeXCAuPOuvSYPInFUP7H6KLGgygmDfy1SA==}
+
+  '@fontsource/gabarito@5.3.0':
+    resolution: {integrity: sha512-hpFHOvTBQx8OjPWcGMsTUVMNGhXjATebG1QLIYxxawKDkeskXjgwPD4v3LRsGBU4/8Za+odJiX/FmjCJ3mymcA==}
+
+  '@fontsource/jetbrains-mono@5.3.0':
+    resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2781,6 +2809,12 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
+
+  '@fontsource/figtree@5.3.0': {}
+
+  '@fontsource/gabarito@5.3.0': {}
+
+  '@fontsource/jetbrains-mono@5.3.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
