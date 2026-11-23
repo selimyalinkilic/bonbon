@@ -1,0 +1,40 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-loading-dots.stories';
+
+<Meta of={Stories} />
+
+# Yükleniyor noktaları
+
+Üç pastel nokta sırayla zıplar; bir işlemin sürdüğünü sessizce söyler. Düğmenin `loading` durumu bunu kullanır.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Kısa bekleyişlerde kullan; uzun işlemler için ilerleme çubuğu daha dürüsttür. Noktalar `role="status"` taşır ve görünmez bir etiket okunur: varsayılan "Yükleniyor" (`lang="en"` için "Loading"). Bekleyişin ne olduğunu biliyorsan `label` ile söyle.
+
+<Canvas of={Stories.States} />
+
+**Yap:** `label` ile işlemi adlandır. **Yapma:** noktaları rengiyle anlam taşıyacak şekilde kullanma; anlam etikette.
+
+## Boyutlar ve vurgu
+
+<Canvas of={Stories.Sizes} />
+
+İlk nokta vurgu rengindedir; diğer ikisi `--bb-loading-dots-2` ve `--bb-loading-dots-3` ile değişir.
+
+<Canvas of={Stories.Accents} />
+
+## Test sözleşmesi
+
+`dot` parçası `${testid}__dot` alır. `data-state` her zaman `loading`.
+
+## Erişilebilirlik
+
+`role="status"` ve görünmez etiket. Ekran dışındayken animasyon durur.
+
+## Hareket
+
+Noktalar 120ms aralıkla `--bb-ease-mechanical` ile zıplar. Azaltılmış harekette zıplama yoktur, yalnızca solarlar.
+
+<Canvas of={Stories.Motion} />
