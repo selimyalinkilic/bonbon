@@ -1,0 +1,6 @@
+{
+  "$comment": "Extra search tags merged into icons.json (design/icons is not edited here). Key is an icon or alias name.",
+  "success": ["başarılı", "tamam", "ok", "done"],
+  "warning": ["uyarı", "dikkat", "alert", "caution"],
+  "error": ["hata", "başarısız", "fail", "invalid"]
+}
