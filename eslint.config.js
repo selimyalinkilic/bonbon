@@ -73,4 +73,9 @@ export default tseslint.config(
     files: ['**/*.test.ts', '**/__tests__/**', 'tests/**', '**/*.stories.ts'],
     rules: { 'bonbon/no-literal-duration': 'off' },
   },
+  {
+    // Storybook CSF requires a default export for the story meta.
+    files: ['**/*.stories.ts'],
+    rules: { 'no-restricted-exports': 'off' },
+  },
 );
