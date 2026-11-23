@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Bonbon tokens demo</title>
+    <!-- Build first: pnpm -F @bonbon-ui/tokens build. Everything below uses only --bb-* variables. -->
+    <link rel="stylesheet" href="./dist/tokens.css" />
+    <link rel="stylesheet" href="./dist/themes.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bb-bg);
+        color: var(--bb-ink);
+        font: var(--bb-text-body);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: var(--bb-space-6) var(--bb-space-4) 64px;
+      }
+      .eyebrow {
+        font: var(--bb-text-eyebrow);
+        letter-spacing: var(--bb-tracking-eyebrow);
+        text-transform: uppercase;
+        color: var(--bb-ink-2);
+      }
+      h1 {
+        font: var(--bb-text-display);
+        letter-spacing: var(--bb-tracking-display);
+        margin: 14px 0;
+        max-width: 15ch;
+        text-wrap: balance;
+      }
+      h2 {
+        font: var(--bb-text-title);
+        letter-spacing: var(--bb-tracking-title);
+        margin: 0 0 var(--bb-space-3);
+      }
+      .lead {
+        color: var(--bb-ink-2);
+        max-width: 60ch;
+      }
+      .panel {
+        background: var(--bb-surface);
+        color: var(--bb-ink);
+        border: 2px solid var(--bb-line);
+        border-radius: var(--bb-radius-lg);
+        padding: var(--bb-space-5);
+        box-shadow: var(--bb-shadow-rest);
+        margin-block: var(--bb-space-5);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--bb-space-4);
+        align-items: center;
+      }
+      .btn {
+        font: var(--bb-text-label);
+        color: var(--bb-on-accent);
+        background: var(--bb-accent);
+        border: 2px solid var(--bb-line);
+        border-radius: var(--bb-radius-md);
+        padding: 12px 20px;
+        box-shadow: var(--bb-shadow-rest);
+        cursor: pointer;
+        transition:
+          transform var(--bb-dur) var(--bb-ease),
+          box-shadow var(--bb-dur) var(--bb-ease);
+      }
+      @media (hover: hover) {
+        .btn:hover {
+          transform: translate(-1px, -1px);
+          box-shadow: var(--bb-shadow-hover);
+        }
+      }
+      .btn:active {
+        transform: translate(var(--bb-depth), var(--bb-depth));
+        box-shadow: var(--bb-shadow-pressed);
+        transition-duration: var(--bb-dur-press);
+      }
+      .swatch {
+        inline-size: 88px;
+        padding: 10px;
+        border: 2px solid var(--bb-line);
+        border-radius: var(--bb-radius-sm);
+        font: var(--bb-text-eyebrow);
+        color: var(--bb-on-pastel);
+      }
+      .tile {
+        padding: var(--bb-space-4);
+        border: 2px solid var(--bb-line);
+        border-radius: var(--bb-radius-md);
+        background: var(--bb-bg);
+      }
+      .box {
+        padding: var(--bb-space-3);
+        background: var(--bb-surface);
+        border: 2px solid var(--bb-line);
+        border-radius: var(--bb-radius-sm);
+        box-shadow: var(--bb-shadow-small);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="eyebrow">@bonbon-ui/tokens</div>
+      <h1>Pastel, kalın çerçeve, sert gölge</h1>
+      <p class="lead">
+        Bu sayfa yalnızca <code>--bb-*</code> değişkenlerini kullanır. Sistem temasını izler;
+        aşağıdaki kutular <code>data-theme</code> ile kendi alt ağaçlarını çevirir.
+      </p>
+
+      <section class="panel">
+        <h2>Pastel palet</h2>
+        <div class="row">
+          <div class="swatch" style="background: var(--bb-lilac)">lilac</div>
+          <div class="swatch" style="background: var(--bb-mint)">mint</div>
+          <div class="swatch" style="background: var(--bb-peach)">peach</div>
+          <div class="swatch" style="background: var(--bb-sky)">sky</div>
+          <div class="swatch" style="background: var(--bb-butter)">butter</div>
+          <div class="swatch" style="background: var(--bb-pink)">pink</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Düğme ve vurgu</h2>
+        <div class="row">
+          <button class="btn">Kaydet</button>
+          <button class="btn" data-accent="mint">Devam et</button>
+          <button class="btn" data-accent="peach">Vazgeç</button>
+          <button class="btn" data-accent="pink" data-depth="deep">Derin gölge</button>
+          <button class="btn" data-accent="sky" data-radius="round" data-motion="soft">
+            Yumuşak
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="nested">
+        <h2>İç içe tema</h2>
+        <div class="row" style="align-items: stretch">
+          <div class="tile" data-theme="light">
+            <div class="eyebrow">data-theme="light"</div>
+            <div class="box">Açık alt ağaç</div>
+            <div class="tile" data-theme="dark" style="margin-top: 12px">
+              <div class="eyebrow">iç: dark</div>
+              <div class="box">Koyu iç kutu</div>
+            </div>
+          </div>
+          <div class="tile" data-theme="dark">
+            <div class="eyebrow">data-theme="dark"</div>
+            <div class="box">Koyu alt ağaç</div>
+            <div class="tile" data-theme="light" style="margin-top: 12px">
+              <div class="eyebrow">iç: light</div>
+              <div class="box">Açık iç kutu</div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="eyebrow">Sayfa (sistem)</div>
+            <div class="box">İşletim sistemini izler</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
