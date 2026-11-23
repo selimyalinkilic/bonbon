@@ -1,0 +1,186 @@
+/*
+ * Global motion classes for light-DOM use (pairs with @bonbon-ui/tokens tokens.css + themes.css).
+ * The same primitives exist as Lit fragments in `bonbon-ui/motion`.
+ */
+@layer bonbon.base {
+  /* Decorative loops run once under reduced motion (attribute or OS setting). */
+  [data-motion='reduced'] {
+    --bb-loop: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-motion] {
+      --bb-loop: 1;
+    }
+  }
+
+  .bb-press,
+  .bb-lift {
+    transition:
+      translate var(--bb-dur) var(--bb-ease),
+      box-shadow var(--bb-dur) var(--bb-ease);
+  }
+  @media (hover: hover) {
+    .bb-lift:hover:not(:active, [data-pressing], [disabled]) {
+      translate: -1px -1px;
+      box-shadow: var(--bb-shadow-hover);
+    }
+  }
+  .bb-press:active,
+  .bb-press[data-pressing] {
+    translate: var(--bb-depth) var(--bb-depth);
+    box-shadow: var(--bb-shadow-pressed);
+    transition-duration: var(--bb-dur-press);
+  }
+
+  @keyframes bb-pop {
+    from {
+      scale: 0.6;
+      opacity: 0;
+    }
+  }
+  .bb-pop {
+    animation: bb-pop var(--bb-dur) var(--bb-ease) both;
+  }
+
+  .bb-spring {
+    transition:
+      opacity var(--bb-dur-fade) var(--bb-ease-exit),
+      translate var(--bb-dur) var(--bb-ease),
+      scale var(--bb-dur) var(--bb-ease),
+      overlay var(--bb-dur-exit) allow-discrete,
+      display var(--bb-dur-exit) allow-discrete,
+      content-visibility var(--bb-dur-exit) allow-discrete;
+  }
+  .bb-spring:is(:popover-open, [open]) {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  .bb-spring:not(:popover-open, [open]) {
+    opacity: 0;
+    translate: 0 var(--bb-distance);
+    scale: 0.96;
+    transition-duration: var(--bb-dur-exit);
+    transition-timing-function: var(--bb-ease-exit);
+  }
+  @starting-style {
+    .bb-spring:is(:popover-open, [open]) {
+      opacity: 0;
+      translate: 0 var(--bb-distance);
+      scale: 0.96;
+    }
+  }
+
+  .bb-spring-size {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition: block-size var(--bb-dur) var(--bb-ease);
+  }
+  .bb-spring-size[data-open] {
+    block-size: auto;
+  }
+
+  .bb-stagger > * {
+    --bb-i: 0;
+    transition-delay: calc(min(var(--bb-i), var(--bb-stagger-max, 8)) * var(--bb-stagger));
+    animation-delay: calc(min(var(--bb-i), var(--bb-stagger-max, 8)) * var(--bb-stagger));
+  }
+  @supports (order: calc(sibling-index() * 1)) {
+    .bb-stagger > * {
+      --bb-i: calc(sibling-index() - 1);
+    }
+  }
+
+  [enter] {
+    transition:
+      opacity var(--bb-dur-fade) var(--bb-ease-exit),
+      translate var(--bb-dur) var(--bb-ease),
+      scale var(--bb-dur) var(--bb-ease);
+  }
+  @starting-style {
+    [enter='rise'] {
+      opacity: 0;
+      translate: 0 var(--bb-distance);
+    }
+    [enter='pop'] {
+      opacity: 0;
+      scale: 0.6;
+    }
+    [enter='fade'] {
+      opacity: 0;
+    }
+    [enter='slide-up'] {
+      opacity: 0;
+      translate: 0 calc(var(--bb-distance) * 2);
+    }
+    [enter='slide-down'] {
+      opacity: 0;
+      translate: 0 calc(var(--bb-distance) * -2);
+    }
+    [enter='slide-left'] {
+      opacity: 0;
+      translate: calc(var(--bb-distance) * 2) 0;
+    }
+    [enter='slide-right'] {
+      opacity: 0;
+      translate: calc(var(--bb-distance) * -2) 0;
+    }
+  }
+
+  @keyframes bb-shimmer {
+    to {
+      background-position-x: -200%;
+    }
+  }
+  .bb-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      var(--bb-surface) 30%,
+      color-mix(in srgb, var(--bb-surface), var(--bb-ink) 10%) 50%,
+      var(--bb-surface) 70%
+    );
+    background-size: 200% 100%;
+    animation: bb-shimmer calc(var(--bb-dur) * 3) linear var(--bb-loop, infinite);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bb-shimmer {
+      animation: none;
+    }
+  }
+
+  @keyframes bb-shake {
+    20% {
+      translate: -4px 0;
+    }
+    40% {
+      translate: 4px 0;
+    }
+    60% {
+      translate: -3px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
+  }
+  .bb-shake {
+    animation: bb-shake calc(var(--bb-dur) * 1.2) var(--bb-ease-calm);
+  }
+
+  @keyframes bb-draw-on {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  .bb-draw-on {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: bb-draw-on calc(var(--bb-dur) * 0.6) var(--bb-ease-calm) both;
+  }
+
+  /* Only promote layers while something moves. */
+  [data-animating] {
+    will-change: translate, scale, opacity;
+  }
+}
