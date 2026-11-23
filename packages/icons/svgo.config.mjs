@@ -1,6 +1,5 @@
 import { bonbonGuard } from './scripts/bonbon-guard.mjs';
 
-
 /** @type {import('svgo').Config} */
 const config = {
   multipass: true,
