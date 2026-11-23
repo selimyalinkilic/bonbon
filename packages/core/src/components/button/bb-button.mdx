@@ -1,0 +1,71 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-button.stories';
+
+<Meta of={Stories} />
+
+# Düğme
+
+Basınca gölgesine çöken, sert gölgeli düğme: bir eylemi tek kelimeyle söyler. Etiket bir fiildir ("Kaydet", "Vazgeç").
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Bir ekranda tek birincil (`solid`) düğme olsun; ikincil eylemler `ghost` olsun. Geri alınamaz eylemler için `danger` kullan. `href` verirsen yerel bir bağlantı çizilir. Bir formun içinde `type="submit"` formu gönderir, `type="reset"` sıfırlar.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** etiketi fiil yap, test için kararlı bir `data-testid` ver, simgeyi `start` ya da `end` yuvasına koy.
+**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma, durumu yalnızca renkle anlatma.
+
+## Vurgu renkleri
+
+Renk, kapsayıcıdaki `data-accent` değerinden gelir.
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+`loading` düğmeyi odaklanabilir bırakır, tıklamayı engeller, `aria-busy` ekler ve `bb-loading-dots` gösterir. `pressed` ile düğme açılıp kapanır (`aria-pressed`). Devre dışı düğme hareket etmez.
+
+<Canvas of={Stories.States} />
+
+## API
+
+Öznitelikler, olaylar, parçalar ve yuvalar Custom Elements Manifest'ten gelir; yukarıdaki kontrol paneli aynı kaynağı kullanır.
+
+| Öznitelik             | Değerler                                         |
+| --------------------- | ------------------------------------------------ |
+| `variant`             | `solid`, `ghost`, `danger`                       |
+| `size`                | `sm`, `md`, `lg`                                 |
+| `type`                | `button`, `submit`, `reset`                      |
+| `href`                | bağlantı adresi                                  |
+| `loading`, `disabled` | mantıksal                                        |
+| `pressed`             | yok (düz düğme), `true`/`false` (açılır kapanır) |
+| `name`, `value`       | gönderen düğmenin form değeri                    |
+
+## Test sözleşmesi
+
+| Parça          | `data-testid`                        | Not                          |
+| -------------- | ------------------------------------ | ---------------------------- |
+| `base`         | `${testid}__base`                    | yerel `<button>` ya da `<a>` |
+| `label`        | `${testid}__label`                   | etiket sarmalayıcısı         |
+| `start`, `end` | `${testid}__start`, `${testid}__end` | simge yuvaları               |
+| `spinner`      | `${testid}__spinner`                 | yalnızca `loading` iken      |
+
+`data-state` değerleri: `idle`, `loading`. Açılır kapanır düğmede ayrıca `data-pressed="on|off"`.
+
+## Erişilebilirlik
+
+- Yerel `<button>` ya da `<a>` kullanılır; Enter ve Boşluk (tuş kalkınca) çalışır.
+- `loading` iken `aria-busy="true"` ve `aria-disabled="true"` vardır, odak kaybolmaz.
+- `pressed` varsa `aria-pressed` yansıtılır.
+- Odak halkası 3px, kaldırılmaz.
+
+## Hareket
+
+Üzerine gelince 1px kalkar, basınca `--bb-depth` kadar çöker ve gölge sıfırlanır; bırakınca yaylanarak döner. Devre dışı ve yükleniyor durumlarında hareket yoktur. Yükleniyor iken etiket solar, noktalar `pop` ile belirir. Azaltılmış harekette süreler kısalır, noktalar zıplamaz.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
