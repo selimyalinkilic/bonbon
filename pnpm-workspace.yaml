@@ -69,3 +69,4 @@ catalog:
 allowBuilds:
   esbuild: true
   simple-git-hooks: true
+  rs-module-lexer: false
