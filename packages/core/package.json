@@ -68,15 +68,17 @@
     "verify:component": "tsx ../../tools/scripts/verify-component.ts"
   },
   "dependencies": {
-    "lit": "catalog:",
+    "@bonbon-ui/icons": "workspace:*",
+    "@floating-ui/dom": "catalog:",
     "@lit-labs/ssr": "catalog:",
     "@lit-labs/ssr-client": "catalog:",
-    "@floating-ui/dom": "catalog:"
+    "lit": "catalog:"
   },
   "devDependencies": {
     "@bonbon-ui/tokens": "workspace:*",
     "@custom-elements-manifest/analyzer": "catalog:",
     "@playwright/test": "catalog:",
+    "@storybook/addon-docs": "catalog:",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
