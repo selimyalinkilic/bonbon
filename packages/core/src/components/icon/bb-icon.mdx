@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-icon.stories';
+
+<Meta of={Stories} />
+
+# Icon
+
+`bb-icon` draws one line icon from `@bonbon-ui/icons` in `currentColor`: 24-unit grid, 2.5px
+stroke, round caps and joins. Set `color` on the icon or a parent; nothing else is themed.
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Resolving a name
+
+1. **Registered (recommended).** `registerIcons({ iconCheck, iconClose })` imports exactly the icons
+   you use, so bundlers tree-shake the rest. Works on the server.
+2. **Lazy.** `import 'bonbon-ui/icon/lazy'` loads unknown names on demand, one small chunk each.
+3. **Sprite.** `setIconSprite('/assets/sprite.svg')` renders `<use href="...#bb-name">`, for CDN use
+   without a bundler.
+
+An unknown name sets `data-state="missing"`, renders an empty 24x24 box and fires `bb-icon-error`.
+It never throws. `success`, `warning` and `error` are names for the circle-check, alert and
+circle-x glyphs.
+
+## Accessibility
+
+- Decorative by default: the host gets `aria-hidden="true"`. Use it next to visible text.
+- With `label`, the host becomes `role="img"` with that `aria-label`. Use it when the icon is the
+  only indicator (WCAG 1.1.1, 1.4.11). Never put a label on an icon that sits beside the same text.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+`sm` 16, `md` 20 (default), `lg` 24, `xl` 32, or any CSS length. `--bb-icon-size` overrides it and
+`--bb-icon-stroke` changes the stroke (24-unit space, so it scales with the size).
+
+<Canvas of={Stories.Sizes} />
+
+## Motion
+
+`animation` picks the movement and `trigger` decides when it runs: `hover`, `active`, `state`
+(while a parent component sets the boolean attribute `data-on`), `always` or `none`.
+`press` ignores `trigger` and follows the nearest button-like parent.
+
+| `animation` | What moves                               | Reduced motion         |
+| ----------- | ---------------------------------------- | ---------------------- |
+| `draw`      | stroke draws on                          | final state, instantly |
+| `flip`      | rotates 180 degrees (`flipped` holds it) | final state, instantly |
+| `shake`     | three swings around the top center       | none                   |
+| `spin`      | loops                                    | slow opacity pulse     |
+| `pop`       | scales .6, 1.15, 1                       | none                   |
+| `press`     | nudges 1px with the parent press         | final state, instantly |
+
+<Canvas of={Stories.Motion} />
