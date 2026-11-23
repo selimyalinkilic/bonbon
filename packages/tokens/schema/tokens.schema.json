@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "bonbon-tokens.schema.json",
+  "title": "Bonbon design tokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "color",
+    "type",
+    "spacing",
+    "radius",
+    "shadow",
+    "duration",
+    "easing",
+    "motion"
+  ],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["themes", "tokens"],
+      "properties": {
+        "themes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": { "id": { "enum": ["light", "dark"] }, "name": { "type": "string" } }
+          }
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/themedColor" }
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fonts", "families", "groups"],
+      "properties": {
+        "fonts": { "type": "array" },
+        "families": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display", "sans", "mono"],
+          "properties": {
+            "display": { "type": "string", "minLength": 1 },
+            "sans": { "type": "string", "minLength": 1 },
+            "mono": { "type": "string", "minLength": 1 }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "family", "styles"],
+            "properties": {
+              "name": { "type": "string" },
+              "family": { "enum": ["display", "sans", "mono"] },
+              "styles": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "fontSize", "lineHeight", "fontWeight", "usage"],
+                  "properties": {
+                    "name": { "$ref": "#/definitions/tokenName" },
+                    "fontSize": { "$ref": "#/definitions/length" },
+                    "lineHeight": { "$ref": "#/definitions/length" },
+                    "fontWeight": { "type": "integer", "minimum": 100, "maximum": 900 },
+                    "letterSpacing": { "type": "string", "pattern": "^-?[0-9.]+(em|px|rem)$" },
+                    "usage": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "spacing": { "$ref": "#/definitions/stringGroup" },
+    "radius": { "$ref": "#/definitions/stringGroup" },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens"],
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/themedShadow" }
+        }
+      }
+    },
+    "duration": { "$ref": "#/definitions/stringGroup" },
+    "easing": { "$ref": "#/definitions/stringGroup" },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["note", "tokens"],
+      "properties": {
+        "note": { "type": "string" },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value", "usage"],
+            "properties": {
+              "name": { "$ref": "#/definitions/tokenName" },
+              "value": {
+                "anyOf": [
+                  { "type": "string", "pattern": "^[0-9.]+(px|ms|s)$" },
+                  { "type": "integer", "minimum": 0 }
+                ]
+              },
+              "usage": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "tokenName": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "length": { "type": "string", "pattern": "^[0-9.]+(px|rem|em)$" },
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "themedColor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "usage"],
+      "properties": {
+        "name": { "$ref": "#/definitions/tokenName" },
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["light", "dark"],
+          "properties": {
+            "light": { "$ref": "#/definitions/hex" },
+            "dark": { "$ref": "#/definitions/hex" }
+          }
+        },
+        "usage": { "type": "string" }
+      }
+    },
+    "themedShadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "usage"],
+      "properties": {
+        "name": { "$ref": "#/definitions/tokenName" },
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["light", "dark"],
+          "properties": {
+            "light": {
+              "type": "string",
+              "pattern": "^[0-9.]+(px)? [0-9.]+(px)? 0 #[0-9a-fA-F]{6}$"
+            },
+            "dark": { "type": "string", "pattern": "^[0-9.]+(px)? [0-9.]+(px)? 0 #[0-9a-fA-F]{6}$" }
+          }
+        },
+        "usage": { "type": "string" }
+      }
+    },
+    "stringGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens"],
+      "properties": {
+        "note": { "type": "string" },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value", "usage"],
+            "properties": {
+              "name": { "$ref": "#/definitions/tokenName" },
+              "value": { "type": "string", "minLength": 1 },
+              "usage": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
