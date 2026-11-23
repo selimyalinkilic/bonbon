@@ -1,6 +1,7 @@
 import { css, isServer, LitElement, type CSSResultGroup } from 'lit';
 
 import { closestLang, translate, type Strings } from './i18n.js';
+import { a11ySheets } from '../styles/a11y/index.js';
 
 /** Host styles shared by every component: box model, focus ring, `hidden`, safe motion defaults. */
 export const hostStyles = css`
@@ -30,7 +31,7 @@ const parseDuration = (value: string): number => {
 
 /** Base class of every `bb-*` element. */
 export class BonbonElement extends LitElement {
-  static override styles: CSSResultGroup = [hostStyles];
+  static override styles: CSSResultGroup = [hostStyles, ...a11ySheets];
 
   /** Per-component strings, `{ tr: {...}, en: {...} }`. Set by the component. */
   static strings: Strings = {};
