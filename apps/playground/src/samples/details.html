@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample: native details</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <details data-testid="faq">
+      <summary>Kargo ne zaman gelir?</summary>
+      <p>Genellikle iki iş günü içinde.</p>
+    </details>
+
+    <button type="button" data-testid="start-motion">Hareketi başlat</button>
+    <button type="button" data-testid="start-stuck">Takılı hareketi başlat</button>
+    <div data-testid="mover" style="--bb-dur: 200ms">Hareketli kutu</div>
+    <div data-testid="stuck" style="--bb-dur: 50ms">Takılı kutu</div>
+
+    <script type="module">
+      // Mimics a component: data-animating for D (200ms), then removed.
+      document.querySelector('[data-testid="start-motion"]').addEventListener('click', () => {
+        const el = document.querySelector('[data-testid="mover"]');
+        el.setAttribute('data-animating', '');
+        setTimeout(() => el.removeAttribute('data-animating'), 200);
+      });
+      // Never clears.
+      document.querySelector('[data-testid="start-stuck"]').addEventListener('click', () => {
+        document.querySelector('[data-testid="stuck"]').setAttribute('data-animating', '');
+      });
+    </script>
+  </body>
+</html>
