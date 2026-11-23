@@ -1,0 +1,6 @@
+{
+  "$comment": "Semantic names required by PLAN 7.4 that the drawn set covers with an existing glyph. Remove an entry when design/icons gains a file of that name.",
+  "success": "circle-check",
+  "warning": "alert",
+  "error": "circle-x"
+}
