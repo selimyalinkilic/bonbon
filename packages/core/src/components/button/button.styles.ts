@@ -28,7 +28,6 @@ export const styles = css`
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    user-select: none;
     box-shadow: var(--bb-shadow-rest);
     transition-property: translate, box-shadow, opacity;
   }

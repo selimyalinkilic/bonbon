@@ -87,6 +87,10 @@ export function standaloneConfig(base: Plugin, files: string[]): Linter.Config[]
         ecmaVersion: 2023,
         sourceType: 'module',
       },
+      // The root lint owns the TypeScript rules, so their disable comments look unused here.
+      linterOptions: { reportUnusedDisableDirectives: 'off' },
+      // Registered without rules so `eslint-disable` comments naming its rules resolve.
+      plugins: { '@typescript-eslint': tseslint.plugin as unknown as ESLint.Plugin },
     },
     ...standardsConfigs(withStandardRules(base), files),
   ];

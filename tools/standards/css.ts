@@ -54,9 +54,12 @@ function skipTemplate(src: string, from: number): number {
 
 export function extractCss(source: string): CssBlock[] {
   const blocks: CssBlock[] = [];
-  const tag = /(?<![\w$.])css`/g;
+  const tag = /(?<![\w$.`])css`/g;
   let m: RegExpExecArray | null;
   while ((m = tag.exec(source))) {
+    // A mention inside a comment line (for example "Lit `css` fragments") is not a template.
+    const lineStart = source.lastIndexOf('\n', m.index) + 1;
+    if (/^\s*(\*|\/\/|\/\*)/.test(source.slice(lineStart, m.index))) continue;
     const start = m.index + m[0].length;
     let out = '';
     let i = start;
@@ -69,7 +72,12 @@ export function extractCss(source: string): CssBlock[] {
         const before = out.replace(/[ \t]+$/, '');
         const standalone = before === '' || /[;{}\n]$/.test(before);
         const newlines = source.slice(i, end).split('\n').length - 1;
-        out += (standalone ? '/* expr */' : 'var(--_x, inherit)') + '\n'.repeat(newlines);
+        // An expression in a selector prelude (next delimiter is `{`) becomes an attribute selector.
+        const next = /[{;}]/.exec(source.slice(end));
+        const inPrelude = next?.[0] === '{' && !standalone;
+        out +=
+          (standalone ? '/* expr */' : inPrelude ? '[data-x]' : 'var(--_x, inherit)') +
+          '\n'.repeat(newlines);
         i = end;
       } else {
         out += source[i];

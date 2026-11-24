@@ -9,7 +9,6 @@ export const forcedColorsStyles = css`
   @media (forced-colors: active) {
     :host {
       color: CanvasText;
-      forced-color-adjust: auto;
     }
     * {
       box-shadow: none !important;
