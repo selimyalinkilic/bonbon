@@ -1,0 +1,45 @@
+name: Standards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Nightly: all three browsers (pull requests run Chromium only).
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: standards-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+  BONBON_BROWSERS: ${{ github.event_name == 'schedule' && 'chromium,firefox,webkit' || 'chromium' }}
+
+jobs:
+  standards:
+    name: standards (required)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps $(echo "$BONBON_BROWSERS" | tr ',' ' ')
+      - name: Helper self-tests (broken fixtures fail, fixed fixtures pass)
+        run: |
+          pnpm exec tsx --test "tools/standards/**/*.test.ts" "tools/eslint-rules/standards/**/*.test.ts"
+          pnpm exec playwright test -c tools/standards/playwright.standards.config.ts --project=selftest
+      - name: All standards gates
+        run: pnpm exec tsx tools/standards/run.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: standards-results
+          path: test-results/standards
+          if-no-files-found: ignore
