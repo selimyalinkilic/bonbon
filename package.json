@@ -36,7 +36,8 @@
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
     "pr-check": "tsx tools/scripts/pr-check.ts",
-    "commit-lint": "tsx tools/scripts/commit-lint.ts"
+    "commit-lint": "tsx tools/scripts/commit-lint.ts",
+    "standards": "tsx tools/standards/run.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --staged || test ! -f tools/scripts/privacy-guard.ts",

@@ -1,12 +1,14 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import lit from 'eslint-plugin-lit';
-import litA11y from 'eslint-plugin-lit-a11y';
 import wc from 'eslint-plugin-wc';
 import tseslint from 'typescript-eslint';
 
 // Node strips the types of this .ts module natively (Node >= 22.18).
-import { plugin as bonbon } from './tools/eslint-rules/index.ts';
+import { plugin as bonbonBase } from './tools/eslint-rules/index.ts';
+import { standardsConfigs, withStandardRules } from './tools/standards/eslint-config.ts';
+
+const bonbon = withStandardRules(bonbonBase);
 
 const componentFiles = ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts'];
 
@@ -59,11 +61,7 @@ export default tseslint.config(
     files: componentFiles,
     ...wc.configs['flat/recommended'],
   },
-  {
-    files: componentFiles,
-    plugins: { 'lit-a11y': litA11y },
-    rules: litA11y.configs.recommended.rules,
-  },
+  ...standardsConfigs(bonbon, componentFiles),
   {
     files: ['packages/icons/src/**/*.ts'],
     rules: { 'no-restricted-exports': 'off' },
@@ -76,6 +74,6 @@ export default tseslint.config(
   {
     // Storybook CSF requires a default export for the story meta.
     files: ['**/*.stories.ts'],
-    rules: { 'no-restricted-exports': 'off' },
+    rules: { 'no-restricted-exports': 'off', 'lit-a11y/no-invalid-change-handler': 'off' },
   },
 );
