@@ -41,6 +41,9 @@ export async function reflow(page: Page, options: ReflowOptions = {}): Promise<R
           (n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '',
         );
         if (!hasText) continue;
+        // A 1px box is the visually-hidden pattern (screen-reader text), not clipped content.
+        const box = el.getBoundingClientRect();
+        if (box.width <= 1 && box.height <= 1) continue;
         const style = getComputedStyle(el);
         const clips = (v: string): boolean => v === 'hidden' || v === 'clip';
         if (clips(style.overflowY) && el.scrollHeight > el.clientHeight + 1) {
