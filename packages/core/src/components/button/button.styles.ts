@@ -17,7 +17,7 @@ export const styles = css`
     margin: 0;
     padding-block: var(--bb-button-padding-block, var(--_pad-block));
     padding-inline: var(--bb-button-padding-inline, var(--_pad-inline));
-    border: 2px solid var(--bb-line);
+    border: var(--bb-line-width, 2px) solid var(--bb-line);
     border-radius: var(--bb-radius-md);
     background: var(--bb-accent);
     color: var(--bb-on-accent);

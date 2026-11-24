@@ -21,7 +21,7 @@ export const styles = css`
   [part~='dot'] {
     inline-size: var(--_size);
     block-size: var(--_size);
-    border: 2px solid var(--bb-line);
+    border: var(--bb-line-width, 2px) solid var(--bb-line);
     border-radius: var(--bb-radius-pill);
     box-sizing: border-box;
     background: var(--bb-loading-dots-1, var(--bb-accent));
