@@ -34,11 +34,14 @@
     "check-ownership": "tsx tools/scripts/check-ownership.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm build && changeset publish",
+    "pr-check": "tsx tools/scripts/pr-check.ts",
+    "commit-lint": "tsx tools/scripts/commit-lint.ts"
   },
   "simple-git-hooks": {
     "pre-commit": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --staged || test ! -f tools/scripts/privacy-guard.ts",
-    "commit-msg": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --message \"$1\" || test ! -f tools/scripts/privacy-guard.ts"
+    "commit-msg": "test -f tools/scripts/privacy-guard.ts && pnpm guard:privacy --message \"$1\" || test ! -f tools/scripts/privacy-guard.ts",
+    "pre-push": "node tools/scripts/pre-push.ts"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",
