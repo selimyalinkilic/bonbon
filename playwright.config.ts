@@ -48,7 +48,20 @@ export default defineConfig({
     {
       name: 'visual',
       testMatch: ['visual/**/*.spec.ts'],
-      use: { ...browsers.chromium },
+      use: {
+        ...browsers.chromium,
+        // Pixel-stable rendering across CI runners: Skia otherwise picks CPU-specific SIMD paths,
+        // and GPU/LCD text and colour profiles vary, which shifted anti-aliasing by ~1% per run.
+        launchOptions: {
+          args: [
+            '--disable-skia-runtime-opts',
+            '--disable-gpu',
+            '--disable-lcd-text',
+            '--font-render-hinting=none',
+            '--force-color-profile=srgb',
+          ],
+        },
+      },
     },
   ],
   // The playground shell (WP-05) provides vite.config.ts; until then there is nothing to serve.
