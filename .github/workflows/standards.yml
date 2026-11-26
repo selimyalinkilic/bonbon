@@ -39,6 +39,8 @@ jobs:
         run: pnpm exec tsx tools/standards/run.ts
       - name: CSP and Trusted Types pages (client + SSR)
         run: pnpm exec playwright test -c apps/playground/csp/playwright.config.ts
+      - name: Standards gate test suites (T-50)
+        run: pnpm exec playwright test -c tests/standards/playwright.config.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
