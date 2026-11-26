@@ -27,14 +27,14 @@ Kısa bekleyişlerde kullan; uzun işlemler için ilerleme çubuğu daha dürüs
 
 ## Test sözleşmesi
 
-`dot` parçası `${testid}__dot` alır. `data-state` her zaman `loading`.
+Üç `dot` parçası (ayrıca `dot-1`..`dot-3`) sırayla `${testid}__dot-1`, `${testid}__dot-2`, `${testid}__dot-3` alır. `data-state` her zaman `loading`.
 
 ## Erişilebilirlik
 
-`role="status"` ve görünmez etiket. Ekran dışındayken animasyon durur.
+`role="status"` ve görünmez etiket. Ekran dışındayken animasyon durur. `bb-button` içinde noktalar yalnızca görseldir (`aria-hidden`); meşguliyeti düğme bildirir.
 
 ## Hareket
 
-Noktalar 120ms aralıkla `--bb-ease-mechanical` ile zıplar. Azaltılmış harekette zıplama yoktur, yalnızca solarlar.
+Noktalar döngünün yedide biri aralıkla (varsayılan harekette 120ms; `--bb-dur` ile ölçeklenir) `--bb-ease-mechanical` ile zıplar. Azaltılmış harekette zıplama yoktur, yalnızca solarlar.
 
 <Canvas of={Stories.Motion} />
