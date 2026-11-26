@@ -1,7 +1,7 @@
 /**
  * Accessibility checks for bb-button: the accessible tree (roles, names, states) and keyboard
  * activation. Uses Playwright's ARIA snapshot, so no extra accessibility engine is needed.
- * axe-core is not a declared dependency of the workspace yet; see the report of T-04.
+ * The axe-core scan lives in axe.spec.ts.
  */
 import { test } from '@playwright/test';
 
