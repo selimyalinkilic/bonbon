@@ -7,6 +7,7 @@
  */
 import { test } from '@playwright/test';
 
+import { settle } from './settle.js';
 import { expect, setMotion, setTheme } from '../../packages/testing/src/main.js';
 
 /** Story sections on `/pages/button.html`; each maps to one `data-testid="story-*"` block. */
@@ -19,7 +20,7 @@ for (const theme of themes) {
       await setMotion(page, 'reduced');
       await setTheme(page, theme);
       await page.goto('/pages/button.html');
-      await page.evaluate(() => document.fonts.ready);
+      await settle(page);
       await expect(page.getByTestId(`story-${story}`)).toHaveScreenshot(
         `button-${story}-${theme}.png`,
       );

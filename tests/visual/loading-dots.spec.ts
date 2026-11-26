@@ -4,6 +4,7 @@
  */
 import { test } from '@playwright/test';
 
+import { settle } from './settle.js';
 import { expect, setMotion, setTheme } from '../../packages/testing/src/main.js';
 
 const stories = ['sizes', 'label'] as const;
@@ -15,7 +16,7 @@ for (const theme of themes) {
       await setMotion(page, 'reduced');
       await setTheme(page, theme);
       await page.goto('/pages/loading-dots.html');
-      await page.evaluate(() => document.fonts.ready);
+      await settle(page);
       await expect(page.getByTestId(`story-${story}`)).toHaveScreenshot(
         `loading-dots-${story}-${theme}.png`,
       );

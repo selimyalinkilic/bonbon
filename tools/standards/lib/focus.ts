@@ -127,6 +127,18 @@ export async function focusNotObscured(
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   for (let i = 0; i < (options.max ?? 60); i++) {
     await page.keyboard.press('Tab');
+    // Firefox scrolls the newly focused element into view a frame or more after the key event, so
+    // measuring right away can see it still outside the viewport. Wait until scrolling settles.
+    await page.evaluate(async () => {
+      const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+      let last = `${window.scrollX},${window.scrollY}`;
+      for (let stable = 0, i = 0; stable < 2 && i < 30; i++) {
+        await frame();
+        const now = `${window.scrollX},${window.scrollY}`;
+        stable = now === last ? stable + 1 : 0;
+        last = now;
+      }
+    });
     const state = await page.evaluate(() => {
       let active: Element | null = document.activeElement;
       while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
