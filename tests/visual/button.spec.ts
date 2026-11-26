@@ -14,6 +14,14 @@ import { expect, setMotion, setTheme } from '../../packages/testing/src/main.js'
 const stories = ['default', 'variants', 'accents', 'states', 'sizes', 'form'] as const;
 const themes = ['light', 'dark'] as const;
 
+/**
+ * Known Chromium flake: in rows that contain a pressed (translated) button, text after it is
+ * sometimes rasterised 1px to the side although layout is identical (measured 20/20). Observed
+ * diffs are 147-464 px (~0.3-0.8%) of a row screenshot. These stories get a 1% budget; everything
+ * else keeps the strict global default. Remove once the rendering cause is fixed.
+ */
+const flakyRows: ReadonlySet<string> = new Set(['variants', 'states']);
+
 for (const theme of themes) {
   for (const story of stories) {
     test(`button ${story} (${theme})`, async ({ page }) => {
@@ -23,6 +31,7 @@ for (const theme of themes) {
       await settle(page);
       await expect(page.getByTestId(`story-${story}`)).toHaveScreenshot(
         `button-${story}-${theme}.png`,
+        flakyRows.has(story) ? { maxDiffPixelRatio: 0.01 } : {},
       );
     });
   }
