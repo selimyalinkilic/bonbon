@@ -39,7 +39,22 @@ export const styles = css`
   :host([data-paused]) [part~='dot'] {
     animation-play-state: paused;
   }
-  /* The hop height follows --bb-distance, which is 0 under reduced motion: the dots only fade. */
+  /* Reduced motion: the dots only fade (WCAG 2.3.3: no translate animation, opacity is allowed). */
+  @media (prefers-reduced-motion: reduce) {
+    [part~='dot'] {
+      animation-name: bb-dots-fade;
+    }
+  }
+  @keyframes bb-dots-fade {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 0.45;
+    }
+  }
+  /* The hop height follows --bb-distance, which is also 0 under data-motion="reduced". */
   @keyframes bb-dots-hop {
     0%,
     100% {
