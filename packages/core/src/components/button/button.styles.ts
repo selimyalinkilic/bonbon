@@ -5,6 +5,9 @@ export const styles = css`
     display: inline-block;
     vertical-align: middle;
   }
+  /* Size knobs: the brand-book button metrics (13/20, 9/14, 16/28 padding; 15/13/17 type) sit
+     between the --bb-space-* steps, so they stay component-level; values on the scale use tokens.
+     Override with --bb-button-padding-block, --bb-button-padding-inline, --bb-button-font-size. */
   [part~='base'] {
     --_pad-block: 13px;
     --_pad-inline: 20px;
@@ -37,7 +40,7 @@ export const styles = css`
     --_font-size: 13px;
   }
   :host([size='lg']) [part~='base'] {
-    --_pad-block: 16px;
+    --_pad-block: var(--bb-space-4);
     --_pad-inline: 28px;
     --_font-size: 17px;
   }

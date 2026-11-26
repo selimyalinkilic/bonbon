@@ -24,7 +24,13 @@ export interface FormControlInterface {
   onFormDisabled(disabled: boolean): void;
 }
 
-/** Form-associated custom element behavior (ElementInternals) on top of a Lit element. */
+/**
+ * Form-associated custom element behavior (ElementInternals) on top of a Lit element.
+ *
+ * Adds the reflected attributes `name`, `disabled` and `required`. The manifest analyzer only
+ * reads component `class.ts` files, so each component documents the ones it uses with
+ * `@attr {string} name - …` / `@attr {boolean} disabled - …` in its class JSDoc.
+ */
 export function FormControlMixin<T extends Constructor<LitElement>>(
   Base: T,
 ): T & Constructor<FormControlInterface> {
