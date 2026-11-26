@@ -4,5 +4,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "vite.cdn.config.ts"]
+  "include": ["src", "scripts", "vite.cdn.config.ts"]
 }

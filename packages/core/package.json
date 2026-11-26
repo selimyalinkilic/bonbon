@@ -32,6 +32,10 @@
       "types": "./dist/internal/index.d.ts",
       "default": "./dist/internal/index.js"
     },
+    "./ssr/csp": {
+      "types": "./dist/ssr/csp.d.ts",
+      "default": "./dist/ssr/csp.js"
+    },
     "./motion": {
       "types": "./dist/motion/index.d.ts",
       "default": "./dist/motion/index.js"
@@ -62,9 +66,10 @@
   ],
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
+    "build": "pnpm csp:check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
     "cem": "cem analyze --config ../../tools/cem/custom-elements-manifest.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json",
     "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
+    "csp:check": "tsx scripts/csp-hashes.ts --check",
     "new:component": "tsx ../../tools/scripts/new-component.ts",
     "verify:component": "tsx ../../tools/scripts/verify-component.ts",
     "test": "vitest run --config vitest.config.ts"
