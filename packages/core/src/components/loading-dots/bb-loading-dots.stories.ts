@@ -57,13 +57,22 @@ export const Motion = {
   `,
 };
 
+const panel = (theme: 'light' | 'dark') => html`
+  <div
+    data-theme=${theme}
+    style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
+  >
+    <bb-loading-dots
+      label=${theme === 'light' ? 'Açık temada yükleniyor' : 'Koyu temada yükleniyor'}
+    ></bb-loading-dots>
+  </div>
+`;
+
+/** Light and dark side by side, so both themes are compared at a glance. */
 export const DarkMode = {
   render: () => html`
-    <div
-      data-theme="dark"
-      style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
-    >
-      <bb-loading-dots></bb-loading-dots>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr))">
+      ${panel('light')} ${panel('dark')}
     </div>
   `,
 };
