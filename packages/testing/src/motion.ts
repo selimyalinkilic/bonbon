@@ -57,8 +57,21 @@ export async function waitForMotionIdle(
 type RootAttribute = [name: string, value: string | null];
 
 function applyRootAttribute([name, value]: RootAttribute): void {
-  if (value === null) document.documentElement.removeAttribute(name);
-  else document.documentElement.setAttribute(name, value);
+  const apply = (root: Element): void => {
+    if (value === null) root.removeAttribute(name);
+    else root.setAttribute(name, value);
+  };
+  // Init scripts can run before the parser has created <html> (Chromium does), so wait for it.
+  if (document.documentElement) {
+    apply(document.documentElement);
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (!document.documentElement) return;
+    observer.disconnect();
+    apply(document.documentElement);
+  });
+  observer.observe(document, { childList: true });
 }
 
 async function setRootAttribute(page: Page, name: string, value: string | null): Promise<void> {

@@ -1,0 +1,6 @@
+/* Fixture page surface: paint the page with theme tokens instead of the browser canvas, so text
+   outside components (form labels, captions) has a known background in both themes. */
+html {
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+}
