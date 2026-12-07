@@ -102,19 +102,27 @@ export const Motion = {
   },
 };
 
+const panel = (theme: 'light' | 'dark') => html`
+  <div
+    data-theme=${theme}
+    style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
+  >
+    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <div style=${row}>
+      <bb-button>Kaydet</bb-button>
+      <bb-button variant="ghost">Vazgeç</bb-button>
+      <bb-button variant="danger">Sil</bb-button>
+      <bb-button disabled>Devre dışı</bb-button>
+      <bb-button loading>Kaydediliyor</bb-button>
+    </div>
+  </div>
+`;
+
+/** Light and dark side by side, so both themes are compared at a glance. */
 export const DarkMode = {
   render: () => html`
-    <div
-      data-theme="dark"
-      style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
-    >
-      <div style=${row}>
-        <bb-button>Kaydet</bb-button>
-        <bb-button variant="ghost">Vazgeç</bb-button>
-        <bb-button variant="danger">Sil</bb-button>
-        <bb-button disabled>Devre dışı</bb-button>
-        <bb-button loading>Kaydediliyor</bb-button>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(18rem, 1fr))">
+      ${panel('light')} ${panel('dark')}
     </div>
   `,
 };

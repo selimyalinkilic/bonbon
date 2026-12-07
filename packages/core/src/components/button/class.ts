@@ -27,6 +27,8 @@ const pressedConverter = {
  * @testid-part base label start end spinner
  * @motion press, lift, pop(spinner)
  * @since 0.1.0
+ * @attr {string} name - Form field name; with `type="submit"` the `value` is sent under it (from FormControlMixin)
+ * @attr {boolean} disabled - Disables the button; a link loses its href (from FormControlMixin)
  * @slot - Visible label (a verb, no emoji)
  * @slot start - Icon before the label
  * @slot end - Icon after the label
@@ -127,9 +129,11 @@ export class BbButton extends FormControlMixin(BonbonElement) {
       ><span part="label" data-testid=${testid('label')}><slot></slot></span
       ><span part="end" data-testid=${testid('end')}><slot name="end"></slot></span> ${
         this.loading
-          ? html`<bb-loading-dots
+          ? // Presentational: busy is announced by aria-busy on the base, not by a nested status.
+            html`<bb-loading-dots
               class="pop"
               part="spinner"
+              aria-hidden="true"
               size=${this.size === 'lg' ? 'md' : 'sm'}
               label=${this.t('loading')}
               data-testid=${testid('spinner')}

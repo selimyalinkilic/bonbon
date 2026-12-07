@@ -24,7 +24,7 @@
     "test:unit": "turbo run test:unit",
     "test:storybook": "turbo run test:storybook",
     "test:e2e": "playwright test",
-    "test:ssr": "turbo run test:ssr",
+    "test:ssr": "turbo run build && node --import tsx --test tests/ssr/*.ssr.ts",
     "test:email": "turbo run test:email",
     "size": "turbo run size",
     "wrappers": "turbo run wrappers",

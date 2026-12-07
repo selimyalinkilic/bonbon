@@ -2,8 +2,13 @@ import { css } from 'lit';
 
 export const styles = css`
   :host {
+    position: relative;
     display: inline-flex;
     --_size: 10px;
+    /* One hop cycle; reduced motion keeps the base length so the fade still staggers. */
+    --_period: max(calc(var(--bb-dur) * 2), calc(var(--bb-dur-base) * 2));
+    /* Stagger between dots: a seventh of the cycle (120ms at the mechanical default). */
+    --_step: calc(var(--_period) / 7);
   }
   :host([size='sm']) {
     --_size: 6px;
@@ -25,16 +30,15 @@ export const styles = css`
     border-radius: var(--bb-radius-pill);
     box-sizing: border-box;
     background: var(--bb-loading-dots-1, var(--bb-accent));
-    animation: bb-dots-hop max(calc(var(--bb-dur) * 2), calc(var(--bb-dur-base) * 2))
-      var(--bb-ease-mechanical) infinite;
+    animation: bb-dots-hop var(--_period) var(--bb-ease-mechanical) infinite;
   }
   [part~='dot']:nth-of-type(2) {
     background: var(--bb-loading-dots-2, var(--bb-pink));
-    animation-delay: 120ms;
+    animation-delay: var(--_step);
   }
   [part~='dot']:nth-of-type(3) {
     background: var(--bb-loading-dots-3, var(--bb-butter));
-    animation-delay: calc(120ms * 2);
+    animation-delay: calc(var(--_step) * 2);
   }
   :host([data-paused]) [part~='dot'] {
     animation-play-state: paused;

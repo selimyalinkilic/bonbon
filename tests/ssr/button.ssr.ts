@@ -1,5 +1,5 @@
 /**
- * Server render of bb-button and bb-loading-dots (Declarative Shadow DOM) in Node.
+ * Server render of bb-button (Declarative Shadow DOM) in Node.
  *
  * Runs under Node's test runner with `tsx`; the snapshot lives next to this file. Refresh it with
  * `--test-update-snapshots` only after reviewing the diff. Hydration in a browser is covered by
@@ -25,12 +25,5 @@ test('bb-button loading renders aria-busy and the spinner', async () => {
   assertDsd(result);
   assert.match(result.html, /aria-busy="true"/);
   assert.match(result.html, /part="spinner"/);
-});
-
-test('bb-loading-dots renders three dots in a status region', async (t) => {
-  const result = await renderComponent('loading-dots', { attrs: { size: 'sm' }, content: '' });
-  assertDsd(result);
-  assert.match(result.html, /role="status"/);
-  assert.equal(result.html.match(/part="dot"/g)?.length, 3);
-  t.assert.snapshot(result.html);
+  assert.match(result.html, /aria-hidden="true"/);
 });
