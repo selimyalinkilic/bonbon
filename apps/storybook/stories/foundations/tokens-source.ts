@@ -31,10 +31,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-function entries(group: unknown): TokenEntry[] {
-  if (!isRecord(group) || !Array.isArray(group['tokens'])) return [];
-  return group['tokens'].filter(
-    (item): item is TokenEntry => isRecord(item) && typeof item['name'] === 'string',
+function isValue(value: unknown): value is TokenEntry['value'] {
+  if (typeof value === 'string') return true;
+  return isRecord(value) && typeof value['light'] === 'string' && typeof value['dark'] === 'string';
+}
+
+/** A token group is a `{ key: value }` map; `prefix` turns the key into the custom property name. */
+function entries(group: unknown, prefix = ''): TokenEntry[] {
+  if (!isRecord(group)) return [];
+  return Object.entries(group).flatMap(([key, value]) =>
+    isValue(value) ? [{ name: `${prefix}${key}`, value }] : [],
   );
 }
 
@@ -43,24 +49,23 @@ export function loadTokens(): TokenSet | undefined {
   const mod = Object.values(modules)[0];
   if (!isRecord(mod) || !isRecord(mod['tokens'])) return undefined;
   const tokens = mod['tokens'];
-  const groups =
-    isRecord(tokens['type']) && Array.isArray(tokens['type']['groups'])
-      ? tokens['type']['groups']
-      : [];
-  const typeStyles = groups.flatMap((group: unknown) =>
-    isRecord(group) && Array.isArray(group['styles'])
-      ? group['styles'].filter((s): s is TypeStyle => isRecord(s) && typeof s['name'] === 'string')
-      : [],
-  );
-  return {
+  const set: TokenSet = {
     color: entries(tokens['color']),
-    spacing: entries(tokens['spacing']),
-    radius: entries(tokens['radius']),
-    shadow: entries(tokens['shadow']),
-    duration: entries(tokens['duration']),
-    easing: entries(tokens['easing']),
-    typeStyles,
+    spacing: entries(tokens['space'], 'space-'),
+    radius: entries(tokens['radius'], 'radius-'),
+    shadow: entries(tokens['shadow'], 'shadow-'),
+    duration: entries(tokens['duration'], 'dur-'),
+    easing: entries(tokens['easing'], 'ease-'),
+    typeStyles: isRecord(tokens['text'])
+      ? Object.keys(tokens['text']).map((name) => ({ name }))
+      : [],
   };
+  // A built tokens package with an empty group means the shape changed: fail the story tests.
+  const empty = Object.entries(set).filter(([, list]) => list.length === 0);
+  if (empty.length > 0) {
+    throw new Error(`Empty token groups: ${empty.map(([name]) => name).join(', ')}`);
+  }
+  return set;
 }
 
 export function placeholder(): TemplateResult {
