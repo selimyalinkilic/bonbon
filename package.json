@@ -45,6 +45,7 @@
     "pre-push": "node tools/scripts/pre-push.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
     "@changesets/cli": "catalog:",
     "@eslint/js": "catalog:",
     "@playwright/test": "catalog:",
