@@ -67,7 +67,12 @@ export async function renderTagPages(
     renderToString(input: string): Promise<string>;
   };
   const name = tag.replace(/^bb-/, '');
-  const entry = resolve(coreDist, `components/${name}/index.js`);
+  // Child elements (accordion-item, radio-group) are built inside their parent component folder.
+  const modPath = cem.modules?.find((m) =>
+    m.declarations?.some((d) => (d as { tagName?: string }).tagName === tag),
+  )?.path;
+  const folder = /components\/([^/]+)\//.exec(modPath ?? '')?.[1] ?? name;
+  const entry = resolve(coreDist, `components/${folder}/index.js`);
   if (!existsSync(entry)) throw new Error(`no built component for <${tag}> at ${entry}`);
   await import(pathToFileURL(entry).href);
 
