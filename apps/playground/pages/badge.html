@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-badge</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-variants">
+        <bb-badge data-testid="v-accent" variant="accent">Yeni</bb-badge>
+        <bb-badge data-testid="v-neutral" variant="neutral">Taslak</bb-badge>
+        <bb-badge data-testid="v-info" variant="info">Bilgi</bb-badge>
+        <bb-badge data-testid="v-success" variant="success">Başarılı</bb-badge>
+        <bb-badge data-testid="v-warning" variant="warning">Uyarı</bb-badge>
+        <bb-badge data-testid="v-error" variant="error">Hata: ödeme alınamadı</bb-badge>
+      </section>
+
+      <section data-testid="story-dot">
+        <bb-badge data-testid="dot" variant="success" dot>Hazır</bb-badge>
+        <bb-badge data-testid="pulse" variant="info" pulse>Canlı</bb-badge>
+      </section>
+
+      <section data-testid="story-sizes">
+        <bb-badge data-testid="size-sm" variant="neutral" size="sm">Küçük</bb-badge>
+        <bb-badge data-testid="size-md" variant="neutral" size="md">Orta</bb-badge>
+      </section>
+
+      <section data-testid="story-live">
+        <bb-badge data-testid="live" variant="warning" live>Bekliyor</bb-badge>
+        <button type="button" data-testid="update-live">Güncelle</button>
+      </section>
+    </main>
+    <script type="module">
+      document.querySelector('[data-testid="update-live"]').addEventListener('click', () => {
+        document.querySelector('[data-testid="live"]').textContent = 'Gönderildi';
+      });
+    </script>
+  </body>
+</html>

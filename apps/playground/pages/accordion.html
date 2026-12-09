@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-accordion</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <bb-accordion data-testid="group">
+          <bb-accordion-item data-testid="delivery">
+            <span slot="summary">Teslimat süresi nedir?</span>
+            <p>Siparişler iş günlerinde kargoya verilir.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="returns">
+            <span slot="summary">İade nasıl yapılır?</span>
+            <p>Ürünü on dört gün içinde iade edebilirsiniz.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="disabled" disabled>
+            <span slot="summary">Kapalı bölüm</span>
+            <p>Bu bölüm açılmaz.</p>
+          </bb-accordion-item>
+        </bb-accordion>
+      </section>
+
+      <section data-testid="story-exclusive">
+        <bb-accordion exclusive data-testid="exclusive">
+          <bb-accordion-item data-testid="ex-a" open>
+            <span slot="summary">Birinci soru</span>
+            <p>Birinci cevap.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="ex-b">
+            <span slot="summary">İkinci soru</span>
+            <p>İkinci cevap.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="ex-c">
+            <span slot="summary">Üçüncü soru</span>
+            <p>Üçüncü cevap.</p>
+          </bb-accordion-item>
+        </bb-accordion>
+      </section>
+
+      <section data-testid="story-exclusive-initial">
+        <bb-accordion exclusive data-testid="exclusive-initial">
+          <bb-accordion-item data-testid="init-a" open>
+            <span slot="summary">İlk açık</span>
+            <p>Kalır.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="init-b" open>
+            <span slot="summary">İkinci açık</span>
+            <p>Kapanır.</p>
+          </bb-accordion-item>
+        </bb-accordion>
+      </section>
+
+      <section data-testid="story-levels">
+        <bb-accordion-item data-testid="level-2" heading-level="2">
+          <span slot="summary">Seviye iki</span>
+          <p>Sayfanın ana bölümü.</p>
+        </bb-accordion-item>
+        <bb-accordion-item data-testid="level-4" heading-level="4">
+          <span slot="summary">Seviye dört</span>
+          <p>Alt bölüm.</p>
+        </bb-accordion-item>
+        <bb-accordion-item data-testid="level-6" heading-level="6">
+          <span slot="summary">Seviye altı</span>
+          <p>En alt bölüm.</p>
+        </bb-accordion-item>
+      </section>
+
+      <section data-testid="story-tab">
+        <button type="button" data-testid="before-group">Önceki</button>
+        <bb-accordion data-testid="tab-group">
+          <bb-accordion-item data-testid="tab-a">
+            <span slot="summary">Sekme A</span>
+            <p>A içerik.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="tab-disabled" disabled>
+            <span slot="summary">Sekme devre dışı</span>
+            <p>Atlanır.</p>
+          </bb-accordion-item>
+          <bb-accordion-item data-testid="tab-b">
+            <span slot="summary">Sekme B</span>
+            <p>B içerik.</p>
+          </bb-accordion-item>
+        </bb-accordion>
+        <button type="button" data-testid="after-group">Sonraki</button>
+      </section>
+    </main>
+  </body>
+</html>
