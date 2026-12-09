@@ -329,7 +329,11 @@ export class BbTooltip extends BonbonElement {
       this.#listen();
       emit(this, 'bb-open');
       const placement = this.placement as AnchorOptions['placement'];
-      void attachAnchor(anchor, tip, { placement, offset: 10 }).then((cleanup) => {
+      void attachAnchor(anchor, tip, {
+        placement,
+        offset: 10,
+        onPosition: () => this.#measureSide(),
+      }).then((cleanup) => {
         if (generation !== this.#generation || !this.open) {
           cleanup();
           return;

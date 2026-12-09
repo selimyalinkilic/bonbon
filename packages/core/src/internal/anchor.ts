@@ -9,6 +9,8 @@ export interface AnchorOptions {
   placement?:
     'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'bottom-start' | 'top-end' | 'bottom-end';
   offset?: number;
+  /** Called after each reposition of the JS fallback (never on the native path). */
+  onPosition?: () => void;
 }
 
 /** Position `floating` relative to `anchor`. Returns a cleanup function. */
@@ -30,6 +32,7 @@ export async function attachAnchor(
       floating.style.position = 'absolute';
       floating.style.inset = '0 auto auto 0';
       floating.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
+      options.onPosition?.();
     });
   });
 }
