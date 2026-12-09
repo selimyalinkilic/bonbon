@@ -120,7 +120,7 @@ export const styles = css`
 
   /* The href attribute reflects as empty on plain cards, so only a non-empty one counts.
      Only interactive cards move; this beats the lift and press primitives on specificity. */
-  :host(:not([interactive], [href]:not([href=''])) [part~='base'][part~='base'] {
+  :host(:not([interactive], [href]:not([href='']))) [part~='base'][part~='base'] {
     translate: none;
     box-shadow: var(--bb-shadow-rest);
   }
