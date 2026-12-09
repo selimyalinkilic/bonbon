@@ -1,0 +1,62 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-toast.stories';
+
+<Meta of={Stories} />
+
+# Bildirim
+
+Kısa, geçici bir mesaj: kenardan yaylanarak gelir, bekler, süzülerek gider. Fare üzerindeyken ya da odaktayken sayaç durur.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Sayfada bir `bb-toast-region` bulundur ve bildirimleri `toast()` ile göster; bölge yoksa ilk çağrıda kendisi oluşturulur.
+
+```js
+import { toast } from 'bonbon-ui/components/toast';
+
+const t = toast({ message: 'Kaydedildi.', variant: 'success' });
+t.dismiss();
+```
+
+**Yap:** mesajı kısa tut, önemli eylemi `action` yuvasına koy, hata için `variant: 'error'` kullan.
+**Yapma:** tek başına okunması gereken uzun metin ya da kaçırılmaması gereken karar için bildirim kullanma.
+
+<Canvas of={Stories.Variants} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+Bölge `bb-toast-region`: `placement` (`top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end`), `max` (varsayılan 3; fazlası sırada bekler).
+
+Bildirim `bb-toast`: `variant` (`info`, `success`, `warning`, `error`, `neutral`), `duration` (ms, 0 kalıcı), `dismissible`, `heading`. Yuvalar: varsayılan, `heading`, `action`, `icon`. Olaylar: `bb-open`, `bb-close` (`detail.reason`: `timeout`, `dismiss`, `api`).
+
+`toast(mesaj | { message, heading, variant, duration, dismissible, action, region, placement, testId })` bir `{ element, dismiss(), closed }` döndürür.
+
+## Test sözleşmesi
+
+| Parça    | `data-testid`                                                                         |
+| -------- | ------------------------------------------------------------------------------------- |
+| bölge    | `${testid}__region`                                                                   |
+| bildirim | `${testid}__toast`, `__icon`, `__heading`, `__body`, `__action`, `__close`, `__timer` |
+
+`data-state`: `open`, `closed`; `data-variant`. Animasyon sürerken `data-animating` vardır.
+
+## Erişilebilirlik
+
+- Bölge üst katmanda (`popover="manual"`) etiketli bir `section`'dır.
+- Her bildirim `output` (nazik duyuru); hata bildirimi `role="alert"` (acil duyuru).
+- Tür yalnızca renkle değil, simge ve gizli metinle de anlatılır.
+- Fare ya da odak içindeyken sayaç durur; Escape odaktaki bildirimi kapatır.
+
+## Hareket
+
+Kenardan yaylanarak girer, gölgesi sıfırdan büyür; yığın FLIP ile yeniden akar, eski bildirimler .96 ölçeğe küçülüp 8px geri çekilir. Sayaç çubuğu doğrusal küçülür; çıkış kısa ve yumuşak bir kaydırmadır. Yatay sürükleme hızla bildirimi kapatır. Azaltılmış harekette süreler kısalır ve çubuk durur.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
