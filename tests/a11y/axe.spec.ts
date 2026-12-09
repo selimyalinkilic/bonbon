@@ -18,6 +18,8 @@ const pages = [
   'card',
   'badge',
   'input',
+  'segmented',
+  'tabs',
 ] as const;
 const themes = ['light', 'dark'] as const;
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
