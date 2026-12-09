@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-switch</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <bb-switch data-testid="plain">Bildirimler</bb-switch>
+      </section>
+
+      <section data-testid="story-states">
+        <bb-switch data-testid="on" checked>Açık</bb-switch>
+        <bb-switch data-testid="off-disabled" disabled>Kapalı, devre dışı</bb-switch>
+        <bb-switch data-testid="on-disabled" checked disabled>Açık, devre dışı</bb-switch>
+        <bb-switch data-testid="required" required>Kabul etmek zorunlu</bb-switch>
+      </section>
+
+      <section data-testid="story-label">
+        <label for="label-switch">Kampanya e-postaları</label>
+        <bb-switch data-testid="label-switch" id="label-switch"></bb-switch>
+      </section>
+
+      <section data-testid="story-form">
+        <form data-testid="settings-form">
+          <bb-switch data-testid="notify" name="notify" value="yes">Bildirimler</bb-switch>
+          <bb-switch data-testid="dark" name="dark" checked>Koyu tema</bb-switch>
+          <bb-switch data-testid="terms" name="terms" required>Kabul et</bb-switch>
+          <button type="submit" data-testid="form-submit">Kaydet</button>
+          <button type="reset" data-testid="form-reset">Sıfırla</button>
+        </form>
+        <output data-testid="form-result"></output>
+      </section>
+    </main>
+
+    <script type="module">
+      // Records what the form submitted instead of navigating away.
+      const form = document.querySelector('[data-testid="settings-form"]');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector('[data-testid="form-result"]').textContent = JSON.stringify(data);
+      });
+    </script>
+  </body>
+</html>

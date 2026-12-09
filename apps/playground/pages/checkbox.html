@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-checkbox</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <bb-checkbox data-testid="plain">Haber bülteni</bb-checkbox>
+      </section>
+
+      <section data-testid="story-states">
+        <bb-checkbox data-testid="checked" checked>Onaylandı</bb-checkbox>
+        <bb-checkbox data-testid="disabled" disabled>Devre dışı</bb-checkbox>
+        <bb-checkbox data-testid="checked-disabled" checked disabled
+          >Onaylı, devre dışı</bb-checkbox
+        >
+        <bb-checkbox data-testid="required" required>Kabul etmek zorunlu</bb-checkbox>
+      </section>
+
+      <section data-testid="story-indeterminate">
+        <bb-checkbox data-testid="all" indeterminate>Tümünü seç</bb-checkbox>
+        <bb-checkbox data-testid="item-1" checked>Ayşe</bb-checkbox>
+        <bb-checkbox data-testid="item-2">Deniz</bb-checkbox>
+      </section>
+
+      <section data-testid="story-description">
+        <bb-checkbox data-testid="with-description"
+          >Haber bülteni
+          <span slot="description">Ayda bir e-posta</span>
+        </bb-checkbox>
+      </section>
+
+      <section data-testid="story-label">
+        <label for="label-checkbox">Kampanya e-postaları</label>
+        <bb-checkbox data-testid="label-checkbox" id="label-checkbox"></bb-checkbox>
+      </section>
+
+      <section data-testid="story-form">
+        <form data-testid="prefs-form">
+          <bb-checkbox data-testid="news" name="news" value="evet">Haber bülteni</bb-checkbox>
+          <bb-checkbox data-testid="terms" name="terms" required>Kabul et</bb-checkbox>
+          <button type="submit" data-testid="form-submit">Kaydet</button>
+          <button type="reset" data-testid="form-reset">Sıfırla</button>
+        </form>
+        <output data-testid="form-result"></output>
+      </section>
+    </main>
+
+    <script type="module">
+      // Records what the form submitted instead of navigating away.
+      const form = document.querySelector('[data-testid="prefs-form"]');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector('[data-testid="form-result"]').textContent = JSON.stringify(data);
+      });
+    </script>
+  </body>
+</html>
