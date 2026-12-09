@@ -13,7 +13,7 @@
   },
   "scripts": {
     "dev": "storybook dev -p 6006",
-    "build": "storybook build -o storybook-static --quiet",
+    "build": "storybook build -o storybook-static --quiet && node scripts/check-css.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --project storybook",
     "test:storybook": "vitest run --project storybook"
