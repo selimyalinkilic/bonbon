@@ -1,0 +1,43 @@
+Bonbon
+
+Örnek Kırtasiye
+
+ORDER RECEIVED
+
+Thanks for your payment. The summary is below.
+
+Order no
+
+ORN-1042
+
+Date
+
+2026-12-01
+
+Notebook, A5 (2 pcs)
+
+120.00 TRY
+
+Pen set
+
+85.50 TRY
+
+Paper clip box
+
+24.50 TRY
+
+Shipping
+
+30.00 TRY
+
+Total
+
+260.00 TRY
+
+View order (https://shop.bonbon.test/orders/1042)
+
+You are receiving this message because of an action on your account.
+
+Sample Street 1, Sample City
+
+Unsubscribe (https://shop.bonbon.test/unsubscribe)

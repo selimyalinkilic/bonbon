@@ -1,0 +1,32 @@
+Bonbon
+
+WEEKLY DIGEST
+
+Highlights of the week of 2026-12-07.
+
+1
+
+A new theme palette
+3 min read
+How pastel colors behave in the dark theme.
+Read the post (https://blog.bonbon.test/palette)
+
+2
+
+Accessibility notes
+5 min read
+A short roundup on focus rings and contrast.
+Read the post (https://blog.bonbon.test/a11y)
+
+3
+
+Release announcement
+2 min read
+This week’s component updates.
+Read the post (https://blog.bonbon.test/release)
+
+You are receiving this message because of an action on your account.
+
+Sample Street 1, Sample City
+
+Unsubscribe (https://blog.bonbon.test/unsubscribe)

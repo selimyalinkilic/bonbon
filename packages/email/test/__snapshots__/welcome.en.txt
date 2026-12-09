@@ -1,0 +1,19 @@
+Bonbon
+
+WELCOME, DENIZ
+
+Your account is ready. Open your dashboard, create your first project and pick your colors.
+
+First steps
+
+1. Pick your theme
+2. Add your first component
+3. Invite your team
+
+Open dashboard (https://app.bonbon.test/dashboard)
+
+You are receiving this message because of an action on your account.
+
+Sample Street 1, Sample City
+
+Unsubscribe (https://app.bonbon.test/unsubscribe)
