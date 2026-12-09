@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.1.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/toggle/class.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BbToggle",
+          "tagName": "bb-toggle",
+          "customElement": true,
+          "description": "A two-state toggle.",
+          "summary": "Toggle.",
+          "slots": [{ "name": "", "description": "Label" }],
+          "members": [
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": { "text": "boolean" },
+              "default": "false"
+            },
+            { "kind": "field", "name": "#secret", "privacy": "private" }
+          ],
+          "attributes": [
+            {
+              "name": "pressed",
+              "fieldName": "pressed",
+              "type": { "text": "boolean" },
+              "description": "Whether the toggle is on."
+            },
+            {
+              "name": "tone",
+              "fieldName": "tone",
+              "type": { "text": "'calm' | 'loud'" },
+              "description": "Tone."
+            },
+            { "name": "_internal", "type": { "text": "boolean" } }
+          ],
+          "events": [
+            { "name": "change", "type": { "text": "Event" }, "description": "User toggled." }
+          ],
+          "bonbon": {
+            "states": ["on", "off"],
+            "model": { "property": "pressed", "event": "(change," }
+          }
+        }
+      ],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/panel/class.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "BbPanel",
+          "tagName": "bb-panel",
+          "customElement": true,
+          "description": "A panel with named slots.",
+          "slots": [
+            { "name": "", "description": "Body" },
+            { "name": "footer", "description": "Footer" },
+            { "name": "heading", "description": "Heading" }
+          ],
+          "attributes": [
+            { "name": "heading", "fieldName": "heading", "type": { "text": "string" } },
+            { "name": "max-items", "fieldName": "maxItems", "type": { "text": "number" } }
+          ],
+          "events": [
+            {
+              "name": "bb-open",
+              "type": { "text": "CustomEvent<{ id: string }>" },
+              "description": "Opened."
+            },
+            { "name": "bb-after-open", "type": { "text": "Event" } }
+          ]
+        }
+      ],
+      "exports": []
+    }
+  ]
+}

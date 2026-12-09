@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/react",
   "version": "0.0.0",
   "private": true,
-  "description": "React wrappers (generated).",
+  "description": "React wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,46 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/react"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/generated/*.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ide/*": "./dist/ide/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "tsx ../../tools/codegen/src/run.ts react --out .",
+    "build": "pnpm gen && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm gen && tsc -p tsconfig.json",
+    "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
+    "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\"",
+    "test:smoke": "playwright test -c test-app/playwright.config.ts"
+  },
+  "peerDependencies": {
+    "bonbon-ui": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "bonbon-ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "~19.3.1",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   }
 }

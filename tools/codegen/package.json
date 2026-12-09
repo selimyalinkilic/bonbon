@@ -1,0 +1,24 @@
+{
+  "name": "@bonbon-ui/codegen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Wrapper codegen: reads the Custom Elements Manifest and emits framework wrappers, IDE data and docs stubs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/REPO",
+    "directory": "tools/codegen"
+  },
+  "scripts": {
+    "gen": "tsx src/run.ts",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "llms": "tsx src/run.ts llms --out dist/llms"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/svelte",
   "version": "0.0.0",
   "private": true,
-  "description": "Svelte types and helpers (generated).",
+  "description": "Svelte wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,45 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/svelte"
+  },
+  "sideEffects": [
+    "**/*.svelte",
+    "./dist/index.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./elements": {
+      "types": "./dist/elements.d.ts"
+    },
+    "./ide/*": "./dist/ide/*",
+    "./package.json": "./package.json"
+  },
+  "svelte": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "tsx ../../tools/codegen/src/run.ts svelte --out .",
+    "build": "pnpm gen && tsx scripts/build.ts",
+    "typecheck": "pnpm gen && tsc -p tsconfig.json",
+    "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
+    "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
+  },
+  "peerDependencies": {
+    "bonbon-ui": "workspace:*",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "bonbon-ui": "workspace:*",
+    "svelte": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }

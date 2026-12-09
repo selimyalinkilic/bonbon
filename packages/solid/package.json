@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/solid",
   "version": "0.0.0",
   "private": true,
-  "description": "Solid types and helpers (generated).",
+  "description": "Solid JSX types for Bonbon (generated from the Custom Elements Manifest).",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,43 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/solid"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/generated/*.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./jsx": {
+      "types": "./dist/jsx.d.ts"
+    },
+    "./ide/*": "./dist/ide/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "tsx ../../tools/codegen/src/run.ts solid --out .",
+    "build": "pnpm gen && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm gen && tsc -p tsconfig.json",
+    "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
+    "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
+  },
+  "peerDependencies": {
+    "bonbon-ui": "workspace:*",
+    "solid-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "bonbon-ui": "workspace:*",
+    "solid-js": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }

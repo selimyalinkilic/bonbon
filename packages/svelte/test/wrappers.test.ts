@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { compile } from 'svelte/compiler';
+
+import { definedProps } from '../src/glue.js';
+
+const dir = join(import.meta.dirname, '..', 'src', 'generated');
+const files = readdirSync(dir).filter((f) => f.endsWith('.svelte'));
+const read = (name: string): string => readFileSync(join(dir, name), 'utf8');
+
+test('every generated component compiles for client and server without warnings', () => {
+  assert.ok(files.length >= 17);
+  for (const file of files) {
+    for (const generate of ['client', 'server'] as const) {
+      const { warnings } = compile(read(file), { filename: file, generate });
+      assert.deepEqual(
+        warnings.map((w) => w.message),
+        [],
+        `${file} (${generate})`,
+      );
+    }
+  }
+});
+
+test('the model property is bindable and written back from the model event', () => {
+  const source = read('Switch.svelte');
+  assert.match(source, /checked = \$bindable\(\)/);
+  assert.match(source, /checked = \(event\.currentTarget/);
+  assert.match(source, /<bb-switch bind:this=\{el\}/);
+});
+
+test('named slots become snippets rendered in a display:contents span', () => {
+  const source = read('Card.svelte');
+  assert.match(
+    source,
+    /<span slot="heading" style="display:contents">\{@render heading\(\)\}<\/span>/,
+  );
+});
+
+test('a snippet that collides with a prop is suffixed', () => {
+  assert.match(read('Input.svelte'), /labelSlot/);
+});
+
+test('index exports one component per element file', () => {
+  const index = read('index.js');
+  for (const file of files) assert.ok(index.includes(file), file);
+});
+
+test('definedProps drops undefined values, and false on the server', () => {
+  assert.deepEqual(definedProps({ a: 1, b: undefined, c: false }), { a: 1 });
+});

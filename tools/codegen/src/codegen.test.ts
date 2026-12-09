@@ -1,0 +1,169 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { buildModel, cleanModelEvent, sanitizeType, type Cem } from './model.ts';
+import { emitTarget, TARGETS } from './run.ts';
+import { emitHtmlData, emitWebTypes } from './targets/ide.ts';
+import { emitLlms } from './targets/llms.ts';
+import { emitStates } from './targets/states.ts';
+
+const fixture = JSON.parse(
+  readFileSync(join(import.meta.dirname, 'fixture.cem.json'), 'utf8'),
+) as Cem;
+const model = buildModel(fixture);
+const get = (files: Map<string, string>, name: string): string => {
+  const file = files.get(name);
+  assert.ok(file, `missing ${name}`);
+  return file;
+};
+
+test('model: sorted elements, public props only, model event cleaned', () => {
+  assert.deepEqual(
+    model.map((e) => e.tag),
+    ['bb-panel', 'bb-toggle'],
+  );
+  const toggle = model.find((e) => e.tag === 'bb-toggle');
+  assert.deepEqual(
+    toggle?.props.map((p) => p.name),
+    ['pressed', 'tone'],
+  );
+  assert.deepEqual(toggle?.model, { prop: 'pressed', event: 'change' });
+  assert.equal(toggle?.module, 'bonbon-ui/toggle');
+  const panel = model.find((e) => e.tag === 'bb-panel');
+  assert.equal(panel?.props.find((p) => p.name === 'maxItems')?.attr, 'max-items');
+  assert.equal(panel?.events.find((e) => e.name === 'bb-open')?.detail, '{ id: string }');
+  assert.equal(panel?.events.find((e) => e.name === 'bb-after-open')?.suffix, 'AfterOpen');
+});
+
+test('model: types that name unknown identifiers are widened', () => {
+  assert.equal(sanitizeType('IconName | (string & {})'), 'string');
+  assert.equal(sanitizeType('Foo'), 'unknown');
+  assert.equal(sanitizeType("| 'a'\n | 'b'"), "'a' | 'b'");
+  assert.equal(sanitizeType('{ a: Foo }'), '{ a: Foo }');
+  assert.equal(cleanModelEvent('(input,'), 'input');
+  assert.equal(cleanModelEvent('(bb-change)'), 'bb-change');
+});
+
+test('react: names, typed events, attributes meta', () => {
+  const files = emitTarget('react', model);
+  const toggle = get(files, 'toggle.ts');
+  assert.match(toggle, /export const Toggle = createWrapper/);
+  assert.match(toggle, /onChange\?: \(event: Event\) => void/);
+  assert.match(
+    get(files, 'panel.ts'),
+    /onOpen\?: \(event: CustomEvent<\{ id: string \}>\) => void/,
+  );
+  assert.match(get(files, 'panel.ts'), /onAfterOpen\?: \(event: Event\) => void/);
+  assert.match(get(files, 'index.ts'), /export \* from '\.\/toggle\.js'/);
+});
+
+test('vue: v-model prop, update emits and named slot types', () => {
+  const files = emitTarget('vue', model);
+  const toggle = get(files, 'toggle.ts');
+  assert.match(toggle, /modelValue:/);
+  assert.match(toggle, /'update:modelValue'/);
+  assert.match(toggle, /model: \{ prop: 'pressed', event: 'change' \}/);
+  const panel = get(files, 'panel.ts');
+  assert.match(panel, /footer\?: \(\) => unknown/);
+  assert.match(panel, /'bb-open'/);
+  assert.match(get(files, 'index.ts'), /BbToggle/);
+});
+
+test('svelte: bindable model, colliding slot snippet is suffixed', () => {
+  const files = emitTarget('svelte', model);
+  assert.match(get(files, 'Toggle.svelte'), /pressed = \$bindable\(\)/);
+  const panel = get(files, 'Panel.svelte');
+  assert.match(panel, /headingSlot/);
+  assert.match(panel, /<span slot="footer" style="display:contents">/);
+  assert.match(get(files, 'index.js'), /export \{ default as Panel \} from '\.\/Panel\.svelte'/);
+});
+
+test('angular: standalone component, outputs and a value accessor only for @model', () => {
+  const files = emitTarget('angular', model);
+  const toggle = get(files, 'toggle.ts');
+  assert.match(toggle, /selector: 'bb-toggle'/);
+  assert.match(toggle, /class BbToggleValueAccessor/);
+  assert.match(get(files, 'panel.ts'), /readonly bbOpen = output</);
+  assert.doesNotMatch(get(files, 'panel.ts'), /ValueAccessor/);
+});
+
+test('solid: intrinsic element map with prop: and on: forms', () => {
+  const jsx = get(emitTarget('solid', model), 'jsx.ts');
+  assert.match(jsx, /'bb-toggle': BbToggleAttributes/);
+  assert.match(jsx, /'prop:pressed'\?: boolean/);
+  assert.match(jsx, /'on:bb-open'\?: \(event: CustomEvent<\{ id: string \}>\) => void/);
+});
+
+test('states, IDE data and the llms stub', () => {
+  assert.match(emitStates(model), /'bb-toggle': 'on' \| 'off'/);
+  const html = JSON.parse(emitHtmlData(model)) as { tags: { name: string }[] };
+  assert.deepEqual(
+    html.tags.map((t) => t.name),
+    ['bb-panel', 'bb-toggle'],
+  );
+  const web = JSON.parse(emitWebTypes(model, '1.2.3')) as { version: string };
+  assert.equal(web.version, '1.2.3');
+  const llms = emitLlms(model);
+  assert.match(get(llms, 'llms.txt'), /- bb-toggle:/);
+  assert.ok(llms.has('llms-full.txt') && llms.has('api.json'));
+});
+
+test('a new element in the manifest yields wrappers for every target with no generator change', () => {
+  const extended = structuredClone(fixture);
+  extended.modules?.push({
+    path: 'dist/components/gizmo/class.js',
+    declarations: [
+      {
+        kind: 'class',
+        name: 'BbGizmo',
+        tagName: 'bb-gizmo',
+        description: 'A brand new element.',
+        attributes: [{ name: 'size', fieldName: 'size', type: { text: "'sm' | 'lg'" } }],
+        events: [{ name: 'bb-wiggle', type: { text: 'CustomEvent<{ amount: number }>' } }],
+      },
+    ],
+  } as never);
+  const next = buildModel(extended);
+  assert.equal(next.length, model.length + 1);
+  const names: Record<string, string> = {
+    react: 'gizmo.ts',
+    vue: 'gizmo.ts',
+    svelte: 'Gizmo.svelte',
+    angular: 'gizmo.ts',
+  };
+  for (const target of TARGETS) {
+    const files = emitTarget(target, next);
+    if (target === 'solid') assert.match(get(files, 'jsx.ts'), /'bb-gizmo': BbGizmoAttributes/);
+    else assert.match(get(files, names[target] as string), /gizmo|Gizmo/);
+  }
+});
+
+test('output is deterministic and independent of manifest order', () => {
+  const reversed = structuredClone(fixture);
+  reversed.modules?.reverse();
+  for (const target of TARGETS) {
+    const a = [...emitTarget(target, model)];
+    const b = [...emitTarget(target, buildModel(reversed))];
+    assert.deepEqual(a, b, target);
+  }
+});
+
+const realCem = join(
+  import.meta.dirname,
+  '..',
+  '..',
+  '..',
+  'packages',
+  'core',
+  'dist',
+  'custom-elements.json',
+);
+test('the real manifest generates every target', { skip: !existsSync(realCem) }, () => {
+  const real = buildModel(JSON.parse(readFileSync(realCem, 'utf8')) as Cem);
+  assert.ok(real.length >= 17);
+  for (const target of TARGETS) assert.ok(emitTarget(target, real).size >= 3, target);
+  assert.ok(real.some((e) => e.tag === 'bb-accordion-item'));
+  assert.ok(real.some((e) => e.tag === 'bb-radio-group'));
+});
