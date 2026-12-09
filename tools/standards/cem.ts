@@ -34,14 +34,20 @@ export interface A11yContract {
 }
 
 /** Looks up the `<name>.a11y` contract of a tag. */
-export type A11yLookup = (tag: string) => Promise<A11yContract | undefined>;
+export type A11yLookup = (tag: string, modulePath?: string) => Promise<A11yContract | undefined>;
 
 /** Reads `dist/components/<name>/<name>.a11y.js` below `coreDist`. */
 export function distA11yLookup(coreDist: string): A11yLookup {
-  return async (tag) => {
+  return async (tag, modulePath) => {
     const name = tag.replace(/^bb-/, '');
-    const file = resolve(coreDist, `components/${name}/${name}.a11y.js`);
-    if (!existsSync(file)) return undefined;
+    let file = resolve(coreDist, `components/${name}/${name}.a11y.js`);
+    if (!existsSync(file)) {
+      // Child elements (accordion-item, radio-group) share the contract of their component folder.
+      const dir = /components\/([^/]+)\//.exec(modulePath ?? '')?.[1];
+      if (!dir) return undefined;
+      file = resolve(coreDist, `components/${dir}/${dir}.a11y.js`);
+      if (!existsSync(file)) return undefined;
+    }
     const mod = (await import(pathToFileURL(file).href)) as { a11y?: A11yContract };
     return mod.a11y;
   };
@@ -55,7 +61,7 @@ export async function contractErrors(manifest: Cem, lookup: A11yLookup): Promise
       if (decl.kind !== 'class' || !decl.tagName) continue;
       const inManifest = (decl as { bonbon?: { keyboard?: unknown; a11y?: unknown } }).bonbon;
       if (inManifest?.keyboard && inManifest.a11y) continue;
-      const contract = await lookup(decl.tagName);
+      const contract = await lookup(decl.tagName, mod.path);
       if (!contract) errors.push(`<${decl.tagName}>: no keyboard/a11y contract (<name>.a11y)`);
       else {
         if (!(contract.keys ?? contract.keyboard))
