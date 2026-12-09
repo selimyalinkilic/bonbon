@@ -1,0 +1,31 @@
+:root {
+  --sl-color-accent-low: color-mix(in oklab, var(--bb-lilac) 30%, var(--sl-color-black));
+  --sl-color-accent: color-mix(in oklab, var(--bb-lilac) 70%, var(--sl-color-gray-1));
+  --sl-color-accent-high: var(--bb-lilac);
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--bb-lilac);
+  --sl-color-accent: color-mix(in oklab, var(--bb-lilac) 40%, #4b2fa0);
+  --sl-color-accent-high: #3d2788;
+}
+
+/* Live demo frame: shows real bb elements on the active theme surface. */
+.bb-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-4, 1rem);
+  align-items: flex-start;
+  padding: var(--bb-space-5, 1.5rem);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md, 12px);
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  margin-block: 1rem;
+}
+.bb-demo > * {
+  max-inline-size: 100%;
+}
+.bb-demo--stack {
+  flex-direction: column;
+}

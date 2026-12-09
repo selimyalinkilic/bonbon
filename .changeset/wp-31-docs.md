@@ -1,0 +1,4 @@
+---
+---
+
+Add the documentation site (Astro Starlight): getting started per framework, theming, motion, test contract, icons, email, CLI and one generated page per element, with live demos. The llms files regenerate on build.

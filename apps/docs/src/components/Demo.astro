@@ -1,0 +1,40 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+import { demos } from '../demos/index.ts';
+
+interface Props {
+  tag: string;
+}
+
+const { tag } = Astro.props;
+const demo = demos[tag];
+if (!demo) throw new Error(`No live demo registered for ${tag} (src/demos/index.ts).`);
+---
+
+<div class={`bb-demo not-content${demo.stack ? ' bb-demo--stack' : ''}`} set:html={demo.html} />
+<Code code={demo.html.trim()} lang="html" title="Markup" />
+
+<script>
+  import 'bonbon-ui';
+  import 'bonbon-ui/icon/lazy';
+  import { toast } from 'bonbon-ui';
+
+  // Declarative hooks for demos: data-demo-open / data-demo-close take a selector,
+  // data-demo-toast takes "variant|message".
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element | null)?.closest<HTMLElement>(
+      '[data-demo-open],[data-demo-close],[data-demo-toast]',
+    );
+    if (!target) return;
+    const { demoOpen, demoClose, demoToast } = target.dataset;
+    const dialog = (sel?: string) =>
+      sel ? (document.querySelector(sel) as (HTMLElement & { show(): void; close(): void }) | null) : null;
+    dialog(demoOpen)?.show();
+    dialog(demoClose)?.close();
+    if (demoToast) {
+      const [variant, message] = demoToast.split('|');
+      toast({ message: message ?? '', variant: variant as 'info' });
+    }
+  });
+</script>
