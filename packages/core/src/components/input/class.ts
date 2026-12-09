@@ -271,7 +271,7 @@ export class BbInput extends FormControlMixin(BonbonElement) {
             type=${isPassword && this._revealed ? 'text' : this.type}
             .value=${this.value}
             placeholder=${ifDefined(this.placeholder || undefined)}
-            autocomplete=${ifDefined(this.autocomplete || undefined)}
+            autocomplete=${ifDefined(this.autocomplete || (this.type === 'password' ? 'current-password' : undefined))}
             minlength=${ifDefined(this.minlength > 0 ? this.minlength : undefined)}
             maxlength=${ifDefined(this.maxlength > 0 ? this.maxlength : undefined)}
             pattern=${ifDefined(this.pattern || undefined)}
