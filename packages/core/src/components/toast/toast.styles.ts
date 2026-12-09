@@ -3,11 +3,12 @@ import { css } from 'lit';
 export const styles = css`
   /* ---- region ---- */
   :host(bb-toast-region) {
-    --_enter-x: calc(110% * var(--_edge, 1));
+    --_enter-x: 110%;
     display: contents;
     --_edge: 1;
   }
   :host(bb-toast-region[placement$='start']) {
+    --_enter-x: -110%;
     --_edge: -1;
   }
   [part~='region'] {
@@ -122,7 +123,7 @@ export const styles = css`
   }
   /* Exit: swipe out toward the edge (or the swiped side), fade, calm and shorter. */
   :host([data-closing]) [part~='toast'] {
-    translate: calc(110% * var(--_edge, 1)) 0;
+    translate: var(--_enter-x, 0px) 0;
     opacity: 0;
     transition-duration: calc(var(--bb-dur) * 0.6);
     transition-timing-function: var(--bb-ease-calm);
