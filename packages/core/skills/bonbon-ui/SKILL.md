@@ -1,0 +1,140 @@
+---
+name: bonbon-ui
+description: Use when building UI with the Bonbon component library (bonbon-ui, bb-* elements, @bonbon-ui/react|vue|svelte|angular), styling it with Bonbon tokens, writing tests against Bonbon components, or creating Bonbon emails.
+---
+
+# bonbonUI consumer skill
+
+bonbonUI is a framework-agnostic Web Components library with a pastel, hard-shadow look. Elements are `bb-*`, the package is `bonbon-ui`. The generated `llms-full.txt` (published with the docs site and the package) holds the complete API; this file is the working summary.
+
+## Install and load
+
+```bash
+npm install bonbon-ui @bonbon-ui/tokens
+# optional typed wrappers: @bonbon-ui/react | vue | svelte | angular | solid
+```
+
+Load the stylesheets once at the app root, then import only the components you use (each import registers its tag):
+
+```js
+import '@bonbon-ui/tokens/tokens.css';
+import '@bonbon-ui/tokens/themes.css';
+import '@bonbon-ui/tokens/undefined.css'; // size placeholders, no layout shift before upgrade
+import 'bonbon-ui/button';
+```
+
+Per framework:
+
+- HTML or any bundler: the imports above, then use `<bb-button>`. Without a bundler, load the CDN build `bonbon-ui/cdn`.
+- React, Solid: import components from `@bonbon-ui/react` or `@bonbon-ui/solid` (typed props, `onBbChange`-style handlers).
+- Vue: `@bonbon-ui/vue`; tell the compiler `bb-` tags are custom elements, or use the typed wrappers.
+- Svelte: `@bonbon-ui/svelte`, or the elements directly with the shipped types.
+- Angular: `@bonbon-ui/angular` standalone wrappers (or `CUSTOM_ELEMENTS_SCHEMA`).
+- SSR: Astro, Node and Next render Declarative Shadow DOM through `bonbon-ui/ssr`; load `bonbon-ui/ssr/hydrate-support` before any component. Nuxt, SvelteKit and Angular SSR render placeholders that upgrade on load (`undefined.css` prevents shift).
+
+## Theming
+
+- Every color is a `light-dark()` token named `--bb-<name>`. The page follows the OS with no JavaScript.
+- Force a theme on any ancestor with `data-theme="light|dark|system"`. Components never read the theme in JS.
+- Accents: `data-accent` on an ancestor, or the `accent` attribute on one element. Values and meaning: lilac (default), mint (positive), sky (info), butter (warning), pink (error), peach (warm).
+- Motion character: `data-motion="soft|calm|reduced"` (none is mechanical). Reduced motion keeps meaning (short fades) and drops travel.
+- Shape: `data-radius="square|soft|round"`, `data-depth="flat|low|base|deep"`.
+- Tune a single component with its `--bb-<component>-*` custom properties or documented `::part()` names. Override tokens on any selector; never edit component CSS.
+- No flash of the wrong theme: with no stored preference nothing flashes (pure CSS). With a stored preference, inline `themeInitScript` from `bonbon-ui/theme-init` in `<head>` before CSS (it reads `localStorage['bb-theme']` and sets `data-theme` on the root). Add `<meta name="color-scheme" content="light dark">`.
+- Fonts are never fetched by the library: opt in with `@bonbon-ui/tokens/fonts.css` or your own `<link>`.
+
+## Components
+
+<!-- bonbon:generated:components -->
+
+- `bb-accordion` (`bonbon-ui/accordion`): Group of accordion items, optionally exclusive.
+- `bb-accordion-item` (`bonbon-ui/accordion`): Collapsible section with a heading, indicator and spring-open content.
+- `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
+- `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
+- `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
+- `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
+- `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
+- `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
+- `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
+- `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
+- `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select list, with a check that draws on when selected.
+- `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
+- `bb-radio` (`bonbon-ui/radio`): Radio option with a dot that pops in when selected.
+- `bb-radio-group` (`bonbon-ui/radio`): Form-associated radio group (role radiogroup) with roving tabindex.
+- `bb-segment` (`bonbon-ui/segmented`): Option of a segmented control; the label inverts when it is selected.
+- `bb-segmented` (`bonbon-ui/segmented`): Form-associated radio group rendered as a segmented control with a sliding indicator.
+- `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
+- `bb-switch` (`bonbon-ui/switch`): Form-associated on/off switch with a thumb that stretches while held.
+- `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
+- `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
+- `bb-tabs` (`bonbon-ui/tabs`): WAI-ARIA tabs (tablist, tab, tabpanel) with a sliding indicator and auto or manual activation.
+- `bb-theme-toggle` (`bonbon-ui/theme-toggle`): Theme switch that sets data-theme on its target and persists to cookie and localStorage.
+- `bb-toast` (`bonbon-ui/toast`): Status message with variant icon, timer bar, swipe to dismiss and an optional action.
+- `bb-toast-region` (`bonbon-ui/toast`): Top-layer region that stacks toasts, queues the extras and re-flows with FLIP.
+- `bb-tooltip` (`bonbon-ui/tooltip`): Hover and focus tooltip (popover hint) placed with CSS anchor positioning, with a lazy Floating UI fallback.
+
+<!-- /bonbon:generated:components -->
+
+Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>` and bubble composed. Slots carry rich content; most accept an icon in `start` or `end`.
+
+## Test contract
+
+- The host carries `data-testid="<id>"`; internals are `<id>__<part>` (a part is also a documented CSS part).
+- Read state from `data-state`, never from CSS classes. Values per element:
+
+<!-- bonbon:generated:states -->
+
+| Element             | data-state values                       |
+| ------------------- | --------------------------------------- |
+| `bb-accordion`      | `idle`                                  |
+| `bb-accordion-item` | `open`, `closed`                        |
+| `bb-badge`          | `idle`                                  |
+| `bb-button`         | `idle`, `loading`                       |
+| `bb-card`           | `idle`                                  |
+| `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
+| `bb-dialog`         | `open`, `closed`                        |
+| `bb-icon`           | `ready`, `missing`                      |
+| `bb-input`          | `valid`, `invalid`                      |
+| `bb-loading-dots`   | `loading`                               |
+| `bb-option`         | `selected`, `unselected`                |
+| `bb-progress`       | `loading`, `complete`, `indeterminate`  |
+| `bb-radio`          | `checked`, `unchecked`                  |
+| `bb-radio-group`    | none                                    |
+| `bb-segment`        | `active`, `inactive`                    |
+| `bb-segmented`      | none                                    |
+| `bb-select`         | `open`, `closed`                        |
+| `bb-switch`         | `on`, `off`                             |
+| `bb-tab`            | `active`, `inactive`                    |
+| `bb-tab-panel`      | `active`, `inactive`                    |
+| `bb-tabs`           | none                                    |
+| `bb-theme-toggle`   | `light`, `dark`, `system`               |
+| `bb-toast`          | `open`, `closed`                        |
+| `bb-toast-region`   | `open`                                  |
+| `bb-tooltip`        | `open`, `closed`                        |
+
+<!-- /bonbon:generated:states -->
+
+- Playwright: `@bonbon-ui/testing` gives `bb(page).by('id')`, per-component helpers, `waitForMotionIdle(locator)` (waits until nothing has `data-animating`), `setTheme`, `setMotion` and `setAccent`. Prefer `page.getByTestId`.
+- Test in both themes; force `data-motion="reduced"` for stable screenshots.
+
+## Icons
+
+Use `bb-icon` with a `name`. Register the icons you need (`registerIcons({ iconCheck })`), or import `bonbon-ui/icon/lazy`, or set a sprite with `setIconSprite`. Color is `currentColor`. An icon is decorative (`aria-hidden`) unless you set `label`; an icon-only button needs a label. A missing icon sets `data-state="missing"` and emits `bb-icon-error`.
+
+## Email
+
+`@bonbon-ui/email` exports pure functions that return email-safe HTML: `renderEmail(template, props, { locale })` returns `{ html, text, warnings }`. Templates: welcome, verify-email, password-reset, receipt, weekly-digest, notification, each in `tr` and `en`. Layout is table based, shadows become borders, dark mode uses `prefers-color-scheme` rules.
+
+## Do and don't
+
+- Do write button labels as verbs ("Save", "Cancel"); never "OK", "Yes" or "Tamam".
+- Do not use emoji in UI text; use `bb-icon`.
+- Do not communicate status by color alone.
+- One primary (`solid`) button per view; secondary is `ghost`; destructive is `danger`.
+- Sentence case. Keep the focus ring. Use tokens, not hex values.
+- Do not use `!important` or undocumented `::part()` names.
+- Give tested elements a stable `data-testid`; give icon-only controls an accessible name.
+
+## Using this skill
+
+Copy `skills/bonbon-ui` from the installed package into your project's `.claude/skills/` folder (or reference it from there). The two generated sections above are refreshed by the docs build from the Custom Elements Manifest.
