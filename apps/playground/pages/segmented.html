@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-segmented</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <button type="button" data-testid="seg-before">Önceki</button>
+        <bb-segmented data-testid="seg-default" aria-label="Görünüm" value="week">
+          <bb-segment data-testid="seg-day" value="day">Gün</bb-segment>
+          <bb-segment data-testid="seg-week" value="week">Hafta</bb-segment>
+          <bb-segment data-testid="seg-month" value="month">Ay</bb-segment>
+          <bb-segment data-testid="seg-year" value="year">Yıl</bb-segment>
+          <bb-segment data-testid="seg-all" value="all">Tümü</bb-segment>
+        </bb-segmented>
+        <button type="button" data-testid="seg-after">Sonraki</button>
+      </section>
+
+      <section data-testid="story-rtl" dir="rtl">
+        <bb-segmented data-testid="seg-rtl" aria-label="Yön" value="b">
+          <bb-segment data-testid="seg-rtl-a" value="a">Bir</bb-segment>
+          <bb-segment data-testid="seg-rtl-b" value="b">İki</bb-segment>
+          <bb-segment data-testid="seg-rtl-c" value="c">Üç</bb-segment>
+        </bb-segmented>
+      </section>
+
+      <section data-testid="story-disabled">
+        <bb-segmented data-testid="seg-partly" aria-label="Ödeme" value="card">
+          <bb-segment data-testid="seg-card" value="card">Kart</bb-segment>
+          <bb-segment data-testid="seg-transfer" value="transfer" disabled
+            >Havale, devre dışı</bb-segment
+          >
+          <bb-segment data-testid="seg-cash" value="cash">Kapıda</bb-segment>
+        </bb-segmented>
+        <bb-segmented data-testid="seg-group-disabled" aria-label="Teslimat" disabled value="cargo">
+          <bb-segment data-testid="seg-cargo" value="cargo">Kargo</bb-segment>
+          <bb-segment data-testid="seg-pickup" value="pickup">Mağaza</bb-segment>
+        </bb-segmented>
+      </section>
+
+      <section data-testid="story-form">
+        <form data-testid="seg-form">
+          <bb-segmented
+            data-testid="seg-form-field"
+            name="plan"
+            aria-label="Ödeme sıklığı"
+            value="monthly"
+            required
+          >
+            <bb-segment data-testid="seg-form-monthly" value="monthly">Aylık</bb-segment>
+            <bb-segment data-testid="seg-form-yearly" value="yearly">Yıllık</bb-segment>
+          </bb-segmented>
+          <button type="submit" data-testid="seg-submit">Kaydet</button>
+          <button type="reset" data-testid="seg-reset">Sıfırla</button>
+        </form>
+        <output data-testid="seg-result"></output>
+      </section>
+
+      <section data-testid="story-resize">
+        <bb-segmented data-testid="seg-resize" aria-label="Boyut" value="a">
+          <bb-segment data-testid="seg-resize-a" value="a">A</bb-segment>
+          <bb-segment data-testid="seg-resize-b" value="b">B</bb-segment>
+        </bb-segmented>
+        <button type="button" data-testid="seg-grow">Etiketi uzat</button>
+      </section>
+    </main>
+
+    <script type="module">
+      // Records what the form submitted instead of navigating away.
+      const form = document.querySelector('[data-testid="seg-form"]');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector('[data-testid="seg-result"]').textContent = JSON.stringify(data);
+      });
+      // Lengthens the second label so the indicator has to re-measure.
+      document.querySelector('[data-testid="seg-grow"]').addEventListener('click', () => {
+        document.querySelector('[data-testid="seg-resize-b"]').textContent =
+          'Çok daha uzun bir etiket';
+      });
+    </script>
+  </body>
+</html>
