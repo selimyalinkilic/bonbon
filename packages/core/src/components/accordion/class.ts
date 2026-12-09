@@ -84,6 +84,23 @@ export class BbAccordion extends BonbonElement {
     if (changed.has('exclusive')) this.#sync();
   }
 
+  /** A native heading of the requested level (html-validate prefers it over role="heading"). */
+  #heading(level: number, testid: string | undefined) {
+    const slot = html`<slot name="summary"></slot>`;
+    switch (level) {
+      case 2:
+        return html`<h2 part="heading" data-testid=${ifDefined(testid)}>${slot}</h2>`;
+      case 4:
+        return html`<h4 part="heading" data-testid=${ifDefined(testid)}>${slot}</h4>`;
+      case 5:
+        return html`<h5 part="heading" data-testid=${ifDefined(testid)}>${slot}</h5>`;
+      case 6:
+        return html`<h6 part="heading" data-testid=${ifDefined(testid)}>${slot}</h6>`;
+      default:
+        return html`<h3 part="heading" data-testid=${ifDefined(testid)}>${slot}</h3>`;
+    }
+  }
+
   override render() {
     return html`<div part="base" data-testid=${ifDefined(this.testIdFor('base'))}>
       <slot @slotchange=${this.#sync}></slot>
@@ -106,7 +123,7 @@ export class BbAccordion extends BonbonElement {
  * @slot - The content shown when open
  * @csspart details - The native details element
  * @csspart summary - The native summary, the toggle
- * @csspart heading - The heading wrapper (`role="heading"` with `aria-level`)
+ * @csspart heading - The heading wrapper (a native `h2` to `h6`)
  * @csspart indicator - The plus icon that turns into a cross
  * @csspart content - The panel
  * @cssprop --bb-accordion-padding-inline - Inline padding of summary and content
@@ -186,9 +203,7 @@ export class BbAccordionItem extends BonbonElement {
         data-testid=${testid('summary')}
         @click=${this.#onSummaryClick}
       >
-        <span part="heading" role="heading" aria-level=${level} data-testid=${testid('heading')}
-          ><slot name="summary"></slot
-        ></span>
+        ${this.#heading(level, testid('heading'))}
         <span part="indicator" aria-hidden="true" data-testid=${testid('indicator')}
           ><bb-icon name="plus" size="md"></bb-icon
         ></span>
