@@ -229,7 +229,12 @@ export class BbToast extends BonbonElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    if (isServer || this.#released || this.#closing) return;
+    if (isServer || this.#closing) return;
+    // Moved in the DOM while showing: disconnecting cleared the timer, so start it again.
+    if (this.#released) {
+      this.#startTimer();
+      return;
+    }
     if (this.parentElement?.localName === 'bb-toast-region') {
       this.hidden = true;
       this.setState('closed');
