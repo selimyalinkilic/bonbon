@@ -81,7 +81,8 @@ export const tabStyles = css`
     padding: var(--bb-tab-padding-block, 9px) var(--bb-tab-padding-inline, 16px);
   }
   :host([data-state='active']) {
-    color: var(--bb-ink);
+    /* The indicator behind the active tab is an accent pill: use the on-accent ink. */
+    color: var(--bb-on-accent);
   }
   @media (hover: hover) {
     :host(:hover:not([aria-disabled='true'], [data-state='active'])) {
