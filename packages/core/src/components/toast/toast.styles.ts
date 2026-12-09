@@ -47,6 +47,9 @@ export const styles = css`
     display: block;
     pointer-events: auto;
     touch-action: pan-y;
+    /* The entrance and exit slide from beyond the edge: never widen the page. */
+    overflow-x: clip;
+    overflow-clip-margin: 12px;
     --_bg: var(--bb-surface);
     --_fg: var(--bb-ink);
     --_depth: 0;
@@ -103,6 +106,10 @@ export const styles = css`
       opacity var(--bb-dur) var(--bb-ease),
       box-shadow var(--bb-dur) var(--bb-ease);
   }
+  /* A swipe sets the exit offset inline on the host (see class.ts). */
+  :host([data-closing][style*='--_exit-x']) [part~='toast'] {
+    translate: var(--_exit-x) 0;
+  }
   :host([data-swiping]) [part~='toast'] {
     transition: none;
   }
@@ -116,7 +123,7 @@ export const styles = css`
   }
   /* Exit: swipe out toward the edge (or the swiped side), fade, calm and shorter. */
   :host([data-closing]) [part~='toast'] {
-    translate: var(--_exit-x, calc(110% * var(--_edge, 1))) 0;
+    translate: calc(110% * var(--_edge, 1)) 0;
     opacity: 0;
     transition-duration: calc(var(--bb-dur) * 0.6);
     transition-timing-function: var(--bb-ease-calm);
@@ -200,8 +207,11 @@ export const styles = css`
     block-size: 4px;
     background: currentColor;
     opacity: 0.35;
-    transform-origin: inline-start;
+    transform-origin: left center;
     animation: bb-toast-timer var(--_toast-duration, 0s) linear forwards;
+  }
+  :host(:dir(rtl)) [part~='timer'] {
+    transform-origin: right center;
   }
   :host([data-paused]) [part~='timer'] {
     animation-play-state: paused;
