@@ -17,7 +17,10 @@ export function readMotion(el: Element): { duration: number; easing: string } {
   probe.style.cssText =
     'position:absolute;visibility:hidden;pointer-events:none;transition:0s;' +
     'transition-duration:var(--bb-dur,.42s);transition-timing-function:var(--bb-ease,ease)';
-  el.appendChild(probe);
+  // Inside the shadow root when there is one: a light DOM child would fire slotchange on the host,
+  // and a host that re-measures on slotchange (the toast region) would loop forever.
+  const holder: ParentNode = el.shadowRoot ?? el;
+  holder.appendChild(probe);
   const cs = getComputedStyle(probe);
   const raw = cs.transitionDuration.split(',')[0]?.trim() ?? '0.42s';
   const duration = raw.endsWith('ms') ? parseFloat(raw) : parseFloat(raw) * 1000;
