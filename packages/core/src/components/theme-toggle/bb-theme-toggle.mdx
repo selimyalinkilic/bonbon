@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-theme-toggle.stories';
+
+<Meta of={Stories} />
+
+# Tema düğmesi
+
+Temayı açık, koyu ve sistem arasında değiştirir; seçimi hem `localStorage` hem çereze yazar.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Düğme, `target` ile verilen öğenin (varsayılan `:root`) `data-theme` özniteliğini ayarlar. `system` seçilince öznitelik kaldırılır ve işletim sistemi tercihi geçerli olur. İki durumlu düğme `aria-pressed` taşır; `cycle="three"` olan düğmenin etiketi sıradaki modu söyler.
+
+<Canvas of={Stories.Variants} />
+
+### Yanıp sönmeyi önleme
+
+Kayıtlı tercih sayfa boyanmadan uygulanmalıdır. `<head>` içine, CSS'ten önce `bonbon-ui/theme-init` betiğini (ya da `themeInitScript` dizesini) koy. Betik `bb-theme` anahtarını okur; farklı bir `storage-key` kullanırsan kendi betiğini yaz. Sunucu tarafında çerezi okuyup `<html data-theme="...">` yazmak da mümkündür.
+
+**Yap:** `<head>` içine `theme-init` koy, `meta name="color-scheme"` ekle.
+**Yapma:** temayı bileşen içinde JS ile dallandırma; renkler `light-dark()` tokenlarından gelir.
+
+## API
+
+| Öznitelik     | Değerler                                                      |
+| ------------- | ------------------------------------------------------------- |
+| `mode`        | `light`, `dark`, `system` (verilmezse hedef ve depo belirler) |
+| `cycle`       | `two` (açık/koyu), `three` (+ sistem)                         |
+| `target`      | CSS seçici, varsayılan `:root`                                |
+| `storage-key` | varsayılan `bb-theme`; boş bırakılırsa kalıcılık kapalı       |
+| `transition`  | `none`, `fade`, `reveal`                                      |
+
+Olay: `bb-theme-change`, `detail: { mode, resolved }`.
+
+## Test sözleşmesi
+
+| Parça    | `data-testid`       | Not                                   |
+| -------- | ------------------- | ------------------------------------- |
+| `button` | `${testid}__button` | yerel `<button>`                      |
+| `icon`   | `${testid}__icon`   | güneş, ay ve sistem simgelerinin kabı |
+
+`data-state` değerleri: `light`, `dark`, `system`.
+
+## Erişilebilirlik
+
+- Yerel `<button>`; Enter ve Boşluk çalışır, odak halkası 3px.
+- İki durumlu: `aria-pressed` koyu temada `true`. Üç durumlu: etiket sıradaki modu söyler.
+- Düğme 44px, hedef boyutu şartını aşar.
+
+## Hareket
+
+Güneş ve ay dönüp ölçeklenerek yer değiştirir. `reveal` geçişi düğmeden başlayan dairesel bir silmedir; azaltılmış harekette anında değişir.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
