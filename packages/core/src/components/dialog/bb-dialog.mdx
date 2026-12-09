@@ -1,0 +1,73 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-dialog.stories';
+
+<Meta of={Stories} />
+
+# Pencere
+
+Yerel `<dialog>` üzerinde çalışan pencere: odak tuzağı, Escape ve odağın geri dönmesi tarayıcıdan gelir. Panel yaylanarak iner ve gölgesi büyür.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Kullanıcının dikkatini tek bir karara çekmek için kullan. Başlığı `heading` yuvasına bir başlık öğesiyle ver; pencerenin adı buradan gelir.
+
+**Yap:** eylem düğmelerini fiil olarak yaz ("İptal et", "Vazgeç"), kapatma isteğini `bb-request-close` ile denetle.
+**Yapma:** "Tamam" ya da "Evet" yazma, kapatılamaz pencereyi gereksiz yere kullanma.
+
+<Canvas of={Stories.Variants} />
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+`bb-request-close` iptal edilebilir; `preventDefault()` pencereyi açık tutar.
+
+<Canvas of={Stories.States} />
+
+## Boyutlar
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Öznitelik         | Değerler                                                       |
+| ----------------- | -------------------------------------------------------------- |
+| `open`            | mantıksal, pencereyi gösterir                                  |
+| `non-modal`       | odak tuzağı ve `inert` olmadan açar                            |
+| `non-dismissible` | Escape ve arka plan tıklaması kapatmaz, kapat düğmesi gizlenir |
+| `size`            | `sm`, `md`, `lg`, `full`                                       |
+| `label`           | başlık yuvası boşsa erişilebilir ad                            |
+
+Yuvalar: `heading`, varsayılan, `footer`, `close`. Yöntemler: `show()`, `close()` (neden `api`).
+
+Olaylar: `bb-open`, `bb-after-open`, `bb-request-close` (iptal edilebilir, `detail.reason`: `escape`, `backdrop`, `close-button`, `api`), `bb-close`, `bb-after-close` (çıkış animasyonu bitince).
+
+Bir düğme `commandfor` ve `command="--show"` / `command="--close"` ile pencereyi yönetebilir.
+
+## Test sözleşmesi
+
+| Parça                               | `data-testid`                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `dialog`, `backdrop`, `panel`       | `${testid}__dialog`, `${testid}__backdrop`, `${testid}__panel`                  |
+| `header`, `body`, `footer`, `close` | `${testid}__header`, `${testid}__body`, `${testid}__footer`, `${testid}__close` |
+
+`data-state` değerleri: `open`, `closed`. Animasyon sürerken `data-animating` vardır; `waitForMotionIdle` bunu bekler.
+
+## Erişilebilirlik
+
+- Yerel `<dialog>` ve `showModal()`: odak pencerede kalır, arka plan `inert` olur, Escape istek gönderir.
+- `aria-labelledby` başlık yuvasını, yuva boşsa `aria-label` olarak `label` ya da yerleşik metni gösterir.
+- Kapanınca odak açan öğeye döner.
+- Odak halkası 3px, kaldırılmaz.
+
+## Hareket
+
+Panel `translateY(16px) scale(.96)` konumundan yerine oturur, sert gölgesi sıfırdan büyür; arka plan solarak gelir. Çıkış daha kısa ve yumuşaktır ve `bb-after-close` yalnızca çıkış bittikten sonra gelir. Alt düğmeler 40ms arayla belirir. Azaltılmış harekette süreler kısalır.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
