@@ -1,0 +1,37 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-badge.stories';
+
+<Meta of={Stories} />
+
+# Rozet
+
+Durumu yazıyla söyleyen küçük etiket. Renk yalnızca destekler; anlam her zaman metinde ya da erişilebilir adda olur.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Durumu kısa bir sözcükle yaz ("Hata: ödeme alınamadı"). `variant` rengi seçer, `dot` bir durum noktası ekler, `pulse` noktanın halkasını döndürür.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** durumu metinde söyle, `live` ile yalnızca gerçekten duyurulması gereken değişimleri işaretle.
+**Yapma:** durumu yalnızca renkle anlatma, etikete emoji koyma, rozete eylem ya da bağlantı koyma.
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## Test sözleşmesi
+
+Rozete `data-testid` ver; iç parçalar `${testid}__base` ve `${testid}__dot` olur. Rozet statiktir, `data-state` hep `idle` olur; varyant `variant` özniteliğinde yansır.
+
+## Erişilebilirlik
+
+Rozet düz metindir; `live` verilmedikçe rol taşımaz. `live` ile `role="status"` olur ve içerik değişimi nazikçe duyurulur. Nokta `aria-hidden` olur.
+
+## Hareket
+
+İçerik değişince kısa bir pop (ölçek 1, 1.12, 1) oynar. `pulse` noktanın halkasını genişletip söndürür; azaltılmış harekette durur.
+
+<Canvas of={Stories.Motion} />
