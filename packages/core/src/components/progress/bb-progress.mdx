@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-progress.stories';
+
+<Meta of={Stories} />
+
+# İlerleme
+
+Bir işlemin ne kadarının bittiğini gösteren çubuk ya da halka. Süre bilinmiyorsa şeritler kayar.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+`value` ve `max` ile ilerlemeyi ver; süre bilinmiyorsa `indeterminate` kullan. Her ilerleme çubuğunun bir adı olmalı: `label` özniteliği ya da `label` yuvası.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** işlemi anlatan kısa bir etiket ver, süre belirsizse `indeterminate` kullan.
+**Yapma:** adsız bırakma, durumu yalnızca renkle anlatma.
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öznitelik       | Değerler                            |
+| --------------- | ----------------------------------- |
+| `value`, `max`  | sayı (`max` varsayılanı 100)        |
+| `indeterminate` | mantıksal                           |
+| `label`         | erişilebilir ad                     |
+| `show-value`    | yüzdeyi yazar                       |
+| `variant`       | `bar`, `ring`                       |
+| `celebrate`     | tamamlanınca konfeti (isteğe bağlı) |
+
+## Test sözleşmesi
+
+| Parça   | `data-testid`      | Not                        |
+| ------- | ------------------ | -------------------------- |
+| `track` | `${testid}__track` | çubuk yolu ya da halka     |
+| `fill`  | `${testid}__fill`  | dolu kısım                 |
+| `value` | `${testid}__value` | yalnızca `show-value` iken |
+
+`data-state` değerleri: `loading`, `indeterminate`, `complete`; ana bilgisayarda `data-value` yüzdeyi taşır.
+
+## Erişilebilirlik
+
+- Ana bilgisayar `role="progressbar"` olur (istemcide); `aria-valuenow/min/max` ve yüzde biçimli `aria-valuetext` verilir.
+- Belirsizken `aria-valuenow` yoktur, `aria-valuetext` "Yükleniyor" olur.
+- Tamamlanınca görünmez bir `aria-live="polite"` alanı bir kez "Tamamlandı" der.
+- Görünen yüzde `aria-hidden` olur; değer zaten `aria-valuetext` ile okunur.
+
+## Hareket
+
+Dolgu `--bb-ease` ile yaylanır ve oturur. Belirsizken şeritler doğrusal kayar. %100'de parça nane olur ve küçük bir pop oynar. Azaltılmış harekette kayma ve pop yoktur.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
