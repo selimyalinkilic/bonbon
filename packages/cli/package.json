@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/cli",
   "version": "0.0.0",
   "private": true,
-  "description": "The bonbon command line: init, add, eject, theme.",
+  "description": "The bonbon command line: init, add, eject, theme, doctor.",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,35 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/cli"
+  },
+  "bin": {
+    "bonbon": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsx scripts/build-registry.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx scripts/build-registry.ts && node --import tsx --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@floating-ui/dom": "catalog:",
+    "@types/node": "catalog:",
+    "lit": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }
