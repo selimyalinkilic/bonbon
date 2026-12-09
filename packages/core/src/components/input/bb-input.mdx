@@ -1,0 +1,40 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-input.stories';
+
+<Meta of={Stories} />
+
+# Input
+
+`bb-input` is a single-line text field with a label, helper text, an inline error, an optional clear
+button and a show/hide button for passwords. It takes part in forms (name, value, validity, reset).
+
+<Canvas of={Stories.Default} />
+
+## Do and don't
+
+- Do give every input a `label` (or the `label` slot); a placeholder is not a label.
+- Do pass `autocomplete` (`email`, `current-password`, `new-password`, ...) so browsers can fill it.
+- Don't block paste, and don't rely on color alone for errors: the message carries an icon and text.
+
+## API
+
+Attributes: `type`, `value`, `label`, `description`, `error`, `placeholder`, `required`, `disabled`,
+`readonly`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `name`, `size`, `clearable`, `reveal`.
+Events: `input`, `change`, `bb-clear`. Slots: `label`, `description`, `error`, `start`, `end`.
+`data-state` is `valid` or `invalid`; `data-empty` and `data-focused` are set on the host.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__control`, `x__input`,
+`x__description`, `x__error`, `x__start`, `x__end`, `x__clear`, `x__reveal`.
+
+## Accessibility
+
+The control is a native input with `aria-invalid`, `aria-describedby` (description and error) and
+`aria-errormessage`. The error region is `aria-live="polite"`. The reveal button is labelled
+"Parolayı göster" / "Parolayı gizle". Buttons are at least 28px.
+
+## Motion
+
+Focus lifts the field 1px and tints the border; an error shakes the field once (color only in
+calm or reduced motion) and slides the message down; the clear button pops in.
