@@ -1,0 +1,287 @@
+/**
+ * Unit tests for bb-dialog, run in a real browser by Vitest browser mode.
+ *
+ * - One `describe` per behaviour group; `it` names what the user or the DOM observes.
+ * - Render through `fixture()`, then `await el.updateComplete` before reading the DOM.
+ * - Reach internals only through the shadow root's stable `part` attribute, never CSS classes.
+ */
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+
+import type { BbDialog } from '../class.js';
+import '../index.js';
+
+/** Whether the browser knows the `command` / `commandfor` invoker attributes. */
+const supportsCommands = 'command' in HTMLButtonElement.prototype;
+
+/** Mount markup, wait for the first render, and return the typed dialog element. */
+async function fixture(markup: string): Promise<BbDialog> {
+  const host = document.createElement('div');
+  host.innerHTML = markup;
+  document.body.append(host);
+  const el = host.querySelector<BbDialog>('bb-dialog');
+  if (!el) throw new Error('fixture: no bb-dialog in markup');
+  await el.updateComplete;
+  return el;
+}
+
+/** A shadow part of the dialog (`part="backdrop"`, `part="close"`, ...). */
+function part(el: BbDialog, name: string): HTMLElement {
+  const found = el.shadowRoot?.querySelector<HTMLElement>(`[part~="${name}"]`);
+  if (!found) throw new Error(`fixture: no part "${name}"`);
+  return found;
+}
+
+/** The native `<dialog>` inside the shadow root. */
+function nativeDialog(el: BbDialog): HTMLDialogElement {
+  const found = el.shadowRoot?.querySelector<HTMLDialogElement>('dialog');
+  if (!found) throw new Error('fixture: no native dialog');
+  return found;
+}
+
+/** The `data-testid` of the deepest focused element, looking through open shadow roots. */
+function focusedTestId(): string | null {
+  let el: Element | null = document.activeElement;
+  while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+  return el?.getAttribute('data-testid') ?? null;
+}
+
+/** Resolve with the next occurrence of an event on the target. */
+function nextEvent(target: EventTarget, name: string): Promise<Event> {
+  return new Promise((resolve) => target.addEventListener(name, resolve, { once: true }));
+}
+
+/** Record the reasons of `bb-request-close`; with `cancel` every request is prevented. */
+function recordCloseRequests(el: BbDialog, cancel = false): string[] {
+  const reasons: string[] = [];
+  el.addEventListener('bb-request-close', (event) => {
+    reasons.push((event as CustomEvent<{ reason: string }>).detail.reason);
+    if (cancel) event.preventDefault();
+  });
+  return reasons;
+}
+
+const withTrigger = (dialogMarkup: string): string =>
+  `<button type="button" id="trigger">Aç</button>${dialogMarkup}`;
+
+const plain = withTrigger(
+  `<bb-dialog data-testid="d" label="Silme onayı">
+     <p>Bu kayıt kalıcı olarak silinecek.</p>
+     <button type="button" data-testid="inner">Ayrıntıları gör</button>
+     <button type="button" slot="footer" data-testid="cancel" commandfor="d" command="close">Vazgeç</button>
+     <button type="button" slot="footer" data-testid="confirm">Sil</button>
+   </bb-dialog>`,
+);
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('bb-dialog open state', () => {
+  it('starts closed and opens as a modal dialog when shown', async () => {
+    const el = await fixture(plain);
+    expect(el.open).toBe(false);
+    expect(el.getAttribute('data-state')).toBe('closed');
+    expect(nativeDialog(el).open).toBe(false);
+
+    el.show();
+    await el.updateComplete;
+    expect(el.getAttribute('data-state')).toBe('open');
+    expect(nativeDialog(el).open).toBe(true);
+    expect(nativeDialog(el).matches(':modal')).toBe(true);
+  });
+
+  it('opens without the modal layer when non-modal', async () => {
+    const el = await fixture(
+      withTrigger('<bb-dialog data-testid="d" non-modal label="Yan panel"><p>Not</p></bb-dialog>'),
+    );
+    el.show();
+    await el.updateComplete;
+    expect(nativeDialog(el).open).toBe(true);
+    expect(nativeDialog(el).matches(':modal')).toBe(false);
+  });
+
+  it('emits bb-open when it is shown', async () => {
+    const el = await fixture(plain);
+    const opened = nextEvent(el, 'bb-open');
+    el.show();
+    await el.updateComplete;
+    await opened;
+    expect(el.open).toBe(true);
+  });
+});
+
+describe('focus', () => {
+  it('moves focus to the first control inside the dialog when it opens', async () => {
+    const el = await fixture(plain);
+    el.show();
+    await el.updateComplete;
+    expect(focusedTestId()).toBe('d__close');
+  });
+
+  it('Tab from the last control wraps to the first one inside the dialog', async () => {
+    const el = await fixture(plain);
+    el.show();
+    await el.updateComplete;
+    document.querySelector<HTMLElement>('[data-testid="confirm"]')?.focus();
+    await userEvent.keyboard('{Tab}');
+    expect(focusedTestId()).toBe('d__close');
+  });
+
+  it('Shift+Tab from the first control wraps to the last one inside the dialog', async () => {
+    const el = await fixture(plain);
+    el.show();
+    await el.updateComplete;
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    expect(focusedTestId()).toBe('confirm');
+  });
+
+  it('returns focus to the element that was focused before opening, after the close', async () => {
+    const el = await fixture(plain);
+    const trigger = document.getElementById('trigger') as HTMLButtonElement;
+    trigger.focus();
+    el.show();
+    await el.updateComplete;
+    const after = nextEvent(el, 'bb-after-close');
+    el.close();
+    await after;
+    expect(document.activeElement).toBe(trigger);
+  });
+});
+
+describe('close requests', () => {
+  it('close() asks with reason api and closes when nothing cancels', async () => {
+    const el = await fixture(plain);
+    const reasons = recordCloseRequests(el);
+    el.show();
+    await el.updateComplete;
+    expect(el.close()).toBe(true);
+    expect(reasons).toEqual(['api']);
+    expect(el.open).toBe(false);
+  });
+
+  it('Escape asks with reason escape', async () => {
+    const el = await fixture(plain);
+    const reasons = recordCloseRequests(el);
+    el.show();
+    await el.updateComplete;
+    await userEvent.keyboard('{Escape}');
+    expect(reasons).toEqual(['escape']);
+    expect(el.open).toBe(false);
+  });
+
+  it('the close button asks with reason close-button', async () => {
+    const el = await fixture(plain);
+    const reasons = recordCloseRequests(el);
+    el.show();
+    await el.updateComplete;
+    part(el, 'close').click();
+    expect(reasons).toEqual(['close-button']);
+    expect(el.open).toBe(false);
+  });
+
+  it('a click on the backdrop asks with reason backdrop', async () => {
+    const el = await fixture(plain);
+    const reasons = recordCloseRequests(el);
+    el.show();
+    await el.updateComplete;
+    part(el, 'backdrop').click();
+    expect(reasons).toEqual(['backdrop']);
+    expect(el.open).toBe(false);
+  });
+
+  it('preventDefault keeps the dialog open for every reason', async () => {
+    const el = await fixture(plain);
+    const reasons = recordCloseRequests(el, true);
+    el.show();
+    await el.updateComplete;
+
+    expect(el.close()).toBe(false);
+    await userEvent.keyboard('{Escape}');
+    part(el, 'close').click();
+    part(el, 'backdrop').click();
+
+    expect(reasons).toEqual(['api', 'escape', 'close-button', 'backdrop']);
+    expect(el.open).toBe(true);
+    expect(el.getAttribute('data-state')).toBe('open');
+  });
+
+  it('non-dismissible hides the close button and ignores Escape and the backdrop', async () => {
+    const el = await fixture(
+      withTrigger(
+        '<bb-dialog data-testid="d" non-dismissible label="Zorunlu"><p>Güncelleyin</p></bb-dialog>',
+      ),
+    );
+    const reasons = recordCloseRequests(el);
+    el.show();
+    await el.updateComplete;
+    expect(el.shadowRoot?.querySelector('[part~="close"]')).toBeNull();
+    await userEvent.keyboard('{Escape}');
+    part(el, 'backdrop').click();
+    expect(reasons).toEqual([]);
+    expect(el.open).toBe(true);
+  });
+});
+
+describe('exit and entrance events', () => {
+  it('bb-after-close comes after bb-close and only once the exit animation is done', async () => {
+    const el = await fixture(plain);
+    const order: string[] = [];
+    let runningAtAfterClose = -1;
+    el.addEventListener('bb-close', () => order.push('bb-close'));
+    el.addEventListener('bb-after-close', () => {
+      order.push('bb-after-close');
+      runningAtAfterClose = nativeDialog(el)
+        .getAnimations({ subtree: true })
+        .filter((a) => a.playState === 'running').length;
+    });
+    el.show();
+    await el.updateComplete;
+
+    const after = nextEvent(el, 'bb-after-close');
+    el.close();
+    await after;
+
+    expect(order).toEqual(['bb-close', 'bb-after-close']);
+    expect(runningAtAfterClose).toBe(0);
+  });
+
+  it('bb-after-open follows bb-open', async () => {
+    const el = await fixture(plain);
+    const order: string[] = [];
+    el.addEventListener('bb-open', () => order.push('bb-open'));
+    el.addEventListener('bb-after-open', () => order.push('bb-after-open'));
+    const after = nextEvent(el, 'bb-after-open');
+    el.show();
+    await el.updateComplete;
+    await after;
+    expect(order).toEqual(['bb-open', 'bb-after-open']);
+  });
+});
+
+describe('commandfor and command', () => {
+  it.skipIf(!supportsCommands)('a button with command show-modal opens the dialog', async () => {
+    const el = await fixture(
+      withTrigger(
+        '<button type="button" id="opener" commandfor="d" command="show-modal">Aç</button><bb-dialog data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>',
+      ),
+    );
+    document.getElementById('opener')?.click();
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+    expect(nativeDialog(el).open).toBe(true);
+  });
+
+  it.skipIf(!supportsCommands)(
+    'a button with command close closes it with reason api',
+    async () => {
+      const el = await fixture(plain);
+      const reasons = recordCloseRequests(el);
+      el.show();
+      await el.updateComplete;
+      document.querySelector<HTMLButtonElement>('[data-testid="cancel"]')?.click();
+      expect(reasons).toEqual(['api']);
+      expect(el.open).toBe(false);
+    },
+  );
+});

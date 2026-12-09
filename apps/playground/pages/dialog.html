@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-dialog</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <button
+          type="button"
+          data-testid="open-plain"
+          commandfor="plain"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Silme penceresini aç
+        </button>
+        <bb-dialog data-testid="plain" label="Silme onayı" size="sm">
+          <p>Bu kayıt kalıcı olarak silinecek.</p>
+          <button type="button" data-testid="plain-inner" style="min-width: 44px; min-height: 44px">
+            Ayrıntıları gör
+          </button>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="plain-cancel"
+            commandfor="plain"
+            command="close"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Vazgeç
+          </button>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="plain-confirm"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Sil
+          </button>
+        </bb-dialog>
+      </section>
+
+      <section data-testid="story-headed">
+        <button
+          type="button"
+          data-testid="open-headed"
+          commandfor="headed"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Başlıklı pencereyi aç
+        </button>
+        <bb-dialog data-testid="headed" size="md">
+          <h2 slot="heading">Adres bilgisi</h2>
+          <p>Teslimat adresini bu pencerede düzenleyebilirsiniz.</p>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="headed-save"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Kaydet
+          </button>
+        </bb-dialog>
+      </section>
+
+      <section data-testid="story-modeless">
+        <button
+          type="button"
+          data-testid="open-modeless"
+          commandfor="modeless"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Yan paneli aç
+        </button>
+        <button type="button" data-testid="page-action" style="min-width: 44px; min-height: 44px">
+          Sayfa düğmesi
+        </button>
+        <bb-dialog data-testid="modeless" non-modal label="Yan panel">
+          <p>Sayfanın geri kalanı etkin kalır.</p>
+        </bb-dialog>
+      </section>
+
+      <section data-testid="story-guarded">
+        <label><input type="checkbox" data-testid="block-close" /> Kapatmayı engelle</label>
+        <button
+          type="button"
+          data-testid="open-guarded"
+          commandfor="guarded"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Engelli pencereyi aç
+        </button>
+        <bb-dialog data-testid="guarded" label="Kaydedilmemiş değişiklikler">
+          <p>Değişiklikleriniz henüz kaydedilmedi.</p>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="guarded-stay"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Düzenlemeye dön
+          </button>
+        </bb-dialog>
+        <output data-testid="close-log"></output>
+      </section>
+
+      <section data-testid="story-sticky">
+        <button
+          type="button"
+          data-testid="open-sticky"
+          commandfor="sticky"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Zorunlu pencereyi aç
+        </button>
+        <bb-dialog data-testid="sticky" non-dismissible label="Zorunlu güncelleme">
+          <p>Devam etmek için uygulamayı güncelleyin.</p>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="sticky-update"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Güncelle
+          </button>
+        </bb-dialog>
+      </section>
+
+      <section data-testid="story-exit">
+        <button
+          type="button"
+          data-testid="open-exit"
+          commandfor="exit"
+          command="show-modal"
+          style="min-width: 44px; min-height: 44px"
+        >
+          Çıkış kaydını aç
+        </button>
+        <bb-dialog data-testid="exit" label="Çıkış kaydı">
+          <p>Kapanış sırası kaydedilir.</p>
+          <button
+            type="button"
+            slot="footer"
+            data-testid="exit-close"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Kapat
+          </button>
+        </bb-dialog>
+        <output data-testid="exit-log" data-events="[]"></output>
+      </section>
+    </main>
+
+    <script type="module">
+      // Records the close requests so the tests can see the reason and whether it was cancelled.
+      const guarded = document.querySelector('[data-testid="guarded"]');
+      const closeLog = document.querySelector('[data-testid="close-log"]');
+      const block = document.querySelector('[data-testid="block-close"]');
+      let count = 0;
+      guarded.addEventListener('bb-request-close', (event) => {
+        count += 1;
+        closeLog.textContent = event.detail.reason;
+        closeLog.dataset.count = String(count);
+        if (block.checked) event.preventDefault();
+      });
+
+      // Records the close sequence and whether an exit animation was still running at each step.
+      const exit = document.querySelector('[data-testid="exit"]');
+      const exitLog = document.querySelector('[data-testid="exit-log"]');
+      const events = [];
+      const runningAnimations = () =>
+        exit.shadowRoot
+          .querySelector('dialog')
+          .getAnimations({ subtree: true })
+          .filter((a) => a.playState === 'running').length;
+      document
+        .querySelector('[data-testid="exit-close"]')
+        .addEventListener('click', () => exit.close());
+      for (const name of ['bb-close', 'bb-after-close']) {
+        exit.addEventListener(name, () => {
+          events.push({ name, running: runningAnimations() });
+          exitLog.dataset.events = JSON.stringify(events);
+        });
+      }
+    </script>
+  </body>
+</html>

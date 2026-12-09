@@ -24,6 +24,8 @@ const pages = [
   'select',
   'progress',
   'theme-toggle',
+  'dialog',
+  'toast',
 ] as const;
 const themes = ['light', 'dark'] as const;
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
