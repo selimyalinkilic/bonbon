@@ -3,6 +3,7 @@ import { css } from 'lit';
 export const styles = css`
   /* ---- region ---- */
   :host(bb-toast-region) {
+    --_enter-x: calc(110% * var(--_edge, 1));
     display: contents;
     --_edge: 1;
   }
@@ -47,9 +48,6 @@ export const styles = css`
     display: block;
     pointer-events: auto;
     touch-action: pan-y;
-    /* The entrance and exit slide from beyond the edge: never widen the page. */
-    overflow-x: clip;
-    overflow-clip-margin: 12px;
     --_bg: var(--bb-surface);
     --_fg: var(--bb-ink);
     --_depth: 0;
@@ -116,7 +114,8 @@ export const styles = css`
   /* Entrance: slides in from the edge and lands, its shadow grows from nothing. */
   @starting-style {
     [part~='toast'] {
-      translate: calc(110% * var(--_edge, 1)) 0;
+      /* The region sets --_enter-x; a toast outside a region does not slide, so it never widens the page. */
+      translate: var(--_enter-x, 0px) 0;
       box-shadow: 0 0 0 var(--bb-line);
       opacity: 0;
     }
