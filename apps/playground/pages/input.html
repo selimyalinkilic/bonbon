@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-input</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <bb-input data-testid="plain" label="Ad soyad" placeholder="Adını yaz"></bb-input>
+        <bb-input
+          data-testid="described"
+          label="Kullanıcı adı"
+          description="Harf ve rakam kullan"
+        ></bb-input>
+      </section>
+
+      <section data-testid="story-validation">
+        <form data-testid="validation-form">
+          <bb-input data-testid="required" label="Zorunlu alan" required></bb-input>
+          <bb-input data-testid="type-email" type="email" label="E-posta" value="deniz"></bb-input>
+          <bb-input
+            data-testid="pattern"
+            label="Posta kodu"
+            pattern="[0-9]{5}"
+            value="12"
+          ></bb-input>
+          <bb-input data-testid="short" label="Kısa değer" minlength="3" value="ab"></bb-input>
+          <bb-input data-testid="long" label="Uzun değer" maxlength="5" value="abcdefgh"></bb-input>
+          <bb-input
+            data-testid="custom-error"
+            label="Kullanıcı adı"
+            error="Bu ad alınmış"
+          ></bb-input>
+          <button type="submit" data-testid="validation-submit">Gönder</button>
+        </form>
+      </section>
+
+      <section data-testid="story-validation-en" lang="en">
+        <form data-testid="validation-form-en">
+          <bb-input data-testid="en-required" label="Required field" required></bb-input>
+          <bb-input data-testid="en-short" label="Short value" minlength="3" value="ab"></bb-input>
+          <button type="submit" data-testid="validation-submit-en">Send</button>
+        </form>
+      </section>
+
+      <section data-testid="story-password">
+        <bb-input
+          data-testid="password"
+          type="password"
+          label="Parola"
+          reveal
+          value="gizli"
+        ></bb-input>
+        <bb-input
+          data-testid="password-plain"
+          type="password"
+          label="Parola (gizleme yok)"
+        ></bb-input>
+      </section>
+
+      <section data-testid="story-clear">
+        <bb-input
+          data-testid="clearable"
+          type="search"
+          label="Ara"
+          clearable
+          value="Deniz"
+        ></bb-input>
+        <bb-input data-testid="clearable-empty" label="Ara (boş)" clearable></bb-input>
+        <bb-input
+          data-testid="readonly"
+          label="Salt okunur"
+          readonly
+          clearable
+          value="Salt okunur"
+        ></bb-input>
+        <bb-input data-testid="disabled" label="Devre dışı" disabled value="Devre dışı"></bb-input>
+      </section>
+
+      <section data-testid="story-events">
+        <bb-input data-testid="events" label="Olaylar" clearable value="Ayşe"></bb-input>
+        <output data-testid="event-log"></output>
+      </section>
+
+      <section data-testid="story-autocomplete">
+        <bb-input data-testid="autocomplete" label="Ad" autocomplete="given-name"></bb-input>
+      </section>
+
+      <section data-testid="story-form">
+        <form data-testid="profile-form">
+          <bb-input data-testid="form-name" name="ad" label="Ad soyad" required></bb-input>
+          <bb-input data-testid="form-phone" name="telefon" type="tel" label="Telefon"></bb-input>
+          <bb-input data-testid="form-note" name="not" label="Not" value="Varsayılan"></bb-input>
+          <button type="submit" data-testid="form-submit">Kaydet</button>
+          <button type="reset" data-testid="form-reset">Sıfırla</button>
+        </form>
+        <output data-testid="form-result"></output>
+      </section>
+    </main>
+
+    <script type="module">
+      // Records the events the field emits, so tests can assert their order.
+      const events = document.querySelector('[data-testid="events"]');
+      const log = document.querySelector('[data-testid="event-log"]');
+      for (const name of ['input', 'change', 'bb-clear']) {
+        events.addEventListener(name, () => {
+          log.textContent += `${name} `;
+        });
+      }
+
+      // Records what the form submitted instead of navigating away.
+      const form = document.querySelector('[data-testid="profile-form"]');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector('[data-testid="form-result"]').textContent = JSON.stringify(data);
+      });
+
+      // The validation forms only show the native invalid state; they never submit.
+      for (const id of ['validation-form', 'validation-form-en']) {
+        document.querySelector(`[data-testid="${id}"]`).addEventListener('submit', (event) => {
+          event.preventDefault();
+        });
+      }
+    </script>
+  </body>
+</html>
