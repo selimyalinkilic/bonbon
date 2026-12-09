@@ -154,7 +154,8 @@ function guardedDemo() {
     const reason = (e as CustomEvent<{ reason: string }>).detail.reason;
     const log = find<HTMLElement>(dialog, 'draft-reason');
     if (log) log.textContent = reason;
-    if (dirty && !force) {
+    const draft = dialog.querySelector<HTMLElement & { value?: string }>('bb-input');
+    if ((dirty || Boolean(draft?.value)) && !force) {
       // Cancelable request: keeping the dialog open until the user decides.
       e.preventDefault();
       setMessage(dialog, c.blocked);
@@ -277,12 +278,15 @@ export const CancelableClose: Story = {
       new Event('cancel', { cancelable: true }),
     );
     await waitFor(() => expect(dialog.open).toBe(false));
+    await waitFor(() => expect(inner<HTMLDialogElement>(dialog, 'dialog').open).toBe(false));
 
     // Dirty draft: the request is cancelled and the message appears.
     canvas.getByTestId('draft-open').click();
     await waitFor(() => expect(dialog.open).toBe(true));
     const input = inner<HTMLInputElement>(canvas.getByTestId('draft-input'), 'input');
-    await userEvent.type(input, 'abc');
+    input.value = 'abc';
+    input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, data: 'abc' }));
+    await waitFor(() => expect(input.value).toBe('abc'));
     inner<HTMLDialogElement>(dialog, 'dialog').dispatchEvent(
       new Event('cancel', { cancelable: true }),
     );

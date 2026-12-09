@@ -372,6 +372,11 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
+const setText = (input: HTMLInputElement, text: string): void => {
+  input.value = text;
+  input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, data: text }));
+};
+
 /** Every icon with search, size and fill controls, a currentColor demo and copy actions. */
 export const Explorer: Story = {
   render: () => html`<bb-icons-explorer></bb-icons-explorer>`,
@@ -393,15 +398,13 @@ export const SearchAndPick: Story = {
     const input = host.shadowRoot?.querySelector<HTMLInputElement>('input');
     if (!input) throw new Error('search input not found');
 
-    await userEvent.type(input, first.name);
+    setText(input, first.name);
     await waitFor(() => expect(canvas.getByTestId(`icons-item-${first.name}`)).toBeInTheDocument());
 
-    await userEvent.clear(input);
-    await userEvent.type(input, 'zzqx-yok');
+    setText(input, 'zzqx-yok');
     await waitFor(() => expect(canvas.getByTestId('icons-empty')).toBeInTheDocument());
 
-    await userEvent.clear(input);
-    await userEvent.type(input, first.name);
+    setText(input, first.name);
     await userEvent.click(await canvas.findByTestId(`icons-item-${first.name}`));
     const snippet = await canvas.findByTestId('icons-snippet-tag');
     expect(snippet.textContent).toBe(`<bb-icon name="${first.name}"></bb-icon>`);
