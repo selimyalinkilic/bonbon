@@ -136,4 +136,16 @@ test.describe('bb-toast timers', () => {
     await page.clock.runFor(1);
     await expect(toast).toHaveCount(0);
   });
+
+  test('a second toast with motion on does not freeze the page', async ({ page }) => {
+    // The suite default is reduced motion, which skips the layout animation that once looped.
+    await setMotion(page, 'soft');
+    await page.goto('/pages/toast.html');
+    await page.getByTestId('api-info-btn').click();
+    await expect(page.getByTestId('api-info')).toHaveBbState('open');
+    await page.getByTestId('api-error-btn').click();
+    await expect(page.getByTestId('api-error')).toHaveBbState('open');
+    // A page stuck in an endless slotchange loop never answers this.
+    expect(await page.evaluate(() => 1 + 1)).toBe(2);
+  });
 });
