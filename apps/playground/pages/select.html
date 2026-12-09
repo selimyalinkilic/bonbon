@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-select</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <form data-testid="sel-form">
+          <bb-select
+            data-testid="sel-city"
+            name="sehir"
+            label="Şehir"
+            required
+            placeholder="Şehir seç"
+          >
+            <bb-option data-testid="opt-ankara" value="ankara">Ankara</bb-option>
+            <bb-option data-testid="opt-bursa" value="bursa">Bursa</bb-option>
+            <bb-option data-testid="opt-denizli" value="denizli">Denizli</bb-option>
+            <bb-option data-testid="opt-mugla" value="mugla" disabled>Muğla</bb-option>
+            <bb-option data-testid="opt-edirne" value="edirne">Edirne</bb-option>
+          </bb-select>
+          <bb-select data-testid="sel-preset" name="ders" label="Ders">
+            <bb-option data-testid="ders-matematik" value="matematik">Matematik</bb-option>
+            <bb-option data-testid="ders-fizik" value="fizik" selected>Fizik</bb-option>
+            <bb-option data-testid="ders-kimya" value="kimya">Kimya</bb-option>
+          </bb-select>
+          <button type="submit" data-testid="sel-submit" style="min-width: 44px; min-height: 44px">
+            Gönder
+          </button>
+          <button type="reset" data-testid="sel-reset" style="min-width: 44px; min-height: 44px">
+            Sıfırla
+          </button>
+        </form>
+        <output data-testid="sel-result"></output>
+      </section>
+
+      <section data-testid="story-disabled">
+        <bb-select data-testid="sel-disabled" name="kapali" label="Kapalı seçim" disabled>
+          <bb-option data-testid="disabled-a" value="a">Birinci</bb-option>
+        </bb-select>
+        <bb-select data-testid="sel-enabled" name="acik" label="Açık seçim">
+          <bb-option data-testid="enabled-a" value="a">İkinci</bb-option>
+        </bb-select>
+      </section>
+
+      <section data-testid="story-placement">
+        <bb-select data-testid="sel-top" name="ust" label="Üstte açılan" placement="top-start">
+          <bb-option data-testid="top-a" value="a">Yukarı A</bb-option>
+          <bb-option data-testid="top-b" value="b">Yukarı B</bb-option>
+        </bb-select>
+      </section>
+    </main>
+    <script type="module">
+      // Records what the form submitted instead of navigating away.
+      const form = document.querySelector('[data-testid="sel-form"]');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector('[data-testid="sel-result"]').textContent = JSON.stringify(data);
+      });
+    </script>
+  </body>
+</html>
