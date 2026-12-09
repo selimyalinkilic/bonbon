@@ -20,6 +20,8 @@ const pages = [
   'input',
   'segmented',
   'tabs',
+  'tooltip',
+  'select',
 ] as const;
 const themes = ['light', 'dark'] as const;
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];

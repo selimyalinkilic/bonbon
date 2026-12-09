@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-tooltip</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-top-edge">
+        <bb-tooltip data-testid="tip-edge" content="Kenarda açılır">
+          <button
+            type="button"
+            data-testid="tip-edge-trigger"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Üst kenar
+          </button>
+        </bb-tooltip>
+      </section>
+
+      <section data-testid="story-default">
+        <button type="button" data-testid="tip-before" style="min-width: 44px; min-height: 44px">
+          Önceki
+        </button>
+        <bb-tooltip data-testid="tip-default" content="Kargo bilgisi">
+          <button type="button" data-testid="tip-trigger" style="min-width: 44px; min-height: 44px">
+            Kargo
+          </button>
+        </bb-tooltip>
+        <button type="button" data-testid="tip-after" style="min-width: 44px; min-height: 44px">
+          Sonraki
+        </button>
+      </section>
+
+      <section data-testid="story-placement">
+        <bb-tooltip data-testid="tip-right" placement="right" content="Sağda">
+          <button
+            type="button"
+            data-testid="tip-right-trigger"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Sağ tarafta
+          </button>
+        </bb-tooltip>
+      </section>
+
+      <section data-testid="story-rich">
+        <bb-tooltip data-testid="tip-rich">
+          <button
+            type="button"
+            data-testid="tip-rich-trigger"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Ayrıntılar
+          </button>
+          <span slot="content" data-testid="tip-rich-content"
+            >Ürün <strong>yedi</strong> günde iade edilir.</span
+          >
+        </bb-tooltip>
+      </section>
+
+      <section data-testid="story-disabled">
+        <bb-tooltip data-testid="tip-disabled" content="Gösterilmez" disabled>
+          <button
+            type="button"
+            data-testid="tip-disabled-trigger"
+            style="min-width: 44px; min-height: 44px"
+          >
+            Kapalı ipucu
+          </button>
+        </bb-tooltip>
+      </section>
+    </main>
+  </body>
+</html>
