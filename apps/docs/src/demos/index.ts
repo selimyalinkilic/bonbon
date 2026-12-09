@@ -1,0 +1,150 @@
+/** Live demo markup per element. Real bb elements, upgraded in the browser by the Demo component. */
+export interface DemoDef {
+  html: string;
+  stack?: boolean;
+}
+
+const accordion: DemoDef = {
+  stack: true,
+  html: `<bb-accordion style="inline-size:min(100%,28rem)">
+  <bb-accordion-item open>
+    <span slot="summary">How long does shipping take?</span>
+    Orders leave the warehouse within 1-3 business days.
+  </bb-accordion-item>
+  <bb-accordion-item>
+    <span slot="summary">Kargo ne kadar sürer?</span>
+    Siparişin 1-3 iş günü içinde kargoya verilir.
+  </bb-accordion-item>
+</bb-accordion>`,
+};
+
+const radio: DemoDef = {
+  html: `<bb-radio-group name="plan" value="pro">
+  <bb-radio value="free">Free</bb-radio>
+  <bb-radio value="pro">Pro</bb-radio>
+  <bb-radio value="team">Team</bb-radio>
+</bb-radio-group>`,
+};
+
+const segmented: DemoDef = {
+  html: `<bb-segmented name="motion" value="soft" aria-label="Motion character">
+  <bb-segment value="mechanical">Mechanical</bb-segment>
+  <bb-segment value="soft">Soft</bb-segment>
+  <bb-segment value="calm">Calm</bb-segment>
+</bb-segmented>`,
+};
+
+const select: DemoDef = {
+  html: `<bb-select name="fruit" label="Fruit" placeholder="Pick one">
+  <bb-option value="apple">Apple</bb-option>
+  <bb-option value="pear">Pear</bb-option>
+  <bb-option value="fig">Fig</bb-option>
+</bb-select>`,
+};
+
+const tabs: DemoDef = {
+  stack: true,
+  html: `<bb-tabs value="profile" style="inline-size:min(100%,28rem)">
+  <bb-tab slot="tab" value="profile">Profile</bb-tab>
+  <bb-tab slot="tab" value="billing">Billing</bb-tab>
+  <bb-tab-panel value="profile"><p>Edit your profile here.</p></bb-tab-panel>
+  <bb-tab-panel value="billing"><p>See your invoices here.</p></bb-tab-panel>
+</bb-tabs>`,
+};
+
+const toastDemo: DemoDef = {
+  html: `<bb-button data-demo-toast="success|Changes saved.">Show success</bb-button>
+<bb-button variant="ghost" data-demo-toast="info|Heads up, a new version is ready.">Show info</bb-button>
+<bb-button variant="ghost" data-demo-toast="error|Could not save. Try again.">Show error</bb-button>`,
+};
+
+export const demos: Record<string, DemoDef> = {
+  'bb-accordion': accordion,
+  'bb-accordion-item': accordion,
+  'bb-badge': {
+    html: `<bb-badge>New</bb-badge>
+<bb-badge variant="success">Paid</bb-badge>
+<bb-badge variant="warning">Pending</bb-badge>
+<bb-badge variant="error">Failed</bb-badge>
+<bb-badge variant="info" dot>Live</bb-badge>`,
+  },
+  'bb-button': {
+    html: `<bb-button>Save</bb-button>
+<bb-button variant="ghost">Cancel</bb-button>
+<bb-button variant="danger">Delete</bb-button>
+<bb-button loading>Saving</bb-button>`,
+  },
+  'bb-card': {
+    html: `<bb-card style="inline-size:min(100%,22rem)">
+  <span slot="eyebrow">Plan</span>
+  <h3 slot="heading">Starter</h3>
+  Everything a small team needs.
+  <bb-button slot="footer" variant="ghost">Manage</bb-button>
+</bb-card>`,
+  },
+  'bb-checkbox': {
+    stack: true,
+    html: `<bb-checkbox>I accept the terms</bb-checkbox>
+<bb-checkbox checked>Send me the newsletter</bb-checkbox>
+<bb-checkbox indeterminate>Select all</bb-checkbox>`,
+  },
+  'bb-dialog': {
+    html: `<bb-button data-demo-open="#demo-dialog">Open dialog</bb-button>
+<bb-dialog id="demo-dialog">
+  <h2 slot="heading">Cancel the order?</h2>
+  <p>This cannot be undone.</p>
+  <bb-button slot="footer" variant="ghost" data-demo-close="#demo-dialog">Keep order</bb-button>
+  <bb-button slot="footer" variant="danger" data-demo-close="#demo-dialog">Cancel order</bb-button>
+</bb-dialog>`,
+  },
+  'bb-icon': {
+    html: `<bb-icon name="sparkle" size="lg" animation="pop" trigger="always"></bb-icon>
+<bb-icon name="bell" size="lg" animation="shake" trigger="hover" label="Notifications"></bb-icon>
+<bb-icon name="loader" size="lg" animation="spin" trigger="always"></bb-icon>
+<bb-icon name="check" size="lg"></bb-icon>`,
+  },
+  'bb-input': {
+    stack: true,
+    html: `<bb-input label="Name" description="As shown on your invoice." style="inline-size:min(100%,20rem)"></bb-input>
+<bb-input label="Password" type="password" style="inline-size:min(100%,20rem)"></bb-input>
+<bb-input label="Search" type="search" error="Nothing found." style="inline-size:min(100%,20rem)"></bb-input>`,
+  },
+  'bb-loading-dots': {
+    html: `<bb-loading-dots size="sm"></bb-loading-dots>
+<bb-loading-dots></bb-loading-dots>
+<bb-loading-dots size="lg" data-accent="mint"></bb-loading-dots>`,
+  },
+  'bb-option': select,
+  'bb-progress': {
+    stack: true,
+    html: `<bb-progress label="Upload" value="40" show-value style="inline-size:min(100%,22rem)"></bb-progress>
+<bb-progress variant="ring" label="Ring" value="65" show-value></bb-progress>
+<bb-progress variant="ring" label="Working" indeterminate></bb-progress>`,
+  },
+  'bb-radio': radio,
+  'bb-radio-group': radio,
+  'bb-segment': segmented,
+  'bb-segmented': segmented,
+  'bb-select': select,
+  'bb-switch': {
+    stack: true,
+    html: `<bb-switch checked>Notifications</bb-switch>
+<bb-switch>Dark sidebar</bb-switch>`,
+  },
+  'bb-tab': tabs,
+  'bb-tab-panel': tabs,
+  'bb-tabs': tabs,
+  'bb-theme-toggle': {
+    html: `<div id="demo-theme" style="display:flex;gap:1rem;align-items:center;padding:1rem;background:var(--bb-bg);color:var(--bb-ink)">
+  <bb-theme-toggle target="#demo-theme" storage-key="bb-demo-theme"></bb-theme-toggle>
+  <span>This box only</span>
+</div>`,
+  },
+  'bb-toast': toastDemo,
+  'bb-toast-region': toastDemo,
+  'bb-tooltip': {
+    html: `<bb-tooltip content="Save your changes">
+  <bb-button variant="ghost">Hover or focus me</bb-button>
+</bb-tooltip>`,
+  },
+};

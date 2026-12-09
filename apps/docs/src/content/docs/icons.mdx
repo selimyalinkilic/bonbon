@@ -1,0 +1,56 @@
+---
+title: 'Icons'
+description: 'Line icons, three ways to load them, and how to label them.'
+---
+
+`@bonbon-ui/icons` ships plain line icons (24 by 24, 2.5 px stroke, round caps) that always draw in `currentColor`. Use them through `bb-icon`.
+
+import Demo from '../../components/Demo.astro';
+
+<Demo tag="bb-icon" />
+
+## Loading icons
+
+Pick one of three ways.
+
+**1. Register what you use** (recommended: explicit, tree-shaken, SSR-safe):
+
+```js
+import { registerIcons } from 'bonbon-ui';
+import { iconCheck, iconClose } from '@bonbon-ui/icons';
+
+registerIcons({ iconCheck, iconClose });
+```
+
+**2. Lazy resolver**: unknown names are fetched on demand, and your bundler emits one small chunk per icon.
+
+```js
+import 'bonbon-ui/icon/lazy';
+```
+
+**3. Sprite** for CDN or no-bundler pages:
+
+```js
+import { setIconSprite } from 'bonbon-ui';
+setIconSprite('/assets/sprite.svg');
+```
+
+## Using an icon
+
+```html
+<bb-icon name="bell" size="lg" animation="shake" trigger="hover" label="Notifications"></bb-icon>
+```
+
+- Color is `currentColor`. Set `color` on the icon or a parent.
+- `size` is `sm`, `md`, `lg` or any CSS length. `--bb-icon-size` and `--bb-icon-stroke` tune it.
+- `animation` is `draw`, `flip`, `shake`, `spin`, `pop` or `press`; `trigger` decides when (`hover`, `active`, `state`, `always`). Reduced motion replaces them with static or opacity-only equivalents.
+
+## Labelling
+
+An icon is decorative by default (`aria-hidden`). Give it a non-empty `label` and it becomes `role="img"` with that name. An icon-only button must have an accessible name: put the label on the icon or use visible text.
+
+## Missing icons
+
+An unknown name never throws. The icon renders an empty box, sets `data-state="missing"` and emits `bb-icon-error`, which tests can assert on.
+
+See the [`bb-icon` reference](/components/icon/) for the full API.
