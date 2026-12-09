@@ -19,8 +19,11 @@ export const styles = css`
     --_h: var(--bb-select-block-size, 56px);
   }
   :host([disabled]) {
-    opacity: 0.45;
     cursor: not-allowed;
+  }
+  /* Dim only the control: a dimmed label would fall below 4.5:1 contrast. */
+  :host([disabled]) [part~='trigger'] {
+    opacity: 0.45;
   }
   :host([hidden]) {
     display: none;
