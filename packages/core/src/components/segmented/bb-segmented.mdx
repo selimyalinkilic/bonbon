@@ -1,0 +1,63 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-segmented.stories';
+
+<Meta of={Stories} />
+
+# Segment seçici
+
+Tek seçimlik kısa liste: `bb-segmented` değeri ve odağı yönetir, `bb-segment` her bir seçenektir. Gösterge, seçili seçeneğin altına yaylanarak kayar.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Gruba bir `aria-label` ver. Oklar odağı taşır ve seçer, Home/End ilk ve son seçeneğe gider, Tab gruba tek durakla girer. Seçenek sayısı sınırlı değildir; etiketleri kısa ve mono tut.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** kararlı bir `data-testid` ver, etiketleri kısa tut.
+**Yapma:** çoklu seçim için kullanma (`bb-checkbox`), etikete emoji koyma.
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## Boyutlar
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Öğe            | Öznitelik                                                          |
+| -------------- | ------------------------------------------------------------------ |
+| `bb-segmented` | `value`, `name`, `size` (`sm`, `md`, `lg`), `required`, `disabled` |
+| `bb-segment`   | `value`, `disabled`                                                |
+
+Olaylar (grupta): `input`, `change`.
+
+## Test sözleşmesi
+
+| Öğe     | Parça                      | `data-testid`                                    |
+| ------- | -------------------------- | ------------------------------------------------ |
+| grup    | `base`, `indicator`        | `${testid}__base`, `${testid}__indicator`        |
+| segment | `segment`, `segment-label` | `${testid}__segment`, `${testid}__segment-label` |
+
+`bb-segment` `data-state`: `active`, `inactive`. Grup `data-value` taşır.
+
+## Erişilebilirlik
+
+- Grup `role="radiogroup"`, seçenekler `role="radio"` ve `aria-checked`; dolaşan `tabindex`.
+- Seçili seçenek (yoksa ilki) tek Tab durağıdır.
+- Seçim yalnızca renkle değil, gösterge ve ters çevrilen etiketle de anlatılır.
+
+## Hareket
+
+Gösterge `--bb-ease` ile `--bb-dur` boyunca kayar ve boyutlanır; etiket renkleri sürenin %30'unda değişir. RTL'de gösterge yine seçili seçeneğin tam altında biter.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
