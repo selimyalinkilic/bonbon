@@ -1,0 +1,40 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-accordion.stories';
+
+<Meta of={Stories} />
+
+# Akordeon
+
+Başlığa basınca içeriği yaylanarak açan bölümler. Yerel `<details>` ve `<summary>` üzerinde çalışır; başlık, doğru seviyede bir başlık öğesinin içinde durur.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+`bb-accordion` grubunun içine `bb-accordion-item` koy. Başlık metnini `summary` yuvasına, içeriği varsayılan yuvaya yaz. `exclusive` verirsen aynı anda yalnızca bir bölüm açık kalır.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** başlığı soru ya da kısa bir isim yap; `heading-level` ile sayfanın başlık sırasına uy.
+**Yapma:** başlığa eylem çağrısı yazma, içeriğe tek başına önemli bir kontrol gömme.
+
+## Durumlar ve başlık seviyesi
+
+`disabled` bölüm açılmaz ve sekme sırasından çıkar. `heading-level` 2 ile 6 arasındadır (varsayılan 3).
+
+<Canvas of={Stories.States} />
+<Canvas of={Stories.Sizes} />
+
+## Test sözleşmesi
+
+Gruba ya da öğeye `data-testid` ver; öğenin içi `${testid}__details`, `__summary`, `__heading`, `__indicator`, `__content` kimlikleriyle bulunur. `data-state` öğede `open` ya da `closed` olur; grup `idle` taşır, `exclusive` ayrı bir özniteliktir; ayrıca `${testid}__base` vardır. `bb-toggle` olayı `{ open }` taşır.
+
+## Erişilebilirlik
+
+Enter ve Space odaktaki başlığı açıp kapatır; Tab sırası doğaldır. Başlık sarmalayıcısı `role="heading"` ve `aria-level` taşır, açık durumu yerel `summary` bildirir. Her öğe kendi gölge kökünde olduğundan yerel `name` gruplaması tek başına yetmez; grup diğer öğeleri kendisi kapatır.
+
+## Hareket
+
+İçerik yüksekliği `::details-content` ile `--bb-dur` süresince `--bb-ease` eğrisiyle açılır; içerik biraz gecikmeyle 4px aşağı kayarak belirir; artı simgesi 135° döner. Azaltılmış harekette süreler token'lardan kısalır. `::details-content` ya da `interpolate-size` yoksa içerik animasyonsuz açılır.
+
+<Canvas of={Stories.Motion} />

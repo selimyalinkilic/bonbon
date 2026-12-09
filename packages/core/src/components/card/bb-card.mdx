@@ -1,0 +1,40 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-card.stories';
+
+<Meta of={Stories} />
+
+# Kart
+
+İçeriği bir araya toplayan `<article>`. Yuvalar: `media`, `eyebrow`, `heading`, gövde ve `footer`.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Başlığı `heading` yuvasına bir başlık öğesi olarak koy. Tüm kartı tıklanır yapmak için `interactive` ve `href` ver: kart tek bir ana bağlantı çizer ve bağlantının adı başlık metni olur. `href` yoksa `heading` yuvasına doğrudan tek bir `a` ya da `button` koy.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** kartta tek bir ana eylem olsun; ikincil düğmeleri `footer` yuvasına koy, bağlantının üstünde tıklanır kalırlar.
+**Yapma:** bağlantı kartının içine ikinci bir ana bağlantı koyma, görselin anlamını yalnızca renkle verme.
+
+## Vurgu ve durumlar
+
+`accent` başlık bandını pastel bir renkle doldurur. Yalnızca etkileşimli kart hover'da kalkar ve basınca çöker.
+
+<Canvas of={Stories.Accents} />
+<Canvas of={Stories.States} />
+
+## Test sözleşmesi
+
+Karta `data-testid` ver; iç parçalar `${testid}__base`, `__media`, `__header`, `__body`, `__footer` olur. Kart statiktir, `data-state` hep `idle` olur.
+
+## Erişilebilirlik
+
+Kart bir `article`'dır. Etkileşimli kartta tek bir ana bağlantı vardır ve sahte öğesi tüm kartı kaplar; bu yüzden tek bir Tab durağı vardır ve iç düğmelere ayrıca ulaşılır. Odak halkası tüm kartı çevreler. Hedef boyutu en az 24px'tir.
+
+## Hareket
+
+Etkileşimli kart hover'da 1px yukarı kalkar, basınca gölgesine çöker (Düğme ile aynı ilkeller). Hareket karakteri `data-motion` ile değişir.
+
+<Canvas of={Stories.Motion} />
