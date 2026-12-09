@@ -21,9 +21,6 @@
     "./templates/*": "./dist/templates/*",
     "./package.json": "./package.json"
   },
-  "bin": {
-    "bonbon-email": "./dist/cli.js"
-  },
   "files": [
     "dist"
   ],
