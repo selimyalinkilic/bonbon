@@ -1,0 +1,67 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-tabs.stories';
+
+<Meta of={Stories} />
+
+# Sekmeler
+
+`bb-tabs` seçimi ve odağı yönetir; her `bb-tab` bir başlık, aynı `value` taşıyan `bb-tab-panel` onun içeriğidir. Pastel gösterge seçili sekmenin altına kayar.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Sekmeleri `slot="tab"` ile işaretle, panelleri varsayılan yuvaya koy. `value` ile hangi sekmenin açık olacağını belirle; boşsa ilk açık sekme seçilir.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** sekme başlıklarını kısa tut, her sekmeye bir panel ver.
+**Yapma:** sekmeleri adım adım akış için kullanma, başlığa emoji koyma.
+
+## Etkinleştirme
+
+`activation="auto"` (varsayılan) oklarla odağı taşırken seçer. `activation="manual"` yalnızca odağı taşır; Enter ya da Space seçer.
+
+<Canvas of={Stories.Manual} />
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öğe            | Öznitelik                                                                          |
+| -------------- | ---------------------------------------------------------------------------------- |
+| `bb-tabs`      | `value`, `activation` (`auto`, `manual`), `orientation` (`horizontal`, `vertical`) |
+| `bb-tab`       | `value`, `disabled`                                                                |
+| `bb-tab-panel` | `value`                                                                            |
+
+Olay (`bb-tabs`): `bb-change`, `detail: { value }`.
+
+## Test sözleşmesi
+
+| Öğe   | Parça                  | `data-testid`                                |
+| ----- | ---------------------- | -------------------------------------------- |
+| tabs  | `tablist`, `indicator` | `${testid}__tablist`, `${testid}__indicator` |
+| tab   | `tab`                  | `${testid}__tab`                             |
+| panel | `panel`                | `${testid}__panel`                           |
+
+`bb-tab` ve `bb-tab-panel` `data-state`: `active`, `inactive`. `bb-tabs` `data-value` taşır.
+
+## Erişilebilirlik
+
+- `tablist`, `tab` (`aria-selected`, `aria-controls`) ve `tabpanel` (`aria-labelledby`); dolaşan `tabindex`.
+- Oklar, Home ve End gezer; manuel kipte Enter ve Space seçer.
+- İçinde odaklanabilir öğe olmayan etkin panel Tab durağıdır.
+
+## Hareket
+
+Gösterge `--bb-ease` ile `--bb-dur` boyunca kayar ve boyutlanır. Giden panel sürenin %30'unda solar; gelen panel solarak girer ve gidiş yönünden 6px kayar.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
