@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/vue",
   "version": "0.0.0",
   "private": true,
-  "description": "Vue wrappers (generated).",
+  "description": "Vue wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,43 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/vue"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/generated/*.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ide/*": "./dist/ide/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "tsx ../../tools/codegen/src/run.ts vue --out .",
+    "build": "pnpm gen && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm gen && tsc -p tsconfig.json",
+    "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
+    "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\"",
+    "test:smoke": "playwright test -c test-app/playwright.config.ts"
+  },
+  "peerDependencies": {
+    "bonbon-ui": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "bonbon-ui": "workspace:*",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:"
   }
 }

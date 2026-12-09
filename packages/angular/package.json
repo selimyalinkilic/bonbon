@@ -2,7 +2,7 @@
   "name": "@bonbon-ui/angular",
   "version": "0.0.0",
   "private": true,
-  "description": "Angular wrappers (generated).",
+  "description": "Angular wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
@@ -10,5 +10,46 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/angular"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/generated/*.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ide/*": "./dist/ide/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "tsx ../../tools/codegen/src/run.ts angular --out .",
+    "build": "pnpm gen && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm gen && tsc -p tsconfig.json",
+    "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
+    "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
+  },
+  "peerDependencies": {
+    "bonbon-ui": "workspace:*",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "~22.3.0",
+    "@angular/compiler": "~22.3.0",
+    "@angular/core": "catalog:",
+    "@angular/forms": "~22.3.0",
+    "@angular/platform-browser": "~22.3.0",
+    "@types/node": "catalog:",
+    "bonbon-ui": "workspace:*",
+    "rxjs": "~7.8.2",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }
