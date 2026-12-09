@@ -1,0 +1,159 @@
+/**
+ * Wrapper codegen driver.
+ *
+ *   tsx tools/codegen/src/run.ts <react|vue|svelte|angular|solid|ide|states|llms|all> [--out <dir>] [--cem <file>]
+ *
+ * Framework targets write `<out>/src/generated/` (plus `<out>/ide/` data files); `--out` defaults
+ * to the current directory. The manifest defaults to packages/core/dist/custom-elements.json.
+ */
+import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { buildModel, type Cem, type ElementModel } from './model.ts';
+import { emitAngular } from './targets/angular.ts';
+import { emitHtmlData, emitWebTypes } from './targets/ide.ts';
+import { emitLlms } from './targets/llms.ts';
+import { emitReact, type Files } from './targets/react.ts';
+import { emitSolid } from './targets/solid.ts';
+import { emitStates } from './targets/states.ts';
+import { emitSvelte } from './targets/svelte.ts';
+import { emitVue } from './targets/vue.ts';
+
+export type Target = 'react' | 'vue' | 'svelte' | 'angular' | 'solid';
+export const TARGETS: Target[] = ['react', 'vue', 'svelte', 'angular', 'solid'];
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(here, '..', '..', '..');
+
+export function emitTarget(target: Target, elements: ElementModel[]): Files {
+  const files =
+    target === 'react'
+      ? emitReact(elements)
+      : target === 'vue'
+        ? emitVue(elements)
+        : target === 'svelte'
+          ? emitSvelte(elements)
+          : target === 'angular'
+            ? emitAngular(elements)
+            : emitSolid(elements);
+  // Every framework package ships the data-state types for @bonbon-ui/testing users.
+  files.set('states.ts', emitStates(elements));
+  return files;
+}
+
+type Formatter = (source: string, path: string) => Promise<string>;
+
+/** Formats with the repository prettier config so a local build never leaves format:check failures. */
+async function prettierFormatter(): Promise<Formatter | undefined> {
+  try {
+    const prettier = await import('prettier');
+    return async (source, path) => {
+      const options = (await prettier.resolveConfig(path)) ?? {};
+      const parser = path.endsWith('.json')
+        ? 'json'
+        : path.endsWith('.ts')
+          ? 'typescript'
+          : undefined;
+      if (!parser) return source;
+      return prettier.format(source, { ...options, parser });
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+export async function writeFiles(
+  dir: string,
+  files: Files,
+  clean = true,
+  format?: Formatter,
+): Promise<void> {
+  if (clean) rmSync(dir, { recursive: true, force: true });
+  for (const [name, content] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
+    const path = join(dir, name);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, format ? await format(content, path) : content);
+  }
+}
+
+export function loadModel(cemPath: string): ElementModel[] {
+  if (!existsSync(cemPath)) {
+    throw new Error(
+      `Custom Elements Manifest not found at ${cemPath}. Run "pnpm -F bonbon-ui build" first.`,
+    );
+  }
+  return buildModel(JSON.parse(readFileSync(cemPath, 'utf8')) as Cem);
+}
+
+function ideFiles(elements: ElementModel[], version: string): Files {
+  return new Map([
+    ['html-data.json', emitHtmlData(elements)],
+    ['web-types.json', emitWebTypes(elements, version)],
+  ]);
+}
+
+function coreVersion(): string {
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'packages/core/package.json'), 'utf8')) as {
+    version: string;
+  };
+  return pkg.version;
+}
+
+async function main(argv: string[]): Promise<void> {
+  const format = await prettierFormatter();
+  const args = argv.slice(2);
+  const target = args[0];
+  const opt = (name: string): string | undefined => {
+    const i = args.indexOf(name);
+    return i >= 0 ? args[i + 1] : undefined;
+  };
+  const out = resolve(opt('--out') ?? process.cwd());
+  const cem = resolve(opt('--cem') ?? join(repoRoot, 'packages/core/dist/custom-elements.json'));
+  if (!target)
+    throw new Error(
+      'Usage: run.ts <react|vue|svelte|angular|solid|ide|states|llms|all> [--out dir] [--cem file]',
+    );
+  const elements = loadModel(cem);
+
+  if ((TARGETS as string[]).includes(target)) {
+    await writeFiles(
+      join(out, 'src/generated'),
+      emitTarget(target as Target, elements),
+      true,
+      format,
+    );
+    await writeFiles(join(out, 'ide'), ideFiles(elements, coreVersion()), true, format);
+  } else if (target === 'ide') {
+    await writeFiles(out, ideFiles(elements, coreVersion()), false, format);
+  } else if (target === 'states') {
+    await writeFiles(out, new Map([['states.ts', emitStates(elements)]]), false, format);
+  } else if (target === 'llms') {
+    await writeFiles(out, emitLlms(elements), false, format);
+  } else if (target === 'all') {
+    for (const t of TARGETS) {
+      await writeFiles(
+        join(repoRoot, 'packages', t, 'src/generated'),
+        emitTarget(t, elements),
+        true,
+        format,
+      );
+      await writeFiles(
+        join(repoRoot, 'packages', t, 'ide'),
+        ideFiles(elements, coreVersion()),
+        true,
+        format,
+      );
+    }
+  } else {
+    throw new Error(`Unknown target "${target}"`);
+  }
+  console.log(`codegen: ${target} (${elements.length} elements)`);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv).catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
+}
