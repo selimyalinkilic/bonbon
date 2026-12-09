@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-select.stories';
+
+<Meta of={Stories} />
+
+# Seçim kutusu
+
+`bb-select` bir düğme ve onun açtığı seçenek listesidir (APG "select-only combobox"). Değer form ile gönderilir; `bb-option` her seçeneği tanımlar.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Her seçeneğe benzersiz bir `value` ver. `value` ile başlangıç seçimini belirle; boşsa `placeholder` görünür.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** her seçim kutusuna bir `label` ver, seçenek metinlerini kısa tut.
+**Yapma:** beş seçenekten azı için seçim kutusu kullanma; radyo grubu daha hızlıdır.
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öğe         | Öznitelik                                                                            |
+| ----------- | ------------------------------------------------------------------------------------ |
+| `bb-select` | `value`, `label`, `placeholder`, `required`, `disabled`, `name`, `size`, `placement` |
+| `bb-option` | `value`, `disabled`, `selected` (seçim kutusu yönetir)                               |
+
+Olaylar (`bb-select`): `input`, `change`, `bb-open`, `bb-close`. Yuvalar: varsayılan (seçenekler), `label`, `start`. CSS: `--bb-select-block-size`.
+
+## Test sözleşmesi
+
+| Öğe    | Parça                                    | `data-testid`                           |
+| ------ | ---------------------------------------- | --------------------------------------- |
+| select | `trigger`, `value`, `chevron`, `listbox` | `${testid}__trigger` ve benzerleri      |
+| option | `option`, `check`                        | `${testid}__option`, `${testid}__check` |
+
+`bb-select` `data-state`: `open`, `closed`; `data-value` seçili değeri taşır. `bb-option` `data-state`: `selected`, `unselected`.
+
+## Erişilebilirlik
+
+- Tetikleyici `role="combobox"` (`aria-expanded`, `aria-controls`, `aria-activedescendant`); liste `listbox`, seçenekler `option`.
+- Oklar, Home, End gezer; Enter ve Space seçer; Escape kapatır; yazarak arama ilk eşleşen seçeneğe gider.
+- Odak her zaman tetikleyicide kalır.
+
+## Hareket
+
+Liste tetikleyiciden `clip-path` ve hafif dikey ölçekle açılır; seçenekler 20ms aralıkla (en çok 8) gelir, ok yarım tur döner, seçili işaret çizilir. Kapanırken yalnızca solar ve 4px geri çekilir.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
