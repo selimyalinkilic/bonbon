@@ -1,0 +1,66 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-tooltip.stories';
+
+<Meta of={Stories} />
+
+# İpucu
+
+`bb-tooltip` tetikleyicinin üzerine gelince ya da klavye ile odaklanınca kısa bir açıklama gösterir. İpucu `popover="hint"` ile üst katmanda açılır; CSS anchor positioning ile yerleşir, desteklenmeyen tarayıcılarda tembel yüklenen Floating UI devreye girer.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Tetikleyiciyi varsayılan yuvaya koy, metni `content` özniteliğiyle ver. Zengin metin için `slot="content"` kullan; yalnızca metin ve biçimlendirme, asla düğme ya da bağlantı.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** ipucunu tamamlayıcı bilgi için kullan, kısa tut.
+**Yapma:** önemli bilgiyi yalnızca ipucuna koyma, içine etkileşimli öğe koyma.
+
+## Vurgu renkleri
+
+İpucu yüzeyi vurgudan bağımsız olarak mürekkep renginde kalır, böylece her temada okunur.
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öznitelik    | Açıklama                                                               |
+| ------------ | ---------------------------------------------------------------------- |
+| `content`    | İpucu metni                                                            |
+| `placement`  | `top` (varsayılan), `right`, `bottom`, `left`, ayrıca `-start`, `-end` |
+| `delay`      | Gösterme gecikmesi, ms (300)                                           |
+| `hide-delay` | Gizleme gecikmesi, ms (100)                                            |
+| `open`       | Açık mı                                                                |
+| `disabled`   | Hiç açılmaz                                                            |
+
+Olaylar: `bb-open`, `bb-close`. CSS: `--bb-tooltip-padding`, `--bb-tooltip-gap`, `--bb-tooltip-max-inline-size`.
+
+## Test sözleşmesi
+
+| Parça     | `data-testid`        |
+| --------- | -------------------- |
+| `anchor`  | `${testid}__anchor`  |
+| `tooltip` | `${testid}__tooltip` |
+| `arrow`   | `${testid}__arrow`   |
+
+`data-state`: `open`, `closed`. Konumlandırma yedeğini sınamak için sayfa yüklenmeden önce `CSS.supports` çağrısını `anchor-name` için `false` döndürecek şekilde değiştir; öğe `data-anchor="js"` taşır.
+
+## Erişilebilirlik
+
+- İpucu `role="tooltip"`; tetikleyici `aria-describedby` ile ona bağlanır.
+- Fareyle ve odakla açılır, Escape kapatır; odak tuzağı yoktur.
+- İpucunun üzerine gelince açık kalır (WCAG 1.4.13).
+
+## Hareket
+
+İpucu bağlandığı yönden `--bb-dur` süresinin %60'ında 4px kayarak ve .9'dan 1'e büyüyerek açılır; kapanırken yalnızca solar. Azaltılmış harekette kayma ve ölçek yoktur.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
