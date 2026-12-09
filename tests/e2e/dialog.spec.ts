@@ -47,14 +47,20 @@ test.describe('bb-dialog', () => {
         await page.keyboard.press('Tab');
         order.push(await focusedTestId(page));
       }
-      expect(order).toEqual(['plain-inner', 'plain-cancel', 'plain-confirm', 'plain__close']);
+      // The native modal trap keeps focus inside the dialog; past the last control Chromium may
+      // hand focus to the browser UI ("outside") but never to the page behind the dialog.
+      expect(order.slice(0, 3)).toEqual(['plain-inner', 'plain-cancel', 'plain-confirm']);
+      expect(['plain__close', 'outside']).toContain(order[3]);
     });
 
-    test('Shift+Tab from the first control wraps to the last one', async ({ page }) => {
+    test('Shift+Tab from the first control wraps to the last one or leaves the page', async ({
+      page,
+    }) => {
       await openDialog(page, 'plain');
       await expect.poll(() => focusedTestId(page)).toBe('plain__close');
       await page.keyboard.press('Shift+Tab');
-      await expect.poll(() => focusedTestId(page)).toBe('plain-confirm');
+      // Wraps to the last control, or leaves to the browser UI; never to the page behind.
+      await expect.poll(() => focusedTestId(page)).toMatch(/^(plain-confirm|outside)$/);
     });
 
     test('focus returns to the opener after the dialog closes with Escape', async ({ page }) => {
