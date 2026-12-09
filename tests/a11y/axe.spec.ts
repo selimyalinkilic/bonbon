@@ -8,7 +8,7 @@ import { test } from '@playwright/test';
 
 import { expect, setMotion, setTheme } from '../../packages/testing/src/main.js';
 
-const pages = ['button', 'loading-dots', 'switch', 'checkbox', 'radio'] as const;
+const pages = ['button', 'loading-dots', 'switch', 'checkbox', 'radio', 'accordion', 'card', 'badge'] as const;
 const themes = ['light', 'dark'] as const;
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
