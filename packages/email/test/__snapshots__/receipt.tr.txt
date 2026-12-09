@@ -1,0 +1,43 @@
+Bonbon
+
+Örnek Kırtasiye
+
+SIPARIŞIN ALINDI
+
+Ödemen için teşekkürler. Özet aşağıda.
+
+Sipariş no
+
+ORN-1042
+
+Tarih
+
+2026-12-01
+
+Defter, A5 (2 adet)
+
+120,00 TL
+
+Kalem seti
+
+85,50 TL
+
+Ataç kutusu
+
+24,50 TL
+
+Kargo
+
+30,00 TL
+
+Toplam
+
+260,00 TL
+
+Siparişi görüntüle (https://shop.bonbon.test/orders/1042)
+
+Bu iletiyi hesabınla ilgili bir işlem nedeniyle aldın.
+
+Örnek Sokak No: 1, Örnek Şehir
+
+Abonelikten çık (https://shop.bonbon.test/unsubscribe)
