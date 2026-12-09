@@ -10,5 +10,34 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "packages/email"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./templates/*": "./dist/templates/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:email": "tsx --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "html-validate": "catalog:",
+    "juice": "catalog:"
+  },
+  "devDependencies": {
+    "@bonbon-ui/tokens": "workspace:*",
+    "@types/node": "catalog:",
+    "caniemail": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }
