@@ -32,6 +32,11 @@ test.describe('bb-dialog accessibility', () => {
   });
 
   test('the close button has an accessible name', async ({ page }) => {
+    // A closed dialog is display: none, so its controls have no accessible name yet.
+    await page.getByTestId('open-plain').focus();
+    await page.evaluate(() =>
+      (document.querySelector('[data-testid="plain"]') as HTMLElement & { show(): void }).show(),
+    );
     await expect(page.getByTestId('plain__close')).toHaveAccessibleName('Kapat');
   });
 

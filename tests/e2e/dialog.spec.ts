@@ -9,12 +9,16 @@ import { test, type Page } from '@playwright/test';
 
 import { expect, setMotion, waitForMotionIdle } from '../../packages/testing/src/main.js';
 
-/** `data-testid` of the element that has focus, looking through open shadow roots. */
+/**
+ * `data-testid` of the element that has focus, looking through open shadow roots. Returns
+ * `outside` when no element inside the page has focus (focus left the document).
+ */
 function focusedTestId(page: Page): Promise<string | null> {
   return page.evaluate(() => {
     let el: Element | null = document.activeElement;
-    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
-    return el?.getAttribute('data-testid') ?? null;
+    if (!el || el === document.body) return 'outside';
+    while (el.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
+    return el.getAttribute('data-testid') ?? el.localName;
   });
 }
 
@@ -108,7 +112,10 @@ test.describe('bb-dialog', () => {
       await expect(log).toHaveAttribute('data-count', '2');
       await expect(guarded).toHaveBbState('open');
 
-      await page.getByTestId('block-close').uncheck();
+      // The page is inert while the modal is open, so the checkbox is cleared from script.
+      await page.evaluate(() => {
+        (document.querySelector('[data-testid="block-close"]') as HTMLInputElement).checked = false;
+      });
       await page.keyboard.press('Escape');
       await expect(log).toHaveAttribute('data-count', '3');
       await expect(guarded).toHaveBbState('closed');
@@ -162,8 +169,27 @@ test.describe('bb-dialog', () => {
     test('a button with commandfor and command=show-modal opens the dialog and command=close closes it', async ({
       page,
     }) => {
-      const supported = await page.evaluate(() => 'command' in HTMLButtonElement.prototype);
-      test.skip(!supported, 'native commandfor is not available in this browser');
+      // Skip only when the browser never dispatches `command` to a custom element; a dispatched
+      // command that does not open the dialog is a real failure.
+      const dispatched = await page.evaluate(() => {
+        const probe = document.createElement('bb-dialog');
+        let received = false;
+        probe.addEventListener('command', () => {
+          received = true;
+        });
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('command', 'show-modal');
+        button.append('probe');
+        document.body.append(probe, button);
+        probe.id = 'command-probe';
+        button.setAttribute('commandfor', 'command-probe');
+        button.click();
+        probe.remove();
+        button.remove();
+        return received;
+      });
+      test.skip(!dispatched, 'this browser does not dispatch command events to custom elements');
 
       await page.getByTestId('open-plain').click();
       await expect(page.getByTestId('plain')).toHaveBbState('open');

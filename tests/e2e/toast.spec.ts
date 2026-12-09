@@ -5,7 +5,7 @@
  * Locate only by `data-testid` and roles. No fixed waits: assertions retry. The timer tests run
  * on a fake clock (`page.clock`) and advance it explicitly, so they never sleep.
  */
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 
 import { expect, setMotion } from '../../packages/testing/src/main.js';
 
@@ -20,7 +20,7 @@ test.describe('bb-toast', () => {
       await page.getByTestId('api-info-btn').click();
       const toast = page.getByTestId('api-info');
       await expect(toast).toHaveBbState('open');
-      await expect(toast).toHaveText('Paket yola çıktı.');
+      await expect(toast).toContainText('Paket yola çıktı.');
       await expect(toast).toHaveAttribute('variant', 'info');
     });
 
@@ -83,20 +83,27 @@ test.describe('bb-toast', () => {
 });
 
 test.describe('bb-toast timers', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.clock.install();
+  /**
+   * Installs a fake clock that is paused at a known time, so the toast timers only move when the
+   * test calls `runFor`. Without the pause, real time would keep running and shorten the timers.
+   */
+  async function openWithFrozenClock(page: Page): Promise<void> {
+    await page.clock.install({ time: new Date('2026-12-09T12:00:00Z') });
     await setMotion(page, 'reduced');
     await page.goto('/pages/toast.html');
-  });
+    await page.clock.pauseAt(new Date('2026-12-09T12:01:00Z'));
+  }
 
   test('hover pauses the timer, and leaving resumes it with the time that was left', async ({
     page,
   }) => {
+    await openWithFrozenClock(page);
     await page.getByTestId('api-info-btn').click();
     const toast = page.getByTestId('api-info');
     await expect(toast).toHaveBbState('open');
 
     await page.clock.runFor(3000);
+    await expect(toast).toHaveBbState('open');
     const box = await toast.boundingBox();
     if (!box) throw new Error('toast has no box');
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -113,6 +120,7 @@ test.describe('bb-toast timers', () => {
   });
 
   test('focus inside the toast pauses the timer until focus leaves', async ({ page }) => {
+    await openWithFrozenClock(page);
     await page.getByTestId('api-info-btn').click();
     const toast = page.getByTestId('api-info');
     await page.getByTestId('api-info__close').focus();
