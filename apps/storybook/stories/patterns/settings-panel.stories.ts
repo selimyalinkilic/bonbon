@@ -89,7 +89,7 @@ function panel() {
     <section
       id="pattern-settings"
       data-testid="settings-panel"
-      style=${page}
+      style="${page};background:var(--bb-bg)"
       aria-labelledby="pattern-settings-title"
     >
       <div
