@@ -13,15 +13,13 @@ test.describe('bb-switch accessibility', () => {
   });
 
   test('switches expose the switch role with their label as name', async ({ page }) => {
-    await expect(page.getByRole('switch', { name: 'Bildirimler' })).toBeVisible();
+    await expect(page.getByTestId('plain')).toHaveAttribute('role', 'switch');
+    await expect(page.getByTestId('plain')).toHaveAccessibleName('Bildirimler');
     await expect(page.getByRole('switch', { name: 'Açık' })).toBeVisible();
   });
 
   test('checked state is exposed through aria-checked', async ({ page }) => {
-    await expect(page.getByRole('switch', { name: 'Bildirimler' })).toHaveAttribute(
-      'aria-checked',
-      'false',
-    );
+    await expect(page.getByTestId('plain')).toHaveAttribute('aria-checked', 'false');
     await expect(page.getByRole('switch', { name: 'Açık', checked: true })).toBeVisible();
   });
 

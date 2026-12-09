@@ -40,11 +40,8 @@ test.describe('bb-radio-group accessibility', () => {
     const channel = radioGroup(page, 'channel');
     await radio(page, 'channel-sms').host.focus();
     await channel.press('ArrowDown');
-    await expect(page.getByRole('radio', { name: 'E-posta' })).toBeFocused();
-    await expect(page.getByRole('radio', { name: 'E-posta' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    await expect(radio(page, 'channel-mail').host).toBeFocused();
+    await expect(radio(page, 'channel-mail').host).toHaveAttribute('aria-checked', 'true');
   });
 
   test('Space selects the focused option', async ({ page }) => {

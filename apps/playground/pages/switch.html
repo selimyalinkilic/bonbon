@@ -21,12 +21,16 @@
 
       <section data-testid="story-label">
         <label for="label-switch">Kampanya e-postaları</label>
-        <bb-switch data-testid="label-switch" id="label-switch"></bb-switch>
+        <bb-switch
+          data-testid="label-switch"
+          id="label-switch"
+          aria-label="Kampanya e-postaları"
+        ></bb-switch>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="settings-form">
-          <bb-switch data-testid="notify" name="notify" value="yes">Bildirimler</bb-switch>
+          <bb-switch data-testid="notify" name="notify" value="yes">E-posta bildirimleri</bb-switch>
           <bb-switch data-testid="dark" name="dark" checked>Koyu tema</bb-switch>
           <bb-switch data-testid="terms" name="terms" required>Kabul et</bb-switch>
           <button type="submit" data-testid="form-submit">Kaydet</button>

@@ -68,7 +68,8 @@ test.describe('bb-switch', () => {
     test('a disabled switch does not change on click', async ({ page }) => {
       const sw = switchControl(page, 'off-disabled');
       expect(await sw.isDisabled()).toBe(true);
-      await sw.toggle();
+      // A disabled host fails Playwright's enabled check, so the click is dispatched directly.
+      await page.getByTestId('off-disabled').dispatchEvent('click');
       await expect(sw.host).toHaveBbState('off');
     });
   });

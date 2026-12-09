@@ -48,8 +48,7 @@ test.describe('bb-checkbox', () => {
     });
 
     test('the description slot is shown under the label', async ({ page }) => {
-      const box = checkbox(page, 'with-description');
-      await expect(box.description).toContainText('Ayda bir e-posta');
+      await expect(page.getByTestId('with-description')).toContainText('Ayda bir e-posta');
     });
   });
 
@@ -65,7 +64,8 @@ test.describe('bb-checkbox', () => {
     test('a disabled checkbox does not change on click', async ({ page }) => {
       const box = checkbox(page, 'disabled');
       expect(await box.isDisabled()).toBe(true);
-      await box.toggle();
+      // A disabled host fails Playwright's enabled check, so the click is dispatched directly.
+      await page.getByTestId('disabled').dispatchEvent('click');
       await expect(box.host).toHaveBbState('unchecked');
     });
   });

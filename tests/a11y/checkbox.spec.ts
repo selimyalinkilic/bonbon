@@ -13,7 +13,8 @@ test.describe('bb-checkbox accessibility', () => {
   });
 
   test('checkboxes expose the checkbox role with their label as name', async ({ page }) => {
-    await expect(page.getByRole('checkbox', { name: 'Haber bülteni' })).toBeVisible();
+    await expect(page.getByTestId('plain')).toHaveAttribute('role', 'checkbox');
+    await expect(page.getByTestId('plain')).toHaveAccessibleName('Haber bülteni');
     await expect(page.getByRole('checkbox', { name: 'Onaylandı', checked: true })).toBeVisible();
   });
 
@@ -22,7 +23,7 @@ test.describe('bb-checkbox accessibility', () => {
   });
 
   test('a disabled checkbox is marked aria-disabled and is not a tab stop', async ({ page }) => {
-    const disabled = page.getByRole('checkbox', { name: 'Devre dışı' });
+    const disabled = page.getByRole('checkbox', { name: 'Devre dışı', exact: true });
     await expect(disabled).toHaveAttribute('aria-disabled', 'true');
     await expect(disabled).not.toHaveAttribute('tabindex', /.*/);
   });

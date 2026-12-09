@@ -31,12 +31,12 @@ test.describe('bb-radio-group', () => {
     });
 
     test('a disabled radio cannot be selected', async ({ page }) => {
-      await radio(page, 'partly-transfer').select();
+      await page.getByTestId('partly-transfer').dispatchEvent('click');
       expect(await radioGroup(page, 'partly-disabled').value()).toBeNull();
     });
 
     test('a disabled group keeps its value on click', async ({ page }) => {
-      await radio(page, 'group-cargo').select();
+      await page.getByTestId('group-cargo').dispatchEvent('click');
       expect(await radioGroup(page, 'group-disabled').value()).toBe('card');
     });
   });
