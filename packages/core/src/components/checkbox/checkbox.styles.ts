@@ -12,11 +12,9 @@ export const styles = css`
     cursor: pointer;
   }
   :host(:focus-visible) {
-    outline: none;
-  }
-  :host(:focus-visible) [part~='box'] {
     outline: 3px solid var(--bb-ink);
     outline-offset: 3px;
+    border-radius: var(--bb-radius-sm);
   }
 
   /* The brand-book box is 26px (between --bb-space-* steps); override with --bb-checkbox-size. */

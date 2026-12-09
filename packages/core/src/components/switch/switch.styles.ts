@@ -18,11 +18,9 @@ export const styles = css`
     --_dir: -1;
   }
   :host(:focus-visible) {
-    outline: none;
-  }
-  :host(:focus-visible) [part~='track'] {
     outline: 3px solid var(--bb-ink);
     outline-offset: 3px;
+    border-radius: var(--bb-radius-sm);
   }
 
   /* Metrics: the brand-book track (58x32, 3px inset thumb) sits between --bb-space-* steps,

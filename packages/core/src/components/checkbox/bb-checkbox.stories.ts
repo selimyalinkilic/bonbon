@@ -50,7 +50,7 @@ export const States = {
       <bb-checkbox disabled>Devre dışı</bb-checkbox>
       <bb-checkbox disabled checked>Devre dışı, işaretli</bb-checkbox>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
-        <bb-checkbox name="terms" id="terms" required></bb-checkbox>
+        <bb-checkbox name="terms" id="terms" required aria-label="Zorunlu"></bb-checkbox>
         <label for="terms">Zorunlu (etikete tıkla)</label>
         <bb-button type="submit">Gönder</bb-button>
         <bb-button type="reset" variant="ghost">Sıfırla</bb-button>

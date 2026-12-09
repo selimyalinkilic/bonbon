@@ -11,11 +11,9 @@ export const styles = css`
     cursor: pointer;
   }
   :host(:focus-visible) {
-    outline: none;
-  }
-  :host(:focus-visible) [part~='control'] {
     outline: 3px solid var(--bb-ink);
     outline-offset: 3px;
+    border-radius: var(--bb-radius-sm);
   }
 
   /* The brand-book control is 26px (between --bb-space-* steps); override with --bb-radio-size. */

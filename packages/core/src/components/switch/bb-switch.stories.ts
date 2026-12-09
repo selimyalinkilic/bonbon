@@ -47,7 +47,7 @@ export const States = {
       <bb-switch disabled>Devre dışı</bb-switch>
       <bb-switch disabled checked>Devre dışı, açık</bb-switch>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
-        <bb-switch name="news" value="evet" id="news"></bb-switch>
+        <bb-switch name="news" value="evet" id="news" aria-label="Bülten"></bb-switch>
         <label for="news">Bülten (etikete tıkla)</label>
         <bb-button type="reset" variant="ghost">Sıfırla</bb-button>
       </form>
