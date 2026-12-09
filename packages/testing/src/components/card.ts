@@ -38,9 +38,9 @@ export function card(page: PageLike, testId: string): CardHandle {
     header: part('header'),
     body: part('body'),
     footer: part('footer'),
+    // `href` is reflected even when empty (every card renders `href=""`), so only a value counts.
     isInteractive: async () =>
-      (await host.getAttribute('interactive')) !== null ||
-      (await host.getAttribute('href')) !== null,
+      (await host.getAttribute('interactive')) !== null || !!(await host.getAttribute('href')),
     click: () => host.click(),
   };
 }
