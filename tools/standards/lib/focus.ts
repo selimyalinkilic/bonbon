@@ -149,7 +149,9 @@ export async function focusNotObscured(
       const deepHits = (root: Document | ShadowRoot): Element[] => {
         const hits = root.elementsFromPoint(x, y);
         const first = hits[0];
-        if (first?.shadowRoot) return [...deepHits(first.shadowRoot), ...hits];
+        // A shadow root reports its own host when the point misses its content: stop there.
+        if (first?.shadowRoot && first.shadowRoot.elementsFromPoint(x, y)[0] !== first)
+          return [...deepHits(first.shadowRoot), ...hits];
         return hits;
       };
       const hit = deepHits(document)[0];

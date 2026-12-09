@@ -1,0 +1,63 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-checkbox.stories';
+
+<Meta of={Stories} />
+
+# Onay kutusu
+
+Birden fazla seçime izin veren onay kutusu: işaretlenince vurgu rengiyle dolar, işareti çizilerek belirir.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Tek seçim gerekiyorsa radyo grubu kullan. `indeterminate` kısmen seçili grupları gösterir; kullanıcı dokununca işaretlenir. `description` yuvası etiketin altına yardımcı metin koyar.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
+**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öznitelik | Değerler |
+| --- | --- |
+| `checked`, `indeterminate` | mantıksal |
+| `disabled`, `required` | mantıksal |
+| `name`, `value` | form adı ve işaretliyken gönderilen değer (varsayılan `on`) |
+
+Olaylar: `input`, `change`. Yuvalar: varsayılan (etiket), `description`.
+
+## Test sözleşmesi
+
+| Parça | `data-testid` |
+| --- | --- |
+| `box` | `${testid}__box` |
+| `mark` | `${testid}__mark` |
+| `label` | `${testid}__label` |
+| `description` | `${testid}__description` |
+
+`data-state` değerleri: `checked`, `unchecked`, `indeterminate`.
+
+## Erişilebilirlik
+
+- `role="checkbox"`; karışık durumda `aria-checked="mixed"`.
+- Boşluk (tuş kalkınca) işaretler.
+- Karışık durum eksi simgesiyle de gösterilir, yalnızca renkle değil.
+- Liste satırlarında etiketsiz kullanırsan `aria-label` ver.
+
+## Hareket
+
+Basınca kutu 2px çöker; işaret `--bb-ease-calm` ile çizilir, eksi ortadan açılır, dolgu 150ms içinde solarak değişir.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

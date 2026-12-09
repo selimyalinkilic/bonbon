@@ -1,0 +1,62 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-switch.stories';
+
+<Meta of={Stories} />
+
+# Anahtar
+
+Anında etki eden açma-kapama anahtarı: aynı sert gölge ve çökme diliyle çalışır, yaylanan bir tutamaçla yerine oturur.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Etki hemen olacaksa anahtar kullan; "Kaydet" gerektiren bir form alanı için onay kutusu kullan. Etiket açık durumu anlatır: "Bildirimler".
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
+**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öznitelik | Değerler |
+| --- | --- |
+| `checked` | mantıksal, açık mı |
+| `disabled`, `required` | mantıksal |
+| `name`, `value` | form adı ve açıkken gönderilen değer (varsayılan `on`) |
+
+Olaylar: `input`, `change`. Form içinde `FormData` ve `form.reset()` ile çalışır; `<label for>` anahtarı açıp kapatır.
+
+## Test sözleşmesi
+
+| Parça | `data-testid` |
+| --- | --- |
+| `track` | `${testid}__track` |
+| `thumb` | `${testid}__thumb` |
+| `label` | `${testid}__label` |
+
+`data-state` değerleri: `on`, `off`.
+
+## Erişilebilirlik
+
+- `role="switch"` ve `aria-checked`; odaklanabilir (`tabindex=0`).
+- Boşluk (tuş kalkınca) ve Enter açıp kapatır.
+- Durum tutamacın konumu ve simgesiyle de anlaşılır, yalnızca renkle değil.
+- Odak halkası 3px, kaldırılmaz.
+
+## Hareket
+
+Basılı tutunca iz çöker ve tutamaç 22px'ten 28px'e genişler; bırakınca yaylanarak yerine oturur. Küçük onay ya da çarpı simgesi çizilerek belirir. Devre dışı anahtar hareket etmez. Azaltılmış harekette süreler kısalır.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-radio.stories';
+
+<Meta of={Stories} />
+
+# Radyo grubu
+
+Tek seçimlik liste: `bb-radio-group` değeri ve odağı yönetir, `bb-radio` her bir seçenektir.
+
+<Canvas of={Stories.Default} />
+
+## Kullanım
+
+Gruba `slot="label"` ile bir başlık ver; grup adını ondan alır. Oklar odağı taşır ve seçer, Home/End ilk ve son seçeneğe gider, Tab gruba tek durakla girer.
+
+<Canvas of={Stories.Variants} />
+
+**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
+**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+
+## Vurgu renkleri
+
+<Canvas of={Stories.Accents} />
+
+## Durumlar
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Öğe | Öznitelik |
+| --- | --- |
+| `bb-radio-group` | `value`, `name`, `required`, `disabled`, `orientation` (`vertical`, `horizontal`) |
+| `bb-radio` | `value`, `disabled` |
+
+Olaylar (grupta): `input`, `change`.
+
+## Test sözleşmesi
+
+| Öğe | Parça | `data-testid` |
+| --- | --- | --- |
+| grup | `label`, `items` | `${testid}__label`, `${testid}__items` |
+| radyo | `control`, `dot`, `label` | `${testid}__control`, `${testid}__dot`, `${testid}__label` |
+
+`bb-radio` `data-state`: `checked`, `unchecked`. Grup `data-value` taşır.
+
+## Erişilebilirlik
+
+- Grup `role="radiogroup"`, seçenekler `role="radio"` ve `aria-checked`; dolaşan `tabindex`.
+- Seçili seçenek (yoksa ilki) tek Tab durağıdır.
+- Seçili durum noktayla da gösterilir, yalnızca renkle değil.
+
+## Hareket
+
+Nokta `--bb-ease` ile 0'dan 1'e ölçeklenir (aşma "pop" hissi verir); önceki seçeneğin noktası `--bb-ease-calm` ile yarım sürede küçülür. Basınca denetim 2px çöker.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
