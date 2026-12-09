@@ -84,23 +84,6 @@ export class BbAccordion extends BonbonElement {
     if (changed.has('exclusive')) this.#sync();
   }
 
-  /** A native heading of the requested level (html-validate prefers it over role="heading"). */
-  #heading(level: number, testid: string | undefined) {
-    const slot = html`<slot name="summary"></slot>`;
-    switch (level) {
-      case 2:
-        return html`<h2 part="heading" data-testid=${ifDefined(testid)}>${slot}</h2>`;
-      case 4:
-        return html`<h4 part="heading" data-testid=${ifDefined(testid)}>${slot}</h4>`;
-      case 5:
-        return html`<h5 part="heading" data-testid=${ifDefined(testid)}>${slot}</h5>`;
-      case 6:
-        return html`<h6 part="heading" data-testid=${ifDefined(testid)}>${slot}</h6>`;
-      default:
-        return html`<h3 part="heading" data-testid=${ifDefined(testid)}>${slot}</h3>`;
-    }
-  }
-
   override render() {
     return html`<div part="base" data-testid=${ifDefined(this.testIdFor('base'))}>
       <slot @slotchange=${this.#sync}></slot>
@@ -185,6 +168,23 @@ export class BbAccordionItem extends BonbonElement {
   readonly #onSummaryClick = (event: Event): void => {
     if (this.disabled) event.preventDefault();
   };
+
+  /** A native heading of the requested level (html-validate prefers it over role="heading"). */
+  #heading(level: number, testid: string | undefined) {
+    const slot = html`<slot name="summary"></slot>`;
+    switch (level) {
+      case 2:
+        return html`<h2 part="heading" data-testid=${ifDefined(testid)}>${slot}</h2>`;
+      case 4:
+        return html`<h4 part="heading" data-testid=${ifDefined(testid)}>${slot}</h4>`;
+      case 5:
+        return html`<h5 part="heading" data-testid=${ifDefined(testid)}>${slot}</h5>`;
+      case 6:
+        return html`<h6 part="heading" data-testid=${ifDefined(testid)}>${slot}</h6>`;
+      default:
+        return html`<h3 part="heading" data-testid=${ifDefined(testid)}>${slot}</h3>`;
+    }
+  }
 
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
