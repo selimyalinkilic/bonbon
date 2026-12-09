@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-card</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <bb-card data-testid="plain" accent="lilac">
+          <span slot="eyebrow">Rehber</span>
+          <h3 slot="heading">Kargo takibi</h3>
+          <p>Takip kodunuzu sipariş sayfasından bulabilirsiniz.</p>
+        </bb-card>
+        <bb-card data-testid="media" elevation="flat" accent="mint">
+          <svg slot="media" viewBox="0 0 10 10" aria-hidden="true" data-testid="media-art">
+            <rect width="10" height="10" />
+          </svg>
+          <h3 slot="heading">Görselli kart</h3>
+          <p>Üstte bir görsel bulunur.</p>
+        </bb-card>
+      </section>
+
+      <section data-testid="story-link">
+        <button type="button" data-testid="before-link">Önceki</button>
+        <bb-card data-testid="link" href="/pages/card.html#detay">
+          <span slot="eyebrow">Yazı</span>
+          <h3 slot="heading">Detaylı okuma</h3>
+          <p>Tüm kart bağlantıdır.</p>
+          <button slot="footer" type="button" data-testid="footer-action">Beğen</button>
+        </bb-card>
+        <button type="button" data-testid="after-link">Sonraki</button>
+      </section>
+
+      <section data-testid="story-slotted-link">
+        <bb-card data-testid="slotted-link">
+          <a slot="heading" href="/pages/card.html#detay" data-testid="slotted-anchor"
+            >Doğrudan bağlantı</a
+          >
+          <p>Bağlantı başlığın içindedir.</p>
+        </bb-card>
+      </section>
+
+      <section id="detay" data-testid="target">
+        <p>Hedef bölüm.</p>
+      </section>
+    </main>
+  </body>
+</html>
