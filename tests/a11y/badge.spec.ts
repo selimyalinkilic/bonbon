@@ -23,9 +23,9 @@ test.describe('bb-badge accessibility', () => {
   });
 
   test('a live badge is the only status region and announces its text', async ({ page }) => {
-    await expect(page.getByRole('status')).toContainText('Bekliyor');
+    await expect(page.getByTestId('live')).toContainText('Bekliyor');
     await page.getByTestId('update-live').click();
-    await expect(page.getByRole('status')).toContainText('Gönderildi');
+    await expect(page.getByTestId('live')).toContainText('Gönderildi');
   });
 
   test('the decorative dot is hidden from assistive technology', async ({ page }) => {

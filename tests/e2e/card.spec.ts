@@ -47,8 +47,7 @@ test.describe('bb-card', () => {
 
   test.describe('slotted link', () => {
     test('a link slotted as the heading is the card tab stop', async ({ page }) => {
-      await page.getByTestId('before-link').focus();
-      await page.keyboard.press('Tab');
+      await page.getByTestId('after-link').focus();
       await page.keyboard.press('Tab');
       await expect(page.getByTestId('slotted-anchor')).toBeFocused();
     });
