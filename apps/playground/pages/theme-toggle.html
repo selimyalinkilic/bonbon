@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-theme-toggle</title>
+    <script>
+      try {
+        var t = localStorage.getItem('bb-theme');
+        t && document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <button
+          type="button"
+          data-testid="before"
+          style="min-block-size: 44px; min-inline-size: 44px"
+        >
+          Önce
+        </button>
+        <bb-theme-toggle data-testid="default"></bb-theme-toggle>
+        <button
+          type="button"
+          data-testid="after"
+          style="min-block-size: 44px; min-inline-size: 44px"
+        >
+          Sonra
+        </button>
+      </section>
+      <section data-testid="story-three">
+        <div id="scope" data-testid="scope" style="padding: 1rem">
+          <bb-theme-toggle
+            data-testid="three"
+            cycle="three"
+            target="#scope"
+            storage-key=""
+          ></bb-theme-toggle>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
