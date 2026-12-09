@@ -72,12 +72,12 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <bb-accordion>
-      <bb-accordion-item heading-level="2"
-        ><span slot="summary">Başlık seviyesi 2</span>Sayfa başlığının hemen altındaki
+      <bb-accordion-item heading-level="3"
+        ><span slot="summary">Başlık seviyesi 3</span>Sayfa başlığının hemen altındaki
         bölümler.</bb-accordion-item
       >
       <bb-accordion-item heading-level="4"
-        ><span slot="summary">Başlık seviyesi 4</span>Daha derindeki bir bölüm.</bb-accordion-item
+        ><span slot="summary">Başlık seviyesi 4</span>Bir alt seviye.</bb-accordion-item
       >
     </bb-accordion>
   `,
