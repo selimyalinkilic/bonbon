@@ -143,9 +143,9 @@ export class BbDialog extends BonbonElement {
     if (this.open) this.open = false;
   };
 
-  #onBackdrop(): void {
+  readonly #onBackdrop = (): void => {
     if (!this.nonDismissible) this.#requestClose('backdrop');
-  }
+  };
 
   /** Resolve once animations running inside the dialog are done (or a safety timeout passes). */
   async #settle(dialog: HTMLElement, run: number): Promise<boolean> {
@@ -189,13 +189,6 @@ export class BbDialog extends BonbonElement {
     }
   }
 
-  protected override firstUpdated(): void {
-    // Pointer-only affordance (Escape and the close button are the keyboard paths).
-    this.renderRoot
-      .querySelector('[part~="backdrop"]')
-      ?.addEventListener('click', () => this.#onBackdrop());
-  }
-
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('open')) this.setState(this.open ? 'open' : 'closed');
   }
@@ -221,7 +214,8 @@ export class BbDialog extends BonbonElement {
       @cancel=${this.#onCancel}
       @close=${this.#onNativeClose}
     >
-      <div part="backdrop" data-testid=${testid('backdrop')}></div>
+      <!-- Pointer-only affordance: Escape and the close button are the keyboard paths. -->
+      <div part="backdrop" data-testid=${testid('backdrop')} @click=${this.#onBackdrop}></div>
       <div part="panel" data-testid=${testid('panel')}>
         <div part="header" data-testid=${testid('header')}>
           <div id="heading" class="heading">
