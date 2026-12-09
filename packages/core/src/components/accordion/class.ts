@@ -170,19 +170,19 @@ export class BbAccordionItem extends BonbonElement {
   };
 
   /** A native heading of the requested level (html-validate prefers it over role="heading"). */
-  #heading(level: number, testid: string | undefined) {
+  #heading(level: number, testid: unknown) {
     const slot = html`<slot name="summary"></slot>`;
     switch (level) {
       case 2:
-        return html`<h2 part="heading" data-testid=${ifDefined(testid)}>${slot}</h2>`;
+        return html`<h2 part="heading" data-testid=${testid as string | undefined}>${slot}</h2>`;
       case 4:
-        return html`<h4 part="heading" data-testid=${ifDefined(testid)}>${slot}</h4>`;
+        return html`<h4 part="heading" data-testid=${testid as string | undefined}>${slot}</h4>`;
       case 5:
-        return html`<h5 part="heading" data-testid=${ifDefined(testid)}>${slot}</h5>`;
+        return html`<h5 part="heading" data-testid=${testid as string | undefined}>${slot}</h5>`;
       case 6:
-        return html`<h6 part="heading" data-testid=${ifDefined(testid)}>${slot}</h6>`;
+        return html`<h6 part="heading" data-testid=${testid as string | undefined}>${slot}</h6>`;
       default:
-        return html`<h3 part="heading" data-testid=${ifDefined(testid)}>${slot}</h3>`;
+        return html`<h3 part="heading" data-testid=${testid as string | undefined}>${slot}</h3>`;
     }
   }
 
