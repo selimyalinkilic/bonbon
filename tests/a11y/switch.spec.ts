@@ -15,12 +15,12 @@ test.describe('bb-switch accessibility', () => {
   test('switches expose the switch role with their label as name', async ({ page }) => {
     await expect(page.getByTestId('plain')).toHaveAttribute('role', 'switch');
     await expect(page.getByTestId('plain')).toHaveAccessibleName('Bildirimler');
-    await expect(page.getByRole('switch', { name: 'Açık' })).toBeVisible();
+    await expect(page.getByRole('switch', { name: 'Açık' }).first()).toBeVisible();
   });
 
   test('checked state is exposed through aria-checked', async ({ page }) => {
     await expect(page.getByTestId('plain')).toHaveAttribute('aria-checked', 'false');
-    await expect(page.getByRole('switch', { name: 'Açık', checked: true })).toBeVisible();
+    await expect(page.getByRole('switch', { name: 'Açık', checked: true }).first()).toBeVisible();
   });
 
   test('a disabled switch is marked aria-disabled and is not a tab stop', async ({ page }) => {

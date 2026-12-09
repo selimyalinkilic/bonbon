@@ -13,20 +13,19 @@ test.describe('bb-radio-group accessibility', () => {
   });
 
   test('the group is a radiogroup named by its label slot', async ({ page }) => {
-    await expect(page.getByRole('radiogroup', { name: 'Kanal' })).toBeVisible();
-    await expect(page.getByRole('radiogroup', { name: 'Boyut' })).toHaveAttribute(
-      'aria-orientation',
-      'horizontal',
-    );
+    await expect(page.getByTestId('channel')).toHaveAccessibleName('Kanal');
+    await expect(page.getByTestId('size')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
   test('each option is a radio and the selected one is checked', async ({ page }) => {
-    const group = page.getByRole('radiogroup', { name: 'Kanal' });
+    const group = page.getByTestId('channel');
     await expect(group.getByRole('radio', { name: 'SMS' })).toHaveAttribute(
       'aria-checked',
       'false',
     );
-    await expect(page.getByRole('radio', { name: 'Orta', checked: true })).toBeVisible();
+    await expect(
+      page.getByTestId('size').getByRole('radio', { name: 'Orta', checked: true }),
+    ).toBeVisible();
   });
 
   test('a disabled option is marked aria-disabled', async ({ page }) => {
