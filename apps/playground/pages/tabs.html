@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-tabs</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section data-testid="story-default">
+        <button type="button" data-testid="tabs-before">Önceki</button>
+        <bb-tabs data-testid="tabs-auto" value="overview">
+          <bb-tab data-testid="tab-overview" value="overview">Genel bakış</bb-tab>
+          <bb-tab data-testid="tab-specs" value="specs">Teknik</bb-tab>
+          <bb-tab data-testid="tab-soon" value="soon" disabled>Yakında</bb-tab>
+          <bb-tab data-testid="tab-reviews" value="reviews">Yorumlar</bb-tab>
+          <bb-tab-panel data-testid="panel-overview" value="overview">
+            <p>Ürün her gün kargoya verilir.</p>
+          </bb-tab-panel>
+          <bb-tab-panel data-testid="panel-specs" value="specs">
+            <p>Ağırlık ve ölçüler.</p>
+          </bb-tab-panel>
+          <bb-tab-panel data-testid="panel-soon" value="soon">
+            <p>Bu sekme açılmaz.</p>
+          </bb-tab-panel>
+          <bb-tab-panel data-testid="panel-reviews" value="reviews">
+            <button type="button" data-testid="reviews-more">Daha fazla yorum</button>
+          </bb-tab-panel>
+        </bb-tabs>
+        <button type="button" data-testid="tabs-after">Sonraki</button>
+      </section>
+
+      <section data-testid="story-manual">
+        <bb-tabs data-testid="tabs-manual" activation="manual" value="elle-1">
+          <bb-tab data-testid="tab-elle-1" value="elle-1">Elle 1</bb-tab>
+          <bb-tab data-testid="tab-elle-2" value="elle-2">Elle 2</bb-tab>
+          <bb-tab data-testid="tab-elle-3" value="elle-3">Elle 3</bb-tab>
+          <bb-tab-panel data-testid="panel-elle-1" value="elle-1"
+            ><p>Birinci elle.</p></bb-tab-panel
+          >
+          <bb-tab-panel data-testid="panel-elle-2" value="elle-2"><p>İkinci elle.</p></bb-tab-panel>
+          <bb-tab-panel data-testid="panel-elle-3" value="elle-3"><p>Üçüncü elle.</p></bb-tab-panel>
+        </bb-tabs>
+      </section>
+
+      <section data-testid="story-vertical">
+        <bb-tabs data-testid="tabs-vertical" orientation="vertical" value="dikey-a">
+          <bb-tab data-testid="tab-dikey-a" value="dikey-a">Dikey A</bb-tab>
+          <bb-tab data-testid="tab-dikey-b" value="dikey-b">Dikey B</bb-tab>
+          <bb-tab-panel data-testid="panel-dikey-a" value="dikey-a"><p>A dikey.</p></bb-tab-panel>
+          <bb-tab-panel data-testid="panel-dikey-b" value="dikey-b"><p>B dikey.</p></bb-tab-panel>
+        </bb-tabs>
+      </section>
+
+      <section data-testid="story-rtl" dir="rtl">
+        <bb-tabs data-testid="tabs-rtl" value="birinci">
+          <bb-tab data-testid="tab-birinci" value="birinci">Birinci</bb-tab>
+          <bb-tab data-testid="tab-ikinci" value="ikinci">İkinci</bb-tab>
+          <bb-tab data-testid="tab-ucuncu" value="ucuncu">Üçüncü</bb-tab>
+          <bb-tab-panel data-testid="panel-birinci" value="birinci"
+            ><p>Birinci içerik.</p></bb-tab-panel
+          >
+          <bb-tab-panel data-testid="panel-ikinci" value="ikinci"
+            ><p>İkinci içerik.</p></bb-tab-panel
+          >
+          <bb-tab-panel data-testid="panel-ucuncu" value="ucuncu"
+            ><p>Üçüncü içerik.</p></bb-tab-panel
+          >
+        </bb-tabs>
+      </section>
+    </main>
+  </body>
+</html>
