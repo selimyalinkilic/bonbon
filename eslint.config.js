@@ -27,6 +27,8 @@ export default tseslint.config(
       // Nuxt build output and generated types (examples/nuxt).
       '**/.nuxt/**',
       '**/.output/**',
+      // Astro generated types (apps/docs).
+      '**/.astro/**',
       // SvelteKit generated files and the adapter-node output (examples/sveltekit).
       '**/.svelte-kit/**',
       'examples/sveltekit/build/**',
