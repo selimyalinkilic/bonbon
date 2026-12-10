@@ -68,6 +68,8 @@ export class BbOption extends BonbonElement {
   get label(): string {
     let text = '';
     for (const node of this.childNodes) {
+      // A comment's textContent is its own data: Lit leaves a `?lit$...$` marker per binding.
+      if (node.nodeType === Node.COMMENT_NODE) continue;
       if (node instanceof Element && node.getAttribute('slot') === 'start') continue;
       text += node.textContent ?? '';
     }
