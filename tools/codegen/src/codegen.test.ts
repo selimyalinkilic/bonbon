@@ -89,11 +89,14 @@ test('angular: standalone component, outputs and a value accessor only for @mode
   assert.doesNotMatch(get(files, 'panel.ts'), /ValueAccessor/);
 });
 
-test('solid: intrinsic element map with prop: and on: forms', () => {
+test('solid: intrinsic element map, prop: and camelCase handlers, no on: namespace', () => {
   const jsx = get(emitTarget('solid', model), 'jsx.ts');
   assert.match(jsx, /'bb-toggle': BbToggleAttributes/);
   assert.match(jsx, /'prop:pressed'\?: boolean/);
-  assert.match(jsx, /'on:bb-open'\?: \(event: CustomEvent<\{ id: string \}>\) => void/);
+  // `change` is a single word: a camelCase handler. `bb-open` has a dash: no handler attribute.
+  assert.match(jsx, /onChange\?: \(event: Event\) => void/);
+  assert.doesNotMatch(jsx, /'on:|onBbOpen/);
+  assert.match(jsx, /declare module '@solidjs\/web\/jsx-runtime'/);
 });
 
 test('states, IDE data and the llms stub', () => {

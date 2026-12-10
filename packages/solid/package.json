@@ -40,9 +40,11 @@
   },
   "peerDependencies": {
     "bonbon-ui": "workspace:*",
-    "solid-js": "^2.0.0"
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
   },
   "devDependencies": {
+    "@solidjs/web": "~2.0.5",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
     "solid-js": "catalog:",
