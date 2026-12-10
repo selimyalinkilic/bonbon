@@ -91,9 +91,9 @@ export const styles = css`
     background-size: var(--_stripe) var(--_stripe);
     animation: bb-progress-drift calc(var(--bb-dur) * 3) linear infinite;
   }
-  :host([data-paused]) [part~='fill']::before,
-  :host([data-paused]) .arc,
-  :host([data-paused]) .ring svg {
+  :host([data-offscreen]) [part~='fill']::before,
+  :host([data-offscreen]) .arc,
+  :host([data-offscreen]) .ring svg {
     animation-play-state: paused;
   }
   @keyframes bb-progress-drift {

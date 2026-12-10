@@ -40,7 +40,7 @@ export const styles = css`
     background: var(--bb-loading-dots-3, var(--bb-butter));
     animation-delay: calc(var(--_step) * 2);
   }
-  :host([data-paused]) [part~='dot'] {
+  :host([data-offscreen]) [part~='dot'] {
     animation-play-state: paused;
   }
   /* Reduced motion: the dots only fade (WCAG 2.3.3: no translate animation, opacity is allowed). */
