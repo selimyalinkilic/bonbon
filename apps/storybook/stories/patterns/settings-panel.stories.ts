@@ -11,7 +11,17 @@ import '../../../../packages/core/src/components/progress/index.js';
 import '../../../../packages/core/src/components/button/index.js';
 import '../../../../packages/core/src/components/theme-toggle/index.js';
 
-import { card, heading, inner, note, page, pick, row, subheading } from './shared.js';
+import {
+  card,
+  heading,
+  inner,
+  note,
+  page,
+  pick,
+  row,
+  settleAnimations,
+  subheading,
+} from './shared.js';
 
 const copy = {
   tr: {
@@ -213,5 +223,7 @@ export const Interactions: Story = {
     const before = scope.getAttribute('data-theme');
     await userEvent.click(inner<HTMLButtonElement>(canvas.getByTestId('settings-theme'), 'button'));
     await waitFor(() => expect(scope.getAttribute('data-theme')).not.toBe(before));
+    // The theme switch fades colours; let it finish before the automatic axe check runs.
+    await settleAnimations();
   },
 };

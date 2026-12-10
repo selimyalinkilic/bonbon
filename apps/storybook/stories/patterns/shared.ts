@@ -35,3 +35,20 @@ export function inner<T extends Element>(host: Element | null, selector: string)
   if (!found) throw new Error(`not found in shadow root: ${selector}`);
   return found;
 }
+
+/**
+ * Resolves once every finite animation and transition on the page has finished.
+ * Axe runs right after a play function; a theme switch still fading would read as low contrast.
+ */
+export async function settleAnimations(timeout = 3000): Promise<void> {
+  const deadline = performance.now() + timeout;
+  for (;;) {
+    const running = document
+      .getAnimations()
+      .filter(
+        (a) => a.effect?.getComputedTiming().iterations !== Infinity && a.playState === 'running',
+      );
+    if (running.length === 0 || performance.now() > deadline) return;
+    await Promise.allSettled(running.map((a) => a.finished));
+  }
+}
