@@ -4,12 +4,13 @@
  *
  *   /             docs (Astro)
  *   /storybook/   Storybook
- *   /playground/  the fixture pages
+ *   /playground/  the interactive playground (a docs page)
+ *   /fixtures/    the plain test pages of apps/playground
  *
  *   pnpm build && pnpm site
  *
- * The playground is built for the site root (`/assets`, `/pages`, which its tests rely on), so its
- * paths are rewritten to `/playground/...` here instead of changing its config. The docs are built
+ * The fixture pages are built for the site root (`/assets`, `/pages`, which its tests rely on), so
+ * their paths are rewritten to `/fixtures/...` here instead of changing its config. The docs are built
  * for `http://localhost:4321` unless DOCS_SITE_URL was set; that is replaced by SITE_URL.
  */
 import {
@@ -30,7 +31,7 @@ const siteUrl = (process.env.SITE_URL ?? 'https://bonbon.sylab.dev').replace(/\/
 const parts = [
   { from: 'apps/docs/dist', to: '' },
   { from: 'apps/storybook/storybook-static', to: 'storybook' },
-  { from: 'apps/playground/dist', to: 'playground' },
+  { from: 'apps/playground/dist', to: 'fixtures' },
 ] as const;
 
 function walk(dir: string): string[] {
@@ -71,12 +72,12 @@ const docs = rewrite(out, (text) => text.replaceAll('http://localhost:4321', sit
   '.txt',
   '.json',
 ]);
-const playground = rewrite(
-  join(out, 'playground'),
-  (text) => text.replace(/(["'(=])\/(assets|pages|src)\//g, '$1/playground/$2/'),
+const fixtures = rewrite(
+  join(out, 'fixtures'),
+  (text) => text.replace(/(["'(=])\/(assets|pages|src)\//g, '$1/fixtures/$2/'),
   ['.html', '.js', '.css'],
 );
 
 console.log(
-  `site: ${out} (docs ${docs} files set to ${siteUrl}, playground ${playground} files rewritten)`,
+  `site: ${out} (docs ${docs} files set to ${siteUrl}, fixtures ${fixtures} files rewritten)`,
 );
