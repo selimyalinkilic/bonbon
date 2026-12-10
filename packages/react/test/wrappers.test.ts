@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { Button, Switch, Dialog } from '../src/index.js';
-import { attributeValue } from '../src/runtime.js';
+import { attributeValue, hostProps } from '../src/runtime.js';
 
 test('attributes: booleans are present or absent, never "false"', () => {
   assert.equal(attributeValue('boolean', true), '');
@@ -49,4 +49,10 @@ test('Dialog keeps event handler props off the DOM', () => {
   );
   assert.match(html, / open=""/);
   assert.doesNotMatch(html, /onClose|onclose/);
+});
+
+test('hostProps: the server leaves function props out, the client keeps them', () => {
+  const props = { 'data-testid': 'go', onClick: () => undefined, title: 'x' };
+  assert.deepEqual(hostProps(props, true), { 'data-testid': 'go', title: 'x' });
+  assert.equal(hostProps(props, false), props);
 });
