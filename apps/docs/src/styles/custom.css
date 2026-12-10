@@ -29,3 +29,344 @@
 .bb-demo--stack {
   flex-direction: column;
 }
+
+/* ---- Typography: the library's own faces (self-hosted, OFL) ---- */
+:root {
+  --sl-font: var(--bb-font-sans);
+  --sl-font-system-mono: var(--bb-font-mono);
+  --sl-text-h1: clamp(2.2rem, 4vw, 3rem);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.sl-markdown-content h2 {
+  font-size: var(--sl-text-2xl);
+}
+
+/* ---- Chrome: soft surface, hard-shadow accents ---- */
+:root {
+  --sl-color-bg-nav: color-mix(in oklab, var(--sl-color-bg) 88%, transparent);
+}
+header.header {
+  backdrop-filter: blur(10px);
+}
+
+/* Sidebar: group labels like a legend, the current page as a filled pill. */
+.sidebar-content summary .large,
+.sidebar-content .large {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: var(--sl-text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content a {
+  border-radius: 999px;
+  padding-block: 0.4rem;
+  padding-inline: 0.9rem;
+  font-weight: 500;
+}
+.sidebar-content a:hover:not([aria-current='page']) {
+  background: var(--sl-color-gray-6);
+}
+.sidebar-content a[aria-current='page'] {
+  background: var(--sl-color-accent);
+  color: var(--bb-on-pastel);
+  font-weight: 700;
+}
+
+/* Live demo: a stage with a dot grid, joined to the code under it. */
+.bb-demo {
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md, 12px) var(--bb-radius-md, 12px) 0 0;
+  margin-block-end: 0;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(color-mix(in oklab, var(--bb-ink) 14%, transparent) 1px, transparent 1px) 0 0 /
+      16px 16px,
+    var(--bb-bg);
+}
+.bb-demo + .expressive-code {
+  margin-block-start: 0;
+}
+.bb-demo + .expressive-code .frame {
+  --ec-brdRad: 0 0 var(--bb-radius-md, 12px) var(--bb-radius-md, 12px);
+}
+
+/* ---- Landing page ---- */
+.lp {
+  --lp-accent: var(--bb-accent, var(--bb-lilac));
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) 0 4rem;
+  color: var(--bb-ink);
+}
+:root[data-theme='dark'] .lp {
+  color: var(--sl-color-white);
+}
+.lp-hero {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 2rem 3rem;
+}
+@media (min-width: 60rem) {
+  .lp-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+.lp-chip {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 999px;
+  background: var(--bb-surface);
+  font-size: 0.85rem;
+}
+.lp-chip code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.lp h1 {
+  margin: 0;
+  font: var(--bb-text-display);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: var(--bb-tracking-display);
+}
+.lp h1 em {
+  font-style: normal;
+  background: linear-gradient(transparent 58%, var(--lp-accent) 58% 92%, transparent 92%);
+  padding-inline: 0.08em;
+}
+.lp-lead {
+  max-inline-size: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-2);
+}
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-block: 2rem 1rem;
+}
+.lp-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-3);
+}
+
+/* The hero stage: three tilted cards of real components. */
+.lp-stage {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem;
+}
+.lp-stage__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 20px;
+  background: var(--bb-surface);
+  box-shadow: 6px 6px 0 var(--bb-line);
+  color: var(--bb-ink);
+  transition: transform var(--bb-dur-base, 0.4s) var(--bb-ease-mechanical, ease);
+}
+@media (min-width: 60rem) {
+  .lp-stage__card--a {
+    transform: rotate(-2deg) translateX(-1rem);
+  }
+  .lp-stage__card--b {
+    transform: rotate(1.5deg) translateX(1.5rem);
+  }
+  .lp-stage__card--c {
+    transform: rotate(-1deg);
+  }
+  .lp-stage__card:hover {
+    transform: rotate(0) translateY(-3px);
+  }
+}
+.lp-stage__title {
+  margin: 0;
+  font: var(--bb-text-eyebrow);
+  letter-spacing: var(--bb-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--bb-ink-2);
+}
+.lp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.lp-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.lp-dot {
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 50%;
+  background: var(--dot);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--bb-line);
+  transition: transform 0.15s;
+}
+.lp-dot:hover {
+  transform: translateY(-2px);
+}
+.lp-dot[aria-pressed='true'] {
+  outline: 3px solid var(--bb-line);
+  outline-offset: 2px;
+}
+
+/* Sections */
+.lp-section {
+  padding-block: 2.5rem;
+}
+.lp-section h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  border: 0;
+}
+.lp-sub {
+  margin: 0.4rem 0 1.75rem;
+  color: var(--sl-color-gray-3);
+}
+.lp-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+.lp-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--bb-line);
+  border-radius: 18px;
+  background: var(--bb-surface);
+  box-shadow: 4px 4px 0 var(--bb-line);
+  color: var(--bb-ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.lp-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--bb-line);
+}
+.lp-tile__demo {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 9.5rem;
+  padding: 1.25rem;
+  background:
+    radial-gradient(color-mix(in oklab, var(--bb-ink) 14%, transparent) 1px, transparent 1px) 0 0 /
+      14px 14px,
+    var(--bb-bg);
+}
+.lp-tile__demo--stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.lp-tile__demo > * {
+  max-inline-size: 100%;
+}
+.lp-tile__label {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1.1rem;
+  border-top: 2px solid var(--bb-line);
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  color: inherit;
+  text-decoration: none;
+}
+.lp-tile__label:hover {
+  background: var(--lp-accent);
+  color: var(--bb-on-pastel);
+}
+.lp-more {
+  margin-block: 1.5rem 0;
+  font-weight: 700;
+}
+.lp-features {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+.lp-feature {
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 18px;
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+}
+.lp-feature h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+.lp-feature p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--bb-ink-2);
+}
+.lp-start .lp-code {
+  margin-block: 1.25rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 18px;
+  background: var(--bb-ink);
+  color: var(--bb-bg);
+  box-shadow: 6px 6px 0 var(--lp-accent);
+  font: var(--bb-text-code);
+  overflow-x: auto;
+}
+.lp-code .c {
+  color: color-mix(in oklab, var(--bb-bg) 55%, transparent);
+}
+
+/* The splash page needs no extra frame around the landing. */
+[data-has-hero] .sl-container,
+.splash .sl-container {
+  max-width: none;
+}
+
+/* The landing page brings its own heading: hide the page-title panel above it. */
+.main-pane .content-panel:has(> .sl-container > h1#_top) {
+  display: none;
+}
+.lp-more a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 999px;
+  background: var(--bb-surface);
+  box-shadow: 3px 3px 0 var(--bb-line);
+  color: var(--bb-ink);
+}
+.lp-more a:hover {
+  background: var(--lp-accent);
+  color: var(--bb-on-pastel);
+}
