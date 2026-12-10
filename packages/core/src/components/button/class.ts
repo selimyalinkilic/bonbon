@@ -3,7 +3,9 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
-import { lift, pop, press } from '../../motion/primitives.js';
+import { lift } from '../../motion/primitives/lift.js';
+import { pop } from '../../motion/primitives/pop.js';
+import { press } from '../../motion/primitives/press.js';
 import '../loading-dots/index.js';
 
 import { strings } from './button.strings.js';

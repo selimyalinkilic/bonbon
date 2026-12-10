@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { BonbonElement } from '../../internal/base.js';
 import { emit } from '../../internal/events.js';
 import { uniqueId } from '../../internal/id.js';
-import { springSize } from '../../motion/primitives.js';
+import { springSize } from '../../motion/primitives/spring-size.js';
 import '../icon/index.js';
 
 import { strings } from './accordion.strings.js';

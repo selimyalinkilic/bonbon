@@ -1,6 +1,6 @@
 import { css } from 'lit';
 
-import { slideIndicator } from '../../motion/primitives.js';
+import { slideIndicator } from '../../motion/primitives/slide-indicator.js';
 
 export const styles = css`
   :host {
