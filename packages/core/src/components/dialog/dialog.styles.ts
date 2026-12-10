@@ -32,10 +32,12 @@ export const styles = css`
     color: var(--bb-ink);
     overflow: hidden;
     inset: 0;
+    /* Not under [open]: the exit keeps the dialog displayed (display is a discrete transition), and
+       without the centring the panel would stretch to the whole grid cell as [open] goes. */
+    place-items: center;
   }
   dialog[open] {
     display: grid;
-    place-items: center;
   }
   dialog::backdrop {
     background: transparent;
