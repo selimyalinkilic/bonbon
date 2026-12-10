@@ -1,5 +1,6 @@
-import { html, isServer, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { emit } from '../../internal/events.js';
@@ -12,6 +13,26 @@ import { allStyles, panelStyles, tabStyles } from './tabs.styles.js';
 
 const FOCUSABLE =
   'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), bb-button, bb-input, bb-select, bb-switch, bb-checkbox, bb-radio-group, bb-segmented';
+
+/** A string safe inside a double-quoted CSS attribute selector (and inside a `<style>` element). */
+function cssString(value: string): string {
+  return value.replace(/[\\"<>&\n\r]/g, (c) => `\\${c.charCodeAt(0).toString(16)} `);
+}
+
+/**
+ * Server only: the selection of the first paint. A parent cannot set `active` on its children
+ * before they render on the server, so the server output carries this small stylesheet instead:
+ * the tab and panel whose `value` equals the selection (or the first ones) are shown as selected
+ * until the client upgrade sets the real state and draws the indicator. No layout change: the
+ * selected tab gets the pill look from an inset ring, which takes no space.
+ */
+function firstPaint(value: string) {
+  const tab = value ? `bb-tab[value="${cssString(value)}"]` : 'bb-tab:first-of-type';
+  const panel = value ? `bb-tab-panel[value="${cssString(value)}"]` : 'bb-tab-panel:first-of-type';
+  const css = `:host(:not([data-ready])) ::slotted(${tab}){background:var(--bb-accent);color:var(--bb-on-accent);box-shadow:inset 0 0 0 var(--bb-line-width,2px) var(--bb-line),var(--bb-shadow-small)}:host(:not([data-ready])) ::slotted(${panel}){display:block;opacity:1}`;
+  // `css` holds only the escaped value; Lit's SSR cannot bind inside a <style> element.
+  return unsafeHTML(`<style>${css}</style>`);
+}
 
 /**
  * One tab of a `bb-tabs`; the tabs element owns selection, focus and the panel wiring.
@@ -51,15 +72,11 @@ export class BbTab extends BonbonElement {
     this.active = false;
   }
 
-  override connectedCallback(): void {
-    super.connectedCallback();
-    // Client only: the SSR markup carries no role on a custom element.
-    if (isServer) return;
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    // Runs on the server too (connectedCallback does not), so the markup already places the tab in
+    // the tab strip and carries its role before any script loads.
     if (!this.hasAttribute('role')) this.setAttribute('role', 'tab');
     if (!this.hasAttribute('slot')) this.setAttribute('slot', 'tab');
-  }
-
-  protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('active')) {
       this.setState(this.active ? 'active' : 'inactive');
       this.setAttribute('aria-selected', String(this.active));
@@ -109,12 +126,8 @@ export class BbTabPanel extends BonbonElement {
     this.active = false;
   }
 
-  override connectedCallback(): void {
-    super.connectedCallback();
-    if (!isServer && !this.hasAttribute('role')) this.setAttribute('role', 'tabpanel');
-  }
-
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (!this.hasAttribute('role')) this.setAttribute('role', 'tabpanel');
     if (changed.has('active')) this.setState(this.active ? 'active' : 'inactive');
   }
 
@@ -326,7 +339,7 @@ export class BbTabs extends BonbonElement {
 
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
-    return html`<div
+    return html`${isServer ? firstPaint(this.value) : nothing}<div
         part="tablist"
         role="tablist"
         aria-orientation=${this.orientation}
