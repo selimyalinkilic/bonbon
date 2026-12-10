@@ -94,6 +94,15 @@ describe('dark mode contract', () => {
     }
   });
 
+  it('never lets dark mode recolour text inside a pastel card: no bb-ink class under bb-onpastel', () => {
+    for (const e of entries) {
+      const source = read(e.htmlFile).replace(/<!--[\s\S]*?-->/g, '');
+      // From each pastel cell to the end of its table; a bb-ink there would turn light in dark mode.
+      for (const m of source.matchAll(/<td class="bb-onpastel"[^>]*>([\s\S]*?)<\/td>\s*<\/tr>\s*<\/table>/g))
+        assert.doesNotMatch(m[1] ?? '', /\bbb-ink2?\b/, `${label(e)}: light text on a pastel fill`);
+    }
+  });
+
   it('mirrors each dark colour class with a data-ogsc or data-ogsb selector', () => {
     for (const e of entries) {
       const source = read(e.htmlFile);

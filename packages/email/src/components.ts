@@ -1,4 +1,4 @@
-import { type Child, type SafeHtml, html, join, raw, safeUrl } from './html.js';
+import { type Child, type SafeHtml, html, join, raw, safeUrl, toMarkup } from './html.js';
 import { baseCss, embeddedCss } from './style.js';
 import { ACCENTS, type Accent, type Locale, light, radius } from './tokens.js';
 
@@ -232,6 +232,12 @@ export function buttonGroup(buttons: readonly SafeHtml[]): SafeHtml {
 export function card(children: Child, opts: { accent?: Accent } = {}): SafeHtml {
   const fill = opts.accent ? light[opts.accent] : light.surface;
   const cls = opts.accent ? 'bb-card bb-line' : 'bb-card bb-line bb-surface';
+  // The pastel fill does not change in dark mode, so the text on it must not follow `.bb-ink`
+  // (which dark mode turns light). `.bb-onpastel` keeps the dark ink; a descendant selector
+  // would do it in CSS, but Gmail mobile and Outlook do not support those (caniemail).
+  const inner = opts.accent
+    ? raw(toMarkup(children).replace(/(?<![\w-])bb-ink2?(?![\w-])/g, 'bb-onpastel'))
+    : children;
   return html`<table ${raw(TABLE)} width="100%">
     <tr>
       <td style="padding:0 ${4}px ${4}px 0;">
@@ -243,7 +249,7 @@ export function card(children: Child, opts: { accent?: Accent } = {}): SafeHtml 
           style="background-color:${fill};"
         >
           <tr>
-            <td class="${opts.accent ? 'bb-onpastel' : ''}" style="padding:20px;">${children}</td>
+            <td class="${opts.accent ? 'bb-onpastel' : ''}" style="padding:20px;">${inner}</td>
           </tr>
         </table>
       </td>
