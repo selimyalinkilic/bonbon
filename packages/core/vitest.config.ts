@@ -14,6 +14,9 @@ const browser = (reducedMotion: 'reduce' | 'no-preference') => ({
   instances: [{ browser: 'chromium' as const }],
 });
 
+/** Browser pages start without `<html lang>`, like a bare document (see the file). */
+const setupFiles = ['./vitest.setup.ts'];
+
 const all = 'src/**/__tests__/**/*.test.ts';
 const ssr = 'src/**/__tests__/**/{ssr,*.ssr}.test.ts';
 const reduced = 'src/**/__tests__/**/{reduced,*.reduced}.test.ts';
@@ -28,11 +31,17 @@ export default defineConfig({
           include: [all],
           exclude: [ssr, reduced],
           browser: browser('no-preference'),
+          setupFiles,
         },
       },
       {
         extends: false,
-        test: { name: 'core-reduced', include: [reduced], browser: browser('reduce') },
+        test: {
+          name: 'core-reduced',
+          include: [reduced],
+          browser: browser('reduce'),
+          setupFiles,
+        },
       },
       {
         extends: false,

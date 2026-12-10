@@ -50,7 +50,10 @@ describe('bb-badge properties', () => {
   it('shows the visible text', async () => {
     const el = await fixture('<bb-badge variant="error">Hata: ödeme alınamadı</bb-badge>');
     expect(el.textContent?.trim()).toBe('Hata: ödeme alınamadı');
-    expect(part(el, 'base')?.textContent).toContain('Hata: ödeme alınamadı');
+    // The text is slotted light DOM, so it shows in the default slot's assigned nodes.
+    const slot = part(el, 'base')?.querySelector<HTMLSlotElement>('slot:not([name])');
+    const assigned = slot?.assignedNodes().map((n) => n.textContent).join('');
+    expect(assigned).toContain('Hata: ödeme alınamadı');
   });
 });
 

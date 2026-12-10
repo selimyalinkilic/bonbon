@@ -252,9 +252,10 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('_open')) this.setState(this._open ? 'open' : 'closed');
     if (changed.has('value')) {
+      // First: it may adopt the value of an option marked `selected`, which `data-value` must show.
+      if (!isServer) this.#syncOptions();
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
-      if (!isServer) this.#syncOptions();
     }
     this.toggleAttribute('data-empty', this._text === '');
     this.setCustomState('open', this._open);

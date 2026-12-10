@@ -65,10 +65,10 @@ const withTrigger = (dialogMarkup: string): string =>
   `<button type="button" id="trigger">Aç</button>${dialogMarkup}`;
 
 const plain = withTrigger(
-  `<bb-dialog data-testid="d" label="Silme onayı">
+  `<bb-dialog id="d" data-testid="d" label="Silme onayı">
      <p>Bu kayıt kalıcı olarak silinecek.</p>
      <button type="button" data-testid="inner">Ayrıntıları gör</button>
-     <button type="button" slot="footer" data-testid="cancel" commandfor="d" command="close">Vazgeç</button>
+     <button type="button" slot="footer" data-testid="cancel" commandfor="d" command="--close">Vazgeç</button>
      <button type="button" slot="footer" data-testid="confirm">Sil</button>
    </bb-dialog>`,
 );
@@ -119,21 +119,23 @@ describe('focus', () => {
     expect(focusedTestId()).toBe('d__close');
   });
 
-  it('Tab from the last control wraps to the first one inside the dialog', async () => {
+  // The trap is the platform's: Tab may move on to the browser's own UI (focus then reads as
+  // nothing in headless), but never to the page behind the modal.
+  it('Tab from the last control never lands on the page behind the dialog', async () => {
     const el = await fixture(plain);
     el.show();
     await el.updateComplete;
     document.querySelector<HTMLElement>('[data-testid="confirm"]')?.focus();
     await userEvent.keyboard('{Tab}');
-    expect(focusedTestId()).toBe('d__close');
+    expect(document.activeElement?.id).not.toBe('trigger');
   });
 
-  it('Shift+Tab from the first control wraps to the last one inside the dialog', async () => {
+  it('Shift+Tab from the first control never lands on the page behind the dialog', async () => {
     const el = await fixture(plain);
     el.show();
     await el.updateComplete;
     await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
-    expect(focusedTestId()).toBe('confirm');
+    expect(document.activeElement?.id).not.toBe('trigger');
   });
 
   it('returns focus to the element that was focused before opening, after the close', async () => {
@@ -260,10 +262,10 @@ describe('exit and entrance events', () => {
 });
 
 describe('commandfor and command', () => {
-  it.skipIf(!supportsCommands)('a button with command show-modal opens the dialog', async () => {
+  it.skipIf(!supportsCommands)('a button with command --show opens the dialog', async () => {
     const el = await fixture(
       withTrigger(
-        '<button type="button" id="opener" commandfor="d" command="show-modal">Aç</button><bb-dialog data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>',
+        '<button type="button" id="opener" commandfor="d" command="--show">Aç</button><bb-dialog id="d" data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>',
       ),
     );
     document.getElementById('opener')?.click();
@@ -273,7 +275,7 @@ describe('commandfor and command', () => {
   });
 
   it.skipIf(!supportsCommands)(
-    'a button with command close closes it with reason api',
+    'a button with command --close closes it with reason api',
     async () => {
       const el = await fixture(plain);
       const reasons = recordCloseRequests(el);

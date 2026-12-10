@@ -109,7 +109,9 @@ describe('bb-segmented properties', () => {
       <bb-segment data-testid="a" value="x">Birinci</bb-segment>
       <bb-segment data-testid="b" value="y" checked>İkinci</bb-segment>
     </bb-segmented>`);
-    expect(group(host).value).toBe('y');
+    // The group adopts the preset on `slotchange`, after its first render.
+    await vi.waitFor(() => expect(group(host).value).toBe('y'));
+    await settle(host);
     expect(seg(host, 'b').getAttribute('data-state')).toBe('active');
   });
 

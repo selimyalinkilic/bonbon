@@ -57,9 +57,11 @@ describe('toast() API', () => {
     expect(handle.element?.getAttribute('data-testid')).toBe('saved');
   });
 
-  it('uses the placement option for the region it creates', () => {
+  it('uses the placement option for the region it creates', async () => {
     toast({ message: 'Üstte', placement: 'top-start' });
-    expect(document.querySelector('bb-toast-region')?.getAttribute('placement')).toBe('top-start');
+    const region = document.querySelector<BbToastRegion>('bb-toast-region');
+    await region?.updateComplete;
+    expect(region?.getAttribute('placement')).toBe('top-start');
   });
 
   it('uses the first region already on the page instead of creating one', async () => {
