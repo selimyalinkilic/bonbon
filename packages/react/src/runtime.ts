@@ -2,7 +2,7 @@
  * Hand-written runtime shared by every generated React wrapper.
  *
  * A wrapper renders the custom element, mirrors scalar props as attributes (so server output is
- * complete), assigns every declared prop as a property after commit, and attaches typed event
+ * complete), assigns each declared prop that changed as a property after commit, and attaches typed event
  * handlers (`onChange`, `onOpen`, ...) with addEventListener.
  */
 import {
@@ -69,6 +69,25 @@ export function hostProps(
   );
 }
 
+/**
+ * Assign the declared props that changed since the previous commit. A prop that is unchanged is
+ * left alone: the element owns its state after the first commit (a tab chosen by the user, a
+ * switch the user toggled), and re-applying the initial `value="profile"` on every re-render of
+ * the parent would put it back.
+ */
+export function assignChangedProps(
+  element: AnyProps,
+  props: readonly PropMeta[],
+  next: AnyProps,
+  previous: AnyProps,
+): void {
+  for (const p of props) {
+    const value = next[p.name];
+    if (value === undefined || Object.is(previous[p.name], value)) continue;
+    if (element[p.name] !== value) element[p.name] = value;
+  }
+}
+
 export function createWrapper<E extends HTMLElement, P extends object>(
   tag: string,
   displayName: string,
@@ -102,14 +121,14 @@ export function createWrapper<E extends HTMLElement, P extends object>(
       if (v !== undefined) attrs[p.attr] = v;
     }
 
-    // Assign properties after every commit; skipped values leave the element default untouched.
+    // Assign the properties that changed after each commit; skipped values leave the element
+    // default untouched, and an unchanged value never overrides what the user did since.
+    const committed = useRef<AnyProps>({});
     useLayoutEffect(() => {
       const el = hostRef.current as unknown as AnyProps | null;
       if (!el) return;
-      for (const p of props) {
-        const v = declared[p.name];
-        if (v !== undefined && el[p.name] !== v) el[p.name] = v;
-      }
+      assignChangedProps(el, props, declared, committed.current);
+      committed.current = { ...declared };
     });
 
     // Subscribe once; always call the latest handler.
