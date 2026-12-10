@@ -4,6 +4,9 @@ import { test } from 'node:test';
 import { NAME_PATTERN, pascal, plan, render } from '../scripts/new-component.ts';
 import { styleViolations } from '../scripts/verify-component.ts';
 import { parseBonbonTags } from './bonbon-tags-plugin.mjs';
+import { readFileSync } from 'node:fs';
+
+import { isNoState, STATE_DICTIONARY } from './state-dictionary.ts';
 import { bonbonRules } from './validate.ts';
 
 const tag = (name: string, comment: string) => ({
@@ -65,6 +68,30 @@ test('bonbonRules rejects missing state, untyped events and undocumented test id
   assert.match(joined, /missing @state/);
   assert.match(joined, /event "bb-go" has no type/);
   assert.match(joined, /"ghost" is not a documented @csspart/);
+});
+
+test('bonbonRules rejects a state that is not in the data-state dictionary', () => {
+  const errors = bonbonRules(
+    decl({ bonbon: { states: ['on', 'wobbling'], testidParts: ['base'] } }),
+  );
+  assert.equal(errors.length, 1);
+  assert.match(errors[0] ?? '', /@state "wobbling" is not in the data-state dictionary/);
+  assert.deepEqual(
+    bonbonRules(
+      decl({ bonbon: { states: ['none (the selection is a value)'], testidParts: ['base'] } }),
+    ),
+    [],
+  );
+});
+
+test('the Testing page of the docs lists every word of the dictionary', () => {
+  const page = readFileSync(
+    new URL('../../apps/docs/src/content/docs/testing.md', import.meta.url),
+    'utf8',
+  );
+  for (const word of Object.keys(STATE_DICTIONARY))
+    assert.ok(page.includes(`\`${word}\``), `testing.md does not list data-state "${word}"`);
+  assert.ok(isNoState('none (x)') && !isNoState('nonexistent'));
 });
 
 test('new-component naming and rendering', () => {
