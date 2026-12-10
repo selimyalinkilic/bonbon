@@ -7,3 +7,5 @@ coverage/
 .next/
 .nuxt/
 .output/
+.svelte-kit/
+examples/sveltekit/build/
