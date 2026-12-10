@@ -8,6 +8,12 @@
   font: var(--bb-text-body, 15px/22px system-ui, sans-serif);
 }
 
+/* In the canvas the story fills the screen, so the theme background reaches the bottom edge.
+   Docs pages mount stories outside #storybook-root and keep their natural height. */
+#storybook-root .bb-story-root {
+  min-block-size: 100vh;
+}
+
 .bb-story-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
