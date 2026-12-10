@@ -432,6 +432,9 @@ importers:
         specifier: 'catalog:'
         version: 3.3.3
     devDependencies:
+      '@bonbon-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@bonbon-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -456,6 +459,9 @@ importers:
       '@wc-toolkit/storybook-helpers':
         specifier: 'catalog:'
         version: 10.7.7(lit@3.3.3)(storybook@10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1))
+      bonbon-ui:
+        specifier: workspace:*
+        version: link:../../packages/core
       storybook:
         specifier: 'catalog:'
         version: 10.6.8(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.1)
