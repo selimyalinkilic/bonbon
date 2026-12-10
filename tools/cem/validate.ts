@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 import { validateCem } from '@wc-toolkit/cem-validator';
 
+import { isNoState, STATE_DICTIONARY } from './state-dictionary.ts';
+
 interface Described {
   name?: string;
   description?: string;
@@ -40,6 +42,12 @@ export function bonbonRules(manifest: Manifest): string[] {
         errors.push(`${where}: tag must be bb-<kebab-name>`);
       if (!decl.description?.trim()) errors.push(`${where}: missing description`);
       if (!decl.bonbon?.states?.length) errors.push(`${where}: missing @state`);
+      for (const state of decl.bonbon?.states ?? []) {
+        if (!isNoState(state) && !(state in STATE_DICTIONARY))
+          errors.push(
+            `${where}: @state "${state}" is not in the data-state dictionary (tools/cem/state-dictionary.ts)`,
+          );
+      }
       if (!decl.bonbon?.testidParts?.length) errors.push(`${where}: missing @testid-part`);
       for (const a of decl.attributes ?? []) {
         if (!a.type?.text) errors.push(`${where}: attribute "${a.name}" has no type`);
