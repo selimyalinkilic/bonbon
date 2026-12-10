@@ -253,6 +253,46 @@ describe('close requests', () => {
   });
 });
 
+describe('exit layout', () => {
+  /** Wait for the given number of animation frames. */
+  const frames = async (count: number) => {
+    for (let i = 0; i < count; i++) await new Promise((r) => requestAnimationFrame(r));
+  };
+
+  it('keeps the panel centred at its own size while the exit runs, it only scales a little', async () => {
+    // Slow, fixed motion so the exit is long enough to sample (the unit test page has no tokens).
+    const el = await fixture(plain);
+    el.style.setProperty('--bb-dur', '600ms');
+    el.style.setProperty('--bb-dur-exit', '600ms');
+    el.style.setProperty('--bb-distance', '8px');
+    el.show();
+    await el.updateComplete;
+    await Promise.all(
+      nativeDialog(el)
+        .getAnimations({ subtree: true })
+        .map((a) => a.finished),
+    );
+    const panel = part(el, 'panel');
+    const open = panel.getBoundingClientRect();
+    const center = (r: DOMRect) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+
+    el.close();
+    await el.updateComplete;
+    await frames(3);
+    // The native dialog stays displayed through the exit; the panel is mid-transition here.
+    expect(nativeDialog(el).open).toBe(false);
+    const during = panel.getBoundingClientRect();
+    expect(during.width, 'width during the exit').toBeGreaterThan(open.width * 0.9);
+    expect(during.width).toBeLessThanOrEqual(open.width + 1);
+    expect(during.height, 'height during the exit').toBeGreaterThan(open.height * 0.9);
+    expect(during.height, 'the panel must not stretch to the grid cell').toBeLessThanOrEqual(
+      open.height + 1,
+    );
+    expect(Math.abs(center(during).x - center(open).x), 'horizontal centre').toBeLessThan(12);
+    expect(Math.abs(center(during).y - center(open).y), 'vertical centre').toBeLessThan(12);
+  });
+});
+
 describe('exit and entrance events', () => {
   it('bb-after-close comes after bb-close and only once the exit animation is done', async () => {
     const el = await fixture(plain);
