@@ -121,6 +121,16 @@ describe('in the browser', () => {
     await page.waitForFunction(() => !document.querySelector('bb-dialog')?.hasAttribute('open'));
     assert.equal(await page.locator('bb-toast').count(), 2);
 
+    // Closing with Escape must reach the page state, or the dialog cannot be opened a second time.
+    await page.click('[data-testid=delete]');
+    await page.waitForFunction(() => document.querySelector('bb-dialog')?.hasAttribute('open'));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('bb-dialog')?.hasAttribute('open'));
+    await page.click('[data-testid=delete]');
+    await page.waitForFunction(() => document.querySelector('bb-dialog')?.hasAttribute('open'));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('bb-dialog')?.hasAttribute('open'));
+
     await page.evaluate(() =>
       document.querySelector('bb-theme-toggle')?.shadowRoot?.querySelector('button')?.click(),
     );
