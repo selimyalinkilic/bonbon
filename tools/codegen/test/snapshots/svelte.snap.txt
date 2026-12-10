@@ -59,7 +59,7 @@ export { default as Toggle } from './Toggle.svelte';
     handlebbOpen?.(event as never);
   }
 
-  const attrs = $derived(definedProps({ heading, maxItems }));
+  const attrs = $derived(definedProps({ heading, 'max-items': maxItems }));
   const listeners = {
     'onbb-after-open': on_bbAfterOpen,
     'onbb-open': on_bbOpen,
