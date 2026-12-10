@@ -1,0 +1,35 @@
+{
+  "name": "@bonbon-ui/example-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Angular example: bonbonUI Angular wrappers with server-side rendering, client-side upgrade and a cookie theme.",
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve",
+    "build": "ng build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "ng build && node --import tsx --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@angular/common": "~22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/core": "catalog:",
+    "@angular/forms": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@angular/platform-server": "~22.3.2",
+    "@angular/ssr": "~22.3.0",
+    "@bonbon-ui/angular": "workspace:*",
+    "@bonbon-ui/tokens": "workspace:*",
+    "bonbon-ui": "workspace:*",
+    "rxjs": "~7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.2",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "~6.0.3"
+  }
+}
