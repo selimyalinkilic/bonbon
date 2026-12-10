@@ -1,0 +1,29 @@
+{
+  "name": "@bonbon-ui/example-solid",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Solid example: bonbonUI with the Solid JSX types, server rendering through @solidjs/web and a cookie theme.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --outDir dist/client && vite build --ssr src/entry-server.tsx --outDir dist/server",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --import tsx --test \"tests/*.test.ts\"",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@bonbon-ui/solid": "workspace:*",
+    "@bonbon-ui/tokens": "workspace:*",
+    "@solidjs/web": "~2.0.5",
+    "bonbon-ui": "workspace:*",
+    "solid-js": "catalog:"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-solid": "3.0.0-next.27"
+  }
+}
