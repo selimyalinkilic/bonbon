@@ -27,6 +27,9 @@ export default tseslint.config(
       // Nuxt build output and generated types (examples/nuxt).
       '**/.nuxt/**',
       '**/.output/**',
+      // SvelteKit generated files and the adapter-node output (examples/sveltekit).
+      '**/.svelte-kit/**',
+      'examples/sveltekit/build/**',
       '**/next-env.d.ts',
       'design/**',
       'docs/**',
