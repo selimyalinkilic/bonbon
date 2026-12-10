@@ -22,6 +22,9 @@ export default tseslint.config(
       '**/.turbo/**',
       '**/test-results/**',
       '**/playwright-report/**',
+      // Next.js build output and its generated type reference (examples/next).
+      '**/.next/**',
+      '**/next-env.d.ts',
       'design/**',
       'docs/**',
       'tools/scripts/templates/**',
