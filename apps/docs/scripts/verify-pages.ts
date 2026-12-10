@@ -1,0 +1,74 @@
+/**
+ * Post-build proof: every element in the Custom Elements Manifest has a built page, the llms
+ * files are in the output, and the consumer skill has valid front matter and mentions every
+ * element and every data-state value. Exits non-zero on the first problem list.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { loadElements, type DocElement } from './cem.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const skillFile = resolve(root, '../../packages/core/skills/bonbon-ui/SKILL.md');
+
+export function skillFrontMatter(
+  text: string,
+): { name?: string; description?: string } | undefined {
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m?.[1]) return undefined;
+  const out: Record<string, string> = {};
+  for (const line of m[1].split('\n')) {
+    const kv = /^([a-z-]+):\s*(.+)$/.exec(line);
+    if (kv?.[1] && kv[2]) out[kv[1]] = kv[2].trim();
+  }
+  return out;
+}
+
+/** Problems in the consumer skill: front matter, missing tags, missing data-state values. */
+export function skillProblems(text: string, elements: DocElement[]): string[] {
+  const problems: string[] = [];
+  const fm = skillFrontMatter(text);
+  if (!fm?.name || !/^[a-z0-9-]+$/.test(fm.name)) problems.push('skill front matter: invalid name');
+  if (!fm?.description || fm.description.length < 20)
+    problems.push('skill front matter: missing description');
+  for (const el of elements) {
+    if (!text.includes(`\`${el.tag}\``)) problems.push(`skill does not mention ${el.tag}`);
+    for (const s of el.states)
+      if (!text.includes(`\`${s}\``))
+        problems.push(`skill does not list data-state ${s} (${el.tag})`);
+  }
+  return problems;
+}
+
+export function pageProblems(elements: DocElement[], exists: (path: string) => boolean): string[] {
+  const problems: string[] = [];
+  for (const el of elements)
+    if (!exists(join('components', el.slug, 'index.html'))) problems.push(`no page for ${el.tag}`);
+  for (const f of [
+    'llms.txt',
+    'llms-full.txt',
+    'api.json',
+    'testing/test-contract/index.html',
+    'components/index.html',
+  ])
+    if (!exists(f)) problems.push(`missing ${f}`);
+  return problems;
+}
+
+function main(): void {
+  const elements = loadElements();
+  const problems = [
+    ...pageProblems(elements, (p) => existsSync(join(dist, p))),
+    ...skillProblems(readFileSync(skillFile, 'utf8'), elements),
+  ];
+  if (problems.length) {
+    console.error(`docs verify failed:\n- ${problems.join('\n- ')}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`docs verify: ${elements.length} component pages, llms files, skill OK`);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

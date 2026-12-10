@@ -10,5 +10,25 @@
     "type": "git",
     "url": "https://github.com/OWNER/REPO",
     "directory": "apps/docs"
+  },
+  "scripts": {
+    "gen": "tsx scripts/gen-docs.ts",
+    "dev": "pnpm gen && astro dev",
+    "build": "pnpm gen && astro build && tsx scripts/verify-pages.ts && node -e \"require('fs').rmSync('.astro',{recursive:true,force:true})\"",
+    "preview": "astro preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@astrojs/starlight": "catalog:",
+    "@bonbon-ui/tokens": "workspace:*",
+    "astro": "catalog:",
+    "bonbon-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@bonbon-ui/codegen": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
   }
 }

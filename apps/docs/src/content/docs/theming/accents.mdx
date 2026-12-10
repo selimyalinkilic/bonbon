@@ -1,0 +1,28 @@
+---
+title: 'Accent colors'
+description: 'Six pastel accents and what each one means.'
+---
+
+import Demo from '../../../components/Demo.astro';
+
+Set the accent on any ancestor with `data-accent`, or on one element with the `accent` attribute. Components read `--bb-accent` and `--bb-on-accent`.
+
+```html
+<section data-accent="mint">
+  <bb-button>Mint button</bb-button>
+  <bb-button accent="pink">Pink button</bb-button>
+</section>
+```
+
+| Accent   | Use it for                  |
+| -------- | --------------------------- |
+| `lilac`  | The default brand accent    |
+| `mint`   | Positive and success states |
+| `sky`    | Information                 |
+| `butter` | Warnings                    |
+| `pink`   | Errors and attention        |
+| `peach`  | A warm alternative accent   |
+
+Text on a pastel is always `--bb-on-pastel` (dark ink), in light and dark themes. Never rely on the accent color alone to convey status; pair it with text or an icon.
+
+<Demo tag="bb-badge" />
