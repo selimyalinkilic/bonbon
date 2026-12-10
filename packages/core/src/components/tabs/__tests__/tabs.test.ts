@@ -417,3 +417,19 @@ describe('bb-tabs indicator', () => {
     });
   });
 });
+
+describe('bb-tabs motion state', () => {
+  it('carries data-animating while the indicator and panel move, not on the first render', async () => {
+    const host = await fixture(`<bb-tabs value="a">${THREE}</bb-tabs>`);
+    const el = group(host);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+    el.value = 'b';
+    await el.updateComplete;
+    expect(el.hasAttribute('data-animating')).toBe(true);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+  });
+});

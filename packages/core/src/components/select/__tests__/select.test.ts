@@ -244,3 +244,22 @@ describe('bb-select disabled', () => {
     expect(el.getAttribute('data-state')).toBe('closed');
   });
 });
+
+describe('bb-select motion state', () => {
+  it('carries data-animating while the list opens and closes, and clears it afterwards', async () => {
+    const { el } = await fixture('name="sehir" label="Şehir"');
+    expect(el.hasAttribute('data-animating')).toBe(false);
+    trigger(el).click();
+    await el.updateComplete;
+    expect(el.hasAttribute('data-animating')).toBe(true);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+    trigger(el).click();
+    await el.updateComplete;
+    expect(el.hasAttribute('data-animating')).toBe(true);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+  });
+});

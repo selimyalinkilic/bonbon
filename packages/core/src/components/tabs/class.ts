@@ -248,6 +248,8 @@ export class BbTabs extends BonbonElement {
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has('value') || changed.has('orientation') || changed.has('activation'))
       this.#sync();
+    // The indicator slides and the panel fades only when the selection changes, not on first render.
+    if (changed.has('value') && changed.get('value') !== undefined) void this.trackMotion();
   }
 
   /** Wire ids and ARIA, set the selection on tabs and panels, re-arm tabindex, move the indicator. */

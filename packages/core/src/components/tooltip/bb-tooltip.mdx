@@ -49,7 +49,7 @@ Olaylar: `bb-open`, `bb-close`. CSS: `--bb-tooltip-padding`, `--bb-tooltip-gap`,
 | `tooltip` | `${testid}__tooltip` |
 | `arrow`   | `${testid}__arrow`   |
 
-`data-state`: `open`, `closed`. Konumlandırma yedeğini sınamak için sayfa yüklenmeden önce `CSS.supports` çağrısını `anchor-name` için `false` döndürecek şekilde değiştir; öğe `data-anchor="js"` taşır.
+`data-state`: `open`, `closed`. Açılırken ve kapanırken `data-animating` vardır; `waitForMotionIdle` bunu bekler. Konumlandırma yedeğini sınamak için sayfa yüklenmeden önce `CSS.supports` çağrısını `anchor-name` için `false` döndürecek şekilde değiştir; öğe `data-anchor="js"` taşır.
 
 ## Erişilebilirlik
 

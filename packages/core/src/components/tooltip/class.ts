@@ -354,6 +354,7 @@ export class BbTooltip extends BonbonElement {
       this.removeAttribute('data-positioned');
       emit(this, 'bb-close');
     }
+    void this.trackMotion();
   }
 
   override render() {

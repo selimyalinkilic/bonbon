@@ -316,6 +316,7 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
       this.removeAttribute('data-positioned');
       emit(this, 'bb-close');
     }
+    void this.trackMotion();
   }
 
   /** Which side of the trigger the list really opened on (it flips near the viewport edge). */

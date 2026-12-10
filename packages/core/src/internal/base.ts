@@ -76,4 +76,28 @@ export class BonbonElement extends LitElement {
     promise.then(settle, settle);
     return promise;
   }
+
+  /**
+   * Mark `data-animating` while the element's own transitions and animations run, for an
+   * open/close or a travelling change whose CSS this element owns. Looks at everything the element
+   * owns, shadow root included, after two frames so a state change that was just set has started its
+   * transitions. With reduced motion nothing runs, so the attribute is gone within those frames.
+   */
+  protected trackMotion(): Promise<void> {
+    if (isServer) return Promise.resolve();
+    const owns = (node: Node | null): boolean => {
+      for (let n = node; n; n = n.parentNode ?? (n instanceof ShadowRoot ? n.host : null)) {
+        if (n === this) return true;
+      }
+      return false;
+    };
+    const run = (async (): Promise<void> => {
+      await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+      const running = document
+        .getAnimations()
+        .filter((a) => owns((a.effect as KeyframeEffect | null)?.target ?? null));
+      await Promise.allSettled(running.map((a) => a.finished));
+    })();
+    return this.markAnimating(run);
+  }
 }
