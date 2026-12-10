@@ -4,19 +4,71 @@ description: 'The bonbon command line for setup, adding components and theming.'
 ---
 
 :::note
-The CLI is under development and is not published yet. This page describes the planned commands.
+The CLI is not published yet. The commands below work from the repository; the package name and the `npx` line become final with the first release.
 :::
 
 ```bash
 npx bonbon init
 ```
 
-| Command                                                                | What it does                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bonbon init`                                                          | Detects your framework and package manager, installs `bonbon-ui` (and the wrapper), adds the token, theme and placeholder stylesheet imports, optionally fonts and the theme-init snippet, and writes `bonbon.theme.css` with commented overrides. |
-| `bonbon add <component...>`                                            | Prints the import line for each component.                                                                                                                                                                                                         |
-| `bonbon add <component> --eject`                                       | Copies the component source (class, styles, strings and the icons it uses) into `src/bonbon/<name>/`, rewrites imports to local base classes and registers the tag. Use `--prefix my` to register under a custom prefix.                           |
-| `bonbon theme --accent mint --motion calm --radius round --depth deep` | Writes the theme override file.                                                                                                                                                                                                                    |
-| `bonbon doctor`                                                        | Checks that token CSS is loaded, versions are aligned and (for SSR projects) hydration support loads before components.                                                                                                                            |
+Run it in the root of an existing project. Every command accepts `--cwd <dir>` to work in another directory, `-v` for the version and `-h` for help. Run `bonbon <command> --help` for one command's options.
 
-The CLI never edits files outside your project and prints every change it makes.
+| Command                     | What it does                                                                                                                                   |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bonbon init`               | Sets Bonbon up: installs the packages, imports the tokens and themes CSS, adds the theme-init snippet and writes `bonbon.theme.css`.           |
+| `bonbon add <component...>` | Prints the import line for each component. With `--eject` it copies the source into your project instead.                                      |
+| `bonbon theme`              | Writes the override file for accent, motion, radius and depth.                                                                                 |
+| `bonbon doctor`             | Checks the setup: tokens CSS imported, Bonbon package versions aligned and, in SSR projects, hydration support imported before the components. |
+
+## init
+
+```bash
+bonbon init
+```
+
+| Option           | Effect                                                                   |
+| ---------------- | ------------------------------------------------------------------------ |
+| `--skip-install` | Does not run the package manager; only writes files.                     |
+| `--no-wrapper`   | Does not install the framework wrapper (`@bonbon-ui/react`, `vue`, ...). |
+| `--fonts`        | Also imports the optional font CSS and installs the font packages.       |
+| `--force`        | Overwrites an existing `bonbon.theme.css`.                               |
+
+## add
+
+```bash
+bonbon add button dialog
+bonbon add switch --eject --prefix my
+```
+
+Without options `add` only prints the import line for each component. `--eject` copies `class.ts`, the styles, the strings and the icons the component uses into `<dir>/<component>/`, so you own the source.
+
+| Option            | Effect                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| `--eject`         | Copies the component source into your project.                                       |
+| `--prefix <name>` | With `--eject`: registers the tag as `<name>-<component>` (for example `my-switch`). |
+| `--dir <path>`    | With `--eject`: target directory. The default is `src/bonbon`.                       |
+| `--force`         | With `--eject`: overwrites files that already exist.                                 |
+
+## theme
+
+```bash
+bonbon theme --accent mint --motion calm --radius round --depth deep
+```
+
+Writes `bonbon.theme.css`. A value you do not pass keeps what an earlier run recorded, so `bonbon theme --accent peach` changes only the accent. An invalid value is rejected and nothing is written.
+
+| Option            | Values                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `--accent <name>` | `lilac`, `mint`, `peach`, `sky`, `butter`, `pink`                                        |
+| `--motion <name>` | `mechanical`, `soft`, `calm`, `reduced`                                                  |
+| `--radius <name>` | `square`, `soft`, `round`                                                                |
+| `--depth <name>`  | `flat`, `low`, `base`, `deep`                                                            |
+| `--file <path>`   | Override file to write. The default is `bonbon.theme.css` in `src/` or the project root. |
+
+## doctor
+
+```bash
+bonbon doctor
+```
+
+Prints the result of each check and exits with code 1 when one fails, so it also works in a script.
