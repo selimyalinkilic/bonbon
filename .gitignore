@@ -24,3 +24,6 @@ packages/testing/src/index.ts
 /PLAN*.md
 /.claude/
 /agents/
+
+# Vitest browser mode failure screenshots and attachments
+.vitest/
