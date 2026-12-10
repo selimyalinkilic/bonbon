@@ -48,6 +48,12 @@ export const styles = css`
   :host(:not([data-ready])) [part~='indicator'] {
     opacity: 0;
   }
+  /* Until the pill is placed there is nothing accent-coloured under the active tab, so its
+     on-accent ink would sit on the page: keep the plain ink for that first frame. A rule from
+     the group's scope wins over the tab's own :host rule. */
+  :host(:not([data-ready])) ::slotted([data-state='active']) {
+    color: var(--bb-ink);
+  }
   slot {
     display: contents;
   }
