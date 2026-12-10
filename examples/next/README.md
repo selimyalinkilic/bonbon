@@ -2,7 +2,7 @@
 
 bonbonUI in a Next.js 15 App Router app: elements are server-rendered with Declarative Shadow DOM
 (`@lit-labs/nextjs` + `@lit-labs/ssr-react`), the theme comes from the `bb-theme` cookie, and the
-settings page uses 12 elements with a toast and dialog flow.
+settings page uses 15 elements with a toast and dialog flow.
 
 ```bash
 pnpm --filter @bonbon-ui/example-next dev      # development
