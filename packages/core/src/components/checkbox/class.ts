@@ -111,8 +111,10 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
       this.setCustomState('checked', this.checked);
       this.setCustomState('indeterminate', this.indeterminate);
     }
-    if (changed.has('checked') || changed.has('value')) {
-      this.setFormValue(this.checked ? this.value : null, this.checked ? 'checked' : 'unchecked');
+    if (changed.has('checked') || changed.has('indeterminate') || changed.has('value')) {
+      // A mixed box has no definite value, so it submits nothing until the user settles it.
+      const submits = this.checked && !this.indeterminate;
+      this.setFormValue(submits ? this.value : null, this.checked ? 'checked' : 'unchecked');
     }
     if (changed.has('disabled')) {
       if (this.disabled) {

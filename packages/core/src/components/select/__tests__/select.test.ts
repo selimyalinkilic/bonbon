@@ -131,8 +131,9 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
     trigger(el).focus();
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
-    await userEvent.keyboard('{ArrowDown}');
-    expect(option(el, 'edirne').hasAttribute('data-active')).toBe(true);
+    // The list opens on the selected option (bursa): denizli is one step down, edirne two.
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await vi.waitFor(() => expect(option(el, 'edirne').hasAttribute('data-active')).toBe(true));
     expect(option(el, 'mugla').hasAttribute('data-active')).toBe(false);
   });
 
@@ -141,9 +142,10 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
     trigger(el).focus();
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
-    await userEvent.keyboard('{ArrowDown}{Enter}');
+    // From the selected bursa: denizli, then edirne (the disabled mugla is skipped).
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
     expect(el.value).toBe('edirne');
-    expect(el.getAttribute('data-state')).toBe('closed');
+    await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('closed'));
   });
 
   it('jumps to the first and last enabled option with Home and End', async () => {
@@ -162,9 +164,9 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
     await userEvent.keyboard('{Escape}');
-    expect(el.getAttribute('data-state')).toBe('closed');
+    await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('closed'));
     expect(el.value).toBe('bursa');
-    expect(document.activeElement).toBe(trigger(el));
+    expect(el.shadowRoot?.activeElement).toBe(trigger(el));
   });
 
   it('changes the value by typing a letter while closed', async () => {
@@ -181,7 +183,7 @@ describe('bb-select options', () => {
     await openList(el);
     option(el, 'ankara').click();
     expect(el.value).toBe('ankara');
-    expect(el.getAttribute('data-state')).toBe('closed');
+    await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('closed'));
   });
 
   it('ignores a click on a disabled option', async () => {

@@ -199,7 +199,20 @@ export class BbSegmented extends FormControlMixin(BonbonElement) {
     this.#observer.observe(base);
   }
 
+  /**
+   * A segment written with `checked` and no group value sets the initial value. Read it before the
+   * first `#sync`, which clears `checked` on every segment and so removes the attribute.
+   */
+  #adoptPreset(): void {
+    if (this.value) return;
+    const preset = this.#segments().find((s) => s.hasAttribute('checked'));
+    if (!preset) return;
+    this.value = preset.value;
+    this.#defaultValue = preset.value;
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
+    if (!isServer && changed.has('value')) this.#adoptPreset();
     if (changed.has('value')) {
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
@@ -254,14 +267,7 @@ export class BbSegmented extends FormControlMixin(BonbonElement) {
   }
 
   #onSlotChange(): void {
-    // A segment written with `checked` and no group value sets the initial value.
-    if (!this.value) {
-      const preset = this.#segments().find((s) => s.hasAttribute('checked'));
-      if (preset) {
-        this.value = preset.value;
-        this.#defaultValue = preset.value;
-      }
-    }
+    this.#adoptPreset();
     this.#sync();
   }
 
