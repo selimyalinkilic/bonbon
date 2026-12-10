@@ -64,6 +64,16 @@ describe('layout contract', () => {
     }
   });
 
+  it('never puts a filled cell behind a rounded component, which paints a square halo at its corners', () => {
+    // The Outlook-only VML and the [if !mso] markers sit in comments; the clients that draw the
+    // radius see the cell directly around the component.
+    const haloed = /<td\b[^>]*\bbgcolor=[^>]*>\s*<[a-z]+\b[^>]*class="[^"]*\bbb-(?:btn|badge|card)\b/;
+    for (const e of entries) {
+      const source = read(e.htmlFile).replace(/<!--[\s\S]*?-->/g, '');
+      assert.doesNotMatch(source, haloed, label(e));
+    }
+  });
+
   it('keeps the content column at 600px and every table presentational', () => {
     for (const e of entries) {
       const source = read(e.htmlFile);

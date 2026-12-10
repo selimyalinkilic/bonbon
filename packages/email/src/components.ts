@@ -200,7 +200,7 @@ export function button(props: ButtonProps): SafeHtml {
   >`;
   return html`<table ${raw(TABLE)}${raw(props.align === 'center' ? ' align="center"' : '')}>
     <tr>
-      <td bgcolor="${fill}" style="mso-padding-alt:0;">
+      <td style="mso-padding-alt:0;">
         ${raw(vml)}${raw('<!--[if !mso]><!-->')}${anchor}${raw('<!--<![endif]-->')}
       </td>
     </tr>
