@@ -2,7 +2,8 @@ import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { lift, press } from '../../motion/primitives.js';
+import { lift } from '../../motion/primitives/lift.js';
+import { press } from '../../motion/primitives/press.js';
 
 import { strings } from './card.strings.js';
 import { styles } from './card.styles.js';

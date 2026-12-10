@@ -90,8 +90,9 @@ export const budgets = (): Budget[] => [
     entry: 'dist/components/button/index.js',
     pkg: 'core',
     target: 10 * KB,
-    // Debt: 11.3 KB when measured (December 2026). Lower it as button and loading-dots shrink.
-    limit: 11.5 * KB,
+    // Debt: 10.8 KB when measured (December 2026), Lit itself is about 5.8 KB of it. Lower it as button
+    // and loading-dots shrink.
+    limit: 11 * KB,
   },
   {
     name: 'bonbon-ui/motion',
@@ -109,8 +110,8 @@ export const budgets = (): Budget[] => [
     limit: 400,
   },
   iconBudget(),
-  // Debt: bb-accordion is 6.6 KB against its 6 KB target when measured.
-  ...componentBudgets({ accordion: 6.8 * KB }),
+  // Debt: bb-accordion is just over its 6 KB target (6.0 KB) when measured.
+  ...componentBudgets({ accordion: 6.25 * KB }),
 ];
 
 async function main(): Promise<void> {

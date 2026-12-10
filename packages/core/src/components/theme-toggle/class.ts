@@ -5,7 +5,8 @@ import { BonbonElement } from '../../internal/base.js';
 import { emit } from '../../internal/events.js';
 import { isReduced } from '../../motion/js/env.js';
 import { themeReveal } from '../../motion/js/index.js';
-import { lift, press } from '../../motion/primitives.js';
+import { lift } from '../../motion/primitives/lift.js';
+import { press } from '../../motion/primitives/press.js';
 
 import { strings } from './theme-toggle.strings.js';
 import { styles } from './theme-toggle.styles.js';
