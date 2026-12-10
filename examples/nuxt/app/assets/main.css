@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+
+.page {
+  max-inline-size: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font: var(--bb-text-title);
+}
