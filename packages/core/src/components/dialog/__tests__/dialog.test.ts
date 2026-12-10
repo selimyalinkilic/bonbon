@@ -5,11 +5,12 @@
  * - Render through `fixture()`, then `await el.updateComplete` before reading the DOM.
  * - Reach internals only through the shadow root's stable `part` attribute, never CSS classes.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 
 import type { BbDialog } from '../class.js';
 import '../index.js';
+import '../../tooltip/index.js';
 
 /** Whether the browser knows the `command` / `commandfor` invoker attributes. */
 const supportsCommands = 'command' in HTMLButtonElement.prototype;
@@ -75,6 +76,33 @@ const plain = withTrigger(
 
 afterEach(() => {
   document.body.innerHTML = '';
+});
+
+describe('focus return', () => {
+  it('does not pop up the tooltip of a mouse-clicked trigger when the dialog closes', async () => {
+    const host = document.createElement('div');
+    host.innerHTML = `<bb-tooltip><button type="button" id="trigger">Aç</button><span slot="content">İpucu</span></bb-tooltip>
+      <bb-dialog id="d" data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>`;
+    document.body.append(host);
+    const el = host.querySelector<BbDialog>('bb-dialog');
+    const tip = host.querySelector<HTMLElement & { open: boolean }>('bb-tooltip');
+    if (!el || !tip) throw new Error('fixture: markup missing');
+    const trigger = document.getElementById('trigger');
+    trigger?.addEventListener('click', () => el.show());
+    await el.updateComplete;
+    await userEvent.click(trigger as HTMLElement);
+    await vi.waitFor(() => expect(el.open).toBe(true));
+    // The pointer leaves the trigger, so only the returning focus could open the tooltip.
+    await userEvent.hover(document.documentElement);
+    await vi.waitFor(() => expect(tip.open).toBe(false));
+    const closed = nextEvent(el, 'bb-after-close');
+    el.close();
+    await closed;
+    // Focus went back to the trigger, but a tooltip shows only for keyboard-style focus.
+    expect(document.activeElement).toBe(trigger);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(tip.open).toBe(false);
+  });
 });
 
 describe('bb-dialog open state', () => {

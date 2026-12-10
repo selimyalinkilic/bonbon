@@ -153,8 +153,11 @@ export class BbTooltip extends BonbonElement {
   /** Keeps it open while the pointer is over the tooltip itself (WCAG 1.4.13 hoverable). */
   readonly #onTipEnter = (): void => clearTimeout(this.#hideTimer);
   readonly #onFocusIn = (event: FocusEvent): void => {
-    // Only the trigger counts; the tooltip itself has no focus stops.
-    if (this.#isInAnchor(event.target)) this.#requestOpen(0);
+    // Only the trigger counts; the tooltip itself has no focus stops. Only keyboard-style focus
+    // opens it: a pointer press, or focus handed back by script after a mouse-opened dialog closed,
+    // must not pop it up behind the page.
+    if (this.#isInAnchor(event.target) && (event.target as Element).matches(':focus-visible'))
+      this.#requestOpen(0);
   };
   readonly #onFocusOut = (event: FocusEvent): void => {
     if (!this.#isInAnchor(event.target)) return;
