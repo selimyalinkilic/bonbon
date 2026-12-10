@@ -81,7 +81,12 @@ function component(el: ElementModel): string {
     .sort()
     .map((n) => `${q(handlerKey(n))}: on_${camel(n)},`)
     .join('\n    ');
-  const declared = el.props.map((p) => p.name).join(', ');
+  // Keyed by attribute name where the prop has one: a multi-word prop spread under its property name
+  // (`showValue`) is written as an attribute the element does not know (it reads `show-value`), and
+  // after server rendering hydration never assigns the property.
+  const declared = el.props
+    .map((p) => (p.attr && p.attr !== p.name ? `${q(p.attr)}: ${p.name}` : p.name))
+    .join(', ');
   const children = el.slots
     .map((s) => {
       const name = snippetName(el, s.ident);

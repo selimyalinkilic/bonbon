@@ -52,3 +52,14 @@ test('index exports one component per element file', () => {
 test('definedProps drops undefined values, and false on the server', () => {
   assert.deepEqual(definedProps({ a: 1, b: undefined, c: false }), { a: 1 });
 });
+
+test('definedProps drops false for an attribute-named key on the client too', () => {
+  const out = definedProps({ 'show-value': false, checked: false });
+  assert.equal('show-value' in out, false);
+});
+
+test('multi-word props are passed under their attribute name', () => {
+  assert.match(read('Progress.svelte'), /definedProps\(\{[^}]*'show-value': showValue/);
+  assert.match(read('Dialog.svelte'), /'non-modal': nonModal/);
+  assert.match(read('Button.svelte'), /definedProps\(\{ disabled, href, loading/);
+});
