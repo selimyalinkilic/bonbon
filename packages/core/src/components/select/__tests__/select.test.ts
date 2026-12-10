@@ -67,6 +67,15 @@ afterEach(() => {
 });
 
 describe('bb-select value and display', () => {
+  it('shows the text of an option rendered by Lit, without its binding markers', async () => {
+    const { el } = await fixture(
+      'name="dil" label="Dil"',
+      '<bb-option value="tr" selected><!--?lit$747068023$-->Türkçe</bb-option><bb-option value="en"><!--?lit$747068024$-->English</bb-option>',
+    );
+    expect(option(el, 'tr').label).toBe('Türkçe');
+    expect(part(el, 'value').textContent?.trim()).toBe('Türkçe');
+  });
+
   it('takes the value of the option marked selected in markup', async () => {
     const { el } = await fixture('name="sehir" label="Şehir"');
     expect(el.value).toBe('bursa');
