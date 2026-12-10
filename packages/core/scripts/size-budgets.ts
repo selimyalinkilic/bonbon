@@ -1,0 +1,109 @@
+/**
+ * Bundle size budgets (plan section 11.8) and the pure logic that checks them.
+ * Sizes are gzip bytes of the code a page loads first: lazy (dynamic import) chunks are not counted.
+ *
+ * Each budget has a `target` (what the plan asks for) and a `limit` (what is enforced). A limit
+ * above the target is recorded debt: it keeps the size from growing while the target stays visible.
+ * Lower it as the code shrinks; never raise it without saying why.
+ */
+
+export interface Budget {
+  /** Label shown in the report. */
+  name: string;
+  /** Built file to measure, relative to the package that owns it (`dist/...`). */
+  entry: string;
+  /** Package directory that owns the entry. */
+  pkg: 'core' | 'icons';
+  /** Bare imports left out of the measurement (shared runtime, counted separately). */
+  external?: readonly (string | RegExp)[];
+  /** Measure the file as it is (already one bundle) instead of bundling it first. */
+  asIs?: boolean;
+  /** Plan target in bytes. */
+  target: number;
+  /** Enforced ceiling in bytes (`>= target`). */
+  limit: number;
+}
+
+export interface Measured {
+  budget: Budget;
+  bytes: number;
+}
+
+export type Verdict = 'ok' | 'debt' | 'fail';
+
+export const KB = 1024;
+
+/** `ok` within the target, `debt` over the target but within the limit, `fail` over the limit. */
+export function verdict({ budget, bytes }: Measured): Verdict {
+  if (bytes > budget.limit) return 'fail';
+  return bytes > budget.target ? 'debt' : 'ok';
+}
+
+export function formatBytes(bytes: number): string {
+  return bytes >= KB ? `${(bytes / KB).toFixed(1)} KB` : `${bytes} B`;
+}
+
+export function formatLine(m: Measured): string {
+  const v = verdict(m);
+  const mark = v === 'ok' ? 'ok  ' : v === 'debt' ? 'DEBT' : 'FAIL';
+  const target = formatBytes(m.budget.target);
+  const limit = m.budget.limit > m.budget.target ? `, limit ${formatBytes(m.budget.limit)}` : '';
+  return `${mark} ${m.budget.name.padEnd(44)} ${formatBytes(m.bytes).padStart(8)}  (target ${target}${limit})`;
+}
+
+/** Structural problems in the budget table itself (limit below target, duplicate names). */
+export function lintBudgets(budgets: readonly Budget[]): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const b of budgets) {
+    if (b.limit < b.target) problems.push(`${b.name}: limit is below the target`);
+    if (seen.has(b.name)) problems.push(`${b.name}: listed twice`);
+    seen.add(b.name);
+  }
+  return problems;
+}
+
+/** Libraries every component shares; they are budgeted on their own, not per component. */
+const SHARED = ['lit', /^lit\//, /^@lit\//, /^@lit-labs\//, /^@bonbon-ui\/icons/] as const;
+
+const COMPONENTS = [
+  'accordion',
+  'badge',
+  'button',
+  'card',
+  'checkbox',
+  'dialog',
+  'icon',
+  'input',
+  'loading-dots',
+  'progress',
+  'radio',
+  'segmented',
+  'select',
+  'switch',
+  'tabs',
+  'theme-toggle',
+  'toast',
+  'tooltip',
+] as const;
+
+/** Overrides for components the plan allows more room (9 KB) or that are over today. */
+const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  dialog: 9 * KB,
+  select: 9 * KB,
+  toast: 9 * KB,
+};
+
+export function componentBudgets(limits: Readonly<Record<string, number>> = {}): Budget[] {
+  return COMPONENTS.map((name) => {
+    const target = COMPONENT_TARGET[name] ?? 6 * KB;
+    return {
+      name: `bb-${name} (without Lit and icons)`,
+      entry: `dist/components/${name}/index.js`,
+      pkg: 'core' as const,
+      external: SHARED,
+      target,
+      limit: limits[name] ?? target,
+    };
+  });
+}

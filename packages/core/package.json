@@ -74,7 +74,8 @@
     "new:component": "tsx ../../tools/scripts/new-component.ts",
     "verify:component": "tsx ../../tools/scripts/verify-component.ts",
     "test": "vitest run --config vitest.config.ts",
-    "test:unit": "vitest run --config vitest.config.ts"
+    "test:unit": "vitest run --config vitest.config.ts",
+    "size": "tsx scripts/size-check.ts"
   },
   "dependencies": {
     "@bonbon-ui/icons": "workspace:*",
