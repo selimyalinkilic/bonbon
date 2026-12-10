@@ -9,3 +9,4 @@ coverage/
 .output/
 .svelte-kit/
 examples/sveltekit/build/
+.astro/
