@@ -4,3 +4,6 @@ dist/
 storybook-static/
 coverage/
 .turbo/
+.next/
+.nuxt/
+.output/

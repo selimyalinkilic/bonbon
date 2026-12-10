@@ -24,6 +24,9 @@ export default tseslint.config(
       '**/playwright-report/**',
       // Next.js build output and its generated type reference (examples/next).
       '**/.next/**',
+      // Nuxt build output and generated types (examples/nuxt).
+      '**/.nuxt/**',
+      '**/.output/**',
       '**/next-env.d.ts',
       'design/**',
       'docs/**',
