@@ -27,6 +27,7 @@
     "test:ssr": "turbo run build && node --import tsx --test tests/ssr/*.ssr.ts",
     "test:email": "turbo run test:email",
     "size": "turbo run size",
+    "site": "tsx tools/scripts/assemble-site.ts",
     "wrappers": "turbo run wrappers",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

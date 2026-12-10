@@ -17,6 +17,7 @@ export default tseslint.config(
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      '_site/**',
       '**/storybook-static/**',
       '**/coverage/**',
       '**/.turbo/**',
