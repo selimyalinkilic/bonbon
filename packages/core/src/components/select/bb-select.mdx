@@ -42,7 +42,7 @@ Olaylar (`bb-select`): `input`, `change`, `bb-open`, `bb-close`. Yuvalar: varsay
 | select | `trigger`, `value`, `chevron`, `listbox` | `${testid}__trigger` ve benzerleri      |
 | option | `option`, `check`                        | `${testid}__option`, `${testid}__check` |
 
-`bb-select` `data-state`: `open`, `closed`; `data-value` seçili değeri taşır. `bb-option` `data-state`: `selected`, `unselected`.
+`bb-select` `data-state`: `open`, `closed`; `data-value` seçili değeri taşır. `bb-option` `data-state`: `selected`, `unselected`. Liste açılırken ve kapanırken `bb-select` üzerinde `data-animating` vardır; `waitForMotionIdle` bunu bekler.
 
 ## Erişilebilirlik
 

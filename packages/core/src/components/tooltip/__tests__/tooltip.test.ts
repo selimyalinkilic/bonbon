@@ -144,3 +144,22 @@ describe('bb-tooltip events and placement', () => {
     expect(el.getAttribute('data-side')).toBe('right');
   });
 });
+
+describe('bb-tooltip motion state', () => {
+  it('carries data-animating while it opens and closes, and clears it afterwards', async () => {
+    const el = await fixture('<bb-tooltip content="Not"><button>Not</button></bb-tooltip>');
+    expect(el.hasAttribute('data-animating')).toBe(false);
+    el.open = true;
+    await el.updateComplete;
+    expect(el.hasAttribute('data-animating')).toBe(true);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+    el.open = false;
+    await el.updateComplete;
+    expect(el.hasAttribute('data-animating')).toBe(true);
+    await vi.waitFor(() => expect(el.hasAttribute('data-animating')).toBe(false), {
+      timeout: 3000,
+    });
+  });
+});

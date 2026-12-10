@@ -50,7 +50,7 @@ Olay (`bb-tabs`): `bb-change`, `detail: { value }`.
 | tab   | `tab`                  | `${testid}__tab`                             |
 | panel | `panel`                | `${testid}__panel`                           |
 
-`bb-tab` ve `bb-tab-panel` `data-state`: `active`, `inactive`. `bb-tabs` `data-value` taşır.
+`bb-tab` ve `bb-tab-panel` `data-state`: `active`, `inactive`. `bb-tabs` `data-value` taşır. Seçim değişince gösterge ve panel hareket ederken `bb-tabs` üzerinde `data-animating` vardır; `waitForMotionIdle` bunu bekler.
 
 ## Erişilebilirlik
 
