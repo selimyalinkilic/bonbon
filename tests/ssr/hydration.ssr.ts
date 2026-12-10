@@ -1,0 +1,240 @@
+/**
+ * Hydration of every element, in a real browser (T-30).
+ *
+ * The per-component files in this folder check the server output. This one takes that output for
+ * all elements, loads it in Chromium with no script (the browser builds the shadow roots from the
+ * Declarative Shadow DOM alone) with the tokens and themes linked as on a real page, then
+ * loads the client bundle (built from the published `dist`) and checks the upgrade:
+ * - the shadow root is adopted, not replaced, and its structure does not change (no second copy),
+ * - the box of the element does not move or resize (no layout shift),
+ * - nothing is logged as an error or a warning.
+ */
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { after, before, describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { type Browser, chromium, type Page } from '@playwright/test';
+
+import { renderToString } from '../../packages/core/src/ssr/index.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const componentsDir = join(root, 'packages/core/src/components');
+
+/** One representative server-rendered fragment for every tag that is used on its own. */
+const SAMPLES: Record<string, string> = {
+  'bb-accordion': `<bb-accordion exclusive><bb-accordion-item open><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item><bb-accordion-item><span slot="summary">Başka</span><p>Yanıt</p></bb-accordion-item></bb-accordion>`,
+  'bb-badge': `<bb-badge variant="success" dot>Hazır</bb-badge>`,
+  'bb-button': `<bb-button variant="ghost" size="lg">Vazgeç</bb-button>`,
+  'bb-card': `<bb-card elevation="flat"><h3 slot="heading">Kargo takibi</h3><p>Takip kodu</p></bb-card>`,
+  'bb-checkbox': `<bb-checkbox checked>Haber bülteni</bb-checkbox>`,
+  'bb-dialog': `<bb-dialog label="Silme onayı">Bu kayıt silinecek.</bb-dialog>`,
+  'bb-icon': `<bb-icon name="check"></bb-icon>`,
+  'bb-input': `<bb-input label="Ad soyad" value="Deniz"></bb-input>`,
+  'bb-loading-dots': `<bb-loading-dots label="Yükleniyor"></bb-loading-dots>`,
+  'bb-progress': `<bb-progress label="Yükleme" value="40" show-value></bb-progress>`,
+  'bb-radio-group': `<bb-radio-group label="İletişim" value="mail"><bb-radio value="mail">E-posta</bb-radio><bb-radio value="sms">SMS</bb-radio></bb-radio-group>`,
+  'bb-segmented': `<bb-segmented value="week"><bb-segment value="day">Gün</bb-segment><bb-segment value="week">Hafta</bb-segment></bb-segmented>`,
+  'bb-select': `<bb-select label="Şehir" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-select>`,
+  'bb-switch': `<bb-switch checked>Bildirimler</bb-switch>`,
+  'bb-tabs': `<bb-tabs value="overview"><bb-tab value="overview">Genel</bb-tab><bb-tab value="specs">Teknik</bb-tab><bb-tab-panel value="overview"><p>Her gün kargoda.</p></bb-tab-panel><bb-tab-panel value="specs"><p>Ölçüler.</p></bb-tab-panel></bb-tabs>`,
+  'bb-theme-toggle': `<bb-theme-toggle></bb-theme-toggle>`,
+  'bb-toast': `<bb-toast variant="success" heading="Kaydedildi">Değişiklikler kaydedildi.</bb-toast>`,
+  'bb-toast-region': `<bb-toast-region></bb-toast-region>`,
+  'bb-tooltip': `<bb-tooltip content="Kargo bilgisi"><button type="button">Kargo</button></bb-tooltip>`,
+};
+
+/**
+ * Elements whose server output is known to differ from the upgraded element. Each entry is
+ * measured last (so it cannot shift the others) and the test asserts that it STILL differs, so the
+ * entry has to be deleted the day the gap is fixed.
+ */
+const KNOWN_GAPS: Record<string, string> = {
+  'bb-tabs':
+    'the server output selects no tab and shows no panel even with value set; both appear on upgrade',
+};
+
+/** Sample tags, known gaps last. */
+const TAGS = Object.keys(SAMPLES).sort((a, b) => Number(a in KNOWN_GAPS) - Number(b in KNOWN_GAPS));
+
+let browser: Browser;
+let bundle = '';
+let page: Page;
+const problems: string[] = [];
+
+interface Snapshot {
+  tag: string;
+  /** Elements of the shadow root as `tag[part]`: its structure, without attributes the client adds. */
+  shadow: string;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+}
+
+/** Collect the shadow structure and box of the first element of each sample tag. */
+function snapshotAll(tags: string[]): Promise<Snapshot[]> {
+  return page.evaluate((list) => {
+    const w = window as unknown as { __roots?: Record<string, ShadowRoot | null> };
+    w.__roots ??= {};
+    return list.map((tag) => {
+      const el = document.querySelector(`[data-sample="${tag}"] > ${tag}`) as HTMLElement;
+      const rect = el.getBoundingClientRect();
+      w.__roots![tag] ??= el.shadowRoot;
+      return {
+        tag,
+        shadow: [...(el.shadowRoot?.querySelectorAll('*') ?? [])]
+          .filter((node) => node.localName !== 'style')
+          .map((node) => `${node.localName}[${node.getAttribute('part') ?? ''}]`)
+          .join(' '),
+        width: Math.round(rect.width * 10) / 10,
+        height: Math.round(rect.height * 10) / 10,
+        x: Math.round(rect.x * 10) / 10,
+        y: Math.round(rect.y * 10) / 10,
+      };
+    });
+  }, tags);
+}
+
+before(async () => {
+  // Register every component on the server first, then render the samples.
+  for (const dir of readdirSync(componentsDir)) {
+    await import(`../../packages/core/src/components/${dir}/index.ts`);
+  }
+  const fragments = await Promise.all(
+    TAGS.map(
+      async (tag) =>
+        `<section data-sample="${tag}" style="margin:8px">${await renderToString(SAMPLES[tag]!)}</section>`,
+    ),
+  );
+  // What a Declarative Shadow DOM page links: the tokens and the themes. `undefined.css` is only for
+  // the light DOM placeholders of the client-upgrade frameworks, which have no shadow root yet.
+  const css = ['tokens', 'themes']
+    .map((name) => readFileSync(join(root, 'packages/tokens/dist', `${name}.css`), 'utf8'))
+    .join('\n');
+  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${css}</style></head><body>${fragments.join('')}</body></html>`;
+
+  // The client bundle is built with the Vite of the playground app, as the browser would get it.
+  const vite = createRequire(join(root, 'apps/playground/package.json'))('vite') as {
+    build: (config: object) => Promise<unknown>;
+  };
+  const built = await vite.build({
+    configFile: false,
+    root,
+    logLevel: 'silent',
+    build: {
+      write: false,
+      minify: false,
+      lib: { entry: join(root, 'tests/ssr/hydration.entry.ts'), name: 'bbAll', formats: ['iife'] },
+    },
+  });
+  const output = (Array.isArray(built) ? built[0] : built) as {
+    output: { type: string; code?: string }[];
+  };
+  bundle = output.output.find((chunk) => chunk.type === 'chunk')?.code ?? '';
+  assert.ok(bundle.length > 1000, 'the client bundle is empty');
+
+  browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+  page = await context.newPage();
+  page.on('console', (m) => {
+    if (m.type() === 'error' || m.type() === 'warning') problems.push(`${m.type()}: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => problems.push(`pageerror: ${e}`));
+  await page.setContent(html, { waitUntil: 'load' });
+});
+
+after(async () => {
+  await browser?.close();
+});
+
+describe('hydration of every element', () => {
+  const tags = TAGS;
+  let before_: Snapshot[] = [];
+  let after_: Snapshot[] = [];
+
+  it('covers every component folder of the core package', () => {
+    const covered = new Set(tags.map((t) => t.replace(/^bb-/, '').replace(/-region$|-group$/, '')));
+    const folders = readdirSync(componentsDir);
+    const missing = folders.filter((dir) => !covered.has(dir));
+    assert.deepEqual(missing, [], 'components without a hydration sample');
+    const entry = readFileSync(join(root, 'tests/ssr/hydration.entry.ts'), 'utf8');
+    const notBundled = folders.filter((dir) => !entry.includes(`/components/${dir}/index.js`));
+    assert.deepEqual(notBundled, [], 'components missing from hydration.entry.ts');
+  });
+
+  it('is rendered with Declarative Shadow DOM before any script runs', async () => {
+    before_ = await snapshotAll(tags);
+    const flat = before_.filter((s) => !s.shadow).map((s) => s.tag);
+    assert.deepEqual(flat, [], 'elements the server rendered without a shadow root');
+  });
+
+  it('upgrades every element without errors or warnings', async () => {
+    await page.addScriptTag({ content: bundle });
+    await page.evaluate(async (list) => {
+      await Promise.all(list.map((tag) => customElements.whenDefined(tag)));
+      await Promise.all(
+        list.map(
+          (tag) =>
+            (document.querySelector(tag) as { updateComplete?: Promise<unknown> }).updateComplete,
+        ),
+      );
+    }, tags);
+    after_ = await snapshotAll(tags);
+    assert.deepEqual(problems, []);
+  });
+
+  it('adopts the server-rendered shadow root instead of replacing it', async () => {
+    const replaced = await page.evaluate((list) => {
+      const roots = (window as unknown as { __roots: Record<string, ShadowRoot> }).__roots;
+      return list.filter(
+        (tag) =>
+          document.querySelector(`[data-sample="${tag}"] > ${tag}`)?.shadowRoot !== roots[tag],
+      );
+    }, tags);
+    assert.deepEqual(replaced, []);
+  });
+
+  it('keeps the structure of every shadow root unchanged by the upgrade (no second copy, no rebuild)', () => {
+    const changed = after_.filter((a, i) => a.shadow !== before_[i]?.shadow).map((a) => a.tag);
+    for (const t of changed)
+      console.log(
+        'STRUCT',
+        t,
+        '\n B',
+        before_.find((b) => b.tag === t)?.shadow,
+        '\n A',
+        after_.find((b) => b.tag === t)?.shadow,
+      );
+    assert.deepEqual(changed, [], 'elements whose shadow structure changed');
+  });
+
+  it('does not move or resize any element when it upgrades', () => {
+    const box = (a: Snapshot) => `${a.width}x${a.height}@${a.x},${a.y}`;
+    const moved = after_
+      .map((a, i) => ({ a, b: before_[i]! }))
+      .filter(({ a }) => !(a.tag in KNOWN_GAPS))
+      .filter(
+        ({ a, b }) =>
+          Math.abs(a.width - b.width) > 1 ||
+          Math.abs(a.height - b.height) > 1 ||
+          Math.abs(a.x - b.x) > 1 ||
+          Math.abs(a.y - b.y) > 1,
+      )
+      .map(({ a, b }) => `${a.tag}: ${box(b)} -> ${box(a)}`);
+    assert.deepEqual(moved, []);
+  });
+
+  it('still differs where a known gap is listed (delete the entry once it is fixed)', () => {
+    for (const tag of Object.keys(KNOWN_GAPS)) {
+      const a = after_.find((s) => s.tag === tag)!;
+      const b = before_.find((s) => s.tag === tag)!;
+      assert.ok(
+        Math.abs(a.height - b.height) > 1 || Math.abs(a.width - b.width) > 1,
+        `${tag} no longer changes size on upgrade: remove it from KNOWN_GAPS`,
+      );
+    }
+  });
+});
