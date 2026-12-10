@@ -13,8 +13,12 @@ export default defineConfig({
       title: 'bonbonUI',
       description:
         'Pastel Web Components with hard shadows, springy motion and first-class dark mode.',
-      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        Header: './src/components/Header.astro',
+      },
       customCss: [
+        '@bonbon-ui/tokens/fonts.css',
         '@bonbon-ui/tokens/tokens.css',
         '@bonbon-ui/tokens/themes.css',
         '@bonbon-ui/tokens/undefined.css',

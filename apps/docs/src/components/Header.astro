@@ -1,0 +1,89 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+// The docs are served with Storybook and the playground beside them (see `pnpm site`).
+const links = [
+  { label: 'Docs', href: '/getting-started/', match: '/getting-started' },
+  { label: 'Components', href: '/components/', match: '/components' },
+  { label: 'Storybook', href: '/storybook/' },
+  { label: 'Playground', href: '/playground/' },
+];
+const path = Astro.url.pathname;
+---
+
+<div class="bb-header">
+  <div class="bb-header__title"><SiteTitle /></div>
+  <nav class="bb-header__nav" aria-label="Main">
+    {
+      links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.match && path.startsWith(link.match) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="bb-header__tools print:hidden">
+    <Search />
+    <div class="bb-header__theme"><ThemeSelect /></div>
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .bb-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 100%;
+    }
+    .bb-header__title {
+      flex: none;
+    }
+    .bb-header__nav {
+      display: none;
+      gap: 0.25rem;
+      margin-inline: auto;
+    }
+    .bb-header__nav a {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      color: var(--sl-color-gray-2);
+      font-weight: 600;
+      font-size: var(--sl-text-sm);
+      text-decoration: none;
+    }
+    .bb-header__nav a:hover {
+      color: var(--sl-color-white);
+      background: var(--sl-color-gray-6);
+    }
+    .bb-header__nav a[aria-current='page'] {
+      color: var(--sl-color-white);
+      background: var(--sl-color-gray-5);
+    }
+    .bb-header__tools {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-inline-start: auto;
+    }
+    .bb-header__theme {
+      display: none;
+    }
+    @media (min-width: 50rem) {
+      .bb-header__nav {
+        display: flex;
+      }
+      .bb-header__tools {
+        margin-inline-start: 0;
+      }
+      .bb-header__theme {
+        display: flex;
+      }
+    }
+  }
+</style>
