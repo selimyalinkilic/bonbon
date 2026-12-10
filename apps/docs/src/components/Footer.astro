@@ -1,0 +1,77 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+// Same-site paths: the docs, Storybook and the playground are served side by side (`pnpm site`).
+const columns = [
+  {
+    title: 'Learn',
+    links: [
+      ['Getting started', '/getting-started/'],
+      ['Theming', '/theming/'],
+      ['Motion', '/motion/'],
+      ['Server rendering', '/getting-started/ssr/'],
+    ],
+  },
+  {
+    title: 'Build',
+    links: [
+      ['Components', '/components/'],
+      ['Icons', '/icons/'],
+      ['Email', '/email/'],
+      ['CLI', '/cli/'],
+    ],
+  },
+  {
+    title: 'Try',
+    links: [
+      ['Storybook', '/storybook/'],
+      ['Playground', '/playground/'],
+      ['Testing', '/testing/'],
+      ['AI tooling', '/ai/'],
+    ],
+  },
+  {
+    title: 'Frameworks',
+    links: [
+      ['Vanilla and HTML', '/getting-started/vanilla/'],
+      ['React', '/getting-started/react/'],
+      ['Vue', '/getting-started/vue/'],
+      ['Svelte', '/getting-started/svelte/'],
+      ['Angular', '/getting-started/angular/'],
+      ['Solid', '/getting-started/solid/'],
+    ],
+  },
+];
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+<footer class="bb-footer not-content">
+  <div class="bb-footer__grid">
+    <div class="bb-footer__brand">
+      <span class="bb-footer__name">bonbon<strong>UI</strong></span>
+      <p>
+        Pastel Web Components with hard shadows, springy motion and first-class dark mode. Works in
+        plain HTML and every major framework.
+      </p>
+    </div>
+    {
+      columns.map((column) => (
+        <nav aria-label={column.title}>
+          <h2>{column.title}</h2>
+          <ul>
+            {column.links.map(([label, href]) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="bb-footer__legal">
+    <span>MIT licensed · © Bonbon contributors</span>
+    <span>Fonts: Gabarito, Figtree and JetBrains Mono (SIL OFL)</span>
+  </div>
+</footer>

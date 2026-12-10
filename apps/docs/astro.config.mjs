@@ -16,6 +16,7 @@ export default defineConfig({
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
         Header: './src/components/Header.astro',
+        Footer: './src/components/Footer.astro',
       },
       customCss: [
         '@bonbon-ui/tokens/fonts.css',

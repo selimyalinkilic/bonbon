@@ -144,8 +144,11 @@ header.header {
 }
 .lp h1 em {
   font-style: normal;
-  background: linear-gradient(transparent 58%, var(--lp-accent) 58% 92%, transparent 92%);
-  padding-inline: 0.08em;
+  /* A bar under the word: readable on light and dark, unlike a band behind the letters. */
+  background: linear-gradient(transparent 84%, var(--lp-accent) 84% 96%, transparent 96%);
+  padding-inline: 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .lp-lead {
   max-inline-size: 34rem;
@@ -217,8 +220,10 @@ header.header {
   gap: 0.5rem;
 }
 .lp-dot {
-  inline-size: 1.7rem;
-  block-size: 1.7rem;
+  position: relative;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
   border: 2px solid var(--bb-line);
   border-radius: 50%;
   background: var(--dot);
@@ -229,9 +234,25 @@ header.header {
 .lp-dot:hover {
   transform: translateY(-2px);
 }
+.lp-dot:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 3px;
+}
+/* The chosen accent: a check mark and a pressed-in look, readable without relying on color. */
 .lp-dot[aria-pressed='true'] {
-  outline: 3px solid var(--bb-line);
-  outline-offset: 2px;
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.lp-dot[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 0.35rem;
+  block-size: 0.7rem;
+  border: solid var(--bb-on-pastel);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-1px) rotate(45deg);
 }
 
 /* Sections */
@@ -369,4 +390,78 @@ header.header {
 .lp-more a:hover {
   background: var(--lp-accent);
   color: var(--bb-on-pastel);
+}
+
+/* ---- Footer ---- */
+.bb-footer {
+  container: bb-footer / inline-size;
+  margin-block-start: 3rem;
+  padding-block: 2.5rem 1.5rem;
+  border-block-start: 2px solid var(--sl-color-gray-5);
+  font-size: var(--sl-text-sm);
+}
+.bb-footer__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+}
+.bb-footer__brand {
+  max-inline-size: 22rem;
+}
+@container bb-footer (max-width: 46rem) {
+  .bb-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bb-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+.bb-footer__name {
+  font: var(--bb-text-title);
+  font-size: 1.5rem;
+  color: var(--sl-color-white);
+}
+.bb-footer__brand p {
+  margin: 0.5rem 0 0;
+  color: var(--sl-color-gray-3);
+  line-height: 1.55;
+}
+.bb-footer h2 {
+  margin: 0 0 0.7rem;
+  font-family: var(--bb-font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: var(--bb-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+  border: 0;
+}
+.bb-footer ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bb-footer a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+.bb-footer a:hover {
+  color: var(--sl-color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-accent);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}
+.bb-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-gray-3);
+  font-size: 0.8rem;
 }
