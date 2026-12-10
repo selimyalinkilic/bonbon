@@ -98,10 +98,10 @@ describe('bb-loading-dots', () => {
     expect(el.getAttribute('size')).toBe('lg');
   });
 
-  it('pauses (data-paused) once it leaves the viewport', async () => {
+  it('pauses (data-offscreen) once it leaves the viewport', async () => {
     const el = await fixture('<bb-loading-dots></bb-loading-dots>');
     el.style.marginTop = '200vh';
     // The observer reports asynchronously; retry until it has run instead of sleeping.
-    await vi.waitFor(() => expect(el.hasAttribute('data-paused')).toBe(true));
+    await vi.waitFor(() => expect(el.hasAttribute('data-offscreen')).toBe(true));
   });
 });

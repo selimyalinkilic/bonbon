@@ -80,7 +80,7 @@ export class BbProgress extends BonbonElement {
     if (!isServer && typeof IntersectionObserver !== 'undefined') {
       this.#observer = new IntersectionObserver((entries) => {
         const last = entries[entries.length - 1];
-        if (last) this.toggleAttribute('data-paused', !last.isIntersecting);
+        if (last) this.toggleAttribute('data-offscreen', !last.isIntersecting);
       });
       this.#observer.observe(this);
     }

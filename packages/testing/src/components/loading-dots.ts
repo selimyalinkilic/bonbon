@@ -20,7 +20,7 @@ export interface LoadingDotsHandle {
   /** One dot by position (1, 2 or 3). */
   dot(index: 1 | 2 | 3): DotsLocatorLike;
   /** True while the off-screen pause is active. */
-  isPaused(): Promise<boolean>;
+  isOffscreen(): Promise<boolean>;
 }
 
 /** Wrap the `bb-loading-dots` whose host has `data-testid="<testId>"`. */
@@ -31,6 +31,6 @@ export function loadingDots(page: DotsPageLike, testId: string): LoadingDotsHand
     host,
     dots: [dot(1), dot(2), dot(3)],
     dot,
-    isPaused: async () => (await host.getAttribute('data-paused')) !== null,
+    isOffscreen: async () => (await host.getAttribute('data-offscreen')) !== null,
   };
 }
