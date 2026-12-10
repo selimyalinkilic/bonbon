@@ -1,0 +1,20 @@
+/** Browser entry of the hydration test: the hydrate support first, then every component. */
+import '../../packages/core/dist/ssr/hydrate-support.js';
+import '../../packages/core/dist/components/accordion/index.js';
+import '../../packages/core/dist/components/badge/index.js';
+import '../../packages/core/dist/components/button/index.js';
+import '../../packages/core/dist/components/card/index.js';
+import '../../packages/core/dist/components/checkbox/index.js';
+import '../../packages/core/dist/components/dialog/index.js';
+import '../../packages/core/dist/components/icon/index.js';
+import '../../packages/core/dist/components/input/index.js';
+import '../../packages/core/dist/components/loading-dots/index.js';
+import '../../packages/core/dist/components/progress/index.js';
+import '../../packages/core/dist/components/radio/index.js';
+import '../../packages/core/dist/components/segmented/index.js';
+import '../../packages/core/dist/components/select/index.js';
+import '../../packages/core/dist/components/switch/index.js';
+import '../../packages/core/dist/components/tabs/index.js';
+import '../../packages/core/dist/components/theme-toggle/index.js';
+import '../../packages/core/dist/components/toast/index.js';
+import '../../packages/core/dist/components/tooltip/index.js';
