@@ -62,7 +62,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
