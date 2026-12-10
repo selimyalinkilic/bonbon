@@ -80,7 +80,7 @@ function remove() {
       label="Delete account"
       :open="confirming"
       data-testid="confirm"
-      @close="confirming = false"
+      @bb-close="confirming = false"
     >
       <div class="stack">
         <p>This cannot be undone.</p>
