@@ -53,6 +53,22 @@ export function attributeValue(kind: PropMeta['kind'], value: unknown): string |
   return undefined;
 }
 
+/**
+ * Passthrough props for the host element. On the server, function values (`onClick`) are left out:
+ * `@lit-labs/ssr-react` writes every prop of a custom element as an attribute, so a handler would
+ * become `onclick="function(){...}"`, which puts client source in the HTML and is an inline handler
+ * a strict CSP blocks. React attaches these as listeners on the client, so nothing is lost.
+ */
+export function hostProps(
+  props: AnyProps,
+  server: boolean = typeof document === 'undefined',
+): AnyProps {
+  if (!server) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(([, value]) => typeof value !== 'function'),
+  );
+}
+
 export function createWrapper<E extends HTMLElement, P extends object>(
   tag: string,
   displayName: string,
@@ -116,7 +132,7 @@ export function createWrapper<E extends HTMLElement, P extends object>(
     return createElement(
       tag,
       {
-        ...passthrough,
+        ...hostProps(passthrough),
         ...attrs,
         ...(className !== undefined ? { class: className } : {}),
         ref: (node: E | null) => {
