@@ -18,7 +18,15 @@ test('every element is in the intrinsic element map', () => {
   }
 });
 
-test('events and properties have the prop: and on: namespaced forms', () => {
+test('properties use prop:, single-word events use camelCase handlers, never the removed on: namespace', () => {
   assert.match(jsx, /'prop:checked'\?: boolean/);
-  assert.match(jsx, /'on:bb-request-close'\?:\s*\(\s*event: CustomEvent</);
+  assert.match(jsx, /onChange\?: \(event: Event\) => void/);
+  // Solid 2's compiler rejects `on:`; a dashed event has no handler attribute (use a ref listener).
+  assert.doesNotMatch(jsx, /'on:/);
+  assert.doesNotMatch(jsx, /onBb[A-Z]/);
+});
+
+test('the intrinsic elements are added to the module Solid 2 types its JSX from', () => {
+  assert.match(jsx, /declare module '@solidjs\/web\/jsx-runtime'/);
+  assert.doesNotMatch(jsx, /declare global/);
 });

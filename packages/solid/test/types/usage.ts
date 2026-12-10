@@ -8,17 +8,17 @@ import type {
 
 export const sw: BbSwitchAttributes = {
   'prop:checked': true,
-  'on:change': (event) => event.type,
+  onChange: (event) => event.type,
   'data-testid': 'sw',
 };
 export const input: BbInputAttributes = {
   value: 'a',
   type: 'email',
-  'on:input': (event) => event.type,
+  onInput: (event) => event.type,
 };
 export const tabs: BbTabsAttributes = {
   value: 'a',
-  'on:bb-change': (event) => event.detail.value,
+  ref: (element) => element.addEventListener('bb-change', () => undefined),
 };
 export const button: BbButtonAttributes = { variant: 'ghost', class: 'x' };
 

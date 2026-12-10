@@ -9,12 +9,12 @@ import type {
 
 export const sw: BbSwitchAttributes = {
   'prop:checked': true,
-  'on:change': (event) => event.type,
+  onChange: (event) => event.type,
   'data-testid': 'sw',
 };
 export const dialog: BbDialogAttributes = {
   open: true,
-  'on:bb-request-close': (event) => event.detail.reason,
+  ref: (element) => element.addEventListener('bb-close', () => undefined),
 };
 export const button: BbButtonAttributes = { variant: 'ghost', class: 'x' };
 

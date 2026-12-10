@@ -843,6 +843,9 @@ importers:
 
   packages/solid:
     devDependencies:
+      '@solidjs/web':
+        specifier: ~2.0.5
+        version: 2.0.5(solid-js@2.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -4058,6 +4061,12 @@ packages:
   '@solidjs/signals@2.0.5':
     resolution: {integrity: sha512-oiqlo1pQYs6YjXqmdHv7Iw8K8LPUeez0JHrLCViZg7JfPGyF+0yTjPLoI9tsW6GIla6dPwFuVX+1ChSWpuGugQ==}
     engines: {node: '>=22.12.0'}
+
+  '@solidjs/web@2.0.5':
+    resolution: {integrity: sha512-Ko6SGud0TeytNFpho1jw4O86cUjZkSUdOqY8OR150LSzqTu8e5CsA1fWZdcSwrH9hmqM3Ky9wRr/E+yG+LiDrg==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      solid-js: ^2.0.5
 
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
@@ -11663,6 +11672,13 @@ snapshots:
   '@sindresorhus/merge-streams@4.0.0': {}
 
   '@solidjs/signals@2.0.5': {}
+
+  '@solidjs/web@2.0.5(solid-js@2.0.5)':
+    dependencies:
+      csstype: 3.2.4
+      seroval: 1.9.0
+      seroval-plugins: 1.9.0(seroval@1.9.0)
+      solid-js: 2.0.5
 
   '@speed-highlight/core@1.2.24': {}
 
