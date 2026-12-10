@@ -51,10 +51,7 @@ const SAMPLES: Record<string, string> = {
  * measured last (so it cannot shift the others) and the test asserts that it STILL differs, so the
  * entry has to be deleted the day the gap is fixed.
  */
-const KNOWN_GAPS: Record<string, string> = {
-  'bb-tabs':
-    'the server output selects no tab and shows no panel even with value set; both appear on upgrade',
-};
+const KNOWN_GAPS: Record<string, string> = {};
 
 /** Sample tags, known gaps last. */
 const TAGS = Object.keys(SAMPLES).sort((a, b) => Number(a in KNOWN_GAPS) - Number(b in KNOWN_GAPS));
