@@ -78,6 +78,13 @@ const fixtures = rewrite(
   ['.html', '.js', '.css'],
 );
 
+// Storybook titles its page after the app package ("@bonbon-ui/storybook - Storybook").
+const manager = join(out, 'storybook', 'index.html');
+writeFileSync(
+  manager,
+  readFileSync(manager, 'utf8').replace(/<title>[^<]*/, '<title>Storybook | bonbonUI'),
+);
+
 console.log(
   `site: ${out} (docs ${docs} files set to ${siteUrl}, fixtures ${fixtures} files rewritten)`,
 );
