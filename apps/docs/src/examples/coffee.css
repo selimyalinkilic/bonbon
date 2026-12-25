@@ -1,0 +1,48 @@
+.coffee {
+  display: grid;
+  grid-template-columns: 1fr minmax(14rem, 18rem);
+  gap: 2.5rem;
+  align-items: center;
+}
+.coffee-options {
+  display: grid;
+  gap: 1.75rem;
+}
+.coffee-options h3 {
+  margin: 0 0 0.6rem;
+  font: var(--bb-text-label);
+}
+.coffee-options bb-checkbox {
+  display: flex;
+  margin-block-start: 0.6rem;
+}
+.coffee-ticket {
+  padding: 1.5rem;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-accent);
+  color: var(--bb-on-accent);
+}
+.coffee-ticket h3,
+.coffee-ticket p {
+  margin: 0;
+}
+.coffee-ticket h3 {
+  font: var(--bb-text-title);
+}
+.coffee-price {
+  margin-block: 1.5rem 1rem !important;
+  font: var(--bb-text-display);
+}
+.coffee-ticket bb-button {
+  --bb-accent: var(--bb-surface);
+  --bb-on-accent: var(--bb-ink);
+}
+.coffee-count {
+  margin-block-start: 1rem !important;
+}
+@media (max-width: 45rem) {
+  .coffee {
+    grid-template-columns: 1fr;
+  }
+}

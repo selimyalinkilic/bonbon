@@ -483,7 +483,7 @@ header.header {
   margin-inline: auto;
   padding-block: 2rem 4rem;
 }
-.main-pane .content-panel:has(> .sl-container > h1#_top):has(+ .content-panel .pg) {
+.main-pane .content-panel:has(> .sl-container > h1#_top):has(+ .content-panel :is(.pg, .ex)) {
   display: none;
 }
 .pg-head h1 {

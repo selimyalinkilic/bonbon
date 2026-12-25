@@ -1,0 +1,50 @@
+.team {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+.team-invite {
+  display: grid;
+  grid-template-columns: 1fr 9rem auto;
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+.team-invite bb-input,
+.team-invite bb-select {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.team-invite bb-button {
+  /* Lines up with the fields, which have a label above them. */
+  margin-block-start: 1.65rem;
+}
+.team ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.8rem;
+  border-block-start: 2px solid color-mix(in srgb, var(--bb-line) 18%, transparent);
+}
+.team li span {
+  flex: 1;
+}
+.team-alerts {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  padding-block: 1.5rem;
+}
+@media (max-width: 45rem) {
+  .team-invite {
+    grid-template-columns: 1fr auto;
+  }
+  .team-invite bb-input {
+    grid-column: 1 / -1;
+  }
+}

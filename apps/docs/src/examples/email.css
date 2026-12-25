@@ -1,0 +1,27 @@
+.email-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+.email-bar bb-select {
+  flex: 1 1 12rem;
+}
+.email-subject {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--bb-ink-2);
+}
+.email-subject strong {
+  color: var(--bb-ink);
+}
+.email iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 40rem;
+  margin-inline: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+}
+.email iframe.email-phone {
+  max-inline-size: 375px;
+}
