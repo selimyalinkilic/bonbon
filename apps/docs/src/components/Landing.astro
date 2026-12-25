@@ -18,13 +18,20 @@ const gallery = [
 ] as const;
 
 const accents = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'];
+// Title, text and a small decorative scene that moves while it is on screen.
 const features = [
-  ['Every framework', 'One set of bb-* elements, plus typed wrappers for React, Vue, Svelte, Angular and Solid.'],
-  ['Dark mode built in', 'Every color is a light-dark() token. Follow the OS with no JavaScript, or force a theme on any subtree.'],
-  ['Motion with manners', 'Mechanical, soft and calm characters, and reduced motion that keeps the meaning.'],
-  ['Server rendering', 'Declarative Shadow DOM on the server. Next, Astro and plain Node render the real element.'],
-  ['Made to be tested', 'Stable data-testid parts and a fixed data-state vocabulary on every element.'],
-  ['Accessible by default', 'Checked with axe in light, dark and forced colors, with a keyboard tour on every pattern.'],
+  ['Every framework', 'One set of bb-* elements, plus typed wrappers for React, Vue, Svelte, Angular and Solid.',
+    '<span class="lp-fw"><i>HTML</i><i>React</i><i>Vue</i><i>Svelte</i><i>Angular</i><i>Solid</i></span>'],
+  ['Dark mode built in', 'Every color is a light-dark() token. Follow the OS with no JavaScript, or force a theme on any subtree.',
+    '<span class="lp-half" data-theme="light"><b></b></span><span class="lp-half lp-half--dark" data-theme="dark"><b></b></span>'],
+  ['Motion with manners', 'Mechanical, soft and calm characters, and reduced motion that keeps the meaning.',
+    '<span class="lp-race"><i data-motion="mechanical"></i><i data-motion="soft"></i><i data-motion="calm"></i></span>'],
+  ['Server rendering', 'Declarative Shadow DOM on the server. Next, Astro and plain Node render the real element.',
+    '<span class="lp-lines"><i></i><i></i><i></i><b></b></span>'],
+  ['Made to be tested', 'Stable data-testid parts and a fixed data-state vocabulary on every element.',
+    '<span class="lp-checks"><i>label</i><i>track</i><i>thumb</i></span>'],
+  ['Accessible by default', 'Checked with axe in light, dark and forced colors, with a keyboard tour on every pattern.',
+    '<span class="lp-keys"><i>Tab</i><i>Space</i><i>Esc</i></span>'],
 ];
 ---
 
@@ -32,7 +39,11 @@ const features = [
   <section class="lp-hero">
     <div class="lp-hero__text">
       <p class="lp-chip"><code>npm i bonbon-ui</code></p>
-      <h1>UI that <em>presses</em>, <em>springs</em> and <em>dims</em> on cue.</h1>
+      <h1>
+        UI that <span class="lp-keep"><em class="lp-word lp-word--press">presses</em>,</span>
+        <em class="lp-word lp-word--spring">springs</em> and <em class="lp-word lp-word--dim">dims</em> on
+        cue.
+      </h1>
       <p class="lp-lead">
         Pastel Web Components with hard shadows, three motion characters and first-class dark mode.
         Plain HTML, React, Vue, Svelte, Angular and Solid.
@@ -42,6 +53,7 @@ const features = [
         <bb-button href="/components/" variant="ghost" size="lg">Browse components</bb-button>
       </div>
       <p class="lp-meta">18 elements · under 45 KB gzip with Lit · MIT licensed</p>
+      <p class="lp-pause" hidden><bb-button size="sm" variant="ghost" data-lp-pause>Pause motion</bb-button></p>
     </div>
 
     <div class="lp-stage" aria-label="Live components">
@@ -78,10 +90,10 @@ const features = [
         </bb-segmented>
       </div>
       <div class="lp-stage__card lp-stage__card--c">
-        <bb-progress label="Upload" value="64" show-value></bb-progress>
+        <bb-progress label="Upload" value="64" show-value data-lp-upload></bb-progress>
         <div class="lp-row">
           <bb-badge>New</bb-badge>
-          <bb-badge variant="success">Paid</bb-badge>
+          <bb-badge variant="success" data-lp-paid>Paid</bb-badge>
           <bb-badge variant="info" dot>Live</bb-badge>
         </div>
       </div>
@@ -94,7 +106,7 @@ const features = [
     <div class="lp-grid">
       {
         gallery.map(([slug, label]) => (
-          <article class="lp-tile">
+          <article class="lp-tile" data-tile={slug}>
             <div class={`lp-tile__demo${demos[`bb-${slug}`]?.stack ? ' lp-tile__demo--stack' : ''}`} set:html={demos[`bb-${slug}`]?.html} />
             <a class="lp-tile__label" href={`/components/${slug}/`}>
               <span>{label}</span>
@@ -111,8 +123,9 @@ const features = [
     <h2>Why bonbonUI</h2>
     <div class="lp-features">
       {
-        features.map(([title, text]) => (
+        features.map(([title, text, scene]) => (
           <div class="lp-feature">
+            <div class="lp-scene" aria-hidden="true" set:html={scene} />
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -130,26 +143,139 @@ npm i bonbon-ui
 import 'bonbon-ui/button';
 
 &lt;bb-button&gt;Save&lt;/bb-button&gt;</code></pre>
+    <div class="lp-result"><span>What you get</span><bb-button data-demo-toast="success|That is all it takes.">Save</bb-button></div>
     <div class="lp-actions">
       <bb-button href="/getting-started/">Read the guide</bb-button>
       <bb-button href="/storybook/" variant="ghost">Open Storybook</bb-button>
       <bb-button href="/playground/" variant="ghost">Playground</bb-button>
     </div>
   </section>
+  <bb-toast-region></bb-toast-region>
 </div>
 
 <script>
   import 'bonbon-ui';
   import 'bonbon-ui/icon/lazy';
+  import { toast } from 'bonbon-ui/toast';
 
-  // The accent dots recolor the whole landing page, the way data-accent does in an app.
-  const root = document.querySelector<HTMLElement>('.lp');
-  document.querySelectorAll<HTMLButtonElement>('.lp-dot').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      root?.setAttribute('data-accent', dot.dataset.pick ?? 'lilac');
-      document
-        .querySelectorAll('.lp-dot')
-        .forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
+  const page = document.querySelector<HTMLElement>('.lp');
+  if (page) start(page);
+
+  function start(root: HTMLElement) {
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.lp-dot')];
+    const names = dots.map((dot) => dot.dataset.pick ?? 'lilac');
+    let picked = false;
+
+    // The accent dots recolor the whole landing page, the way data-accent does in an app.
+    function accent(name: string) {
+      root.dataset.accent = name;
+      for (const dot of dots) dot.setAttribute('aria-pressed', String(dot.dataset.pick === name));
+    }
+    for (const dot of dots) {
+      dot.addEventListener('click', () => {
+        picked = true;
+        accent(dot.dataset.pick ?? 'lilac');
+      });
+    }
+
+    root.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-demo-toast]');
+      if (!button) return;
+      const [variant, message] = (button.dataset.demoToast ?? '').split('|');
+      toast({ message: message ?? '', variant: variant as 'success' | 'info' | 'error' });
     });
-  });
+
+    // Everything below moves on its own: never under reduced motion, and it can be paused.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+
+    root.classList.add('lp--reveal');
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          target.classList.toggle('is-on', isIntersecting);
+          if (isIntersecting) target.classList.add('is-in');
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    const moving = root.querySelectorAll('.lp-stage, .lp-tile, .lp-feature, .lp-start');
+    for (const el of moving) seen.observe(el);
+
+    const isOn = (el: Element | null) => el?.classList.contains('is-on') ?? false;
+    const words = [...root.querySelectorAll<HTMLElement>('.lp-word')];
+    function act(word: HTMLElement | undefined) {
+      if (!word) return;
+      word.classList.remove('is-acting');
+      void word.offsetWidth; // restarts the animation
+      word.classList.add('is-acting');
+      setTimeout(() => word.classList.remove('is-acting'), 900);
+    }
+    for (const word of words) word.addEventListener('pointerdown', () => act(word));
+
+    // A tile plays by itself until the visitor points at it or uses it.
+    const tiles = [...root.querySelectorAll<HTMLElement>('.lp-tile')];
+    const touched = new WeakSet<Element>();
+    for (const tile of tiles) {
+      for (const type of ['pointerenter', 'focusin']) {
+        tile.addEventListener(type, () => touched.add(tile));
+      }
+    }
+    const next = <T,>(list: readonly T[], now: T) => list[(list.indexOf(now) + 1) % list.length] as T;
+    const plays: Record<string, (tile: HTMLElement) => void> = {
+      switch(tile) {
+        const all = tile.querySelectorAll('bb-switch');
+        for (const el of all) el.checked = !el.checked;
+      },
+      segmented(tile) {
+        const el = tile.querySelector('bb-segmented');
+        if (el) el.value = next(['mechanical', 'soft', 'calm'], el.value ?? 'soft');
+      },
+      checkbox(tile) {
+        const el = tile.querySelector('bb-checkbox');
+        if (el) el.checked = !el.checked;
+      },
+      progress(tile) {
+        const [bar, ring] = tile.querySelectorAll('bb-progress');
+        if (bar) bar.value = ((bar.value ?? 0) + 20) % 120;
+        if (ring) ring.value = ((ring.value ?? 0) + 15) % 110;
+      },
+    };
+
+    const upload = root.querySelector<HTMLElementTagNameMap['bb-progress']>('[data-lp-upload]');
+    const paid = root.querySelector<HTMLElementTagNameMap['bb-badge']>('[data-lp-paid]');
+    const stage = root.querySelector('.lp-stage');
+    let beat = 0;
+    function tick() {
+      if (document.hidden) return;
+      beat += 1;
+      if (isOn(stage)) {
+        if (upload && paid) {
+          const value = upload.value ?? 0;
+          upload.value = value >= 100 ? 0 : Math.min(100, value + 9);
+          paid.textContent = upload.value >= 100 ? 'Paid' : 'Waiting';
+          paid.variant = upload.value >= 100 ? 'success' : 'warning';
+        }
+        if (beat % 2 === 0) act(words[(beat / 2) % words.length]);
+        if (!picked && beat % 5 === 0) accent(next(names, root.dataset.accent ?? 'lilac'));
+      }
+      const ready = tiles.filter((t) => isOn(t) && !touched.has(t) && plays[t.dataset.tile ?? '']);
+      const tile = ready[beat % ready.length];
+      if (tile) plays[tile.dataset.tile ?? '']?.(tile);
+      if (beat % 3 === 0) root.querySelector('.lp-race')?.classList.toggle('is-far');
+    }
+
+    let timer = 0;
+    const pause = root.querySelector<HTMLElement>('[data-lp-pause]');
+    function play(on: boolean) {
+      clearInterval(timer);
+      if (on) timer = window.setInterval(tick, 900);
+      root.classList.toggle('lp--live', on);
+      if (pause) pause.textContent = on ? 'Pause motion' : 'Play motion';
+    }
+    pause?.addEventListener('click', () => play(!root.classList.contains('lp--live')));
+    pause?.parentElement?.removeAttribute('hidden');
+    reduced.addEventListener('change', () => play(!reduced.matches));
+    play(true);
+  }
 </script>
