@@ -1,0 +1,249 @@
+---
+import { demos } from '../demos/index.ts';
+
+const demo = (tag: string) => demos[tag]?.html ?? '';
+
+const themes = ['system', 'light', 'dark'];
+const accents = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'];
+const motions = ['mechanical', 'soft', 'calm'];
+const depths = ['flat', 'low', 'base', 'deep'];
+const radii = ['square', 'soft', 'round'];
+
+// Each section: a title, a one-line note and real markup. States are written out so they can be seen.
+const sections = [
+  {
+    id: 'buttons',
+    title: 'Buttons',
+    note: 'Looks, sizes and states. A button with href is a link; pressed makes it a toggle.',
+    html: `<div class="pg-row">
+  <bb-button>Save</bb-button>
+  <bb-button variant="ghost">Cancel</bb-button>
+  <bb-button variant="danger">Delete</bb-button>
+</div>
+<div class="pg-row">
+  <bb-button size="sm">Small</bb-button>
+  <bb-button size="md">Medium</bb-button>
+  <bb-button size="lg">Large</bb-button>
+</div>
+<div class="pg-row">
+  <bb-button disabled>Disabled</bb-button>
+  <bb-button loading>Saving</bb-button>
+  <bb-button pressed="false">Toggle off</bb-button>
+  <bb-button pressed="true">Toggle on</bb-button>
+  <bb-button href="/getting-started/" variant="ghost">A link</bb-button>
+</div>`,
+  },
+  {
+    id: 'inputs',
+    title: 'Inputs',
+    note: 'Label, description and error live in the element. Try typing.',
+    html: `<div class="pg-grid">
+  <bb-input label="Name" description="As shown on your invoice."></bb-input>
+  <bb-input label="Password" type="password"></bb-input>
+  <bb-input label="Search" type="search" error="Nothing found."></bb-input>
+  <bb-input label="Disabled" value="Read only for now" disabled></bb-input>
+</div>
+<div class="pg-row">${demo('bb-select').replace(/\s+/g, ' ')}</div>`,
+  },
+  {
+    id: 'choices',
+    title: 'Choices',
+    note: 'Checkbox, radio, switch and segmented, in every state.',
+    html: `<div class="pg-grid">
+  <div class="pg-stack">
+    <bb-checkbox>Unchecked</bb-checkbox>
+    <bb-checkbox checked>Checked</bb-checkbox>
+    <bb-checkbox indeterminate>Indeterminate</bb-checkbox>
+    <bb-checkbox disabled>Disabled</bb-checkbox>
+  </div>
+  <div class="pg-stack">
+    <bb-radio-group name="plan" value="pro">
+      <bb-radio value="free">Free</bb-radio>
+      <bb-radio value="pro">Pro</bb-radio>
+      <bb-radio value="team">Team</bb-radio>
+    </bb-radio-group>
+  </div>
+  <div class="pg-stack">
+    <bb-switch checked>Notifications</bb-switch>
+    <bb-switch>Dark sidebar</bb-switch>
+    <bb-switch disabled>Disabled</bb-switch>
+  </div>
+</div>
+<div class="pg-row">
+  <bb-segmented name="view" value="week" aria-label="View">
+    <bb-segment value="day">Day</bb-segment>
+    <bb-segment value="week">Week</bb-segment>
+    <bb-segment value="month">Month</bb-segment>
+  </bb-segmented>
+</div>`,
+  },
+  {
+    id: 'feedback',
+    title: 'Feedback',
+    note: 'Badges, progress, loading dots, toasts and a dialog.',
+    html: `<div class="pg-row">${demo('bb-badge').replace(/\s+/g, ' ')}</div>
+<div class="pg-grid">${demo('bb-progress')}</div>
+<div class="pg-row">${demo('bb-loading-dots')}</div>
+<div class="pg-row">${demo('bb-toast')}${demo('bb-dialog')}</div>`,
+  },
+  {
+    id: 'structure',
+    title: 'Structure',
+    note: 'Tabs, accordion, card and tooltip.',
+    html: `<div class="pg-grid">
+  <div>${demo('bb-tabs')}</div>
+  <div>${demo('bb-accordion')}</div>
+  <div>${demo('bb-card')}</div>
+  <div class="pg-row">${demo('bb-tooltip')}</div>
+</div>`,
+  },
+  {
+    id: 'icons',
+    title: 'Icons',
+    note: 'Animated on hover, on load, or only when told to.',
+    html: `<div class="pg-row">${demo('bb-icon')}</div>`,
+  },
+];
+---
+
+<div class="pg not-content">
+  <header class="pg-head">
+    <h1>Playground</h1>
+    <p>
+      Change a control and every element below follows. The line under the controls is what you would put on your own page.
+    </p>
+  </header>
+
+  <div class="pg-bar" role="region" aria-label="Playground controls">
+    <div class="pg-ctl">
+      <span class="pg-ctl__label">Theme</span>
+      <bb-segmented name="theme" value="system" aria-label="Theme" data-attr="theme">
+        {themes.map((v) => <bb-segment value={v}>{v}</bb-segment>)}
+      </bb-segmented>
+    </div>
+    <div class="pg-ctl">
+      <span class="pg-ctl__label">Accent</span>
+      <div class="pg-dots" role="group" aria-label="Accent color">
+        {
+          accents.map((name, i) => (
+            <button
+              type="button"
+              class="pg-dot"
+              data-accent-pick={name}
+              aria-label={name}
+              title={name}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              style={`--dot: var(--bb-${name})`}
+            />
+          ))
+        }
+      </div>
+    </div>
+    <div class="pg-ctl">
+      <span class="pg-ctl__label">Motion</span>
+      <bb-segmented name="motion" value="soft" aria-label="Motion character" data-attr="motion">
+        {motions.map((v) => <bb-segment value={v}>{v}</bb-segment>)}
+      </bb-segmented>
+    </div>
+    <div class="pg-ctl">
+      <span class="pg-ctl__label">Depth</span>
+      <bb-segmented name="depth" value="base" aria-label="Shadow depth" data-attr="depth">
+        {depths.map((v) => <bb-segment value={v}>{v}</bb-segment>)}
+      </bb-segmented>
+    </div>
+    <div class="pg-ctl">
+      <span class="pg-ctl__label">Radius</span>
+      <bb-segmented name="radius" value="soft" aria-label="Corner radius" data-attr="radius">
+        {radii.map((v) => <bb-segment value={v}>{v}</bb-segment>)}
+      </bb-segmented>
+    </div>
+    <bb-button variant="ghost" size="sm" id="pg-reset">Reset</bb-button>
+  </div>
+
+  <pre class="pg-snippet" aria-live="polite"><code id="pg-code"></code></pre>
+
+  <div
+    class="pg-stage"
+    id="pg-stage"
+    data-theme="system"
+    data-accent="lilac"
+    data-motion="soft"
+    data-depth="base"
+    data-radius="soft"
+  >
+    {
+      sections.map((section) => (
+        <section class="pg-card" id={section.id}>
+          <h2>{section.title}</h2>
+          <p class="pg-note">{section.note}</p>
+          <div class="pg-body" set:html={section.html} />
+        </section>
+      ))
+    }
+    {/* Inside the stage, so toasts follow the controls too; toast() uses the first region it finds. */}
+    <bb-toast-region></bb-toast-region>
+  </div>
+</div>
+
+<script>
+  import 'bonbon-ui';
+  import 'bonbon-ui/icon/lazy';
+  import { toast } from 'bonbon-ui';
+
+  const defaults = { theme: 'system', accent: 'lilac', motion: 'soft', depth: 'base', radius: 'soft' };
+  const state: Record<string, string> = { ...defaults };
+  const stage = document.getElementById('pg-stage')!;
+  const code = document.getElementById('pg-code')!;
+
+  function apply() {
+    for (const [key, value] of Object.entries(state)) stage.setAttribute(`data-${key}`, value);
+    code.textContent = `<html ${Object.entries(state)
+      .map(([k, v]) => `data-${k}="${v}"`)
+      .join(' ')}>`;
+    document
+      .querySelectorAll<HTMLButtonElement>('.pg-dot')
+      .forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.accentPick === state.accent)));
+    document.querySelectorAll<HTMLElement & { value: string }>('bb-segmented[data-attr]').forEach((seg) => {
+      const value = state[seg.dataset.attr!];
+      if (value && seg.value !== value) seg.value = value;
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('bb-segmented[data-attr]').forEach((seg) => {
+    seg.addEventListener('change', () => {
+      const value = (seg as HTMLElement & { value: string }).value;
+      if (value) {
+        state[seg.dataset.attr!] = value;
+        apply();
+      }
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.pg-dot').forEach((dot) =>
+    dot.addEventListener('click', () => {
+      state.accent = dot.dataset.accentPick ?? 'lilac';
+      apply();
+    }),
+  );
+  document.getElementById('pg-reset')?.addEventListener('click', () => {
+    Object.assign(state, defaults);
+    apply();
+  });
+  apply();
+
+  // Declarative hooks used by the shared demo markup (same as the component pages).
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element | null)?.closest<HTMLElement>(
+      '[data-demo-open],[data-demo-close],[data-demo-toast]',
+    );
+    if (!target) return;
+    const { demoOpen, demoClose, demoToast } = target.dataset;
+    const dialog = (sel?: string) =>
+      sel ? (document.querySelector(sel) as (HTMLElement & { show(): void; close(): void }) | null) : null;
+    dialog(demoOpen)?.show();
+    dialog(demoClose)?.close();
+    if (demoToast) {
+      const [variant, message] = demoToast.split('|');
+      toast({ message: message ?? '', variant: variant as 'info' });
+    }
+  });
+</script>

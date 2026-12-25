@@ -8,7 +8,7 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "tools/codegen"
   },
   "scripts": {

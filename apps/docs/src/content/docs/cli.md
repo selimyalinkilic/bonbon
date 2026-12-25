@@ -3,12 +3,14 @@ title: 'CLI'
 description: 'The bonbon command line for setup, adding components and theming.'
 ---
 
-:::note
-The CLI is not published yet. The commands below work from the repository; the package name and the `npx` line become final with the first release.
-:::
+```bash
+npx @bonbon-ui/cli init
+```
+
+The package is `@bonbon-ui/cli`; `bonbon` on npm is an unrelated package. Install it as a dev dependency to use the short `bonbon` command shown below:
 
 ```bash
-npx bonbon init
+npm install -D @bonbon-ui/cli
 ```
 
 Run it in the root of an existing project. Every command accepts `--cwd <dir>` to work in another directory, `-v` for the version and `-h` for help. Run `bonbon <command> --help` for one command's options.

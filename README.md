@@ -1,23 +1,54 @@
 # Bonbon
 
-Bonbon is an open-source, framework-agnostic web UI library: Web Components with pastel fills,
-2px dark borders, hard offset shadows that press down, soft radii and spring motion. CSS first,
-dark mode built in, wrappers for React, Vue, Svelte, Angular and Solid generated from the
-Custom Elements Manifest.
+Web Components with pastel fills, 2px dark borders, hard offset shadows that press down and spring motion. One set of elements for plain HTML, React, Vue, Svelte, Angular and Solid.
 
-Status: scaffold only. The design source is in [`design/`](design/).
+[Documentation](https://bonbon.sylab.dev) · [Playground](https://bonbon.sylab.dev/playground/) · [Storybook](https://bonbon.sylab.dev/storybook/)
+
+- 18 components: buttons, form controls, dialog, toast, select, tabs and more
+- Dark mode, six accents, three motion characters
+- Tested against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are covered by tests
+- Server rendering with Declarative Shadow DOM, and strict Content Security Policy support
+- Email templates in the same style
+
+## Quick start
+
+```sh
+npm install bonbon-ui @bonbon-ui/tokens
+```
+
+```js
+import '@bonbon-ui/tokens/tokens.css';
+import '@bonbon-ui/tokens/themes.css';
+import '@bonbon-ui/tokens/undefined.css';
+
+import 'bonbon-ui/button';
+```
+
+```html
+<bb-button>Save</bb-button>
+```
+
+## Packages
+
+| Package                                                                                                                                                     | What it is                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [`bonbon-ui`](packages/core)                                                                                                                                | The elements                               |
+| [`@bonbon-ui/tokens`](packages/tokens)                                                                                                                      | CSS variables and themes                   |
+| [`@bonbon-ui/icons`](packages/icons)                                                                                                                        | Line icons                                 |
+| [`react`](packages/react), [`vue`](packages/vue), [`svelte`](packages/svelte), [`angular`](packages/angular), [`solid`](packages/solid) under `@bonbon-ui/` | Typed framework packages                   |
+| [`@bonbon-ui/email`](packages/email)                                                                                                                        | Email components, templates and a renderer |
+| [`@bonbon-ui/testing`](packages/testing)                                                                                                                    | Playwright helpers                         |
+| [`@bonbon-ui/cli`](packages/cli)                                                                                                                            | Setup, eject, theme and doctor             |
+
+Bonbon is in `0.x`: a minor version may contain breaking changes.
 
 ## Development
 
-Requires Node 24 (see `.nvmrc`) and pnpm 12.
+Requires Node 24 and pnpm 12.
 
 ```sh
 pnpm install
-pnpm build
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm guard:privacy
+pnpm build && pnpm lint && pnpm typecheck && pnpm test
 ```
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and conventions.

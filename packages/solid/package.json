@@ -1,16 +1,24 @@
 {
   "name": "@bonbon-ui/solid",
   "version": "0.0.0",
-  "private": true,
   "description": "Solid JSX types for Bonbon (generated from the Custom Elements Manifest).",
+  "keywords": [
+    "bonbon",
+    "solid",
+    "web-components",
+    "ui",
+    "components"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/solid"
   },
+  "homepage": "https://bonbon.sylab.dev/getting-started/solid/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",
     "./dist/generated/*.js"
@@ -23,14 +31,18 @@
       "default": "./dist/index.js"
     },
     "./jsx": {
-      "types": "./dist/jsx.d.ts"
+      "types": "./dist/generated/jsx.d.ts"
     },
-    "./ide/*": "./dist/ide/*",
+    "./ide/*": "./ide/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "ide"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "gen": "tsx ../../tools/codegen/src/run.ts solid --out .",
     "build": "pnpm gen && tsc -p tsconfig.build.json",

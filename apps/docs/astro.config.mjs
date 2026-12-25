@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 
 // The public address is not decided yet: it comes from the environment, never from code.
 const site = process.env.DOCS_SITE_URL || 'http://localhost:4321';
-// Storybook is a separate app; link it only when its address is configured.
-const storybook = process.env.DOCS_STORYBOOK_URL;
+// The top navigation shows these on wide screens, so the sidebar has them only in the mobile menu.
+const mobileOnly = { attrs: { class: 'bb-mobile-only' } };
 
 export default defineConfig({
   site,
@@ -13,14 +13,21 @@ export default defineConfig({
       title: 'bonbonUI',
       description:
         'Pastel Web Components with hard shadows, springy motion and first-class dark mode.',
-      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        Header: './src/components/Header.astro',
+        Footer: './src/components/Footer.astro',
+      },
       customCss: [
+        '@bonbon-ui/tokens/fonts.css',
         '@bonbon-ui/tokens/tokens.css',
         '@bonbon-ui/tokens/themes.css',
         '@bonbon-ui/tokens/undefined.css',
         './src/styles/custom.css',
       ],
       sidebar: [
+        { label: 'Playground', link: '/playground/', ...mobileOnly },
+        { label: 'Storybook', link: '/storybook/', ...mobileOnly },
         {
           label: 'Getting started',
           items: [
@@ -58,9 +65,6 @@ export default defineConfig({
           collapsed: false,
           items: [{ autogenerate: { directory: 'components' } }],
         },
-        ...(storybook
-          ? [{ label: 'Storybook', link: storybook, attrs: { target: '_blank' } }]
-          : []),
       ],
     }),
   ],

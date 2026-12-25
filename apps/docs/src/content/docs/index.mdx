@@ -1,36 +1,9 @@
 ---
-title: 'bonbonUI'
+title: 'Web Components that press, spring and dim'
 description: 'Pastel Web Components with hard shadows, springy motion and first-class dark mode.'
 template: splash
-hero:
-  tagline: Framework-agnostic Web Components that press, spring and dim on cue. Works in plain HTML, React, Vue, Svelte, Angular and Solid.
-  actions:
-    - text: Get started
-      link: /getting-started/
-      icon: right-arrow
-    - text: Browse components
-      link: /components/
-      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
-import Demo from '../../components/Demo.astro';
+import Landing from '../../components/Landing.astro';
 
-<Demo tag="bb-button" />
-
-<CardGrid>
-  <Card title="Every framework" icon="puzzle">
-    One set of `bb-*` elements, plus generated typed wrappers for React, Vue, Svelte, Angular and
-    Solid.
-  </Card>
-  <Card title="Dark mode built in" icon="moon">
-    Every color is a `light-dark()` token. Follow the OS with zero JavaScript, or force a theme on
-    any subtree.
-  </Card>
-  <Card title="Motion with manners" icon="rocket">
-    Mechanical, soft and calm characters, and reduced motion that keeps meaning.
-  </Card>
-  <Card title="Made to be tested" icon="approve-check">
-    Stable `data-testid` parts and a fixed `data-state` vocabulary on every element.
-  </Card>
-</CardGrid>
+<Landing />

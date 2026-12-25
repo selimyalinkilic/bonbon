@@ -64,9 +64,10 @@ export const styles = css`
   [part~='trigger']:disabled {
     cursor: not-allowed;
   }
+  /* Same ring as bb-input: it touches the border. */
   [part~='trigger']:focus-visible {
-    outline: 3px solid var(--bb-ink);
-    outline-offset: 3px;
+    outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
+    outline-offset: 0;
   }
   @media (hover: hover) {
     [part~='trigger']:hover:not(:disabled) {
@@ -283,6 +284,9 @@ export const optionStyles = css`
     :host([selected]) [part~='option'] {
       background: Highlight;
       color: HighlightText;
+      outline-color: currentColor;
+      /* Without this Chromium paints a Canvas plate behind the text, which hides it. */
+      forced-color-adjust: none;
     }
   }
 `;

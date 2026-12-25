@@ -1,16 +1,23 @@
 {
   "name": "@bonbon-ui/icons",
   "version": "0.0.0",
-  "private": true,
   "description": "Icon set: per-icon ESM modules, sprite and metadata.",
+  "keywords": [
+    "bonbon",
+    "icons",
+    "svg",
+    "svg-icons"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/icons"
   },
+  "homepage": "https://bonbon.sylab.dev/icons/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -38,6 +45,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsx scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json"

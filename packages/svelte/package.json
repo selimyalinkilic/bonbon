@@ -1,16 +1,24 @@
 {
   "name": "@bonbon-ui/svelte",
   "version": "0.0.0",
-  "private": true,
   "description": "Svelte wrappers for Bonbon (generated from the Custom Elements Manifest).",
+  "keywords": [
+    "bonbon",
+    "svelte",
+    "web-components",
+    "ui",
+    "components"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/svelte"
   },
+  "homepage": "https://bonbon.sylab.dev/getting-started/svelte/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "**/*.svelte",
     "./dist/index.js"
@@ -24,15 +32,19 @@
       "default": "./dist/index.js"
     },
     "./elements": {
-      "types": "./dist/elements.d.ts"
+      "types": "./dist/generated/elements.d.ts"
     },
-    "./ide/*": "./dist/ide/*",
+    "./ide/*": "./ide/*",
     "./package.json": "./package.json"
   },
   "svelte": "./dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "ide"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "gen": "tsx ../../tools/codegen/src/run.ts svelte --out .",
     "build": "pnpm gen && tsx scripts/build.ts",

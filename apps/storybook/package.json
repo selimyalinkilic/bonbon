@@ -1,5 +1,5 @@
 {
-  "name": "storybook",
+  "name": "@bonbon-ui/storybook",
   "version": "0.0.0",
   "private": true,
   "description": "Storybook app for Bonbon.",
@@ -8,7 +8,7 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "apps/storybook"
   },
   "scripts": {

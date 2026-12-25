@@ -1,16 +1,24 @@
 {
   "name": "@bonbon-ui/vue",
   "version": "0.0.0",
-  "private": true,
   "description": "Vue wrappers for Bonbon (generated from the Custom Elements Manifest).",
+  "keywords": [
+    "bonbon",
+    "vue",
+    "web-components",
+    "ui",
+    "components"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/vue"
   },
+  "homepage": "https://bonbon.sylab.dev/getting-started/vue/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",
     "./dist/generated/*.js"
@@ -22,12 +30,16 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./ide/*": "./dist/ide/*",
+    "./ide/*": "./ide/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "ide"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "gen": "tsx ../../tools/codegen/src/run.ts vue --out .",
     "build": "pnpm gen && tsc -p tsconfig.build.json",

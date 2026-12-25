@@ -1,0 +1,51 @@
+# bonbon-ui
+
+Framework-agnostic Web Components with pastel fills, 2px dark borders, hard offset shadows that press down and spring motion. Dark mode, reduced motion, right-to-left, forced colors and server rendering are built in.
+
+## Install
+
+```sh
+npm install bonbon-ui @bonbon-ui/tokens
+```
+
+## Use
+
+```js
+import '@bonbon-ui/tokens/tokens.css';
+import '@bonbon-ui/tokens/themes.css';
+import '@bonbon-ui/tokens/undefined.css';
+
+import 'bonbon-ui/button';
+import 'bonbon-ui/switch';
+```
+
+```html
+<bb-switch checked>Notifications</bb-switch> <bb-button>Save</bb-button>
+```
+
+Each import registers its tag, so import only what you render. `import 'bonbon-ui'` registers everything, and `bonbon-ui/cdn` is a single file for pages without a bundler.
+
+## Elements
+
+`bb-accordion`, `bb-badge`, `bb-button`, `bb-card`, `bb-checkbox`, `bb-dialog`, `bb-icon`, `bb-input`, `bb-loading-dots`, `bb-progress`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-switch`, `bb-tabs`, `bb-theme-toggle`, `bb-toast`, `bb-tooltip`
+
+## Also in the package
+
+| Import                           | What it is                                            |
+| -------------------------------- | ----------------------------------------------------- |
+| `bonbon-ui/ssr`                  | `renderToString` with Declarative Shadow DOM          |
+| `bonbon-ui/ssr/hydrate-support`  | Load it before any component on server-rendered pages |
+| `bonbon-ui/ssr/csp`              | Hash sources for a strict Content Security Policy     |
+| `bonbon-ui/motion`               | Motion primitives and helpers                         |
+| `bonbon-ui/theme-init`           | Snippet that avoids a flash of the wrong theme        |
+| `bonbon-ui/custom-elements.json` | Custom Elements Manifest                              |
+| `skills/bonbon-ui`               | A skill that teaches coding agents to use the library |
+
+Typed wrappers: `@bonbon-ui/react`, `@bonbon-ui/vue`, `@bonbon-ui/svelte`, `@bonbon-ui/angular`, `@bonbon-ui/solid`.
+
+## Links
+
+- [Documentation](https://bonbon.sylab.dev/)
+- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+
+MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

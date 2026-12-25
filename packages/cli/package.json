@@ -1,16 +1,22 @@
 {
   "name": "@bonbon-ui/cli",
   "version": "0.0.0",
-  "private": true,
   "description": "The bonbon command line: init, add, eject, theme, doctor.",
+  "keywords": [
+    "bonbon",
+    "cli",
+    "web-components"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/cli"
   },
+  "homepage": "https://bonbon.sylab.dev/cli/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "bin": {
     "bonbon": "./dist/bin.js"
   },
@@ -23,9 +29,15 @@
     },
     "./package.json": "./package.json"
   },
+  "sideEffects": [
+    "./dist/bin.js"
+  ],
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=24"
   },
