@@ -33,6 +33,8 @@ export const styles = css`
     position: relative;
     display: flex;
     padding: var(--_pad);
+    /* The shared contrast and forced-colors sheets give every base a border; the host has it here. */
+    border: 0;
   }
   [part~='indicator'] {
     inset-block: var(--_pad);
