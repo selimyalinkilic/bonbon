@@ -43,25 +43,39 @@ export const styles = css`
     block-size: 70%;
     overflow: visible;
   }
+  /* The old mark is gone before the new one starts, so check and minus never cross. */
   .check,
   .minus {
+    --_swap: calc(var(--bb-dur) * 0.15);
+    opacity: 0;
+    transition:
+      opacity var(--_swap) var(--bb-ease-exit),
+      stroke-dashoffset 0s linear var(--_swap),
+      scale 0s linear var(--_swap);
+  }
+  .check {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset calc(var(--bb-dur) * 0.6) var(--bb-ease-calm);
   }
   :host([checked]:not([indeterminate])) .check {
+    opacity: 1;
     stroke-dashoffset: 0;
+    transition:
+      opacity 0s linear var(--_swap),
+      stroke-dashoffset calc(var(--bb-dur) * 0.6) var(--bb-ease-calm) var(--_swap);
   }
   /* The minus scales in from its center along X. */
   .minus {
-    stroke-dashoffset: 0;
     transform-box: fill-box;
     transform-origin: center;
     scale: 0 1;
-    transition: scale calc(var(--bb-dur) * 0.6) var(--bb-ease);
   }
   :host([indeterminate]) .minus {
+    opacity: 1;
     scale: 1 1;
+    transition:
+      opacity 0s linear var(--_swap),
+      scale calc(var(--bb-dur) * 0.6) var(--bb-ease) var(--_swap);
   }
 
   .text {

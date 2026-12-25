@@ -67,20 +67,30 @@ export const styles = css`
     display: inline-block;
   }
 
-  /* Tiny state icons that draw on. */
+  /* Tiny state icons that draw on. The old one is gone before the new one starts, so the two
+     never cross and no dot of a half-erased stroke stays behind. */
   .icon {
+    --_swap: calc(var(--bb-dur) * 0.15);
     position: absolute;
     inline-size: 60%;
     block-size: 60%;
+    opacity: 0;
+    transition: opacity var(--_swap) var(--bb-ease-exit);
   }
   .icon path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset calc(var(--bb-dur) * 0.6) var(--bb-ease-calm);
+    transition: stroke-dashoffset 0s linear var(--_swap);
+  }
+  :host(:not([checked])) .icon-off,
+  :host([checked]) .icon-on {
+    opacity: 1;
+    transition: opacity 0s linear var(--_swap);
   }
   :host(:not([checked])) .icon-off path,
   :host([checked]) .icon-on path {
     stroke-dashoffset: 0;
+    transition: stroke-dashoffset calc(var(--bb-dur) * 0.6) var(--bb-ease-calm) var(--_swap);
   }
 
   @media (hover: hover) {
