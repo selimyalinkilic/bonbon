@@ -17,7 +17,7 @@ import { styles } from './badge.styles.js';
  * @motion pop(on content change), pulse(dot)
  * @since 0.1.0
  * @attr {boolean} live - Announces content changes politely (`role="status"`)
- * @slot - The visible text (spell the status, for example "Hata: ödeme alınamadı")
+ * @slot - The visible text (spell the status, for example "Error: payment failed")
  * @slot start - Icon before the text
  * @csspart base - The pill
  * @csspart dot - The status dot

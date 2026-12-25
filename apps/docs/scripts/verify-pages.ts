@@ -1,9 +1,9 @@
 /**
  * Post-build proof: every element in the Custom Elements Manifest has a built page, the llms
  * files are in the output, and the consumer skill has valid front matter and mentions every
- * element and every data-state value. Exits non-zero on the first problem list.
+ * element and every data-state value, and no page holds Turkish text. Exits non-zero on the first problem list.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,11 +57,26 @@ export function pageProblems(elements: DocElement[], exists: (path: string) => b
   return problems;
 }
 
+/** The site is in English; the Turkish of the source comments and of Storybook must not leak in. */
+export function turkishText(page: string): string[] {
+  const text = page.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').split(/<[^>]+>/);
+  return text.map((t) => t.trim()).filter((t) => /[ğışĞİŞ]/.test(t));
+}
+
+function languageProblems(): string[] {
+  return readdirSync(dist, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.html'))
+    .flatMap((file) =>
+      turkishText(readFileSync(join(dist, file), 'utf8')).map((t) => `Turkish in ${file}: ${t}`),
+    );
+}
+
 function main(): void {
   const elements = loadElements();
   const problems = [
     ...pageProblems(elements, (p) => existsSync(join(dist, p))),
     ...skillProblems(readFileSync(skillFile, 'utf8'), elements),
+    ...languageProblems(),
   ];
   if (problems.length) {
     console.error(`docs verify failed:\n- ${problems.join('\n- ')}`);
