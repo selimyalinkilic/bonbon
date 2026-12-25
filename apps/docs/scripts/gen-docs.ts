@@ -16,6 +16,7 @@ import {
   replaceBetween,
   skillSections,
 } from '../../../tools/codegen/src/targets/llms.ts';
+import { loadReport, renderReport } from '../../../tools/conformance/src/index.ts';
 import { cemPath, loadElements } from './cem.ts';
 import {
   renderComponentPage,
@@ -88,13 +89,26 @@ async function main(): Promise<void> {
   if (formattedSkill !== skill) writeFileSync(skillFile, formattedSkill);
 
   rmSync(join(docsDir, 'components'), { recursive: true, force: true });
+  const contracts = new Map<string, A11y | undefined>();
+  for (const el of elements) contracts.set(el.tag, await loadA11y(el.dir));
   for (const el of elements)
-    write(
+    await write(
       join(docsDir, 'components', `${el.slug}.mdx`),
-      renderComponentPage(el, await loadA11y(el.dir)),
+      renderComponentPage(el, contracts.get(el.tag)),
     );
   await write(join(docsDir, 'components/index.mdx'), renderIndexPage(elements));
   await write(join(docsDir, 'testing/test-contract.mdx'), renderTestContractPage(elements));
+
+  const rows = elements.map((el) => ({
+    tag: el.tag,
+    slug: el.slug,
+    pattern: contracts.get(el.tag)?.pattern ?? 'Part of its parent component',
+    keys: contracts.get(el.tag)?.keys?.map((row) => row.key) ?? [],
+  }));
+  await write(
+    join(docsDir, 'accessibility/conformance.md'),
+    renderReport(loadReport(join(repoRoot, 'accessibility')), rows),
+  );
 
   for (const [name, content] of emitLlms(model))
     await write(join(docsRoot, 'public', name), content);

@@ -1,0 +1,13 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/accessibility/**",
+        "$TURBO_ROOT$/packages/core/src/components/*/*.a11y.ts",
+        "$TURBO_ROOT$/packages/core/skills/**"
+      ]
+    }
+  }
+}

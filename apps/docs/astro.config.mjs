@@ -56,6 +56,10 @@ export default defineConfig({
           label: 'Testing',
           items: [{ slug: 'testing' }, { slug: 'testing/test-contract' }],
         },
+        {
+          label: 'Accessibility',
+          items: [{ slug: 'accessibility' }, { slug: 'accessibility/conformance' }],
+        },
         { label: 'Icons', items: [{ slug: 'icons' }] },
         { label: 'Email', items: [{ slug: 'email' }] },
         { label: 'CLI', items: [{ slug: 'cli' }] },
