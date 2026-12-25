@@ -249,16 +249,21 @@ header.header {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
-.lp-dot[aria-pressed='true']::after {
+/* The mark is drawn around the middle of its box, so it sits in the center at any size. */
+.lp-dot[aria-pressed='true']::after,
+.pg-dot[aria-pressed='true']::after {
   content: '';
   position: absolute;
   inset: 0;
-  margin: auto;
-  inline-size: 0.35rem;
-  block-size: 0.7rem;
-  border: solid var(--bb-on-pastel);
-  border-width: 0 3px 3px 0;
-  transform: translateY(-1px) rotate(45deg);
+  background: var(--bb-on-pastel);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 62% no-repeat;
+}
+@media (forced-colors: active) {
+  .lp-dot[aria-pressed='true']::after,
+  .pg-dot[aria-pressed='true']::after {
+    background: ButtonText;
+  }
 }
 
 /* Sections */
@@ -542,17 +547,6 @@ header.header {
 .pg-dot[aria-pressed='true'] {
   transform: translate(2px, 2px);
   box-shadow: none;
-}
-.pg-dot[aria-pressed='true']::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  inline-size: 0.33rem;
-  block-size: 0.65rem;
-  border: solid #2b2640;
-  border-width: 0 3px 3px 0;
-  transform: translateY(-1px) rotate(45deg);
 }
 .pg-snippet {
   margin: 0 0 1.25rem;
