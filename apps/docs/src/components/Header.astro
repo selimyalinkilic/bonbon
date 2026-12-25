@@ -32,7 +32,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   </nav>
   <div class="bb-header__tools print:hidden">
     <Search />
-    <div class="bb-header__theme"><ThemeSelect /></div>
+    <ThemeSelect />
     {
       !hasSidebar && (
         <>
@@ -53,7 +53,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
                 <a href={link.href}>{link.label}</a>
               ))}
             </nav>
-            <ThemeSelect />
           </div>
         </>
       )
@@ -99,9 +98,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       gap: 1rem;
       margin-inline-start: auto;
     }
-    .bb-header__theme {
-      display: none;
-    }
     .bb-header__menu {
       display: grid;
       place-items: center;
@@ -131,7 +127,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
     }
     .bb-header__sheet nav {
       display: grid;
-      margin-block-end: 0.5rem;
     }
     .bb-header__sheet a {
       padding: 0.65rem 0.75rem;
@@ -149,9 +144,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       }
       .bb-header__tools {
         margin-inline-start: 0;
-      }
-      .bb-header__theme {
-        display: flex;
       }
       .bb-header__menu,
       .bb-header__sheet {

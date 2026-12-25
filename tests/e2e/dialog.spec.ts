@@ -53,14 +53,18 @@ test.describe('bb-dialog', () => {
       expect(['plain__close', 'outside']).toContain(order[3]);
     });
 
-    test('Shift+Tab from the first control wraps to the last one or leaves the page', async ({
-      page,
-    }) => {
+    test('Shift+Tab from the first control wraps to the last one', async ({ page }) => {
       await openDialog(page, 'plain');
       await expect.poll(() => focusedTestId(page)).toBe('plain__close');
-      await page.keyboard.press('Shift+Tab');
-      // Wraps to the last control, or leaves to the browser UI; never to the page behind.
-      await expect.poll(() => focusedTestId(page)).toMatch(/^(plain-confirm|outside)$/);
+      // Wraps to the last control. On the way browsers may stop at the browser UI ("outside") and,
+      // in Firefox and WebKit, at the native dialog itself; never at the page behind.
+      const stops: (string | null)[] = [];
+      while (stops.at(-1) !== 'plain-confirm' && stops.length < 3) {
+        await page.keyboard.press('Shift+Tab');
+        stops.push(await focusedTestId(page));
+      }
+      expect(stops.at(-1)).toBe('plain-confirm');
+      for (const stop of stops.slice(0, -1)) expect(['plain__dialog', 'outside']).toContain(stop);
     });
 
     test('focus returns to the opener after the dialog closes with Escape', async ({ page }) => {

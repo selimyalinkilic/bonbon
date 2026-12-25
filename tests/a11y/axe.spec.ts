@@ -37,6 +37,15 @@ for (const name of pages) {
       await setTheme(page, theme);
       await page.goto(`/pages/${name}.html`);
       await page.evaluate(() => document.fonts.ready);
+      // The short fades of reduced motion: a color measured half way through is not the real one.
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+            .map((a) => a.finished),
+        ).then(() => undefined),
+      );
       const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
       const summary = violations.map(
         (v) =>

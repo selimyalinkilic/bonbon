@@ -4,3 +4,10 @@ html {
   background: var(--bb-bg);
   color: var(--bb-ink);
 }
+
+/* The plain buttons around the components: WebKit on Linux keeps a light native button in dark mode. */
+button {
+  border: 2px solid var(--bb-line);
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+}
