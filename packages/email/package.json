@@ -1,15 +1,25 @@
 {
   "name": "@bonbon-ui/email",
   "version": "0.0.0",
-  "private": true,
   "description": "Email-safe components, templates and renderer.",
+  "keywords": [
+    "bonbon",
+    "email",
+    "html-email",
+    "email-templates"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/email"
+  },
+  "homepage": "https://bonbon.sylab.dev/email/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bin": {
+    "bonbon-email": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -21,22 +31,28 @@
     "./templates/*": "./dist/templates/*",
     "./package.json": "./package.json"
   },
+  "sideEffects": [
+    "./dist/cli.js"
+  ],
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsx scripts/build.ts",
+    "build": "tsc -p tsconfig.build.json && tsx scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test:email": "tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
+    "@bonbon-ui/tokens": "workspace:*",
+    "caniemail": "catalog:",
     "html-validate": "catalog:",
     "juice": "catalog:"
   },
   "devDependencies": {
-    "@bonbon-ui/tokens": "workspace:*",
     "@types/node": "catalog:",
-    "caniemail": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }
