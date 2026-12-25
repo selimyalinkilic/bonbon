@@ -1,0 +1,66 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-textarea.stories';
+
+<Meta of={Stories} />
+
+# Textarea
+
+A text field for several lines that grows with its text. It takes part in forms like `bb-input`: name, value, validity, reset.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give it a `label`, and set `rows` to the length of the answer you expect.
+**Don't:** use it for a single line; that is `bb-input`.
+
+## Height
+
+`resize="auto"` grows from `rows` up to `max-rows` lines, then scrolls. `vertical` gives the user a handle, `none` keeps `rows` lines.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+`counter` shows the number of characters. With `maxlength` the browser stops the typing at the limit; a longer value set by script is invalid.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                                          |
+| ---------------------------------------------- | ----------------------------------------------- |
+| `value`, `name`, `placeholder`, `autocomplete` | text                                            |
+| `label`, `description`, `error`                | text, or the slot of the same name              |
+| `rows`, `max-rows`                             | lines; `rows` is 3, `max-rows` 0 means no limit |
+| `resize`                                       | `auto`, `vertical`, `none`                      |
+| `counter`                                      | boolean, shows the number of characters         |
+| `minlength`, `maxlength`                       | number of characters, 0 means no limit          |
+| `required`, `readonly`, `disabled`             | boolean                                         |
+| `size`                                         | `sm`, `md`, `lg`                                |
+
+Events: `input`, `change`. `data-state` is `valid` or `invalid`; `data-empty` and `data-focused` are set on the host.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__input`, `x__description`, `x__counter`, `x__error`.
+
+## Accessibility
+
+The control is a native textarea with `aria-invalid` and `aria-errormessage`. The description, the counter and the error describe it. The error region is `aria-live="polite"`. Enter starts a new line and never submits the form.
+
+## Motion
+
+Focus lifts the field 1px and tints the border. An error shakes the field once and slides the message down.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

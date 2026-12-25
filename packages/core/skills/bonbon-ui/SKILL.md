@@ -72,6 +72,7 @@ Per framework:
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
 - `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
 - `bb-tabs` (`bonbon-ui/tabs`): WAI-ARIA tabs (tablist, tab, tabpanel) with a sliding indicator and auto or manual activation.
+- `bb-textarea` (`bonbon-ui/textarea`): Form-associated multi-line text field with auto-grow, a character counter and inline errors.
 - `bb-theme-toggle` (`bonbon-ui/theme-toggle`): Theme switch that sets data-theme on its target and persists to cookie and localStorage.
 - `bb-toast` (`bonbon-ui/toast`): Status message with variant icon, timer bar, swipe to dismiss and an optional action.
 - `bb-toast-region` (`bonbon-ui/toast`): Top-layer region that stacks toasts, queues the extras and re-flows with FLIP.
@@ -79,7 +80,7 @@ Per framework:
 
 <!-- /bonbon:generated:components -->
 
-Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
+Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
 
 ## Test contract
 
@@ -115,6 +116,7 @@ Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` 
 | `bb-tab`            | `active`, `inactive`                    |
 | `bb-tab-panel`      | `active`, `inactive`                    |
 | `bb-tabs`           | none                                    |
+| `bb-textarea`       | `valid`, `invalid`                      |
 | `bb-theme-toggle`   | `light`, `dark`, `system`               |
 | `bb-toast`          | `open`, `closed`                        |
 | `bb-toast-region`   | `open`                                  |

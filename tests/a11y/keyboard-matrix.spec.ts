@@ -479,6 +479,28 @@ const matrix: Record<string, Matrix> = {
       ]),
     ),
   },
+  textarea: {
+    html: `<form id="f">${around('<bb-textarea id="x" label="Note" value="abc"></bb-textarea>')}</form>`,
+    start: 'x',
+    keys: {
+      Enter: async (page) => {
+        await page.locator('#f').evaluate((form) =>
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.body.dataset['sent'] = 'yes';
+          }),
+        );
+        await press(page, 'End');
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'value', 'abc\n');
+        await expect(page.locator('body')).not.toHaveAttribute('data-sent');
+      },
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+      },
+    },
+  },
   toast: {
     html: `<bb-toast id="t" duration="0" dismissible heading="Saved">Done <button slot="action" id="undo">Undo</button></bb-toast>`,
     start: 'undo',

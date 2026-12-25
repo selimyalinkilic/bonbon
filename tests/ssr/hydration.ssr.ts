@@ -43,6 +43,7 @@ const SAMPLES: Record<string, string> = {
   'bb-select': `<bb-select label="Şehir" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-select>`,
   'bb-switch': `<bb-switch checked>Bildirimler</bb-switch>`,
   'bb-tabs': `<bb-tabs value="overview"><bb-tab value="overview">Genel</bb-tab><bb-tab value="specs">Teknik</bb-tab><bb-tab-panel value="overview"><p>Her gün kargoda.</p></bb-tab-panel><bb-tab-panel value="specs"><p>Ölçüler.</p></bb-tab-panel></bb-tabs>`,
+  'bb-textarea': `<bb-textarea label="Note" value="Two\nlines" counter></bb-textarea>`,
   'bb-theme-toggle': `<bb-theme-toggle></bb-theme-toggle>`,
   'bb-toast': `<bb-toast variant="success" heading="Kaydedildi">Değişiklikler kaydedildi.</bb-toast>`,
   'bb-toast-region': `<bb-toast-region></bb-toast-region>`,

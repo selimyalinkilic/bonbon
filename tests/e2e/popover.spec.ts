@@ -123,9 +123,12 @@ for (const motion of ['mechanical', 'reduced'] as const) {
     for (const id of ['view', 'rename', 'about']) {
       await page.getByTestId(id).evaluate((el) => (el as HTMLElement & { show(): void }).show());
       await waitForMotionIdle(page.getByTestId(id));
+      // The spring may still be settling: a scale of 1.01 moves the edge by a pixel or two.
+      await expect
+        .poll(async () => (await box(page, `${id}__popover`)).x, { message: id })
+        .toBeGreaterThanOrEqual(7.5);
       const at = await box(page, `${id}__popover`);
       const trigger = await box(page, `${id}-trigger`);
-      expect(at.x, id).toBeGreaterThanOrEqual(7);
       expect(at.x + at.width, id).toBeLessThanOrEqual(354);
       await expect(page.getByTestId(id)).toHaveAttribute('data-side', 'bottom');
       expect(at.y - trigger.y - trigger.height, id).toBeLessThan(10);
