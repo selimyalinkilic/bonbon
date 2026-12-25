@@ -48,21 +48,11 @@ export function firstLine(text: string): string {
   return text.split('\n')[0]?.trim() ?? '';
 }
 
-/** The optional second line of a description is the Turkish brand-book sentence. */
-function brandLine(text: string): string | undefined {
-  const lines = text
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
-  return lines[1];
-}
-
 const EVENT_NOTE =
   'Open and close events (`bb-open`, `bb-close` and the like) stay on the element, like the native `toggle`. All others bubble and are composed.';
 
 export function renderComponentPage(el: DocElement, a11y: A11y | undefined): string {
   const lead = firstLine(el.description);
-  const tr = brandLine(el.description);
   const title = el.tag;
   const out: (string | null)[] = [
     '---',
@@ -75,7 +65,6 @@ export function renderComponentPage(el: DocElement, a11y: A11y | undefined): str
     `${mdx(lead)}${el.summary ? ` ${mdx(el.summary)}` : ''}`,
     '',
   ];
-  if (tr) out.push(`> ${mdx(tr)}`, '');
   out.push(
     '## Usage',
     '',

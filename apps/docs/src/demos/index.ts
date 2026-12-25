@@ -12,8 +12,8 @@ const accordion: DemoDef = {
     Orders leave the warehouse within 1-3 business days.
   </bb-accordion-item>
   <bb-accordion-item>
-    <span slot="summary">Kargo ne kadar sürer?</span>
-    Siparişin 1-3 iş günü içinde kargoya verilir.
+    <span slot="summary">Can I return an order?</span>
+    Yes, within 30 days. Returns are free.
   </bb-accordion-item>
 </bb-accordion>`,
 };

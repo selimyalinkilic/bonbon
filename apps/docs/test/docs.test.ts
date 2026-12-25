@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadElements } from '../scripts/cem.ts';
 import { mdx, renderComponentPage, renderTestContractPage } from '../scripts/pages.ts';
-import { skillFrontMatter, skillProblems } from '../scripts/verify-pages.ts';
+import { skillFrontMatter, skillProblems, turkishText } from '../scripts/verify-pages.ts';
 import { demos } from '../src/demos/index.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -43,4 +43,9 @@ test('the consumer skill has valid front matter and covers every tag and state',
   assert.equal(fm?.name, 'bonbon-ui');
   assert.match(fm?.description ?? '', /^Use when building UI with the Bonbon component library/);
   assert.deepEqual(skillProblems(skill, loadElements()), []);
+});
+
+test('finds Turkish text on a page, but not in its scripts', () => {
+  assert.deepEqual(turkishText('<p>Save</p><script>const a = "Aç, kapat, değiş";</script>'), []);
+  assert.deepEqual(turkishText('<p>Save</p><p>Değişiklikler</p>'), ['Değişiklikler']);
 });
