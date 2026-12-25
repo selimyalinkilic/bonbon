@@ -58,6 +58,18 @@ for (const path of pages) {
       await page.goto(base + path, { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.locator('h1:visible')).toHaveCount(1);
+      // Code blocks that scroll get their tabindex from a script shortly after load. If it never
+      // comes, axe reports the block below.
+      await page
+        .waitForFunction(
+          () =>
+            [...document.querySelectorAll('pre')].every(
+              (pre) => pre.scrollWidth <= pre.clientWidth || pre.hasAttribute('tabindex'),
+            ),
+          undefined,
+          { timeout: 3000 },
+        )
+        .catch(() => undefined);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         // Starlight's search button: its visible text also holds the shortcut keys.

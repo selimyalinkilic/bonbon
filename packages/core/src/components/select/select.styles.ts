@@ -164,7 +164,9 @@ export const styles = css`
       opacity calc(var(--bb-dur) * 0.8) var(--bb-ease-exit),
       translate calc(var(--bb-dur) * 0.8) var(--bb-ease),
       scale calc(var(--bb-dur) * 0.8) var(--bb-ease),
-      clip-path calc(var(--bb-dur) * 0.8) var(--bb-ease),
+      /* WebKit never finishes a clip-path transition of a few hundredths of a millisecond, which is
+         what forced reduced motion sets: the list would stay clipped away. Below 0.12ms there is none. */
+      clip-path calc(var(--bb-dur) * 0.8 - 120ms / 1000) var(--bb-ease),
       overlay calc(var(--bb-dur) * 0.4) allow-discrete,
       display calc(var(--bb-dur) * 0.4) allow-discrete;
   }

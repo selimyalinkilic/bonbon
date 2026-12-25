@@ -614,3 +614,8 @@ header.header {
 .pg-body pre {
   display: none;
 }
+
+/* The header shows the theme button at every width; Starlight's second one in the menu is spare. */
+.mobile-preferences {
+  display: none !important;
+}

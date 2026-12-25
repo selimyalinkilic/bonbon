@@ -1,0 +1,58 @@
+---
+/**
+ * Replaces Starlight's theme menu in the header. Until the visitor picks a
+ * theme the site follows the system (Starlight's own inline script sets the first one).
+ */
+---
+
+<bb-theme-toggle class="bb-theme" storage-key="" transition="reveal"></bb-theme-toggle>
+
+<style>
+  .bb-theme {
+    --bb-theme-toggle-size: 2.25rem;
+    display: inline-block;
+    /* Holds the place until the element is defined. */
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
+</style>
+
+<script>
+  import 'bonbon-ui/theme-toggle';
+
+  const KEY = 'starlight-theme'; // also read by Starlight's inline script before the first paint
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const toggles = document.querySelectorAll('bb-theme-toggle.bb-theme');
+
+  // Only a click is a choice to remember; following the system or the playground is not.
+  let clicked = false;
+  for (const toggle of toggles) {
+    toggle.addEventListener('click', () => (clicked = true));
+    toggle.addEventListener('bb-theme-change', () => {
+      if (!clicked) return;
+      clicked = false;
+      try {
+        localStorage.setItem(KEY, toggle.mode);
+      } catch {
+        // Storage is blocked: the choice lasts for this page.
+      }
+    });
+  }
+
+  // The playground sets the theme of the page on its own.
+  new MutationObserver(() => {
+    const theme = root.dataset.theme;
+    if (theme === 'light' || theme === 'dark') for (const toggle of toggles) toggle.mode = theme;
+  }).observe(root, { attributeFilter: ['data-theme'] });
+
+  system.addEventListener('change', () => {
+    let chosen: string | null = null;
+    try {
+      chosen = localStorage.getItem(KEY);
+    } catch {
+      // Storage is blocked: keep following the system.
+    }
+    if (!chosen) root.dataset.theme = system.matches ? 'dark' : 'light';
+  });
+</script>
