@@ -44,7 +44,7 @@ export const receiptTemplate = defineTemplate<ReceiptTemplateProps>({
       preheader: s.preheader,
       accent: 'mint',
       unsubscribeUrl: p.unsubscribeUrl,
-      content: html`${badge('Örnek Kırtasiye', 'butter')}${spacer(12)}${heading(s.heading)}${spacer(12)}${text(s.body)}${spacer(16)}${keyValue(
+      content: html`${badge(s.shop, 'butter')}${spacer(12)}${heading(s.heading)}${spacer(12)}${text(s.body)}${spacer(16)}${keyValue(
         [
           { label: s.order, value: p.orderNo },
           { label: s.date, value: p.date },

@@ -7,7 +7,7 @@ import {
   type AnchorOptions,
 } from '../../internal/anchor.js';
 import { BonbonElement } from '../../internal/base.js';
-import { emit } from '../../internal/events.js';
+import { emitLifecycle } from '../../internal/events.js';
 import { uniqueId } from '../../internal/id.js';
 import { hintPopoverValue, setPopoverOpen } from '../../internal/popover.js';
 
@@ -330,7 +330,7 @@ export class BbTooltip extends BonbonElement {
       this.removeAttribute('data-positioned');
       setPopoverOpen(tip, true);
       this.#listen();
-      emit(this, 'bb-open');
+      emitLifecycle(this, 'bb-open');
       const placement = this.placement as AnchorOptions['placement'];
       void attachAnchor(anchor, tip, {
         placement,
@@ -352,7 +352,7 @@ export class BbTooltip extends BonbonElement {
       this.#unlisten();
       setPopoverOpen(tip, false);
       this.removeAttribute('data-positioned');
-      emit(this, 'bb-close');
+      emitLifecycle(this, 'bb-close');
     }
     void this.trackMotion();
   }

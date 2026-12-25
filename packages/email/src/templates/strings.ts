@@ -47,6 +47,7 @@ export const strings = {
     receipt: {
       subject: 'Sipariş özetin',
       preheader: 'Siparişinin özeti içeride.',
+      shop: 'Örnek Kırtasiye',
       heading: 'Siparişin alındı',
       body: 'Ödemen için teşekkürler. Özet aşağıda.',
       order: 'Sipariş no',
@@ -105,6 +106,7 @@ export const strings = {
     receipt: {
       subject: 'Your order summary',
       preheader: 'The summary of your order is inside.',
+      shop: 'Sample Stationery',
       heading: 'Order received',
       body: 'Thanks for your payment. The summary is below.',
       order: 'Order no',

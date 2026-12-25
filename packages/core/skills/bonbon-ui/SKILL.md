@@ -75,7 +75,7 @@ Per framework:
 
 <!-- /bonbon:generated:components -->
 
-Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>` and bubble composed. Slots carry rich content; most accept an icon in `start` or `end`.
+Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
 
 ## Test contract
 

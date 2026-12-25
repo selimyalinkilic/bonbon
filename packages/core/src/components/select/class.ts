@@ -7,8 +7,9 @@ import {
   type AnchorOptions,
 } from '../../internal/anchor.js';
 import { BonbonElement } from '../../internal/base.js';
-import { emit } from '../../internal/events.js';
+import { emitChange, emitLifecycle } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
+import { HostLabelMixin } from '../../internal/host-label.js';
 import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { setPopoverOpen } from '../../internal/popover.js';
@@ -125,7 +126,7 @@ export class BbOption extends BonbonElement {
  * @fires {CustomEvent<undefined>} bb-open - The list opened
  * @fires {CustomEvent<undefined>} bb-close - The list closed
  */
-export class BbSelect extends FormControlMixin(BonbonElement) {
+export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   static override styles = [BonbonElement.styles, styles];
   static override strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
@@ -293,7 +294,7 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
       this.removeAttribute('data-positioned');
       this.setAttribute('data-side', this.placement.startsWith('top') ? 'top' : 'bottom');
       setPopoverOpen(listbox, true);
-      emit(this, 'bb-open');
+      emitLifecycle(this, 'bb-open');
       if (this.hasAttribute('data-anchor')) {
         listbox.style.minInlineSize = `${trigger.offsetWidth}px`;
       }
@@ -316,7 +317,7 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
       this.#setActive(-1);
       this.#typeahead.reset();
       this.removeAttribute('data-positioned');
-      emit(this, 'bb-close');
+      emitLifecycle(this, 'bb-close');
     }
     void this.trackMotion();
   }
@@ -383,8 +384,8 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
     this.value = option.value;
     this._open = false;
     if (changed) {
-      this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-      this.dispatchEvent(new Event('change', { bubbles: true }));
+      this.#syncForm(); // handlers read the form, and the next render is too late
+      emitChange(this);
     }
   }
 
@@ -523,6 +524,7 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const labelled = Boolean(this.label) || this._hasLabelSlot;
+    const name = this.ariaLabel || undefined;
     const shown = this._text || this.placeholder || this.t('placeholder');
     return html`<div class="root">
       <span class="label" id="label" ?hidden=${!labelled}
@@ -530,11 +532,13 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
       >
       <button
         part="trigger"
+        id="trigger"
         type="button"
+        aria-label=${ifDefined(name)}
         aria-haspopup="listbox"
         aria-expanded=${this._open ? 'true' : 'false'}
         aria-controls="listbox"
-        aria-labelledby=${labelled ? 'label value' : 'value'}
+        aria-labelledby=${name ? 'trigger value' : labelled ? 'label value' : 'value'}
         ?disabled=${this.disabled}
         data-testid=${testid('trigger')}
         @pointerdown=${this.#onTriggerPointerDown}
@@ -553,7 +557,8 @@ export class BbSelect extends FormControlMixin(BonbonElement) {
         part="listbox"
         id="listbox"
         popover="auto"
-        aria-labelledby=${ifDefined(labelled ? 'label' : undefined)}
+        aria-label=${ifDefined(name)}
+        aria-labelledby=${ifDefined(labelled && !name ? 'label' : undefined)}
         data-testid=${testid('listbox')}
         @toggle=${this.#onToggle}
         @mousedown=${(e: Event) => e.preventDefault()}

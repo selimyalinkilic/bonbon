@@ -2,7 +2,8 @@ import { html, isServer, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { emit } from '../../internal/events.js';
+import { emitLifecycle } from '../../internal/events.js';
+import { HostLabelMixin } from '../../internal/host-label.js';
 import { isReduced, readMotion } from '../../motion/js/env.js';
 
 import { strings } from './dialog.strings.js';
@@ -52,7 +53,7 @@ function deepActiveElement(): HTMLElement | null {
  * @fires {Event} bb-close - The dialog started closing
  * @fires {Event} bb-after-close - The exit animation finished
  */
-export class BbDialog extends BonbonElement {
+export class BbDialog extends HostLabelMixin(BonbonElement) {
   static override styles = [BonbonElement.styles, styles];
   static override strings = strings;
   static override properties = {
@@ -127,7 +128,7 @@ export class BbDialog extends BonbonElement {
 
   #requestClose(reason: DialogCloseReason): boolean {
     if (!this.open) return true;
-    const ok = emit(this, 'bb-request-close', { reason }, { cancelable: true });
+    const ok = emitLifecycle(this, 'bb-request-close', { reason }, { cancelable: true });
     if (ok) this.open = false;
     return ok;
   }
@@ -139,8 +140,9 @@ export class BbDialog extends BonbonElement {
   };
 
   readonly #onNativeClose = (): void => {
-    // The platform closed it anyway (for example repeated Escape); stay in sync.
-    if (this.open) this.open = false;
+    // The platform closed it anyway (for example repeated Escape); stay in sync. The event comes in
+    // a later task, so after a quick reopen it still reports the previous close: ignore that one.
+    if (this.#shown && !this.#dialog?.open) this.open = false;
   };
 
   #onBackdrop(): void {
@@ -173,19 +175,19 @@ export class BbDialog extends BonbonElement {
         else dialog.showModal();
       }
       this.#shown = true;
-      emit(this, 'bb-open');
+      emitLifecycle(this, 'bb-open');
       const ok = await this.markAnimating(this.#settle(dialog, run));
-      if (ok) emit(this, 'bb-after-open');
+      if (ok) emitLifecycle(this, 'bb-after-open');
     } else {
       if (dialog.open) dialog.close();
       this.#shown = false;
-      emit(this, 'bb-close');
+      emitLifecycle(this, 'bb-close');
       const ok = await this.markAnimating(this.#settle(dialog, run));
       if (!ok) return;
       const invoker = this.#invoker;
       this.#invoker = null;
       if (invoker?.isConnected) invoker.focus({ preventScroll: true });
-      emit(this, 'bb-after-close');
+      emitLifecycle(this, 'bb-after-close');
     }
   }
 
@@ -212,7 +214,7 @@ export class BbDialog extends BonbonElement {
 
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
-    const name = this.label || (this._hasHeading ? '' : this.t('label'));
+    const name = this.label || this.ariaLabel || (this._hasHeading ? '' : this.t('label'));
     return html`<dialog
       part="dialog"
       data-testid=${testid('dialog')}

@@ -2,7 +2,7 @@ import { html, isServer, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { emit } from '../../internal/events.js';
+import { emitLifecycle } from '../../internal/events.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { isReduced, readMotion } from '../../motion/js/env.js';
 
@@ -257,7 +257,7 @@ export class BbToast extends BonbonElement {
     this.setState('open');
     this.#applyDuration();
     if (isReduced(this)) this.setAttribute('data-reduced', '');
-    emit(this, 'bb-open');
+    emitLifecycle(this, 'bb-open');
     this.#startTimer();
   }
 
@@ -267,7 +267,7 @@ export class BbToast extends BonbonElement {
     this.#closing = true;
     clearTimeout(this.#timer);
     this.setState('closed');
-    emit(this, 'bb-close', { reason });
+    emitLifecycle(this, 'bb-close', { reason });
     this.setAttribute('data-closing', '');
     if (!this.#released) {
       this.#leave();

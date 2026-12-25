@@ -3,6 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
+import { HostLabelMixin } from '../../internal/host-label.js';
 import { lift } from '../../motion/primitives/lift.js';
 import { pop } from '../../motion/primitives/pop.js';
 import { press } from '../../motion/primitives/press.js';
@@ -43,7 +44,7 @@ const pressedConverter = {
  * @cssprop --bb-button-padding-inline - Inline padding of the base
  * @cssprop --bb-button-font-size - Font size of the label
  */
-export class BbButton extends FormControlMixin(BonbonElement) {
+export class BbButton extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   static override styles = [BonbonElement.styles, lift, press, pop, styles];
   static override strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
@@ -149,6 +150,7 @@ export class BbButton extends FormControlMixin(BonbonElement) {
       return html`<a
         part="base"
         href=${ifDefined(inert ? undefined : this.href)}
+        aria-label=${ifDefined(this.ariaLabel || undefined)}
         role=${ifDefined(inert ? 'link' : undefined)}
         aria-disabled=${ifDefined(inert || this.loading ? 'true' : undefined)}
         aria-busy=${ifDefined(busy)}
@@ -160,6 +162,7 @@ export class BbButton extends FormControlMixin(BonbonElement) {
       part="base"
       type="button"
       ?disabled=${this.disabled}
+      aria-label=${ifDefined(this.ariaLabel || undefined)}
       aria-disabled=${ifDefined(this.loading ? 'true' : undefined)}
       aria-busy=${ifDefined(busy)}
       aria-pressed=${ifDefined(this.pressed === null ? undefined : String(this.pressed))}

@@ -33,6 +33,12 @@ describe('built templates', () => {
     }
   });
 
+  it('has no Turkish letters left in the English versions', () => {
+    for (const e of entries.filter((entry) => entry.locale === 'en')) {
+      assert.doesNotMatch(read(e.textFile), /[çğıöşüÇĞİÖŞÜ]/, e.textFile);
+    }
+  });
+
   it('passes html-validate, caniemail and the structural warnings', () => {
     for (const e of entries) {
       assert.deepEqual(e.lint.htmlValidate, [], `${e.name}.${e.locale}`);

@@ -316,6 +316,24 @@ describe('exit and entrance events', () => {
     expect(runningAtAfterClose).toBe(0);
   });
 
+  it('stays open when it is shown again right after closing', async () => {
+    const el = await fixture(plain);
+    el.show();
+    await el.updateComplete;
+    const native = el.shadowRoot!.querySelector('dialog')!;
+    // The platform reports the close in a later task, when the dialog is already open again.
+    const reported = new Promise((resolve) =>
+      native.addEventListener('close', resolve, { once: true }),
+    );
+    el.close();
+    await el.updateComplete;
+    el.show();
+    await reported;
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+    expect(native.open).toBe(true);
+  });
+
   it('bb-after-open follows bb-open', async () => {
     const el = await fixture(plain);
     const order: string[] = [];

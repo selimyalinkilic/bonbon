@@ -2,6 +2,7 @@ import { html, isServer, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { uniqueId } from '../../internal/id.js';
 import { RovingFocus } from '../../internal/roving-focus.js';
@@ -145,8 +146,8 @@ export class BbRadioGroup extends FormControlMixin(BonbonElement) {
   #select(radio: BbRadio): void {
     if (radio.isDisabled || radio.value === this.value) return;
     this.value = radio.value;
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    this.#syncForm();
+    emitChange(this);
   }
 
   readonly #onClick = (event: Event): void => {
@@ -181,11 +182,20 @@ export class BbRadioGroup extends FormControlMixin(BonbonElement) {
     if (typeof state === 'string') this.value = state;
   }
 
+  /** Before `input` and `change` too: their handlers read the form, and the next render is too late. */
+  #syncForm(): void {
+    this.setFormValue(this.value || null, this.value);
+    this.setValidity(
+      this.required && !this.value ? { valueMissing: true } : {},
+      this.t('required'),
+      this.shadowRoot?.querySelector<HTMLElement>('[part~="items"]') ?? undefined,
+    );
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('value')) {
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
-      this.setFormValue(this.value || null, this.value);
     }
     if (changed.has('orientation')) this.setAttribute('aria-orientation', this.orientation);
     if (changed.has('disabled')) {
@@ -197,13 +207,7 @@ export class BbRadioGroup extends FormControlMixin(BonbonElement) {
       else this.removeAttribute('aria-required');
     }
     if (!this.hasAttribute('role')) this.setAttribute('role', 'radiogroup');
-    if (changed.has('value') || changed.has('required')) {
-      this.setValidity(
-        this.required && !this.value ? { valueMissing: true } : {},
-        this.t('required'),
-        this.shadowRoot?.querySelector<HTMLElement>('[part~="items"]') ?? undefined,
-      );
-    }
+    if (changed.has('value') || changed.has('required')) this.#syncForm();
   }
 
   protected override updated(changed: PropertyValues<this>): void {

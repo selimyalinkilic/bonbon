@@ -2,8 +2,9 @@ import { html, isServer, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { emit } from '../../internal/events.js';
+import { emit, emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
+import { HostLabelMixin } from '../../internal/host-label.js';
 import { uniqueId } from '../../internal/id.js';
 
 import { strings } from './input.strings.js';
@@ -51,7 +52,7 @@ const ALERT = 'M12 8v5M12 17h.01M12 3l10 18H2L12 3z';
  * @fires {Event} change - The user committed the value
  * @fires {CustomEvent<undefined>} bb-clear - The user pressed the clear button
  */
-export class BbInput extends FormControlMixin(BonbonElement) {
+export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   static override styles = [BonbonElement.styles, styles];
   static override strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
@@ -214,12 +215,19 @@ export class BbInput extends FormControlMixin(BonbonElement) {
     if (changed.has('value')) this.setFormValue(this.value, this.value);
   }
 
+  /** Before `input` and `change`: their handlers read the form, and the next render is too late. */
+  #syncForm(): void {
+    this.#validate();
+    this.setFormValue(this.value, this.value);
+  }
+
   get #shownError(): string {
     return this.error || (this._touched ? this.#message : '');
   }
 
   #onInput = (event: Event): void => {
     this.value = (event.target as HTMLInputElement).value;
+    this.#syncForm();
   };
 
   #onChange = (): void => {
@@ -234,8 +242,8 @@ export class BbInput extends FormControlMixin(BonbonElement) {
 
   #onClear = (): void => {
     this.value = '';
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    this.#syncForm();
+    emitChange(this);
     emit(this, 'bb-clear');
     this.#input?.focus();
   };
@@ -278,6 +286,7 @@ export class BbInput extends FormControlMixin(BonbonElement) {
             ?required=${this.required}
             ?disabled=${this.disabled}
             ?readonly=${this.readonly}
+            aria-label=${ifDefined(this.ariaLabel || undefined)}
             aria-invalid=${shown ? 'true' : 'false'}
             aria-describedby="${descId} ${errId}"
             aria-errormessage=${ifDefined(shown ? errId : undefined)}

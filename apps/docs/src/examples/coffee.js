@@ -25,11 +25,7 @@ function update() {
   show('price', money.format(price));
 }
 
-form.addEventListener('change', async (event) => {
-  // The form receives the new value once the control has rendered.
-  await event.target.updateComplete;
-  update();
-});
+form.addEventListener('change', update);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   order.push(read().price);
