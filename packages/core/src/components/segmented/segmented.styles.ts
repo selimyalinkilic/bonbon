@@ -93,6 +93,8 @@ export const segmentStyles = css`
   @media (forced-colors: active) {
     :host([data-state='active']) [part~='segment'] {
       color: HighlightText;
+      /* Without this Chromium paints a Canvas plate behind the text, which hides it. */
+      forced-color-adjust: none;
     }
   }
 `;

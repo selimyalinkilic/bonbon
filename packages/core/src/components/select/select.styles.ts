@@ -283,6 +283,9 @@ export const optionStyles = css`
     :host([selected]) [part~='option'] {
       background: Highlight;
       color: HighlightText;
+      outline-color: currentColor;
+      /* Without this Chromium paints a Canvas plate behind the text, which hides it. */
+      forced-color-adjust: none;
     }
   }
 `;
