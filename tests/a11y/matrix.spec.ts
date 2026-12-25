@@ -134,7 +134,12 @@ function activeStop(page: Page): Promise<Stop | null> {
     while (el.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
     const rect = el.getBoundingClientRect();
     const css = getComputedStyle(el);
-    const outline = css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) > 0;
+    // The ring is on the element or, for a field, on the box around the native control.
+    let outline = false;
+    for (let node: Element | null = el; node && !outline; node = node.parentElement) {
+      const ring = getComputedStyle(node);
+      outline = ring.outlineStyle !== 'none' && parseFloat(ring.outlineWidth) > 0;
+    }
     const shadow = css.boxShadow !== 'none';
     const host = (el.getRootNode() as ShadowRoot).host;
     const hostCss = host ? getComputedStyle(host) : undefined;

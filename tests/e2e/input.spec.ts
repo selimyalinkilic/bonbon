@@ -213,6 +213,12 @@ test.describe('bb-input', () => {
   });
 
   test.describe('keyboard', () => {
+    test('the focus ring is on the field box, not on the inner input', async ({ page }) => {
+      await page.getByTestId('plain__input').focus();
+      await expect(page.getByTestId('plain__field')).toHaveCSS('outline-style', 'solid');
+      await expect(page.getByTestId('plain__input')).toHaveCSS('outline-style', 'none');
+    });
+
     test('a focused field takes text from the keyboard', async ({ page }) => {
       await page.getByTestId('plain__input').focus();
       await page.keyboard.type('Ayşe');

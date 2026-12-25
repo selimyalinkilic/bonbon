@@ -107,9 +107,14 @@ export const styles = css`
     color: var(--bb-ink-2);
     opacity: 1;
   }
+  /* The ring goes around the whole field: around the inner input it would cut through the box.
+     It touches the border, so it does not run into the label or the description. */
   [part~='input']:focus-visible {
-    outline: 3px solid var(--bb-ink);
-    outline-offset: 3px;
+    outline: none;
+  }
+  [part~='field']:has([part~='input']:focus-visible) {
+    outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
+    outline-offset: 0;
   }
   [part~='input']:disabled {
     cursor: not-allowed;
@@ -199,6 +204,9 @@ export const styles = css`
   @media (forced-colors: active) {
     [part~='field'] {
       border-color: CanvasText;
+    }
+    [part~='field']:has([part~='input']:focus-visible) {
+      outline-color: Highlight;
     }
     :host([data-state='invalid']) [part~='field'] {
       border-color: Mark;
