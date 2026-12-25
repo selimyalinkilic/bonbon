@@ -1,0 +1,27 @@
+# Screen reader checklist
+
+Done by a person before every minor release. Record each element as `pass`, `fail` or `known issue` in `results/<version>.json`.
+
+| Screen reader | Browser and system            | Required |
+| ------------- | ----------------------------- | -------- |
+| VoiceOver     | Safari on current macOS       | yes      |
+| VoiceOver     | Safari on current iOS         | yes      |
+| NVDA          | Firefox and Chrome on Windows | yes      |
+| TalkBack      | Chrome on current Android     | yes      |
+| JAWS          | Chrome on Windows             | optional |
+
+Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element under `/components/`.
+
+## Every element
+
+1. Reading mode and Tab reach it. Name, role and state match the Accessibility section of its page.
+2. A state change is announced: toggle, selected option, tab, opened accordion, finished progress.
+3. On touch, swiping reaches every control and a double tap activates it. Nothing is an unnamed "button".
+4. With `lang="tr"` and `lang="en"`, the built-in strings are spoken in that language.
+
+## Some elements
+
+- `bb-input`: description and error are read once; the error is read when it appears.
+- `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
+- `bb-toast`: a normal toast is read without moving focus, an error toast interrupts, the close button is reachable.
+- `bb-select`: options, position ("2 of 5") and selection are announced; typing Turkish letters finds the option.

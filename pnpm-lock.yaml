@@ -317,6 +317,9 @@ catalogs:
     vue:
       specifier: ~3.5.0
       version: 3.5.47
+    yaml:
+      specifier: ~2.9.1
+      version: 2.9.1
 
 pnpmfileChecksum: sha256-yc67hYKz1NZ5blLm4hPR95dVdRsfcFp+rmK9pzxLJIw=
 
@@ -397,6 +400,9 @@ importers:
       '@bonbon-ui/codegen':
         specifier: workspace:*
         version: link:../../tools/codegen
+      '@bonbon-ui/conformance':
+        specifier: workspace:*
+        version: link:../../tools/conformance
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -1004,6 +1010,19 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
+
+  tools/conformance:
+    dependencies:
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
 
   tools/standards:
     dependencies:

@@ -1,0 +1,187 @@
+# Source of the public conformance report (rendered by tools/conformance into the docs).
+# Review it before every minor release: the docs test fails while `version` is behind the packages.
+version: 0.1.0
+reviewed: 2026-12-25
+methods:
+  - axe in Chromium on every component, in light and dark.
+  - Automated checks in Chromium on every component for HTML validity, focus, target size, reflow, text spacing, forced colors, more contrast, reduced motion and right-to-left.
+  - Automated keyboard tests in Chromium for every key a component supports.
+pending:
+  - Screen reader pass with VoiceOver, NVDA and TalkBack.
+  - The same checks in Firefox and Safari.
+  - Windows High Contrast on a real device (only the browser emulation was used).
+issues:
+  - Where `interpolate-size` is missing (Firefox, Safari), accordions open without a height animation.
+  - There is no shortcut that jumps to the toast region; Tab reaches it.
+criteria:
+  '1.1.1':
+    result: supports
+    remarks: '`bb-icon` is hidden from assistive technology unless it has a `label`.'
+  '1.2.1':
+    result: not applicable
+    remarks: 'No audio or video in the library.'
+  '1.2.2':
+    result: not applicable
+    remarks: 'No audio or video in the library.'
+  '1.2.3':
+    result: not applicable
+    remarks: 'No audio or video in the library.'
+  '1.2.4':
+    result: not applicable
+    remarks: 'No audio or video in the library.'
+  '1.2.5':
+    result: not applicable
+    remarks: 'No audio or video in the library.'
+  '1.3.1':
+    result: supports
+    remarks: 'Roles and relationships are checked in the accessibility tree. Not yet confirmed with a screen reader.'
+  '1.3.2':
+    result: supports
+    remarks: 'DOM order is reading order.'
+  '1.3.3':
+    result: supports
+    remarks: 'States also change shape, icon or text.'
+  '1.3.4':
+    result: supports
+    remarks: 'No orientation lock.'
+  '1.3.5':
+    result: supports
+    remarks: '`bb-input` passes `autocomplete` to the native input.'
+  '1.4.1':
+    result: supports
+    remarks: 'Selected, checked and error states do not rely on color alone.'
+  '1.4.2':
+    result: not applicable
+    remarks: 'Nothing plays sound.'
+  '1.4.3':
+    result: supports
+    remarks: 'axe on every component page, light and dark. Custom color overrides are up to the consumer.'
+  '1.4.4':
+    result: supports
+    remarks: 'Checked with 200% root text.'
+  '1.4.5':
+    result: supports
+    remarks: 'No images of text.'
+  '1.4.10':
+    result: supports
+    remarks: 'Checked at 320 CSS pixels.'
+  '1.4.11':
+    result: supports
+    remarks: 'The focus ring is measured at 3:1 or more. Other borders follow the design tokens and are not measured one by one.'
+  '1.4.12':
+    result: supports
+    remarks: 'Checked with the WCAG spacing values.'
+  '1.4.13':
+    result: supports
+    remarks: '`bb-tooltip` closes with Escape and stays open while hovered.'
+  '2.1.1':
+    result: supports
+    remarks: 'Every key in every component contract is pressed in an automated test.'
+  '2.1.2':
+    result: supports
+    remarks: '`bb-dialog` keeps focus only while it is modal; Escape leaves unless `non-dismissible` is set, and then the consumer must offer a way out.'
+  '2.1.4':
+    result: not applicable
+    remarks: 'No single-key shortcuts; typeahead in `bb-select` works only while it has focus.'
+  '2.2.1':
+    result: supports
+    remarks: 'Toasts pause on hover and focus; `duration="0"` keeps them.'
+  '2.2.2':
+    result: supports
+    remarks: 'Loops stop or become opacity-only with reduced motion. `bb-loading-dots` runs while something is loading.'
+  '2.3.1':
+    result: supports
+    remarks: 'Nothing flashes.'
+  '2.3.3':
+    result: supports
+    remarks: 'Follows `prefers-reduced-motion` and `data-motion="reduced"`.'
+  '2.4.1':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '2.4.2':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '2.4.3':
+    result: supports
+    remarks: 'Tab order is tested for each interactive component.'
+  '2.4.4':
+    result: supports
+    remarks: 'The link of `bb-card` is named by its heading. Link text is up to the consumer.'
+  '2.4.5':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '2.4.6':
+    result: supports
+    remarks: 'Label and heading text is up to the consumer.'
+  '2.4.7':
+    result: supports
+    remarks: 'A visible ring on every interactive component.'
+  '2.4.11':
+    result: supports
+    remarks: 'Checked in a long form.'
+  '2.4.13':
+    result: supports
+    remarks: 'Outline of at least 2 px at 3:1, measured on every interactive component.'
+  '2.5.1':
+    result: not applicable
+    remarks: 'No multipoint or path-based gestures are required.'
+  '2.5.2':
+    result: supports
+    remarks: 'Actions run on release.'
+  '2.5.3':
+    result: supports
+    remarks: 'The visible label is the accessible name.'
+  '2.5.4':
+    result: not applicable
+    remarks: 'Nothing reacts to device motion.'
+  '2.5.7':
+    result: supports
+    remarks: 'Nothing needs dragging.'
+  '2.5.8':
+    result: supports
+    remarks: 'At least 24 by 24 CSS pixels, measured.'
+  '3.1.1':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '3.1.2':
+    result: supports
+    remarks: 'Built-in strings follow the closest `lang` (Turkish and English); other languages need the consumer to supply strings.'
+  '3.2.1':
+    result: supports
+    remarks: 'Focus alone changes nothing except showing a tooltip.'
+  '3.2.2':
+    result: supports
+    remarks: 'Changing a value never navigates or submits.'
+  '3.2.3':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '3.2.4':
+    result: supports
+    remarks: 'The same component is identified the same way everywhere.'
+  '3.2.6':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '3.3.1':
+    result: supports
+    remarks: '`bb-input` and `bb-select` show the error as text and set `aria-invalid`.'
+  '3.3.2':
+    result: supports
+    remarks: 'Form components take a visible label and a description.'
+  '3.3.3':
+    result: supports
+    remarks: 'The error text is supplied by the consumer or the browser.'
+  '3.3.4':
+    result: not applicable
+    remarks: 'Page level: up to the consumer. `bb-dialog` can ask for confirmation.'
+  '3.3.7':
+    result: not applicable
+    remarks: 'Page level: up to the consumer.'
+  '3.3.8':
+    result: supports
+    remarks: '`bb-input` never blocks paste or password managers.'
+  '4.1.2':
+    result: supports
+    remarks: 'Checked in the accessibility tree and with axe. Not yet confirmed with a screen reader.'
+  '4.1.3':
+    result: supports
+    remarks: 'Toasts, badges with `live` and loading dots use status or alert roles. Not yet confirmed with a screen reader.'
