@@ -28,6 +28,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-tab-panel', display: 'block' },
   { tag: 'bb-tooltip', display: 'none' },
   { tag: 'bb-input', display: 'block', minBlock: '2.75rem' },
+  { tag: 'bb-textarea', display: 'block', minBlock: '5rem' },
   { tag: 'bb-select', display: 'block', minBlock: '2.75rem' },
   { tag: 'bb-option', display: 'none' },
   { tag: 'bb-menu', display: 'inline-block', minBlock: '2.75rem' },

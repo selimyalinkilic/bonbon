@@ -85,6 +85,7 @@ const COMPONENTS = [
   'select',
   'switch',
   'tabs',
+  'textarea',
   'theme-toggle',
   'toast',
   'tooltip',

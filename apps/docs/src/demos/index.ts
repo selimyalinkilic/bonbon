@@ -179,6 +179,10 @@ export const demos: Record<string, DemoDef> = {
   'bb-tab': tabs,
   'bb-tab-panel': tabs,
   'bb-tabs': tabs,
+  'bb-textarea': {
+    html: `<bb-textarea label="Note for the courier" description="It grows as you write." style="inline-size:min(100%,20rem)"></bb-textarea>
+<bb-textarea label="Review" counter maxlength="200" value="The cups arrived safely." style="inline-size:min(100%,20rem)"></bb-textarea>`,
+  },
   'bb-theme-toggle': {
     html: `<div id="demo-theme" style="display:flex;gap:1rem;align-items:center;padding:1rem;background:var(--bb-bg);color:var(--bb-ink)">
   <bb-theme-toggle target="#demo-theme" storage-key="bb-demo-theme"></bb-theme-toggle>

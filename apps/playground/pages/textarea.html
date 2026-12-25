@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-textarea</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px; justify-items: start">
+      <h1>Textarea</h1>
+      <bb-textarea
+        data-testid="note"
+        label="Note for the courier"
+        description="It grows as you write"
+        placeholder="Leave it at the door"
+      ></bb-textarea>
+      <bb-textarea data-testid="capped" label="Up to 4 lines" rows="2" max-rows="4"></bb-textarea>
+      <bb-textarea data-testid="fixed" label="Always 2 lines" rows="2" resize="none"></bb-textarea>
+      <bb-textarea data-testid="handle" label="Drag it" resize="vertical"></bb-textarea>
+      <bb-textarea data-testid="counted" label="Review" counter maxlength="10"></bb-textarea>
+      <bb-textarea data-testid="wrong" label="Reason" error="Tell us more" counter></bb-textarea>
+      <bb-textarea data-testid="off" label="Disabled" value="Stays" disabled></bb-textarea>
+      <form data-testid="form">
+        <bb-textarea data-testid="message" name="message" label="Message" required></bb-textarea>
+        <button type="submit" data-testid="send" style="min-height: 44px">Send</button>
+        <button type="reset" data-testid="reset" style="min-height: 44px">Reset</button>
+      </form>
+    </main>
+  </body>
+</html>

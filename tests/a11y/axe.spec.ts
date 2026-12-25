@@ -18,6 +18,7 @@ const pages = [
   'card',
   'badge',
   'input',
+  'textarea',
   'segmented',
   'tabs',
   'tooltip',
