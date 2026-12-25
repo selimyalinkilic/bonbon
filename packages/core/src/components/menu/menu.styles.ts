@@ -33,6 +33,8 @@ export const styles = css`
     box-shadow: var(--bb-shadow-rest);
     opacity: 0;
     translate: 0 var(--_dy);
+    /* Keeps it on a narrow screen; apart from translate, so it is there from the first frame. */
+    transform: translateX(var(--_shift, 0px));
     clip-path: inset(-24px);
     transition:
       opacity calc(var(--bb-dur) * 0.4) var(--bb-ease-calm),

@@ -1,0 +1,67 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-popover.stories';
+
+<Meta of={Stories} />
+
+# Popover
+
+A small panel that opens next to its button and holds any content: a few settings, a short form, an explanation.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+Put the button in the `trigger` slot and the content after it. To close it from inside, call `close()` or use a button with `commandfor` and `command="--close"`.
+
+**Do:** keep the content short and related to the button.
+**Don't:** use it for a list of actions (`bb-menu`), a plain hint (`bb-tooltip`) or a question the user must answer (`bb-dialog`).
+
+## Placement
+
+It flips when there is no room, and on a narrow screen it moves sideways to stay visible.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+Give an element `autofocus` when the user will type right away.
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute   | Values                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------- |
+| `open`      | boolean, shows the popover                                                             |
+| `placement` | `bottom-start`, `bottom`, `bottom-end`, `top-start`, `top`, `top-end`, `left`, `right` |
+| `label`     | name of the popover; the text of the trigger when it is empty                          |
+
+Slots: `trigger`, default. Methods: `show()`, `close()`. Events: `bb-open`, `bb-close`.
+
+`--bb-popover-max-inline-size` and `--bb-popover-padding` change the surface.
+
+## Test contract
+
+| Part                | `data-testid`                             |
+| ------------------- | ----------------------------------------- |
+| `anchor`, `popover` | `${testid}__anchor`, `${testid}__popover` |
+
+`data-state` values: `open`, `closed`.
+
+## Accessibility
+
+- The trigger gets `aria-haspopup="dialog"` and `aria-expanded`; inside a `bb-button` they go on its native button.
+- Focus goes to the popover, or to the element with `autofocus`. The page behind stays usable.
+- Escape closes and returns focus to the trigger. Tabbing past the content closes it and moves on.
+
+## Motion
+
+The panel pops from the side of its trigger. The exit is a short fade. Under reduced motion it only appears.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

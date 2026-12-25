@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-popover</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Popover</h1>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 160px 40px">
+        <bb-popover data-testid="view">
+          <bb-button slot="trigger" data-testid="view-trigger">Calendar view</bb-button>
+          <bb-switch data-testid="weekends">Show the weekends</bb-switch>
+          <bb-select data-testid="day" label="First day">
+            <bb-option value="mon" data-testid="mon">Monday</bb-option>
+            <bb-option value="sun" data-testid="sun">Sunday</bb-option>
+          </bb-select>
+          <bb-menu data-testid="more">
+            <bb-button slot="trigger" data-testid="more-trigger" size="sm">More</bb-button>
+            <bb-menu-item value="reset" data-testid="reset">Reset the view</bb-menu-item>
+          </bb-menu>
+          <bb-button data-testid="save" size="sm">Save the view</bb-button>
+        </bb-popover>
+        <bb-popover data-testid="rename" placement="bottom" label="Rename the list">
+          <bb-button slot="trigger" data-testid="rename-trigger">Rename</bb-button>
+          <bb-input label="List name" data-testid="name" autofocus></bb-input>
+        </bb-popover>
+        <bb-popover data-testid="about" placement="right">
+          <bb-button slot="trigger" data-testid="about-trigger">About</bb-button>
+          <p>The price includes tax. Shipping is added at the next step of the order.</p>
+        </bb-popover>
+        <bb-button data-testid="other">Another button</bb-button>
+      </div>
+    </main>
+  </body>
+</html>

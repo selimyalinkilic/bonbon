@@ -146,6 +146,20 @@ export const demos: Record<string, DemoDef> = {
   'bb-menu': menu,
   'bb-menu-item': menu,
   'bb-option': select,
+  'bb-popover': {
+    html: `<bb-popover id="demo-popover">
+  <bb-button slot="trigger">Calendar view</bb-button>
+  <div style="display: grid; gap: 0.75rem; justify-items: start">
+    <bb-switch checked>Show the weekends</bb-switch>
+    <bb-switch>Start on Monday</bb-switch>
+    <bb-button size="sm" data-demo-close="#demo-popover">Save the view</bb-button>
+  </div>
+</bb-popover>
+<bb-popover placement="top">
+  <bb-button slot="trigger" variant="ghost">About this price</bb-button>
+  <p>The price includes tax. Shipping is added at the next step.</p>
+</bb-popover>`,
+  },
   'bb-progress': {
     stack: true,
     html: `<bb-progress label="Upload" value="40" show-value style="inline-size:min(100%,22rem)"></bb-progress>

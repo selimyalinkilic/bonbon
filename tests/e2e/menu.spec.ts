@@ -151,6 +151,22 @@ test.describe('bb-menu', () => {
     expect(file.x + file.width).toBeCloseTo(right.x + right.width, 0);
   });
 
+  test('stays on a narrow screen when it fits on neither side of the trigger', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByTestId('view').evaluate((el) => {
+      el.style.marginInlineStart = '130px';
+      const item = document.createElement('bb-menu-item');
+      item.textContent = 'A label that is long enough to be wide';
+      el.append(item);
+    });
+    await page.getByTestId('view-trigger').click();
+    await waitForMotionIdle(page.getByTestId('view'));
+    const menu = await page.getByTestId('view__menu').boundingBox();
+    expect(menu?.x).toBeGreaterThanOrEqual(0);
+    expect((menu?.x ?? 0) + (menu?.width ?? 999)).toBeLessThanOrEqual(320);
+    expect(menu?.width).toBeGreaterThan(230);
+  });
+
   test('scrolling lists stay inside the screen and follow the keyboard', async ({ page }) => {
     await page.getByTestId('file').evaluate((el) => {
       for (let i = 0; i < 40; i += 1) {
