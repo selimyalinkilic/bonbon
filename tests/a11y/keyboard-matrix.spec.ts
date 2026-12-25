@@ -1,0 +1,455 @@
+/**
+ * Keyboard matrix (T-51): one test for every key row of every `<name>.a11y.ts`, pressed on real
+ * markup. A key added to a contract without a check here (or the other way round) fails.
+ */
+import { expect, test, type Page } from '@playwright/test';
+
+import { setMotion } from '../../packages/testing/src/main.js';
+
+interface Matrix {
+  html: string;
+  /** Id of the element that takes focus before the key is pressed. */
+  start: string;
+  keys: Record<string, (page: Page) => Promise<void>>;
+}
+
+const press = (page: Page, key: string) => page.keyboard.press(key);
+
+/** Id of the focused element; `#id > part` when the focus is inside its shadow root. */
+const focused = (page: Page) =>
+  page.evaluate(() => {
+    const host = document.activeElement;
+    const inner = host?.shadowRoot?.activeElement;
+    return `${host?.id ?? ''}${inner ? ` > ${inner.getAttribute('part') ?? inner.localName}` : ''}`;
+  });
+const expectFocus = (page: Page, id: string | RegExp) =>
+  id instanceof RegExp
+    ? expect.poll(() => focused(page)).toMatch(id)
+    : expect.poll(async () => (await focused(page)).split(' > ')[0]).toBe(id);
+const prop = (page: Page, id: string, name: string) =>
+  page.evaluate(
+    ([i, n]) => (document.getElementById(i!) as unknown as Record<string, unknown>)[n!],
+    [id, name],
+  );
+const expectProp = (page: Page, id: string, name: string, value: unknown) =>
+  expect.poll(() => prop(page, id, name)).toBe(value);
+const clicks = (page: Page) => page.evaluate(() => Number(document.body.dataset['clicks'] ?? 0));
+const around = (html: string) =>
+  `<button id="before">Before</button>${html}<button id="after">After</button>`;
+
+/** Arrow keys of a one-of-many widget: focus and value move together. */
+const moves = (id: string, key: string, value: string) => async (page: Page) => {
+  await press(page, key);
+  await expectProp(page, id, 'value', value);
+};
+/** Tab enters on the checked item and leaves in one stop. */
+const oneStop = (inside: string) => async (page: Page) => {
+  await page.locator('#before').focus();
+  await press(page, 'Tab');
+  await expectFocus(page, inside);
+  await press(page, 'Tab');
+  await expectFocus(page, 'after');
+};
+const toggles =
+  (id: string, name: string, key: string, from: unknown, to: unknown) => async (page: Page) => {
+    await expectProp(page, id, name, from);
+    await press(page, key);
+    await expectProp(page, id, name, to);
+  };
+
+const radios = `<bb-radio-group id="g" value="b"><span slot="label">Size</span>
+  <bb-radio id="a" value="a">A</bb-radio><bb-radio id="b" value="b">B</bb-radio><bb-radio id="c" value="c">C</bb-radio></bb-radio-group>`;
+const segments = `<bb-segmented id="g" value="b" aria-label="View">
+  <bb-segment id="a" value="a">A</bb-segment><bb-segment id="b" value="b">B</bb-segment><bb-segment id="c" value="c">C</bb-segment></bb-segmented>`;
+const tabs = (activation: string) => `<bb-tabs id="g" value="b" activation="${activation}">
+  <bb-tab id="a" value="a">A</bb-tab><bb-tab id="b" value="b">B</bb-tab><bb-tab id="c" value="c">C</bb-tab>
+  <bb-tab-panel id="pa" value="a">Panel A</bb-tab-panel><bb-tab-panel id="pb" value="b">Panel B</bb-tab-panel><bb-tab-panel id="pc" value="c">Panel C</bb-tab-panel></bb-tabs>`;
+const manual = async (page: Page) => {
+  await page.locator('#g').evaluate((el) => el.setAttribute('activation', 'manual'));
+};
+const arrows = (space: string): Matrix['keys'] => ({
+  ArrowRight: moves('g', 'ArrowRight', 'c'),
+  ArrowLeft: moves('g', 'ArrowLeft', 'a'),
+  ArrowDown: moves('g', 'ArrowDown', 'c'),
+  ArrowUp: moves('g', 'ArrowUp', 'a'),
+  Home: moves('g', 'Home', 'a'),
+  End: moves('g', 'End', 'c'),
+  Space: async (page) => {
+    await page
+      .locator('#g')
+      .evaluate((el) => ((el as HTMLElement & { value: unknown }).value = null));
+    await page.locator(`#${space}`).focus();
+    await press(page, 'Space');
+    await expectProp(page, 'g', 'value', space);
+  },
+  Tab: oneStop('b'),
+});
+
+const expectExpanded = (page: Page, open: boolean) =>
+  expect(page.locator('#s').getByRole('combobox')).toHaveAttribute('aria-expanded', String(open));
+const openSelect = async (page: Page) => {
+  await press(page, 'ArrowDown');
+  await expectExpanded(page, true);
+};
+const pick = (key: string) => async (page: Page) => {
+  await openSelect(page);
+  await press(page, 'End');
+  await press(page, key);
+  await expectProp(page, 's', 'value', 'denizli');
+  await expectExpanded(page, false);
+};
+const closeButton = (key: string) => async (page: Page) => {
+  await page
+    .locator('#d')
+    .getByRole('button', { name: /kapat|close/i })
+    .focus();
+  await press(page, key);
+  await expectProp(page, 'd', 'open', false);
+};
+const toastAction = (key: string) => async (page: Page) => {
+  await page
+    .locator('#t')
+    .getByRole('button', { name: /kapat|close/i })
+    .focus();
+  await press(page, key);
+  await expect(page.locator('#t')).toHaveCount(0);
+};
+
+const matrix: Record<string, Matrix> = {
+  accordion: {
+    html: around(
+      `<bb-accordion><bb-accordion-item id="x"><span slot="summary">One</span><p>1</p></bb-accordion-item><bb-accordion-item id="y"><span slot="summary">Two</span><p>2</p></bb-accordion-item></bb-accordion>`,
+    ),
+    start: 'x',
+    keys: {
+      Enter: toggles('x', 'open', 'Enter', false, true),
+      Space: toggles('x', 'open', 'Space', false, true),
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'y');
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+      },
+    },
+  },
+  badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
+  button: {
+    html: '<bb-button id="x">Save</bb-button>',
+    start: 'x',
+    keys: {
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expect.poll(() => clicks(page)).toBe(1);
+      },
+      Space: async (page) => {
+        await page.keyboard.down('Space');
+        expect(await clicks(page)).toBe(0);
+        await page.keyboard.up('Space');
+        await expect.poll(() => clicks(page)).toBe(1);
+      },
+    },
+  },
+  card: {
+    html: around(
+      `<bb-card id="x" href="#target"><h3 slot="heading">Read</h3><p>Text</p><button slot="footer" id="like">Like</button></bb-card>`,
+    ),
+    start: 'before',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'x');
+        await press(page, 'Tab');
+        await expectFocus(page, 'like');
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+      },
+      Enter: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Enter');
+        await expect(page).toHaveURL(/#target$/);
+      },
+    },
+  },
+  checkbox: {
+    html: '<bb-checkbox id="x">Agree</bb-checkbox>',
+    start: 'x',
+    keys: { Space: toggles('x', 'checked', 'Space', false, true) },
+  },
+  dialog: {
+    html: `<button id="opener">Open</button><bb-dialog id="d"><span slot="heading">Title</span><button id="in">In</button></bb-dialog>`,
+    start: 'opener',
+    keys: {
+      Escape: async (page) => {
+        await press(page, 'Escape');
+        await expectProp(page, 'd', 'open', false);
+        await expectFocus(page, 'opener');
+      },
+      Tab: async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+      'Shift+Tab': async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Shift+Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+      Enter: closeButton('Enter'),
+      Space: closeButton('Space'),
+    },
+  },
+  icon: { html: '<bb-icon id="x" name="check"></bb-icon>', start: '', keys: {} },
+  input: {
+    html: `<form id="f"><bb-input id="x" label="Name" name="n" clearable value="abc"></bb-input></form>`,
+    start: 'x',
+    keys: {
+      Enter: async (page) => {
+        await page.locator('#f').evaluate((form) =>
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.body.dataset['sent'] = 'yes';
+          }),
+        );
+        await press(page, 'Enter');
+        await expect(page.locator('body')).toHaveAttribute('data-sent', 'yes');
+      },
+      Tab: async (page) => {
+        const field = await focused(page);
+        await press(page, 'Tab');
+        await expectFocus(page, /^x > /);
+        expect(await focused(page)).not.toBe(field);
+      },
+      Space: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'value', '');
+      },
+    },
+  },
+  'loading-dots': { html: '<bb-loading-dots id="x"></bb-loading-dots>', start: '', keys: {} },
+  progress: { html: '<bb-progress id="x" value="40"></bb-progress>', start: '', keys: {} },
+  radio: { html: around(radios), start: 'b', keys: arrows('c') },
+  segmented: { html: around(segments), start: 'b', keys: arrows('c') },
+  select: {
+    html: around(
+      `<bb-select id="s" label="City"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option><bb-option value="denizli">Denizli</bb-option></bb-select>`,
+    ),
+    start: 's',
+    keys: {
+      ArrowDown: async (page) => {
+        await openSelect(page);
+        await press(page, 'Home');
+        await press(page, 'ArrowDown');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'bursa');
+      },
+      ArrowUp: async (page) => {
+        await press(page, 'ArrowUp');
+        await expectExpanded(page, true);
+        await press(page, 'End');
+        await press(page, 'ArrowUp');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'bursa');
+      },
+      Home: async (page) => {
+        await openSelect(page);
+        await press(page, 'End');
+        await press(page, 'Home');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'ankara');
+      },
+      End: pick('Enter'),
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expectExpanded(page, true);
+        await press(page, 'End');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'denizli');
+      },
+      Space: async (page) => {
+        await press(page, 'Space');
+        await expectExpanded(page, true);
+        await press(page, 'End');
+        await press(page, 'Space');
+        await expectProp(page, 's', 'value', 'denizli');
+      },
+      Escape: async (page) => {
+        const before = await prop(page, 's', 'value');
+        await openSelect(page);
+        await press(page, 'End');
+        await press(page, 'Escape');
+        await expectExpanded(page, false);
+        expect(await prop(page, 's', 'value')).toBe(before);
+      },
+      Tab: async (page) => {
+        await pick('Tab')(page);
+        await expectFocus(page, 'after');
+      },
+      'Printable characters': async (page) => {
+        await page.keyboard.type('d');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'denizli');
+      },
+    },
+  },
+  switch: {
+    html: '<bb-switch id="x">Sound</bb-switch>',
+    start: 'x',
+    keys: {
+      Space: toggles('x', 'checked', 'Space', false, true),
+      Enter: toggles('x', 'checked', 'Enter', false, true),
+    },
+  },
+  tabs: {
+    html: around(tabs('auto')),
+    start: 'b',
+    keys: {
+      ArrowRight: moves('g', 'ArrowRight', 'c'),
+      ArrowLeft: moves('g', 'ArrowLeft', 'a'),
+      Home: moves('g', 'Home', 'a'),
+      End: moves('g', 'End', 'c'),
+      Enter: async (page) => {
+        await manual(page);
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'g', 'value', 'b');
+        await press(page, 'Enter');
+        await expectProp(page, 'g', 'value', 'c');
+      },
+      Space: async (page) => {
+        await manual(page);
+        await press(page, 'ArrowLeft');
+        await expectProp(page, 'g', 'value', 'b');
+        await press(page, 'Space');
+        await expectProp(page, 'g', 'value', 'a');
+      },
+      Tab: async (page) => {
+        await page.locator('#before').focus();
+        await press(page, 'Tab');
+        await expectFocus(page, 'b');
+        await press(page, 'Tab');
+        await expectFocus(page, 'pb');
+      },
+    },
+  },
+  'theme-toggle': {
+    html: '<bb-theme-toggle id="x" storage-key=""></bb-theme-toggle>',
+    start: 'x',
+    keys: Object.fromEntries(
+      ['Enter', 'Space'].map((key) => [
+        key,
+        async (page: Page) => {
+          const before = await page.locator('html').getAttribute('data-theme');
+          await press(page, key);
+          await expect.poll(() => page.locator('html').getAttribute('data-theme')).not.toBe(before);
+        },
+      ]),
+    ),
+  },
+  toast: {
+    html: `<bb-toast id="t" duration="0" dismissible heading="Saved">Done <button slot="action" id="undo">Undo</button></bb-toast>`,
+    start: 'undo',
+    keys: {
+      Escape: async (page) => {
+        await press(page, 'Escape');
+        await expect(page.locator('#t')).toHaveCount(0);
+      },
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, /^t > /);
+      },
+      Enter: toastAction('Enter'),
+      Space: toastAction('Space'),
+    },
+  },
+  tooltip: {
+    html: around(
+      `<bb-tooltip id="x" content="Info"><button id="trigger">Help</button></bb-tooltip>`,
+    ),
+    start: 'before',
+    keys: {
+      Escape: async (page) => {
+        await press(page, 'Tab');
+        await expectProp(page, 'x', 'open', true);
+        await press(page, 'Escape');
+        await expectProp(page, 'x', 'open', false);
+        await expectFocus(page, 'trigger');
+      },
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'trigger');
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+      },
+    },
+  },
+};
+
+const contracts = Object.fromEntries(
+  await Promise.all(
+    Object.keys(matrix).map(async (name) => {
+      const file = `../../packages/core/src/components/${name}/${name}.a11y.ts`;
+      const { a11y } = (await import(file)) as { a11y: { keys?: readonly { key: string }[] } };
+      return [name, (a11y.keys ?? []).map((row) => row.key)] as const;
+    }),
+  ),
+);
+
+async function mount(page: Page, { html, start }: Matrix, dir = 'ltr'): Promise<void> {
+  await setMotion(page, 'reduced');
+  await page.goto('/pages/button.html');
+  await page.waitForFunction(() => customElements.get('bb-tooltip') !== undefined);
+  await page.evaluate(
+    async ([markup, direction]) => {
+      document.documentElement.dir = direction!;
+      document.documentElement.lang = 'en';
+      document.querySelector('main')!.innerHTML = markup!;
+      document.body.addEventListener('click', () => {
+        document.body.dataset['clicks'] = String(Number(document.body.dataset['clicks'] ?? 0) + 1);
+      });
+      for (const el of document.querySelectorAll('main *'))
+        await (el as Element & { updateComplete?: Promise<unknown> }).updateComplete;
+    },
+    [html, dir],
+  );
+  if (!start) return;
+  await page.locator(`#${start}`).evaluate((el) => (el as HTMLElement).focus());
+  if (start !== 'opener') return;
+  await page.locator('#d').evaluate((el) => (el as HTMLElement & { show(): void }).show());
+  await expectProp(page, 'd', 'open', true);
+}
+
+test('every component has a row in the matrix', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dirs = readdirSync('packages/core/src/components', { withFileTypes: true });
+  expect(Object.keys(matrix).sort()).toEqual(
+    dirs
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort(),
+  );
+});
+
+for (const [name, entry] of Object.entries(matrix)) {
+  test.describe(`bb-${name} keyboard`, () => {
+    test('the checks match the contract', () => {
+      expect(Object.keys(entry.keys).sort()).toEqual([...contracts[name]!].sort());
+    });
+    for (const [key, check] of Object.entries(entry.keys))
+      test(key, async ({ page }) => {
+        await mount(page, entry);
+        await check(page);
+      });
+  });
+}
+
+for (const name of ['radio', 'segmented', 'tabs']) {
+  test(`bb-${name}: left and right arrows are reversed in RTL`, async ({ page }) => {
+    await mount(page, matrix[name]!, 'rtl');
+    await press(page, 'ArrowRight');
+    await expectProp(page, 'g', 'value', 'a');
+    await press(page, 'ArrowLeft');
+    await expectProp(page, 'g', 'value', 'b');
+  });
+}

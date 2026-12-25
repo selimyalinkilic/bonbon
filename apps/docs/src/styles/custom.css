@@ -6,7 +6,7 @@
 
 :root[data-theme='light'] {
   --sl-color-accent-low: var(--bb-lilac);
-  --sl-color-accent: color-mix(in oklab, var(--bb-lilac) 40%, #4b2fa0);
+  --sl-color-accent: color-mix(in oklab, var(--bb-lilac) 25%, #4b2fa0);
   --sl-color-accent-high: #3d2788;
 }
 
@@ -63,7 +63,7 @@ header.header {
   font-size: var(--sl-text-sm);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--sl-color-gray-3);
+  color: var(--sl-color-gray-2);
 }
 .sidebar-content a {
   border-radius: 999px;
@@ -75,7 +75,7 @@ header.header {
   background: var(--sl-color-gray-6);
 }
 .sidebar-content a[aria-current='page'] {
-  background: var(--sl-color-accent);
+  background: var(--bb-lilac);
   color: var(--bb-on-pastel);
   font-weight: 700;
 }
@@ -370,7 +370,7 @@ header.header {
   overflow-x: auto;
 }
 .lp-code .c {
-  color: color-mix(in oklab, var(--bb-bg) 55%, transparent);
+  color: color-mix(in oklab, currentcolor 72%, transparent);
 }
 
 /* The splash page needs no extra frame around the landing. */
@@ -380,7 +380,7 @@ header.header {
 }
 
 /* The landing page brings its own heading: hide the page-title panel above it. */
-.main-pane .content-panel:has(> .sl-container > h1#_top) {
+.main-pane .content-panel:has(> .sl-container > h1#_top):has(+ .content-panel .lp) {
   display: none;
 }
 .lp-more a {

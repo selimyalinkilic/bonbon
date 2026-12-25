@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@bonbon-ui/codegen": "workspace:*",
+    "@bonbon-ui/conformance": "workspace:*",
     "@types/node": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
