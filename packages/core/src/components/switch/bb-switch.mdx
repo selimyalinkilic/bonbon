@@ -3,59 +3,59 @@ import * as Stories from './bb-switch.stories';
 
 <Meta of={Stories} />
 
-# Anahtar
+# Switch
 
-Anında etki eden açma-kapama anahtarı: aynı sert gölge ve çökme diliyle çalışır, yaylanan bir tutamaçla yerine oturur.
+An on/off switch that takes effect at once: the same hard shadow and press as the button, with a thumb that springs into place.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Etki hemen olacaksa anahtar kullan; "Kaydet" gerektiren bir form alanı için onay kutusu kullan. Etiket açık durumu anlatır: "Bildirimler".
+Use a switch when the effect is immediate; use a checkbox for a form field that needs "Save". The label describes the on state: "Notifications".
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
-**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+**Do:** give it a stable `data-testid`, connect it with `<label for>`, show the state with more than color.
+**Don't:** put emoji in the label, or write "OK" or "Yes".
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öznitelik | Değerler |
-| --- | --- |
-| `checked` | mantıksal, açık mı |
-| `disabled`, `required` | mantıksal |
-| `name`, `value` | form adı ve açıkken gönderilen değer (varsayılan `on`) |
+| Attribute              | Values                                               |
+| ---------------------- | ---------------------------------------------------- |
+| `checked`              | boolean, whether it is on                            |
+| `disabled`, `required` | boolean                                              |
+| `name`, `value`        | form name and the value sent while on (default `on`) |
 
-Olaylar: `input`, `change`. Form içinde `FormData` ve `form.reset()` ile çalışır; `<label for>` anahtarı açıp kapatır.
+Events: `input`, `change`. It works with `FormData` and `form.reset()` in a form; `<label for>` toggles the switch.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça | `data-testid` |
-| --- | --- |
+| Part    | `data-testid`      |
+| ------- | ------------------ |
 | `track` | `${testid}__track` |
 | `thumb` | `${testid}__thumb` |
 | `label` | `${testid}__label` |
 
-`data-state` değerleri: `on`, `off`.
+`data-state` values: `on`, `off`.
 
-## Erişilebilirlik
+## Accessibility
 
-- `role="switch"` ve `aria-checked`; odaklanabilir (`tabindex=0`).
-- Boşluk (tuş kalkınca) ve Enter açıp kapatır.
-- Durum tutamacın konumu ve simgesiyle de anlaşılır, yalnızca renkle değil.
-- Odak halkası 3px, kaldırılmaz.
+- `role="switch"` and `aria-checked`; focusable (`tabindex=0`).
+- Space (on key up) and Enter toggle it.
+- The position and icon of the thumb also show the state, not only color.
+- The focus ring is 3px and is never removed.
 
-## Hareket
+## Motion
 
-Basılı tutunca iz çöker ve tutamaç 22px'ten 28px'e genişler; bırakınca yaylanarak yerine oturur. Küçük onay ya da çarpı simgesi çizilerek belirir. Devre dışı anahtar hareket etmez. Azaltılmış harekette süreler kısalır.
+While held the track sinks and the thumb widens from 22px to 28px; on release it springs into place. A small check or cross is drawn in. A disabled switch does not move. Reduced motion shortens the durations.
 
 <Canvas of={Stories.Motion} />
 

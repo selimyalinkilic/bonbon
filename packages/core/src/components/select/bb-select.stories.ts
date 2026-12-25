@@ -13,17 +13,17 @@ export default {
 };
 
 const fruits = () => html`
-  <bb-option value="elma">Elma</bb-option>
-  <bb-option value="armut">Armut</bb-option>
-  <bb-option value="cilek">Çilek</bb-option>
-  <bb-option value="incir">İncir</bb-option>
-  <bb-option value="muz">Muz</bb-option>
+  <bb-option value="apple">Apple</bb-option>
+  <bb-option value="pear">Pear</bb-option>
+  <bb-option value="strawberry">Strawberry</bb-option>
+  <bb-option value="fig">Fig</bb-option>
+  <bb-option value="banana">Banana</bb-option>
 `;
 
 export const Default = {
   render: () => html`
     <div style=${col}>
-      <bb-select data-testid="fruit" name="fruit" label="Meyve" placeholder="Bir meyve seç">
+      <bb-select data-testid="fruit" name="fruit" label="Fruit" placeholder="Pick a fruit">
         ${fruits()}
       </bb-select>
     </div>
@@ -33,13 +33,13 @@ export const Default = {
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-select label="Başlangıç hizası" placement="bottom-start" placeholder="Seç">
+      <bb-select label="Start aligned" placement="bottom-start" placeholder="Choose">
         ${fruits()}
       </bb-select>
-      <bb-select label="Bitiş hizası" placement="bottom-end" placeholder="Seç">
+      <bb-select label="End aligned" placement="bottom-end" placeholder="Choose">
         ${fruits()}
       </bb-select>
-      <bb-select label="Yukarı açılır" placement="top-start" placeholder="Seç">
+      <bb-select label="Opens upward" placement="top-start" placeholder="Choose">
         ${fruits()}
       </bb-select>
     </div>
@@ -50,13 +50,13 @@ export const Accents = {
   render: () => html`
     <div style=${col}>
       <div data-accent="mint">
-        <bb-select label="Nane" value="armut">${fruits()}</bb-select>
+        <bb-select label="Mint" value="pear">${fruits()}</bb-select>
       </div>
       <div data-accent="peach">
-        <bb-select label="Şeftali" value="cilek">${fruits()}</bb-select>
+        <bb-select label="Peach" value="strawberry">${fruits()}</bb-select>
       </div>
       <div data-accent="sky">
-        <bb-select label="Gökyüzü" value="muz">${fruits()}</bb-select>
+        <bb-select label="Sky" value="banana">${fruits()}</bb-select>
       </div>
     </div>
   `,
@@ -65,13 +65,13 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${col}>
-      <bb-select label="Seçili" value="incir">${fruits()}</bb-select>
-      <bb-select label="Zorunlu" required placeholder="Bir seçenek seç">${fruits()}</bb-select>
-      <bb-select label="Devre dışı" disabled value="elma">${fruits()}</bb-select>
-      <bb-select label="Kapalı seçenekli" placeholder="Seç">
-        <bb-option value="a">Açık</bb-option>
-        <bb-option value="b" disabled>Kapalı</bb-option>
-        <bb-option value="c">Açık</bb-option>
+      <bb-select label="Selected" value="fig">${fruits()}</bb-select>
+      <bb-select label="Required" required placeholder="Pick an option">${fruits()}</bb-select>
+      <bb-select label="Disabled" disabled value="apple">${fruits()}</bb-select>
+      <bb-select label="With a disabled option" placeholder="Choose">
+        <bb-option value="a">Enabled</bb-option>
+        <bb-option value="b" disabled>Disabled</bb-option>
+        <bb-option value="c">Enabled</bb-option>
       </bb-select>
     </div>
   `,
@@ -80,18 +80,18 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-select size="sm" label="Küçük" placeholder="Seç">${fruits()}</bb-select>
-      <bb-select size="md" label="Orta" placeholder="Seç">${fruits()}</bb-select>
-      <bb-select size="lg" label="Büyük" placeholder="Seç">${fruits()}</bb-select>
+      <bb-select size="sm" label="Small" placeholder="Choose">${fruits()}</bb-select>
+      <bb-select size="md" label="Medium" placeholder="Choose">${fruits()}</bb-select>
+      <bb-select size="lg" label="Large" placeholder="Choose">${fruits()}</bb-select>
     </div>
   `,
 };
 
-/** Listeyi aç: liste tetikleyiciden açılır, seçenekler sırayla gelir, işaret çizilir. */
+/** Open the list: it unfolds from the trigger, the options arrive in turn, the mark is drawn. */
 export const Motion = {
   render: () => html`
     <div style=${col}>
-      <bb-select label="Hareket" value="elma">${fruits()}</bb-select>
+      <bb-select label="Motion" value="apple">${fruits()}</bb-select>
     </div>
   `,
 };
@@ -101,8 +101,8 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
-    <bb-select label="Meyve" value="armut">${fruits()}</bb-select>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
+    <bb-select label="Fruit" value="pear">${fruits()}</bb-select>
   </div>
 `;
 
@@ -117,8 +117,8 @@ export const DarkMode = {
 
 export const Playground = {
   args: {
-    label: 'Meyve',
-    placeholder: 'Bir meyve seç',
+    label: 'Fruit',
+    placeholder: 'Pick a fruit',
     size: 'md',
     disabled: false,
     required: false,

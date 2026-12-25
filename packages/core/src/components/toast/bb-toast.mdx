@@ -3,59 +3,59 @@ import * as Stories from './bb-toast.stories';
 
 <Meta of={Stories} />
 
-# Bildirim
+# Toast
 
-Kısa, geçici bir mesaj: kenardan yaylanarak gelir, bekler, süzülerek gider. Fare üzerindeyken ya da odaktayken sayaç durur.
+A short, temporary message: it springs in from the edge, waits and glides away. The timer pauses while it is hovered or focused.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Sayfada bir `bb-toast-region` bulundur ve bildirimleri `toast()` ile göster; bölge yoksa ilk çağrıda kendisi oluşturulur.
+Keep one `bb-toast-region` on the page and show messages with `toast()`; without a region the first call creates one.
 
 ```js
 import { toast } from 'bonbon-ui/components/toast';
 
-const t = toast({ message: 'Kaydedildi.', variant: 'success' });
+const t = toast({ message: 'Saved.', variant: 'success' });
 t.dismiss();
 ```
 
-**Yap:** mesajı kısa tut, önemli eylemi `action` yuvasına koy, hata için `variant: 'error'` kullan.
-**Yapma:** tek başına okunması gereken uzun metin ya da kaçırılmaması gereken karar için bildirim kullanma.
+**Do:** keep the message short, put an important action in the `action` slot, and use `variant: 'error'` for errors.
+**Don't:** use a toast for a long text or for a decision that must not be missed.
 
 <Canvas of={Stories.Variants} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-Bölge `bb-toast-region`: `placement` (`top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end`), `max` (varsayılan 3; fazlası sırada bekler).
+The region `bb-toast-region`: `placement` (`top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, `bottom-end`), `max` (default 3; the rest wait in a queue).
 
-Bildirim `bb-toast`: `variant` (`info`, `success`, `warning`, `error`, `neutral`), `duration` (ms, 0 kalıcı), `dismissible`, `heading`. Yuvalar: varsayılan, `heading`, `action`, `icon`. Olaylar: `bb-open`, `bb-close` (`detail.reason`: `timeout`, `dismiss`, `api`).
+The toast `bb-toast`: `variant` (`info`, `success`, `warning`, `error`, `neutral`), `duration` (ms, 0 stays), `dismissible`, `heading`. Slots: default, `heading`, `action`, `icon`. Events: `bb-open`, `bb-close` (`detail.reason`: `timeout`, `dismiss`, `api`).
 
-`toast(mesaj | { message, heading, variant, duration, dismissible, action, region, placement, testId })` bir `{ element, dismiss(), closed }` döndürür.
+`toast(message | { message, heading, variant, duration, dismissible, action, region, placement, testId })` returns `{ element, dismiss(), closed }`.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça    | `data-testid`                                                                         |
-| -------- | ------------------------------------------------------------------------------------- |
-| bölge    | `${testid}__region`                                                                   |
-| bildirim | `${testid}__toast`, `__icon`, `__heading`, `__body`, `__action`, `__close`, `__timer` |
+| Part   | `data-testid`                                                                         |
+| ------ | ------------------------------------------------------------------------------------- |
+| region | `${testid}__region`                                                                   |
+| toast  | `${testid}__toast`, `__icon`, `__heading`, `__body`, `__action`, `__close`, `__timer` |
 
-`data-state`: `open`, `closed`; `data-variant`. Animasyon sürerken `data-animating` vardır.
+`data-state`: `open`, `closed`; `data-variant`. `data-animating` is set while it animates.
 
-## Erişilebilirlik
+## Accessibility
 
-- Bölge üst katmanda (`popover="manual"`) etiketli bir `section`'dır.
-- Her bildirim `output` (nazik duyuru); hata bildirimi `role="alert"` (acil duyuru).
-- Tür yalnızca renkle değil, simge ve gizli metinle de anlatılır.
-- Fare ya da odak içindeyken sayaç durur; Escape odaktaki bildirimi kapatır.
+- The region is a labelled `section` in the top layer (`popover="manual"`).
+- Every toast is an `output` (polite); an error toast has `role="alert"` (assertive).
+- An icon and hidden text also tell the variant, not only color.
+- The timer pauses while the pointer or focus is inside; Escape closes the focused toast.
 
-## Hareket
+## Motion
 
-Kenardan yaylanarak girer, gölgesi sıfırdan büyür; yığın FLIP ile yeniden akar, eski bildirimler .96 ölçeğe küçülüp 8px geri çekilir. Sayaç çubuğu doğrusal küçülür; çıkış kısa ve yumuşak bir kaydırmadır. Yatay sürükleme hızla bildirimi kapatır. Azaltılmış harekette süreler kısalır ve çubuk durur.
+It springs in from the edge while its shadow grows from zero; the stack reflows with FLIP and older toasts shrink to .96 and move back 8px. The timer bar shrinks at a constant speed; the exit is a short, soft slide. A quick horizontal swipe dismisses it. Reduced motion shortens the durations and stops the bar.
 
 <Canvas of={Stories.Motion} />
 

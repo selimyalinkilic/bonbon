@@ -3,63 +3,63 @@ import * as Stories from './bb-tooltip.stories';
 
 <Meta of={Stories} />
 
-# İpucu
+# Tooltip
 
-`bb-tooltip` tetikleyicinin üzerine gelince ya da klavye ile odaklanınca kısa bir açıklama gösterir. İpucu `popover="hint"` ile üst katmanda açılır; CSS anchor positioning ile yerleşir, desteklenmeyen tarayıcılarda tembel yüklenen Floating UI devreye girer.
+`bb-tooltip` shows a short description when its trigger is hovered or gets keyboard focus. It opens in the top layer with `popover="hint"` and is placed with CSS anchor positioning; browsers without it get a lazily loaded Floating UI.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Tetikleyiciyi varsayılan yuvaya koy, metni `content` özniteliğiyle ver. Zengin metin için `slot="content"` kullan; yalnızca metin ve biçimlendirme, asla düğme ya da bağlantı.
+Put the trigger in the default slot and give the text with `content`. Use `slot="content"` for rich text; only text and formatting, never a button or a link.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** ipucunu tamamlayıcı bilgi için kullan, kısa tut.
-**Yapma:** önemli bilgiyi yalnızca ipucuna koyma, içine etkileşimli öğe koyma.
+**Do:** use it for extra information, and keep it short.
+**Don't:** put important information only in a tooltip, or put anything interactive in it.
 
-## Vurgu renkleri
+## Accent colors
 
-İpucu yüzeyi vurgudan bağımsız olarak mürekkep renginde kalır, böylece her temada okunur.
+The surface keeps the ink color whatever the accent is, so it is readable in every theme.
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öznitelik    | Açıklama                                                               |
+| Attribute    | Description                                                            |
 | ------------ | ---------------------------------------------------------------------- |
-| `content`    | İpucu metni                                                            |
-| `placement`  | `top` (varsayılan), `right`, `bottom`, `left`, ayrıca `-start`, `-end` |
-| `delay`      | Gösterme gecikmesi, ms (300)                                           |
-| `hide-delay` | Gizleme gecikmesi, ms (100)                                            |
-| `open`       | Açık mı                                                                |
-| `disabled`   | Hiç açılmaz                                                            |
+| `content`    | Text of the tooltip                                                    |
+| `placement`  | `top` (default), `right`, `bottom`, `left`, also with `-start`, `-end` |
+| `delay`      | Delay before it shows, ms (300)                                        |
+| `hide-delay` | Delay before it hides, ms (100)                                        |
+| `open`       | Whether it is open                                                     |
+| `disabled`   | Never opens                                                            |
 
-Olaylar: `bb-open`, `bb-close`. CSS: `--bb-tooltip-padding`, `--bb-tooltip-gap`, `--bb-tooltip-max-inline-size`.
+Events: `bb-open`, `bb-close`. CSS: `--bb-tooltip-padding`, `--bb-tooltip-gap`, `--bb-tooltip-max-inline-size`.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça     | `data-testid`        |
+| Part      | `data-testid`        |
 | --------- | -------------------- |
 | `anchor`  | `${testid}__anchor`  |
 | `tooltip` | `${testid}__tooltip` |
 | `arrow`   | `${testid}__arrow`   |
 
-`data-state`: `open`, `closed`. Açılırken ve kapanırken `data-animating` vardır; `waitForMotionIdle` bunu bekler. Konumlandırma yedeğini sınamak için sayfa yüklenmeden önce `CSS.supports` çağrısını `anchor-name` için `false` döndürecek şekilde değiştir; öğe `data-anchor="js"` taşır.
+`data-state`: `open`, `closed`. `data-animating` is set while it opens and closes; `waitForMotionIdle` waits for it. To test the positioning fallback, make `CSS.supports` return `false` for `anchor-name` before the page loads; the element then has `data-anchor="js"`.
 
-## Erişilebilirlik
+## Accessibility
 
-- İpucu `role="tooltip"`; tetikleyici `aria-describedby` ile ona bağlanır.
-- Fareyle ve odakla açılır, Escape kapatır; odak tuzağı yoktur.
-- İpucunun üzerine gelince açık kalır (WCAG 1.4.13).
+- The tooltip has `role="tooltip"`; the trigger is connected to it with `aria-describedby`.
+- It opens on hover and focus, and Escape closes it; there is no focus trap.
+- It stays open while the pointer is over it (WCAG 1.4.13).
 
-## Hareket
+## Motion
 
-İpucu bağlandığı yönden `--bb-dur` süresinin %60'ında 4px kayarak ve .9'dan 1'e büyüyerek açılır; kapanırken yalnızca solar. Azaltılmış harekette kayma ve ölçek yoktur.
+It opens from the side it is attached to, sliding 4px and growing from .9 to 1 in 60% of `--bb-dur`; on close it only fades. Reduced motion has no slide and no scale.
 
 <Canvas of={Stories.Motion} />
 

@@ -8,16 +8,16 @@ const col = 'flex:1 1 20rem;min-inline-size:0';
 
 const items = (name: string) => html`
   <bb-accordion-item open data-testid="${name}-1">
-    <span slot="summary">Kargo ne kadar sürer?</span>
-    Siparişin 1-3 iş günü içinde kargoya verilir.
+    <span slot="summary">How long does shipping take?</span>
+    Your order ships within 1-3 business days.
   </bb-accordion-item>
   <bb-accordion-item data-testid="${name}-2">
-    <span slot="summary">İade edebilir miyim?</span>
-    14 gün içinde ücretsiz iade edebilirsin.
+    <span slot="summary">Can I return it?</span>
+    Yes, returns are free within 14 days.
   </bb-accordion-item>
   <bb-accordion-item data-testid="${name}-3">
-    <span slot="summary">Hediye paketi var mı?</span>
-    Evet, sepet adımında seçebilirsin.
+    <span slot="summary">Do you offer gift wrapping?</span>
+    Yes, choose it in the cart.
   </bb-accordion-item>
 `;
 
@@ -57,13 +57,13 @@ export const States = {
   render: () => html`
     <bb-accordion>
       <bb-accordion-item open
-        ><span slot="summary">Açık</span>Açık bölümün içeriği.</bb-accordion-item
+        ><span slot="summary">Open</span>Content of the open section.</bb-accordion-item
       >
       <bb-accordion-item
-        ><span slot="summary">Kapalı</span>Kapalı bölümün içeriği.</bb-accordion-item
+        ><span slot="summary">Closed</span>Content of the closed section.</bb-accordion-item
       >
       <bb-accordion-item disabled
-        ><span slot="summary">Devre dışı</span>Bu bölüm açılmaz.</bb-accordion-item
+        ><span slot="summary">Disabled</span>This section does not open.</bb-accordion-item
       >
     </bb-accordion>
   `,
@@ -73,11 +73,11 @@ export const Sizes = {
   render: () => html`
     <bb-accordion>
       <bb-accordion-item heading-level="3"
-        ><span slot="summary">Başlık seviyesi 3</span>Sayfa başlığının hemen altındaki
-        bölümler.</bb-accordion-item
+        ><span slot="summary">Heading level 3</span>Sections right under the page
+        heading.</bb-accordion-item
       >
       <bb-accordion-item heading-level="4"
-        ><span slot="summary">Başlık seviyesi 4</span>Bir alt seviye.</bb-accordion-item
+        ><span slot="summary">Heading level 4</span>One level down.</bb-accordion-item
       >
     </bb-accordion>
   `,
@@ -115,10 +115,10 @@ export const Playground = {
   render: (args: { exclusive: boolean; level: number }) => html`
     <bb-accordion ?exclusive=${args.exclusive}>
       <bb-accordion-item heading-level=${args.level}
-        ><span slot="summary">Birinci</span>İlk bölümün içeriği.</bb-accordion-item
+        ><span slot="summary">First</span>Content of the first section.</bb-accordion-item
       >
       <bb-accordion-item heading-level=${args.level}
-        ><span slot="summary">İkinci</span>İkinci bölümün içeriği.</bb-accordion-item
+        ><span slot="summary">Second</span>Content of the second section.</bb-accordion-item
       >
     </bb-accordion>
   `,

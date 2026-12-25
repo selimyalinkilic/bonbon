@@ -3,38 +3,38 @@ import * as Stories from './bb-loading-dots.stories';
 
 <Meta of={Stories} />
 
-# Yükleniyor noktaları
+# Loading dots
 
-Üç pastel nokta sırayla zıplar; bir işlemin sürdüğünü sessizce söyler. Düğmenin `loading` durumu bunu kullanır.
+Three pastel dots bounce in turn and quietly say that something is going on. The `loading` state of the button uses them.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Kısa bekleyişlerde kullan; uzun işlemler için ilerleme çubuğu daha dürüsttür. Noktalar `role="status"` taşır ve görünmez bir etiket okunur: varsayılan "Yükleniyor" (`lang="en"` için "Loading"). Bekleyişin ne olduğunu biliyorsan `label` ile söyle.
+Use them for short waits; a progress bar is more honest for long work. The dots have `role="status"` and a hidden label that is read out: "Loading" by default, in the language of the closest `lang`. When you know what the wait is for, say it with `label`.
 
 <Canvas of={Stories.States} />
 
-**Yap:** `label` ile işlemi adlandır. **Yapma:** noktaları rengiyle anlam taşıyacak şekilde kullanma; anlam etikette.
+**Do:** name the work with `label`. **Don't:** give the dots a meaning through their color; the meaning is in the label.
 
-## Boyutlar ve vurgu
+## Sizes and accent
 
 <Canvas of={Stories.Sizes} />
 
-İlk nokta vurgu rengindedir; diğer ikisi `--bb-loading-dots-2` ve `--bb-loading-dots-3` ile değişir.
+The first dot has the accent color; change the other two with `--bb-loading-dots-2` and `--bb-loading-dots-3`.
 
 <Canvas of={Stories.Accents} />
 
-## Test sözleşmesi
+## Test contract
 
-Üç `dot` parçası (ayrıca `dot-1`..`dot-3`) sırayla `${testid}__dot-1`, `${testid}__dot-2`, `${testid}__dot-3` alır. `data-state` her zaman `loading`.
+The three `dot` parts (also `dot-1`..`dot-3`) get `${testid}__dot-1`, `${testid}__dot-2` and `${testid}__dot-3` in order. `data-state` is always `loading`.
 
-## Erişilebilirlik
+## Accessibility
 
-`role="status"` ve görünmez etiket. Ekran dışındayken animasyon durur. `bb-button` içinde noktalar yalnızca görseldir (`aria-hidden`); meşguliyeti düğme bildirir.
+`role="status"` and a hidden label. The animation stops while off screen. Inside `bb-button` the dots are visual only (`aria-hidden`); the button tells that it is busy.
 
-## Hareket
+## Motion
 
-Noktalar döngünün yedide biri aralıkla (varsayılan harekette 120ms; `--bb-dur` ile ölçeklenir) `--bb-ease-mechanical` ile zıplar. Azaltılmış harekette zıplama yoktur, yalnızca solarlar.
+The dots bounce with `--bb-ease-mechanical`, a seventh of the loop apart (120ms by default, scaled by `--bb-dur`). Under reduced motion they do not bounce, they only fade.
 
 <Canvas of={Stories.Motion} />

@@ -16,13 +16,13 @@ export const AnimateLayout = {
           void animateLayout(list, () => list.append(list.firstElementChild!));
         }}
       >
-        Karıştır
+        Shuffle
       </button>
       <ul
         data-testid="list"
         style="display:grid;gap:8px;padding:0;list-style:none;max-inline-size:200px"
       >
-        ${['Elma', 'Armut', 'Kiraz', 'Erik'].map(
+        ${['Apple', 'Pear', 'Kiraz', 'Erik'].map(
           (n) =>
             html`<li style="border:2px solid var(--bb-ink);padding:8px;border-radius:12px">
               ${n}
@@ -39,7 +39,7 @@ export const Celebrate = {
       data-testid="celebrate"
       @click=${(e: Event) => void celebrate(e.currentTarget as Element)}
     >
-      Kutla
+      Celebrate
     </button>
   `,
 };
@@ -57,7 +57,7 @@ export const ThemeReveal = {
           );
         })}
     >
-      Temayı değiştir
+      Change the theme
     </button>
   `,
 };

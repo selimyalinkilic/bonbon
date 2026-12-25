@@ -21,8 +21,8 @@ const region = html`<bb-toast-region data-testid="region"></bb-toast-region>`;
 export const Default = {
   render: () => html`
     <div style=${row}>
-      <bb-button @click=${() => toast({ message: 'Değişiklikler kaydedildi.', variant: 'success' })}
-        >Bildirim göster</bb-button
+      <bb-button @click=${() => toast({ message: 'Changes saved.', variant: 'success' })}
+        >Show a toast</bb-button
       >
     </div>
     ${region}
@@ -32,11 +32,13 @@ export const Default = {
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-toast variant="info" dismissible duration="0" heading="Bilgi">Yeni sürüm hazır.</bb-toast>
-      <bb-toast variant="success" dismissible duration="0">Kaydedildi.</bb-toast>
-      <bb-toast variant="warning" dismissible duration="0">Depolama dolmak üzere.</bb-toast>
-      <bb-toast variant="error" dismissible duration="0">Bağlantı kurulamadı.</bb-toast>
-      <bb-toast variant="neutral" dismissible duration="0">Taslak güncellendi.</bb-toast>
+      <bb-toast variant="info" dismissible duration="0" heading="Info"
+        >A new version is ready.</bb-toast
+      >
+      <bb-toast variant="success" dismissible duration="0">Saved.</bb-toast>
+      <bb-toast variant="warning" dismissible duration="0">Storage is almost full.</bb-toast>
+      <bb-toast variant="error" dismissible duration="0">Could not connect.</bb-toast>
+      <bb-toast variant="neutral" dismissible duration="0">Draft updated.</bb-toast>
     </div>
   `,
 };
@@ -47,10 +49,10 @@ export const Accents = Variants;
 export const States = {
   render: () => html`
     <div style=${col}>
-      <bb-toast duration="0" dismissible heading="Kalıcı">Kapatana kadar kalır.</bb-toast>
+      <bb-toast duration="0" dismissible heading="Persistent">Stays until you close it.</bb-toast>
       <bb-toast duration="0">
-        Eylemli bildirim.
-        <button slot="action" type="button">Geri al</button>
+        A toast with an action.
+        <button slot="action" type="button">Undo</button>
       </bb-toast>
     </div>
   `,
@@ -60,22 +62,22 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-toast duration="0" style="--bb-toast-width:16rem">Dar bildirim</bb-toast>
-      <bb-toast duration="0" style="--bb-toast-width:32rem">Geniş bildirim</bb-toast>
+      <bb-toast duration="0" style="--bb-toast-width:16rem">Narrow toast</bb-toast>
+      <bb-toast duration="0" style="--bb-toast-width:32rem">Wide toast</bb-toast>
     </div>
   `,
 };
 
-/** Üst üste göster: en fazla üç tanesi görünür, fazlası sırada bekler. */
+/** Show several: three are visible at most, the rest wait in a queue. */
 export const Motion = {
   render: () => html`
     <div style=${row}>
       <bb-button
         @click=${() => {
-          for (const m of ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü'])
+          for (const m of ['First', 'Second', 'Third', 'Fourth'])
             toast({ message: `${m} bildirim`, duration: 6000 });
         }}
-        >Dört bildirim</bb-button
+        >Four toasts</bb-button
       >
     </div>
     ${region}
@@ -87,11 +89,13 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink);display:flex;flex-direction:column;gap:var(--bb-space-3)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
-    <bb-toast variant="info" duration="0" dismissible heading="Bilgi">Yeni sürüm hazır.</bb-toast>
-    <bb-toast variant="success" duration="0">Kaydedildi.</bb-toast>
-    <bb-toast variant="warning" duration="0">Depolama dolmak üzere.</bb-toast>
-    <bb-toast variant="error" duration="0">Bağlantı kurulamadı.</bb-toast>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
+    <bb-toast variant="info" duration="0" dismissible heading="Info"
+      >A new version is ready.</bb-toast
+    >
+    <bb-toast variant="success" duration="0">Saved.</bb-toast>
+    <bb-toast variant="warning" duration="0">Storage is almost full.</bb-toast>
+    <bb-toast variant="error" duration="0">Could not connect.</bb-toast>
   </div>
 `;
 
@@ -104,7 +108,7 @@ export const DarkMode = {
 };
 
 export const Playground = {
-  args: { message: 'Merhaba!', variant: 'info', duration: 5000, dismissible: true },
+  args: { message: 'Hello!', variant: 'info', duration: 5000, dismissible: true },
   argTypes: {
     message: { control: 'text' },
     variant: { control: 'select', options: ['info', 'success', 'warning', 'error', 'neutral'] },
@@ -121,7 +125,7 @@ export const Playground = {
             duration: args['duration'] as number,
             dismissible: args['dismissible'] as boolean,
           })}
-        >Göster</bb-button
+        >Show</bb-button
       >
     </div>
     ${region}

@@ -92,7 +92,7 @@ export const Sizes = {
     ),
 };
 
-/** Güneş ve ay dönerek yer değiştirir; `reveal` geçişi düğmeden başlayan bir daire açar. */
+/** The sun and the moon swap places as they turn; `reveal` opens a circle from the button. */
 export const Motion = {
   render: () =>
     scope(
@@ -111,7 +111,7 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style=${row}>
       <bb-theme-toggle mode=${theme} target="#none" storage-key=""></bb-theme-toggle>
     </div>

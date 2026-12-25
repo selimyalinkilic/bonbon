@@ -3,70 +3,70 @@ import * as Stories from './bb-dialog.stories';
 
 <Meta of={Stories} />
 
-# Pencere
+# Dialog
 
-Yerel `<dialog>` üzerinde çalışan pencere: odak tuzağı, Escape ve odağın geri dönmesi tarayıcıdan gelir. Panel yaylanarak iner ve gölgesi büyür.
+A dialog on top of the native `<dialog>`: the focus trap, Escape and returning focus come from the browser. The panel springs down and its shadow grows.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Kullanıcının dikkatini tek bir karara çekmek için kullan. Başlığı `heading` yuvasına bir başlık öğesiyle ver; pencerenin adı buradan gelir.
+Use it to bring the user's attention to a single decision. Put a heading element in the `heading` slot; it names the dialog.
 
-**Yap:** eylem düğmelerini fiil olarak yaz ("İptal et", "Vazgeç"), kapatma isteğini `bb-request-close` ile denetle.
-**Yapma:** "Tamam" ya da "Evet" yazma, kapatılamaz pencereyi gereksiz yere kullanma.
+**Do:** write the action buttons as verbs ("Cancel order", "Keep it"), and control close requests with `bb-request-close`.
+**Don't:** write "OK" or "Yes", or use a dialog that cannot be dismissed without need.
 
 <Canvas of={Stories.Variants} />
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
-`bb-request-close` iptal edilebilir; `preventDefault()` pencereyi açık tutar.
+`bb-request-close` is cancelable; `preventDefault()` keeps the dialog open.
 
 <Canvas of={Stories.States} />
 
-## Boyutlar
+## Sizes
 
 <Canvas of={Stories.Sizes} />
 
 ## API
 
-| Öznitelik         | Değerler                                                       |
-| ----------------- | -------------------------------------------------------------- |
-| `open`            | mantıksal, pencereyi gösterir                                  |
-| `non-modal`       | odak tuzağı ve `inert` olmadan açar                            |
-| `non-dismissible` | Escape ve arka plan tıklaması kapatmaz, kapat düğmesi gizlenir |
-| `size`            | `sm`, `md`, `lg`, `full`                                       |
-| `label`           | başlık yuvası boşsa erişilebilir ad                            |
+| Attribute         | Values                                                                 |
+| ----------------- | ---------------------------------------------------------------------- |
+| `open`            | boolean, shows the dialog                                              |
+| `non-modal`       | opens without a focus trap and `inert`                                 |
+| `non-dismissible` | Escape and backdrop clicks do not close it, the close button is hidden |
+| `size`            | `sm`, `md`, `lg`, `full`                                               |
+| `label`           | accessible name when the heading slot is empty                         |
 
-Yuvalar: `heading`, varsayılan, `footer`, `close`. Yöntemler: `show()`, `close()` (neden `api`).
+Slots: `heading`, default, `footer`, `close`. Methods: `show()`, `close()` (reason `api`).
 
-Olaylar: `bb-open`, `bb-after-open`, `bb-request-close` (iptal edilebilir, `detail.reason`: `escape`, `backdrop`, `close-button`, `api`), `bb-close`, `bb-after-close` (çıkış animasyonu bitince).
+Events: `bb-open`, `bb-after-open`, `bb-request-close` (cancelable, `detail.reason`: `escape`, `backdrop`, `close-button`, `api`), `bb-close`, `bb-after-close` (when the exit animation is done).
 
-Bir düğme `commandfor` ve `command="--show"` / `command="--close"` ile pencereyi yönetebilir.
+A button can control the dialog with `commandfor` and `command="--show"` / `command="--close"`.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça                               | `data-testid`                                                                   |
+| Part                                | `data-testid`                                                                   |
 | ----------------------------------- | ------------------------------------------------------------------------------- |
 | `dialog`, `backdrop`, `panel`       | `${testid}__dialog`, `${testid}__backdrop`, `${testid}__panel`                  |
 | `header`, `body`, `footer`, `close` | `${testid}__header`, `${testid}__body`, `${testid}__footer`, `${testid}__close` |
 
-`data-state` değerleri: `open`, `closed`. Animasyon sürerken `data-animating` vardır; `waitForMotionIdle` bunu bekler.
+`data-state` values: `open`, `closed`. `data-animating` is set while it animates; `waitForMotionIdle` waits for it.
 
-## Erişilebilirlik
+## Accessibility
 
-- Yerel `<dialog>` ve `showModal()`: odak pencerede kalır, arka plan `inert` olur, Escape istek gönderir.
-- `aria-labelledby` başlık yuvasını, yuva boşsa `aria-label` olarak `label` ya da yerleşik metni gösterir.
-- Kapanınca odak açan öğeye döner.
-- Odak halkası 3px, kaldırılmaz.
+- Native `<dialog>` and `showModal()`: focus stays in the dialog, the background is `inert` and Escape sends a close request.
+- `aria-labelledby` points at the heading slot; when that is empty, `aria-label` holds `label` or the built-in text.
+- Focus returns to the element that opened it.
+- The focus ring is 3px and is never removed.
 
-## Hareket
+## Motion
 
-Panel `translateY(16px) scale(.96)` konumundan yerine oturur, sert gölgesi sıfırdan büyür; arka plan solarak gelir. Çıkış daha kısa ve yumuşaktır ve `bb-after-close` yalnızca çıkış bittikten sonra gelir. Alt düğmeler 40ms arayla belirir. Azaltılmış harekette süreler kısalır.
+The panel settles from `translateY(16px) scale(.96)` while its hard shadow grows from zero, and the backdrop fades in. The exit is shorter and softer, and `bb-after-close` fires only when it is done. The footer buttons appear 40ms apart. Reduced motion shortens the durations.
 
 <Canvas of={Stories.Motion} />
 

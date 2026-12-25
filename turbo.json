@@ -1,6 +1,7 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "stream",
+  "globalDependencies": ["design/tokens.json", "design/icons/**", "tools/codegen/{src,content}/**"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -8,7 +9,7 @@
       "outputs": ["dist/**", "storybook-static/**", "custom-elements.json"]
     },
     "typecheck": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["build"]
     },
     "test": {
       "dependsOn": ["build"]

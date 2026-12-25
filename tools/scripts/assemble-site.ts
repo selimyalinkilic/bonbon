@@ -7,7 +7,7 @@
  *   /playground/  the interactive playground (a docs page)
  *   /fixtures/    the plain test pages of apps/playground
  *
- *   pnpm build && pnpm site
+ *   pnpm build:site   (builds only the packages the site needs)
  *
  * The fixture pages are built for the site root (`/assets`, `/pages`, which its tests rely on), so
  * their paths are rewritten to `/fixtures/...` here instead of changing its config. The docs are built

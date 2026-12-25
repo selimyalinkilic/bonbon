@@ -3,56 +3,56 @@ import * as Stories from './bb-progress.stories';
 
 <Meta of={Stories} />
 
-# İlerleme
+# Progress
 
-Bir işlemin ne kadarının bittiğini gösteren çubuk ya da halka. Süre bilinmiyorsa şeritler kayar.
+A bar or ring that shows how much of some work is done. When the duration is unknown the stripes slide.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-`value` ve `max` ile ilerlemeyi ver; süre bilinmiyorsa `indeterminate` kullan. Her ilerleme çubuğunun bir adı olmalı: `label` özniteliği ya da `label` yuvası.
+Set the progress with `value` and `max`; use `indeterminate` when the duration is unknown. Every progress bar needs a name: the `label` attribute or the `label` slot.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** işlemi anlatan kısa bir etiket ver, süre belirsizse `indeterminate` kullan.
-**Yapma:** adsız bırakma, durumu yalnızca renkle anlatma.
+**Do:** give a short label that describes the work, and use `indeterminate` when the duration is unknown.
+**Don't:** leave it without a name, or show the state by color alone.
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öznitelik       | Değerler                            |
-| --------------- | ----------------------------------- |
-| `value`, `max`  | sayı (`max` varsayılanı 100)        |
-| `indeterminate` | mantıksal                           |
-| `label`         | erişilebilir ad                     |
-| `show-value`    | yüzdeyi yazar                       |
-| `variant`       | `bar`, `ring`                       |
-| `celebrate`     | tamamlanınca konfeti (isteğe bağlı) |
+| Attribute       | Values                            |
+| --------------- | --------------------------------- |
+| `value`, `max`  | number (`max` defaults to 100)    |
+| `indeterminate` | boolean                           |
+| `label`         | accessible name                   |
+| `show-value`    | writes the percentage             |
+| `variant`       | `bar`, `ring`                     |
+| `celebrate`     | confetti on completion (optional) |
 
-## Test sözleşmesi
+## Test contract
 
-| Parça   | `data-testid`      | Not                        |
-| ------- | ------------------ | -------------------------- |
-| `track` | `${testid}__track` | çubuk yolu ya da halka     |
-| `fill`  | `${testid}__fill`  | dolu kısım                 |
-| `value` | `${testid}__value` | yalnızca `show-value` iken |
+| Part    | `data-testid`      | Note                         |
+| ------- | ------------------ | ---------------------------- |
+| `track` | `${testid}__track` | the track of the bar or ring |
+| `fill`  | `${testid}__fill`  | the filled part              |
+| `value` | `${testid}__value` | only with `show-value`       |
 
-`data-state` değerleri: `loading`, `indeterminate`, `complete`; ana bilgisayarda `data-value` yüzdeyi taşır.
+`data-state` values: `loading`, `indeterminate`, `complete`; `data-value` on the host holds the percentage.
 
-## Erişilebilirlik
+## Accessibility
 
-- Ana bilgisayar `role="progressbar"` olur (istemcide); `aria-valuenow/min/max` ve yüzde biçimli `aria-valuetext` verilir.
-- Belirsizken `aria-valuenow` yoktur, `aria-valuetext` "Yükleniyor" olur.
-- Tamamlanınca görünmez bir `aria-live="polite"` alanı bir kez "Tamamlandı" der.
-- Görünen yüzde `aria-hidden` olur; değer zaten `aria-valuetext` ile okunur.
+- The host has `role="progressbar"` (in the browser), with `aria-valuenow/min/max` and a percentage in `aria-valuetext`.
+- While indeterminate there is no `aria-valuenow`, and `aria-valuetext` is "Loading".
+- On completion a hidden `aria-live="polite"` region says "Complete" once.
+- The visible percentage is `aria-hidden`; `aria-valuetext` already reads the value.
 
-## Hareket
+## Motion
 
-Dolgu `--bb-ease` ile yaylanır ve oturur. Belirsizken şeritler doğrusal kayar. %100'de parça nane olur ve küçük bir pop oynar. Azaltılmış harekette kayma ve pop yoktur.
+The fill springs and settles with `--bb-ease`. While indeterminate the stripes slide at a constant speed. At 100% the fill turns mint and a small pop plays. Reduced motion has no sliding and no pop.
 
 <Canvas of={Stories.Motion} />
 

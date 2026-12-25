@@ -40,7 +40,7 @@ export const States = {
   render: () => html`
     <div style=${row}>
       <bb-loading-dots></bb-loading-dots>
-      <bb-loading-dots label="Kayıtlar getiriliyor"></bb-loading-dots>
+      <bb-loading-dots label="Fetching records"></bb-loading-dots>
       <bb-loading-dots lang="en"></bb-loading-dots>
     </div>
   `,
@@ -63,7 +63,7 @@ const panel = (theme: 'light' | 'dark') => html`
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
     <bb-loading-dots
-      label=${theme === 'light' ? 'Açık temada yükleniyor' : 'Koyu temada yükleniyor'}
+      label=${theme === 'light' ? 'Loading in the light theme' : 'Loading in the dark theme'}
     ></bb-loading-dots>
   </div>
 `;

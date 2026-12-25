@@ -3,64 +3,64 @@ import * as Stories from './bb-tabs.stories';
 
 <Meta of={Stories} />
 
-# Sekmeler
+# Tabs
 
-`bb-tabs` seçimi ve odağı yönetir; her `bb-tab` bir başlık, aynı `value` taşıyan `bb-tab-panel` onun içeriğidir. Pastel gösterge seçili sekmenin altına kayar.
+`bb-tabs` manages selection and focus; each `bb-tab` is a heading and the `bb-tab-panel` with the same `value` is its content. A pastel indicator slides under the selected tab.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Sekmeleri `slot="tab"` ile işaretle, panelleri varsayılan yuvaya koy. `value` ile hangi sekmenin açık olacağını belirle; boşsa ilk açık sekme seçilir.
+Mark the tabs with `slot="tab"` and put the panels in the default slot. `value` sets the open tab; when it is empty the first enabled tab is selected.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** sekme başlıklarını kısa tut, her sekmeye bir panel ver.
-**Yapma:** sekmeleri adım adım akış için kullanma, başlığa emoji koyma.
+**Do:** keep the tab labels short, and give every tab a panel.
+**Don't:** use tabs for a step-by-step flow, or put emoji in a label.
 
-## Etkinleştirme
+## Activation
 
-`activation="auto"` (varsayılan) oklarla odağı taşırken seçer. `activation="manual"` yalnızca odağı taşır; Enter ya da Space seçer.
+`activation="auto"` (default) selects while the arrow keys move focus. `activation="manual"` only moves focus; Enter or Space selects.
 
 <Canvas of={Stories.Manual} />
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öğe            | Öznitelik                                                                          |
+| Element        | Attributes                                                                         |
 | -------------- | ---------------------------------------------------------------------------------- |
 | `bb-tabs`      | `value`, `activation` (`auto`, `manual`), `orientation` (`horizontal`, `vertical`) |
 | `bb-tab`       | `value`, `disabled`                                                                |
 | `bb-tab-panel` | `value`                                                                            |
 
-Olay (`bb-tabs`): `bb-change`, `detail: { value }`.
+Event (`bb-tabs`): `bb-change`, `detail: { value }`.
 
-## Test sözleşmesi
+## Test contract
 
-| Öğe   | Parça                  | `data-testid`                                |
-| ----- | ---------------------- | -------------------------------------------- |
-| tabs  | `tablist`, `indicator` | `${testid}__tablist`, `${testid}__indicator` |
-| tab   | `tab`                  | `${testid}__tab`                             |
-| panel | `panel`                | `${testid}__panel`                           |
+| Element | Part                   | `data-testid`                                |
+| ------- | ---------------------- | -------------------------------------------- |
+| tabs    | `tablist`, `indicator` | `${testid}__tablist`, `${testid}__indicator` |
+| tab     | `tab`                  | `${testid}__tab`                             |
+| panel   | `panel`                | `${testid}__panel`                           |
 
-`bb-tab` ve `bb-tab-panel` `data-state`: `active`, `inactive`. `bb-tabs` `data-value` taşır. Seçim değişince gösterge ve panel hareket ederken `bb-tabs` üzerinde `data-animating` vardır; `waitForMotionIdle` bunu bekler.
+`bb-tab` and `bb-tab-panel` `data-state`: `active`, `inactive`. `bb-tabs` has `data-value`. While the indicator and the panel move after a change, `bb-tabs` has `data-animating`; `waitForMotionIdle` waits for it.
 
-## Erişilebilirlik
+## Accessibility
 
-- `tablist`, `tab` (`aria-selected`, `aria-controls`) ve `tabpanel` (`aria-labelledby`); dolaşan `tabindex`.
-- Oklar, Home ve End gezer; manuel kipte Enter ve Space seçer.
-- İçinde odaklanabilir öğe olmayan etkin panel Tab durağıdır.
+- `tablist`, `tab` (`aria-selected`, `aria-controls`) and `tabpanel` (`aria-labelledby`); roving `tabindex`.
+- The arrow keys, Home and End move; in manual mode Enter and Space select.
+- The active panel is a Tab stop when it holds nothing focusable.
 
-## Hareket
+## Motion
 
-Gösterge `--bb-ease` ile `--bb-dur` boyunca kayar ve boyutlanır. Giden panel sürenin %30'unda solar; gelen panel solarak girer ve gidiş yönünden 6px kayar.
+The indicator slides and resizes with `--bb-ease` over `--bb-dur`. The old panel fades out in 30% of that time; the new one fades in and slides 6px from the direction of travel.
 
 <Canvas of={Stories.Motion} />
 

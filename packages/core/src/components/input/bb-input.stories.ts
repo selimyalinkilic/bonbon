@@ -17,27 +17,27 @@ export const Default = {
   render: () =>
     html`<bb-input
       data-testid="name"
-      label="Ad"
-      placeholder="Adın"
-      description="Hesabında görünecek ad"
+      label="Name"
+      placeholder="Your name"
+      description="Shown on your account"
     ></bb-input>`,
 };
 
 export const Variants = {
   render: () => html`
     <div style=${row}>
-      <bb-input label="Metin" placeholder="Bir şeyler yaz"></bb-input>
+      <bb-input label="Text" placeholder="Write something"></bb-input>
       <bb-input
         type="email"
-        label="E-posta"
+        label="Email"
         autocomplete="email"
-        placeholder="E-posta adresin"
+        placeholder="Your email address"
       ></bb-input>
-      <bb-input type="password" label="Parola" autocomplete="current-password" reveal></bb-input>
-      <bb-input type="search" label="Ara" clearable value="bonbon"></bb-input>
-      <bb-input type="tel" label="Telefon" autocomplete="tel"></bb-input>
-      <bb-input type="url" label="Adres" placeholder="https://"></bb-input>
-      <bb-input type="number" label="Adet" value="3"></bb-input>
+      <bb-input type="password" label="Password" autocomplete="current-password" reveal></bb-input>
+      <bb-input type="search" label="Search" clearable value="bonbon"></bb-input>
+      <bb-input type="tel" label="Phone" autocomplete="tel"></bb-input>
+      <bb-input type="url" label="Address" placeholder="https://"></bb-input>
+      <bb-input type="number" label="Quantity" value="3"></bb-input>
     </div>
   `,
 };
@@ -45,36 +45,41 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${row}>
-      <bb-input data-accent="mint" label="Nane" value="Dolu"></bb-input>
-      <bb-input data-accent="peach" label="Şeftali" value="Dolu"></bb-input>
-      <bb-input data-accent="sky" label="Gökyüzü" value="Dolu"></bb-input>
-      <bb-input data-accent="butter" label="Tereyağı" value="Dolu"></bb-input>
-      <bb-input data-accent="pink" label="Pembe" value="Dolu"></bb-input>
+      <bb-input data-accent="mint" label="Mint" value="Dolu"></bb-input>
+      <bb-input data-accent="peach" label="Peach" value="Dolu"></bb-input>
+      <bb-input data-accent="sky" label="Sky" value="Dolu"></bb-input>
+      <bb-input data-accent="butter" label="Butter" value="Dolu"></bb-input>
+      <bb-input data-accent="pink" label="Pink" value="Dolu"></bb-input>
     </div>
   `,
 };
 
 export const States = {
   render: () => html`
-    <p style=${caption}>Durumlar</p>
+    <p style=${caption}>States</p>
     <div style=${row}>
-      <bb-input data-testid="empty" label="Boş" placeholder="Henüz bir şey yok"></bb-input>
-      <bb-input label="Devre dışı" value="Değiştirilemez" disabled></bb-input>
-      <bb-input label="Salt okunur" value="Yalnızca okunur" readonly></bb-input>
+      <bb-input data-testid="empty" label="Empty" placeholder="Nothing here yet"></bb-input>
+      <bb-input label="Disabled" value="Cannot be changed" disabled></bb-input>
+      <bb-input label="Read-only" value="Can only be read" readonly></bb-input>
       <bb-input
         data-testid="required"
-        label="Zorunlu"
+        label="Required"
         required
-        description="Boş bırakılamaz"
+        description="Cannot be empty"
       ></bb-input>
       <bb-input
         data-testid="invalid"
-        label="E-posta"
+        label="Email"
         type="email"
-        value="yanlis"
-        error="Geçerli bir e-posta gir"
+        value="not an email"
+        error="Enter a valid email address"
       ></bb-input>
-      <bb-input label="Kod" pattern="[0-9]{4}" minlength="4" description="4 haneli sayı"></bb-input>
+      <bb-input
+        label="Code"
+        pattern="[0-9]{4}"
+        minlength="4"
+        description="4-digit number"
+      ></bb-input>
     </div>
   `,
 };
@@ -82,9 +87,9 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${row}>
-      <bb-input size="sm" label="Küçük" value="sm"></bb-input>
-      <bb-input size="md" label="Orta" value="md"></bb-input>
-      <bb-input size="lg" label="Büyük" value="lg"></bb-input>
+      <bb-input size="sm" label="Small" value="sm"></bb-input>
+      <bb-input size="md" label="Medium" value="md"></bb-input>
+      <bb-input size="lg" label="Large" value="lg"></bb-input>
     </div>
   `,
 };
@@ -92,9 +97,9 @@ export const Sizes = {
 export const Motion = {
   render: () => html`
     <div style=${row}>
-      <bb-input label="Odaklan" placeholder="Tıkla, alan kalkar"></bb-input>
-      <bb-input label="Hata" error="Bu ad kullanımda"></bb-input>
-      <bb-input label="Temizle" clearable value="Silinebilir"></bb-input>
+      <bb-input label="Focus" placeholder="Click, the field lifts"></bb-input>
+      <bb-input label="Error" error="This name is taken"></bb-input>
+      <bb-input label="Clear" clearable value="Can be cleared"></bb-input>
     </div>
   `,
 };
@@ -108,8 +113,8 @@ export const DarkMode = {
             data-theme=${theme}
             style="flex:1;padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
           >
-            <bb-input label="Ad (${theme})" value="Bonbon" clearable></bb-input>
-            <bb-input label="Hata (${theme})" error="Geçerli değil"></bb-input>
+            <bb-input label="Name (${theme})" value="Bonbon" clearable></bb-input>
+            <bb-input label="Error (${theme})" error="Not valid"></bb-input>
           </div>`,
       )}
     </div>
@@ -119,8 +124,8 @@ export const DarkMode = {
 export const Playground = {
   args: {
     type: 'text',
-    label: 'Ad',
-    placeholder: 'Adın',
+    label: 'Name',
+    placeholder: 'Your name',
     description: '',
     error: '',
     size: 'md',

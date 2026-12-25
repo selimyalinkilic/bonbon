@@ -1,4 +1,4 @@
-/** Story copy. Turkish is the default (brand voice, design/README.md); English is the alternative. */
+/** Story copy. English is the default; Turkish is one toolbar choice away. */
 
 import type { LocaleGlobal } from './globals.js';
 
@@ -61,7 +61,7 @@ const en: Record<CopyKey, string> = {
 
 export const dictionaries: Record<LocaleGlobal, Record<CopyKey, string>> = { tr, en };
 
-let current: LocaleGlobal = 'tr';
+let current: LocaleGlobal = 'en';
 
 /** Called by the preview decorator before every render. */
 export function setLocale(locale: LocaleGlobal): void {

@@ -3,56 +3,56 @@ import * as Stories from './bb-radio.stories';
 
 <Meta of={Stories} />
 
-# Radyo grubu
+# Radio group
 
-Tek seçimlik liste: `bb-radio-group` değeri ve odağı yönetir, `bb-radio` her bir seçenektir.
+A list with a single choice: `bb-radio-group` manages the value and focus, each `bb-radio` is one option.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Gruba `slot="label"` ile bir başlık ver; grup adını ondan alır. Oklar odağı taşır ve seçer, Home/End ilk ve son seçeneğe gider, Tab gruba tek durakla girer.
+Give the group a heading with `slot="label"`; it names the group. The arrow keys move focus and select, Home and End go to the first and last option, and Tab enters the group with a single stop.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
-**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+**Do:** give it a stable `data-testid`, connect it with `<label for>`, show the state with more than color.
+**Don't:** put emoji in the label, or write "OK" or "Yes".
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öğe | Öznitelik |
-| --- | --- |
+| Element          | Attributes                                                                        |
+| ---------------- | --------------------------------------------------------------------------------- |
 | `bb-radio-group` | `value`, `name`, `required`, `disabled`, `orientation` (`vertical`, `horizontal`) |
-| `bb-radio` | `value`, `disabled` |
+| `bb-radio`       | `value`, `disabled`                                                               |
 
-Olaylar (grupta): `input`, `change`.
+Events (on the group): `input`, `change`.
 
-## Test sözleşmesi
+## Test contract
 
-| Öğe | Parça | `data-testid` |
-| --- | --- | --- |
-| grup | `label`, `items` | `${testid}__label`, `${testid}__items` |
-| radyo | `control`, `dot`, `label` | `${testid}__control`, `${testid}__dot`, `${testid}__label` |
+| Element | Part                      | `data-testid`                                              |
+| ------- | ------------------------- | ---------------------------------------------------------- |
+| group   | `label`, `items`          | `${testid}__label`, `${testid}__items`                     |
+| radio   | `control`, `dot`, `label` | `${testid}__control`, `${testid}__dot`, `${testid}__label` |
 
-`bb-radio` `data-state`: `checked`, `unchecked`. Grup `data-value` taşır.
+`bb-radio` `data-state`: `checked`, `unchecked`. The group has `data-value`.
 
-## Erişilebilirlik
+## Accessibility
 
-- Grup `role="radiogroup"`, seçenekler `role="radio"` ve `aria-checked`; dolaşan `tabindex`.
-- Seçili seçenek (yoksa ilki) tek Tab durağıdır.
-- Seçili durum noktayla da gösterilir, yalnızca renkle değil.
+- The group has `role="radiogroup"`, the options `role="radio"` and `aria-checked`; roving `tabindex`.
+- The selected option (or the first one) is the only Tab stop.
+- The selected state is also shown with the dot, not only with color.
 
-## Hareket
+## Motion
 
-Nokta `--bb-ease` ile 0'dan 1'e ölçeklenir (aşma "pop" hissi verir); önceki seçeneğin noktası `--bb-ease-calm` ile yarım sürede küçülür. Basınca denetim 2px çöker.
+The dot scales from 0 to 1 with `--bb-ease` (the overshoot feels like a pop); the dot of the previous option shrinks in half the time with `--bb-ease-calm`. The control sinks 2px on press.
 
 <Canvas of={Stories.Motion} />
 

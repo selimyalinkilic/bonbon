@@ -15,10 +15,10 @@ export default {
 
 export const Default = {
   render: () => html`
-    <bb-segmented data-testid="motion" name="motion" value="soft" aria-label="Hareket karakteri">
-      <bb-segment value="mechanical">Mekanik</bb-segment>
-      <bb-segment value="soft">Yumuşak</bb-segment>
-      <bb-segment value="calm">Sakin</bb-segment>
+    <bb-segmented data-testid="motion" name="motion" value="soft" aria-label="Motion character">
+      <bb-segment value="mechanical">Mechanical</bb-segment>
+      <bb-segment value="soft">Soft</bb-segment>
+      <bb-segment value="calm">Calm</bb-segment>
     </bb-segmented>
   `,
 };
@@ -26,16 +26,16 @@ export const Default = {
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-segmented value="b" aria-label="İki seçenek">
-        <bb-segment value="a">Liste</bb-segment>
-        <bb-segment value="b">Kart</bb-segment>
+      <bb-segmented value="b" aria-label="Two options">
+        <bb-segment value="a">List</bb-segment>
+        <bb-segment value="b">Card</bb-segment>
       </bb-segmented>
-      <bb-segmented value="w" aria-label="Beş seçenek">
-        <bb-segment value="d">Gün</bb-segment>
-        <bb-segment value="w">Hafta</bb-segment>
-        <bb-segment value="m">Ay</bb-segment>
-        <bb-segment value="q">Çeyrek</bb-segment>
-        <bb-segment value="y">Yıl</bb-segment>
+      <bb-segmented value="w" aria-label="Five options">
+        <bb-segment value="d">Day</bb-segment>
+        <bb-segment value="w">Week</bb-segment>
+        <bb-segment value="m">Month</bb-segment>
+        <bb-segment value="q">Quarter</bb-segment>
+        <bb-segment value="y">Year</bb-segment>
       </bb-segmented>
     </div>
   `,
@@ -44,15 +44,15 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${col}>
-      <bb-segmented data-accent="mint" value="a" aria-label="Nane">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
-        <bb-segment value="c">Üç</bb-segment>
+      <bb-segmented data-accent="mint" value="a" aria-label="Mint">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
+        <bb-segment value="c">Three</bb-segment>
       </bb-segmented>
-      <bb-segmented data-accent="peach" value="b" aria-label="Şeftali">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
-        <bb-segment value="c">Üç</bb-segment>
+      <bb-segmented data-accent="peach" value="b" aria-label="Peach">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
+        <bb-segment value="c">Three</bb-segment>
       </bb-segmented>
     </div>
   `,
@@ -61,23 +61,23 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${col}>
-      <bb-segmented disabled value="b" aria-label="Kapalı grup">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
-        <bb-segment value="c">Üç</bb-segment>
+      <bb-segmented disabled value="b" aria-label="Disabled group">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
+        <bb-segment value="c">Three</bb-segment>
       </bb-segmented>
-      <bb-segmented value="a" aria-label="Tek seçenek kapalı">
-        <bb-segment value="a">Açık</bb-segment>
-        <bb-segment value="b" disabled>Kapalı</bb-segment>
-        <bb-segment value="c">Açık</bb-segment>
+      <bb-segmented value="a" aria-label="One option disabled">
+        <bb-segment value="a">Enabled</bb-segment>
+        <bb-segment value="b" disabled>Disabled</bb-segment>
+        <bb-segment value="c">Enabled</bb-segment>
       </bb-segmented>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
-        <bb-segmented name="size" value="m" aria-label="Boyut">
+        <bb-segmented name="size" value="m" aria-label="Size">
           <bb-segment value="s">S</bb-segment>
           <bb-segment value="m">M</bb-segment>
           <bb-segment value="l">L</bb-segment>
         </bb-segmented>
-        <bb-button type="reset" variant="ghost">Sıfırla</bb-button>
+        <bb-button type="reset" variant="ghost">Reset</bb-button>
       </form>
     </div>
   `,
@@ -86,29 +86,29 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-segmented size="sm" value="a" aria-label="Küçük">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
+      <bb-segmented size="sm" value="a" aria-label="Small">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
       </bb-segmented>
-      <bb-segmented size="md" value="a" aria-label="Orta">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
+      <bb-segmented size="md" value="a" aria-label="Medium">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
       </bb-segmented>
-      <bb-segmented size="lg" value="a" aria-label="Büyük">
-        <bb-segment value="a">Bir</bb-segment>
-        <bb-segment value="b">İki</bb-segment>
+      <bb-segmented size="lg" value="a" aria-label="Large">
+        <bb-segment value="a">One</bb-segment>
+        <bb-segment value="b">Two</bb-segment>
       </bb-segmented>
     </div>
   `,
 };
 
-/** Oklarla gez: gösterge yaylanarak kayar, etiketler renk değiştirir. */
+/** Use the arrow keys: the indicator springs across, the labels change color. */
 export const Motion = {
   render: () => html`
-    <bb-segmented value="mechanical" aria-label="Hareket karakteri">
-      <bb-segment value="mechanical">Mekanik</bb-segment>
-      <bb-segment value="soft">Yumuşak</bb-segment>
-      <bb-segment value="calm">Sakin</bb-segment>
+    <bb-segmented value="mechanical" aria-label="Motion character">
+      <bb-segment value="mechanical">Mechanical</bb-segment>
+      <bb-segment value="soft">Soft</bb-segment>
+      <bb-segment value="calm">Calm</bb-segment>
     </bb-segmented>
   `,
 };
@@ -118,11 +118,11 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
-    <bb-segmented value="soft" aria-label=${theme === 'light' ? 'Açık tema' : 'Koyu tema'}>
-      <bb-segment value="mechanical">Mekanik</bb-segment>
-      <bb-segment value="soft">Yumuşak</bb-segment>
-      <bb-segment value="calm" disabled>Sakin</bb-segment>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
+    <bb-segmented value="soft" aria-label=${theme === 'light' ? 'Light theme' : 'Dark theme'}>
+      <bb-segment value="mechanical">Mechanical</bb-segment>
+      <bb-segment value="soft">Soft</bb-segment>
+      <bb-segment value="calm" disabled>Calm</bb-segment>
     </bb-segmented>
   </div>
 `;
@@ -150,11 +150,11 @@ export const Playground = {
       size=${args['size'] as string}
       ?disabled=${args['disabled'] as boolean}
       ?required=${args['required'] as boolean}
-      aria-label="Hareket karakteri"
+      aria-label="Motion character"
     >
-      <bb-segment value="mechanical">Mekanik</bb-segment>
-      <bb-segment value="soft">Yumuşak</bb-segment>
-      <bb-segment value="calm">Sakin</bb-segment>
+      <bb-segment value="mechanical">Mechanical</bb-segment>
+      <bb-segment value="soft">Soft</bb-segment>
+      <bb-segment value="calm">Calm</bb-segment>
     </bb-segmented>
   `,
 };
