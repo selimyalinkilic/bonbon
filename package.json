@@ -8,7 +8,7 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO"
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git"
   },
   "packageManager": "pnpm@12.21.0",
   "engines": {
@@ -32,10 +32,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "guard:privacy": "tsx tools/scripts/privacy-guard.ts",
+    "check:packages": "tsx tools/scripts/check-packages.ts",
     "check-ownership": "tsx tools/scripts/check-ownership.ts",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
+    "release": "pnpm build && pnpm check:packages && changeset publish",
     "pr-check": "tsx tools/scripts/pr-check.ts",
     "commit-lint": "tsx tools/scripts/commit-lint.ts",
     "standards": "tsx tools/standards/run.ts"

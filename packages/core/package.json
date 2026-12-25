@@ -1,16 +1,28 @@
 {
   "name": "bonbon-ui",
   "version": "0.0.0",
-  "private": true,
   "description": "Web Components core: all bb-* elements, motion primitives, SSR helpers.",
+  "keywords": [
+    "bonbon",
+    "web-components",
+    "custom-elements",
+    "lit",
+    "ui",
+    "design-system",
+    "components",
+    "dark-mode",
+    "accessibility"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/core"
   },
+  "homepage": "https://bonbon.sylab.dev/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "**/*.css",
     "./dist/index.js",
@@ -65,6 +77,9 @@
     "dist",
     "skills"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
     "build": "pnpm csp:check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",

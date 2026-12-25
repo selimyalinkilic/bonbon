@@ -1,16 +1,23 @@
 {
   "name": "@bonbon-ui/testing",
   "version": "0.0.0",
-  "private": true,
   "description": "Playwright helpers and matchers for the Bonbon test contract.",
+  "keywords": [
+    "bonbon",
+    "playwright",
+    "testing",
+    "web-components"
+  ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/REPO",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/testing"
   },
+  "homepage": "https://bonbon.sylab.dev/testing/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",
   "exports": {
@@ -20,9 +27,13 @@
     },
     "./package.json": "./package.json"
   },
+  "sideEffects": false,
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json",

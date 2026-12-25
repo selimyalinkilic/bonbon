@@ -1,6 +1,12 @@
 # @bonbon-ui/tokens
 
-Design tokens for Bonbon. `design/tokens.json` is the single source of truth; `pnpm -F @bonbon-ui/tokens build` turns it into `dist/`.
+Design tokens for [Bonbon](https://www.npmjs.com/package/bonbon-ui): CSS variables, themes and TypeScript types. Colors use `light-dark()`, so dark mode follows the system unless you set `data-theme`.
+
+## Install
+
+```sh
+npm install @bonbon-ui/tokens
+```
 
 ## Outputs
 
@@ -29,7 +35,9 @@ import { tokens, cssVar, type Accent } from '@bonbon-ui/tokens';
 
 `data-theme` works on any ancestor and flips only its subtree. Without it the OS decides. `data-motion="reduced"` is also applied by `prefers-reduced-motion`.
 
-## Scripts
+## Development
+
+`design/tokens.json` in the repository is the single source of truth; `pnpm -F @bonbon-ui/tokens build` turns it into `dist/`.
 
 - `build`: validates `tokens.json` against `schema/tokens.schema.json` (unknown or missing keys fail) and writes `dist/`. Set `BONBON_TOKENS_FILE` to build another file.
 - `contrast`: checks every documented pairing in both themes and prints the table. Exits 1 on a failure. Pairs marked WARN are advisory (see below).
@@ -41,3 +49,10 @@ Open `demo.html` after building to see the tokens in use, including nested theme
 
 - In dark mode `line` (light ink) against a pastel fill is below 3:1 by design, because pastels are identical in both themes. The script reports it as WARN. The outer edge of a component is still covered by `line` against `bg` and `surface`.
 - If `tokens.css` or `themes.css` is adopted inside shadow roots, `:host` re-declares the token defaults there. Prefer loading them once in the document.
+
+## Links
+
+- [Documentation](https://bonbon.sylab.dev/theming/)
+- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+
+MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.
