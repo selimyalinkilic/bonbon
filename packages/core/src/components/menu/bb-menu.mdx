@@ -1,0 +1,75 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-menu.stories';
+
+<Meta of={Stories} />
+
+# Menu
+
+A button that opens a list of actions. Put the button in the `trigger` slot and the `bb-menu-item`s after it.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+Listen for `bb-choose` on the menu, or for `click` on one item. An `<hr>` separates groups, `variant="danger"` marks an action that removes something.
+
+**Do:** start every label with a verb and keep the list short.
+**Don't:** use it to choose a value in a form; that is `bb-select`. Don't put inputs or links inside.
+
+## Placement
+
+`placement` is `bottom-start` (default), `bottom-end`, `top-start` or `top-end`. The menu flips when there is no room.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+An item with `type="checkbox"` turns on and off. A click or Space keeps the menu open, so several settings can be changed; Enter closes it.
+
+<Canvas of={Stories.States} />
+
+## API
+
+| `bb-menu`   | Values                                                     |
+| ----------- | ---------------------------------------------------------- |
+| `open`      | boolean, shows the menu                                    |
+| `placement` | `bottom-start`, `bottom-end`, `top-start`, `top-end`       |
+| `label`     | name of the menu; the text of the trigger when it is empty |
+
+| `bb-menu-item` | Values                             |
+| -------------- | ---------------------------------- |
+| `value`        | reported by `bb-choose`            |
+| `type`         | `normal`, `checkbox`               |
+| `checked`      | boolean, a checkbox item is on     |
+| `variant`      | `default`, `danger`                |
+| `disabled`     | boolean, the item cannot be chosen |
+
+Slots: `trigger` and default on the menu; default, `start` and `end` on an item. Methods: `show()`, `close()`.
+
+Events: `bb-open`, `bb-close`, `bb-choose` (cancelable, `detail.value` and `detail.checked`; `preventDefault()` keeps the menu open). A checkbox item also fires `input` and `change`.
+
+## Test contract
+
+| Element        | `data-testid`                          | `data-state`                   |
+| -------------- | -------------------------------------- | ------------------------------ |
+| `bb-menu`      | `${testid}__anchor`, `${testid}__menu` | `open`, `closed`               |
+| `bb-menu-item` | `${testid}__item`, `${testid}__check`  | `idle`, `checked`, `unchecked` |
+
+## Accessibility
+
+- The trigger gets `aria-haspopup` and `aria-expanded`; inside a `bb-button` they go on its native button.
+- Arrow keys move and wrap around, Home and End jump, typing goes to the item that starts with the text.
+- Escape closes and returns focus to the trigger. Tab closes and moves on.
+- Opened with the keyboard the first item has focus; opened with the mouse none is active yet.
+
+## Motion
+
+The menu unfolds from the trigger and the items follow one by one. The exit is a short fade. Under reduced motion it only appears.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

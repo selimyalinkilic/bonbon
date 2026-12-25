@@ -77,6 +77,7 @@ const COMPONENTS = [
   'icon',
   'input',
   'loading-dots',
+  'menu',
   'progress',
   'radio',
   'segmented',
@@ -92,6 +93,7 @@ const COMPONENTS = [
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   dialog: 9 * KB,
   drawer: 9 * KB,
+  menu: 9 * KB,
   select: 9 * KB,
   toast: 9 * KB,
 };

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-menu</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Menu</h1>
+      <bb-menu data-testid="file">
+        <bb-button slot="trigger" data-testid="file-trigger">File actions</bb-button>
+        <bb-menu-item value="rename" data-testid="rename">Rename</bb-menu-item>
+        <bb-menu-item value="copy" data-testid="copy">Make a copy</bb-menu-item>
+        <bb-menu-item value="move" data-testid="move" disabled>Move</bb-menu-item>
+        <hr />
+        <bb-menu-item value="delete" data-testid="delete" variant="danger">Delete</bb-menu-item>
+      </bb-menu>
+      <bb-menu data-testid="view" placement="bottom-end" style="margin-inline-start: 16rem">
+        <button type="button" slot="trigger" data-testid="view-trigger" style="min-height: 44px">
+          View
+        </button>
+        <bb-menu-item type="checkbox" value="grid" data-testid="grid" checked>
+          Show the grid
+        </bb-menu-item>
+        <bb-menu-item type="checkbox" value="rulers" data-testid="rulers">
+          Show the rulers<span slot="end">R</span>
+        </bb-menu-item>
+      </bb-menu>
+      <bb-button data-testid="other">Another button</bb-button>
+      <bb-dialog data-testid="confirm" label="Delete the file"
+        ><p>It is gone for good.</p></bb-dialog
+      >
+      <div style="position: fixed; inset-block-end: 8px; inset-inline-start: 8px">
+        <bb-menu data-testid="low">
+          <bb-button slot="trigger" data-testid="low-trigger">Near the edge</bb-button>
+          <bb-menu-item value="one">First</bb-menu-item>
+          <bb-menu-item value="two">Second</bb-menu-item>
+        </bb-menu>
+      </div>
+    </main>
+  </body>
+</html>

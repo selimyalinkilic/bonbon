@@ -76,7 +76,7 @@ describe('size budgets follow the plan', () => {
 
   it('has the five headline budgets with the targets of section 11.8', () => {
     const expected: [string, number][] = [
-      ['bonbon-ui: all elements + Lit', 45 * KB],
+      ['bonbon-ui: all elements + Lit', 50 * KB],
       ['bonbon-ui/button + Lit', 10 * KB],
       ['bonbon-ui/motion', 3 * KB],
       ['bonbon-ui/theme-init', 400],

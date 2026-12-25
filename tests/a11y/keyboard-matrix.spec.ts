@@ -254,6 +254,77 @@ const matrix: Record<string, Matrix> = {
     },
   },
   'loading-dots': { html: '<bb-loading-dots id="x"></bb-loading-dots>', start: '', keys: {} },
+  menu: {
+    html: around(
+      `<bb-menu id="m"><bb-button id="t" slot="trigger">File</bb-button><bb-menu-item id="a" type="checkbox">Autosave</bb-menu-item><bb-menu-item id="b">Copy</bb-menu-item><bb-menu-item id="c">Delete</bb-menu-item></bb-menu>`,
+    ),
+    start: 't',
+    keys: {
+      ArrowDown: async (page) => {
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'a');
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'b');
+      },
+      ArrowUp: async (page) => {
+        await press(page, 'ArrowUp');
+        await expectFocus(page, 'c');
+        await press(page, 'ArrowUp');
+        await expectFocus(page, 'b');
+      },
+      Home: async (page) => {
+        await press(page, 'ArrowUp');
+        await expectFocus(page, 'c');
+        await press(page, 'Home');
+        await expectFocus(page, 'a');
+      },
+      End: async (page) => {
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'a');
+        await press(page, 'End');
+        await expectFocus(page, 'c');
+      },
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expectFocus(page, 'a');
+        await press(page, 'Enter');
+        await expectProp(page, 'a', 'checked', true);
+        await expectProp(page, 'm', 'open', false);
+        await expectFocus(page, 't');
+      },
+      Space: async (page) => {
+        await press(page, 'Space');
+        await expectFocus(page, 'a');
+        await press(page, 'Space');
+        await expectProp(page, 'a', 'checked', true);
+        await expectProp(page, 'm', 'open', true);
+        await press(page, 'End');
+        await press(page, 'Space');
+        await expectProp(page, 'm', 'open', false);
+        await expectFocus(page, 't');
+      },
+      Escape: async (page) => {
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'a');
+        await press(page, 'Escape');
+        await expectProp(page, 'm', 'open', false);
+        await expectFocus(page, 't');
+      },
+      Tab: async (page) => {
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'a');
+        await press(page, 'Tab');
+        await expectProp(page, 'm', 'open', false);
+        await expectFocus(page, 'after');
+      },
+      'Printable characters': async (page) => {
+        await press(page, 'ArrowDown');
+        await expectFocus(page, 'a');
+        await press(page, 'd');
+        await expectFocus(page, 'c');
+      },
+    },
+  },
   progress: { html: '<bb-progress id="x" value="40"></bb-progress>', start: '', keys: {} },
   radio: { html: around(radios), start: 'b', keys: arrows('c') },
   segmented: { html: around(segments), start: 'b', keys: arrows('c') },
