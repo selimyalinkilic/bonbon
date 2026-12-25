@@ -222,20 +222,15 @@ test.describe('forced colors (Windows High Contrast)', () => {
         const out = controls.filter((el) => !hasBoundary(el)).map((el) => el.localName);
         return out;
       });
-      // Text in HighlightText needs a Highlight background of its own or of an ancestor. A Highlight
-      // fill on a sibling does not count: Chromium puts a Canvas backplate behind such text, so the
-      // light text lands on a light plate and disappears.
+      // Chromium paints a Canvas plate behind forced text, even when the element has a Highlight
+      // background, so HighlightText disappears on it. `forced-color-adjust: none` on the block that
+      // holds the text turns the plate off; on an inline wrapper it has no effect.
       const unreadable = await page.evaluate(() => {
-        const probe = (property: string, value: string) => {
-          const el = document.createElement('span');
-          el.style.setProperty(property, value);
-          document.body.append(el);
-          const result = getComputedStyle(el).getPropertyValue(property);
-          el.remove();
-          return result;
-        };
-        const highlightText = probe('color', 'HighlightText');
-        const highlight = probe('background-color', 'Highlight');
+        const probe = document.createElement('span');
+        probe.style.color = 'HighlightText';
+        document.body.append(probe);
+        const highlightText = getComputedStyle(probe).color;
+        probe.remove();
         const out: string[] = [];
         const visit = (root: Document | ShadowRoot) => {
           for (const el of root.querySelectorAll('*')) {
@@ -244,36 +239,27 @@ test.describe('forced colors (Windows High Contrast)', () => {
               ![...el.childNodes].some(
                 (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
               ) &&
-              el.localName !== 'slot'
+              !(el instanceof HTMLSlotElement && el.assignedNodes().length > 0)
             )
               continue;
             if (getComputedStyle(el).color !== highlightText) continue;
-            let node: Element | null = el;
-            let ok = false;
-            while (node) {
-              if (getComputedStyle(node).backgroundColor === highlight) ok = true;
-              node = node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
+            let block: Element = el;
+            while (/^(inline|contents)$/.test(getComputedStyle(block).display)) {
+              const parent = block.parentElement ?? (block.getRootNode() as ShadowRoot).host;
+              if (!parent) break;
+              block = parent;
             }
-            if (!ok)
-              out.push(
-                `${(el.getRootNode() as ShadowRoot).host?.localName ?? 'page'} > ${el.localName}`,
-              );
+            if (getComputedStyle(block).getPropertyValue('forced-color-adjust') === 'none')
+              continue;
+            out.push(
+              `${(el.getRootNode() as ShadowRoot).host?.localName ?? 'page'} > ${el.localName}`,
+            );
           }
         };
         visit(document);
         return [...new Set(out)];
       });
-      const known = unreadable.filter((label) => label.startsWith('bb-segment >'));
-      expect(
-        unreadable.filter((label) => !known.includes(label)),
-        'HighlightText on no Highlight',
-      ).toEqual([]);
-      if (pattern === 'settings-panel') {
-        expect(
-          known.length,
-          'KNOWN gap of bb-segment: delete this block once it is fixed',
-        ).toBeGreaterThan(0);
-      }
+      expect(unreadable, 'HighlightText hidden by the forced-colors text plate').toEqual([]);
       expect(bare, 'controls with no border or outline in forced colors').toEqual([]);
       expect(problems).toEqual([]);
     });

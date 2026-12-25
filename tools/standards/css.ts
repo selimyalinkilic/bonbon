@@ -101,6 +101,8 @@ export const BASELINE_ALLOW = {
     'position-area',
     'field-sizing',
     'view-transition-name',
+    // Only acts in forced colors, a mode that Safari (the engine without it) does not have.
+    'forced-color-adjust',
   ],
   allowAtRules: ['starting-style', 'scope', 'position-try'],
   allowSelectors: ['details-content', 'state', 'popover-open'],
