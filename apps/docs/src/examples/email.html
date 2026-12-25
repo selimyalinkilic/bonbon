@@ -1,0 +1,23 @@
+<div id="email" class="email">
+  <div class="email-bar">
+    <bb-select label="Email" value="receipt">
+      <bb-option value="welcome">Welcome</bb-option>
+      <bb-option value="verify-email">Verify email</bb-option>
+      <bb-option value="password-reset">Password reset</bb-option>
+      <bb-option value="receipt">Receipt</bb-option>
+      <bb-option value="weekly-digest">Weekly digest</bb-option>
+      <bb-option value="notification">Notification</bb-option>
+    </bb-select>
+    <bb-segmented data-theme-pick value="light" aria-label="Email theme">
+      <bb-segment value="light">Light</bb-segment>
+      <bb-segment value="dark">Dark</bb-segment>
+    </bb-segmented>
+    <bb-segmented data-width-pick value="desktop" aria-label="Screen width">
+      <bb-segment value="desktop">Desktop</bb-segment>
+      <bb-segment value="phone">Phone</bb-segment>
+    </bb-segmented>
+  </div>
+  <p class="email-subject">Subject: <strong data-subject></strong></p>
+  <!-- No scripts and no popups: links in the preview lead nowhere. -->
+  <iframe title="Email preview" sandbox="allow-same-origin"></iframe>
+</div>

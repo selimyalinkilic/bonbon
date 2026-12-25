@@ -26,6 +26,7 @@ export default defineConfig({
         './src/styles/custom.css',
       ],
       sidebar: [
+        { label: 'Examples', link: '/examples/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
         { label: 'Storybook', link: '/storybook/', ...mobileOnly },
         {

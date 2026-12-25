@@ -1,0 +1,40 @@
+<div id="team" class="team" data-accent="sky" data-motion="calm">
+  <bb-tabs value="members">
+    <bb-tab value="members">Members</bb-tab>
+    <bb-tab value="alerts">Alerts</bb-tab>
+
+    <bb-tab-panel value="members">
+      <form class="team-invite">
+        <bb-input
+          name="email"
+          type="email"
+          label="Email"
+          placeholder="name@example.com"
+          required
+        ></bb-input>
+        <bb-select name="role" label="Role" value="Editor">
+          <bb-option value="Viewer">Viewer</bb-option>
+          <bb-option value="Editor">Editor</bb-option>
+          <bb-option value="Admin">Admin</bb-option>
+        </bb-select>
+        <bb-button type="submit">Send invite</bb-button>
+      </form>
+      <ul></ul>
+    </bb-tab-panel>
+
+    <bb-tab-panel value="alerts">
+      <div class="team-alerts">
+        <bb-switch checked>Someone joins the team</bb-switch>
+        <bb-switch checked>A payment fails</bb-switch>
+        <bb-switch>Weekly summary</bb-switch>
+      </div>
+    </bb-tab-panel>
+  </bb-tabs>
+
+  <bb-dialog size="sm">
+    <h3 slot="heading">Remove this member?</h3>
+    <p><strong data-who></strong> loses access right away. You can invite them again later.</p>
+    <bb-button slot="footer" variant="ghost" data-keep>Keep</bb-button>
+    <bb-button slot="footer" variant="danger" data-remove>Remove</bb-button>
+  </bb-dialog>
+</div>

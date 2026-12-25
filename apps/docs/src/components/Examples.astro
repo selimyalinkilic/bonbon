@@ -1,0 +1,149 @@
+---
+/** The live examples. The code shown under each one is the file that runs above it. */
+import { Code } from '@astrojs/starlight/components';
+
+import coffeeCss from '../examples/coffee.css?raw';
+import coffeeHtml from '../examples/coffee.html?raw';
+import coffeeJs from '../examples/coffee.js?raw';
+import emailCss from '../examples/email.css?raw';
+import emailHtml from '../examples/email.html?raw';
+import emailJs from '../examples/email.js?raw';
+import focusCss from '../examples/focus.css?raw';
+import focusHtml from '../examples/focus.html?raw';
+import focusJs from '../examples/focus.js?raw';
+import quizCss from '../examples/quiz.css?raw';
+import quizHtml from '../examples/quiz.html?raw';
+import quizJs from '../examples/quiz.js?raw';
+import teamCss from '../examples/team.css?raw';
+import teamHtml from '../examples/team.html?raw';
+import teamJs from '../examples/team.js?raw';
+
+const examples = [
+  {
+    id: 'coffee-order',
+    title: 'Coffee order',
+    note: 'Every choice changes the price. The controls are read with a plain FormData.',
+    html: coffeeHtml,
+    js: coffeeJs,
+    css: coffeeCss,
+  },
+  {
+    id: 'focus-timer',
+    title: 'Focus timer',
+    note: 'A progress ring that follows the clock. Turn on the switch to see it finish.',
+    html: focusHtml,
+    js: focusJs,
+    css: focusCss,
+  },
+  {
+    id: 'mini-quiz',
+    title: 'Quiz',
+    note: 'Three questions with the mechanical motion character.',
+    html: quizHtml,
+    js: quizJs,
+    css: quizCss,
+  },
+  {
+    id: 'team-settings',
+    title: 'Team settings',
+    note: 'Invites with native validation, and a dialog before anyone is removed.',
+    html: teamHtml,
+    js: teamJs,
+    css: teamCss,
+  },
+  {
+    id: 'email-preview',
+    title: 'Email preview',
+    note: 'The six templates of @bonbon-ui/email, in light, dark and on a phone.',
+    link: { label: 'Email docs', href: '/email/' },
+    html: emailHtml,
+    js: emailJs,
+    css: emailCss,
+  },
+];
+---
+
+<div class="ex not-content">
+  <header class="pg-head">
+    <h1>Examples</h1>
+    <p>Small things built with bonbonUI and nothing else. Try them, then copy the code.</p>
+  </header>
+  {
+    examples.map((example) => (
+      <section class="ex-item" id={example.id} aria-labelledby={`${example.id}-title`}>
+        <h2 id={`${example.id}-title`}>{example.title}</h2>
+        <p class="ex-note">
+          {example.note}
+          {example.link && <a href={example.link.href}>{example.link.label}</a>}
+        </p>
+        <div class="ex-stage" set:html={example.html} />
+        <details class="ex-code">
+          <summary>Show the code</summary>
+          <Code code={example.html} lang="html" title="index.html" />
+          <Code code={example.js} lang="js" title="main.js" />
+          <Code code={example.css} lang="css" title="style.css" />
+        </details>
+      </section>
+    ))
+  }
+</div>
+
+<style is:global>
+  @import '../examples/coffee.css';
+  @import '../examples/email.css';
+  @import '../examples/focus.css';
+  @import '../examples/quiz.css';
+  @import '../examples/team.css';
+
+  .ex {
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding-block: 2rem 4rem;
+  }
+  .ex-item {
+    margin-block-start: 4rem;
+    scroll-margin-block-start: 6rem;
+  }
+  .ex-item > h2 {
+    margin: 0;
+    font: var(--bb-text-title);
+    font-size: 1.8rem;
+  }
+  .ex-note {
+    margin: 0.4rem 0 1.25rem;
+    color: var(--sl-color-gray-2);
+  }
+  .ex-stage {
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-lg);
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+    font: var(--bb-text-body);
+  }
+  .ex-code {
+    margin-block-start: 0.75rem;
+  }
+  .ex-code > summary {
+    inline-size: fit-content;
+    padding: 0.4rem 0.2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ex-code > summary:focus-visible {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+  .ex-code .expressive-code {
+    margin-block-start: 1rem;
+  }
+</style>
+
+<script>
+  import '../examples/coffee.js';
+  import '../examples/email.js';
+  import '../examples/focus.js';
+  import '../examples/quiz.js';
+  import '../examples/team.js';
+</script>

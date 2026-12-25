@@ -55,6 +55,11 @@ export default tseslint.config(
     },
   },
   {
+    // The live examples of the docs run in the browser.
+    files: ['apps/docs/src/examples/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
     // Component and app sources: browser code, Lit/WC rules, Bonbon rules.
     files: componentFiles,
     languageOptions: { globals: { ...globals.browser } },
