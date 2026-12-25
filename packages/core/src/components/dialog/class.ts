@@ -10,6 +10,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { BonbonElement } from '../../internal/base.js';
 import { emitLifecycle } from '../../internal/events.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
+import { trackExit } from '../../internal/popover.js';
 import { isReduced, readMotion } from '../../motion/js/env.js';
 
 import { strings } from './dialog.strings.js';
@@ -179,6 +180,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
     if (opening) {
       this.#invoker = deepActiveElement();
       if (!dialog.open) {
+        trackExit(dialog);
         if (this.nonModal) dialog.show();
         else dialog.showModal();
       }

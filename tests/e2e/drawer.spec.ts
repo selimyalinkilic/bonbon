@@ -170,9 +170,7 @@ test.describe('bb-drawer', () => {
   });
 });
 
-test('bb-drawer leaves the screen before bb-after-close', async ({ page, browserName }) => {
-  // Firefox 159 and WebKit 27 do not run a transition on `display`, so there it closes at once.
-  test.skip(browserName !== 'chromium', 'no exit transition in this engine');
+test('bb-drawer leaves the screen before bb-after-close', async ({ page }) => {
   await page.goto('/pages/drawer.html');
   const host = page.getByTestId('end');
   await open(page, 'end');
