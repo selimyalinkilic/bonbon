@@ -3,60 +3,60 @@ import * as Stories from './bb-checkbox.stories';
 
 <Meta of={Stories} />
 
-# Onay kutusu
+# Checkbox
 
-Birden fazla seçime izin veren onay kutusu: işaretlenince vurgu rengiyle dolar, işareti çizilerek belirir.
+A checkbox for choosing more than one option: it fills with the accent color when checked and its mark is drawn in.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Tek seçim gerekiyorsa radyo grubu kullan. `indeterminate` kısmen seçili grupları gösterir; kullanıcı dokununca işaretlenir. `description` yuvası etiketin altına yardımcı metin koyar.
+Use a radio group when only one option can be chosen. `indeterminate` shows partly selected groups; it becomes checked when the user presses it. The `description` slot puts helper text under the label.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** durumu yalnızca renkle anlatma, kararlı bir `data-testid` ver, `<label for>` ile bağla.
-**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma.
+**Do:** give it a stable `data-testid`, connect it with `<label for>`, show the state with more than color.
+**Don't:** put emoji in the label, or write "OK" or "Yes".
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
 ## API
 
-| Öznitelik | Değerler |
-| --- | --- |
-| `checked`, `indeterminate` | mantıksal |
-| `disabled`, `required` | mantıksal |
-| `name`, `value` | form adı ve işaretliyken gönderilen değer (varsayılan `on`) |
+| Attribute                  | Values                                                    |
+| -------------------------- | --------------------------------------------------------- |
+| `checked`, `indeterminate` | boolean                                                   |
+| `disabled`, `required`     | boolean                                                   |
+| `name`, `value`            | form name and the value sent while checked (default `on`) |
 
-Olaylar: `input`, `change`. Yuvalar: varsayılan (etiket), `description`.
+Events: `input`, `change`. Slots: default (label), `description`.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça | `data-testid` |
-| --- | --- |
-| `box` | `${testid}__box` |
-| `mark` | `${testid}__mark` |
-| `label` | `${testid}__label` |
+| Part          | `data-testid`            |
+| ------------- | ------------------------ |
+| `box`         | `${testid}__box`         |
+| `mark`        | `${testid}__mark`        |
+| `label`       | `${testid}__label`       |
 | `description` | `${testid}__description` |
 
-`data-state` değerleri: `checked`, `unchecked`, `indeterminate`.
+`data-state` values: `checked`, `unchecked`, `indeterminate`.
 
-## Erişilebilirlik
+## Accessibility
 
-- `role="checkbox"`; karışık durumda `aria-checked="mixed"`.
-- Boşluk (tuş kalkınca) işaretler.
-- Karışık durum eksi simgesiyle de gösterilir, yalnızca renkle değil.
-- Liste satırlarında etiketsiz kullanırsan `aria-label` ver.
+- `role="checkbox"`; `aria-checked="mixed"` while indeterminate.
+- Space (on key up) checks it.
+- The indeterminate state also shows a minus mark, not only a color.
+- Set `aria-label` when you use it without a label in list rows.
 
-## Hareket
+## Motion
 
-Basınca kutu 2px çöker; işaret `--bb-ease-calm` ile çizilir, eksi ortadan açılır, dolgu 150ms içinde solarak değişir.
+The box sinks 2px on press; the mark is drawn with `--bb-ease-calm`, the minus opens from the middle and the fill fades over 150ms.
 
 <Canvas of={Stories.Motion} />
 

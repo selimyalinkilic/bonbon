@@ -3,35 +3,35 @@ import * as Stories from './bb-badge.stories';
 
 <Meta of={Stories} />
 
-# Rozet
+# Badge
 
-Durumu yazıyla söyleyen küçük etiket. Renk yalnızca destekler; anlam her zaman metinde ya da erişilebilir adda olur.
+A small label that tells a status in words. Color only supports it; the meaning is always in the text or the accessible name.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Durumu kısa bir sözcükle yaz ("Hata: ödeme alınamadı"). `variant` rengi seçer, `dot` bir durum noktası ekler, `pulse` noktanın halkasını döndürür.
+Write the status as a short phrase ("Error: payment failed"). `variant` picks the color, `dot` adds a status dot and `pulse` makes the ring of the dot loop.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** durumu metinde söyle, `live` ile yalnızca gerçekten duyurulması gereken değişimleri işaretle.
-**Yapma:** durumu yalnızca renkle anlatma, etikete emoji koyma, rozete eylem ya da bağlantı koyma.
+**Do:** say the status in the text, and use `live` only for changes that really need to be announced.
+**Don't:** show the status by color alone, put emoji in the label, or put an action or a link in a badge.
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
-## Test sözleşmesi
+## Test contract
 
-Rozete `data-testid` ver; iç parçalar `${testid}__base` ve `${testid}__dot` olur. Rozet statiktir, `data-state` hep `idle` olur; varyant `variant` özniteliğinde yansır.
+Give the badge a `data-testid`; the inner parts become `${testid}__base` and `${testid}__dot`. A badge is static: `data-state` is always `idle`, and the variant is reflected in `variant`.
 
-## Erişilebilirlik
+## Accessibility
 
-Rozet düz metindir; `live` verilmedikçe rol taşımaz. `live` ile `role="status"` olur ve içerik değişimi nazikçe duyurulur. Nokta `aria-hidden` olur.
+A badge is plain text and has no role unless `live` is set. With `live` it gets `role="status"` and changes are announced politely. The dot is `aria-hidden`.
 
-## Hareket
+## Motion
 
-İçerik değişince kısa bir pop (ölçek 1, 1.12, 1) oynar. `pulse` noktanın halkasını genişletip söndürür; azaltılmış harekette durur.
+A short pop (scale 1, 1.12, 1) plays when the content changes. `pulse` grows and fades the ring of the dot; it stops under reduced motion.
 
 <Canvas of={Stories.Motion} />

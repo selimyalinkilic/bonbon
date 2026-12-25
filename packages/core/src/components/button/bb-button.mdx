@@ -3,69 +3,69 @@ import * as Stories from './bb-button.stories';
 
 <Meta of={Stories} />
 
-# Düğme
+# Button
 
-Basınca gölgesine çöken, sert gölgeli düğme: bir eylemi tek kelimeyle söyler. Etiket bir fiildir ("Kaydet", "Vazgeç").
+A button with a hard shadow that sinks when pressed: it names one action in a word. The label is a verb ("Save", "Cancel").
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Bir ekranda tek birincil (`solid`) düğme olsun; ikincil eylemler `ghost` olsun. Geri alınamaz eylemler için `danger` kullan. `href` verirsen yerel bir bağlantı çizilir. Bir formun içinde `type="submit"` formu gönderir, `type="reset"` sıfırlar.
+Keep one primary (`solid`) button per screen and make secondary actions `ghost`. Use `danger` for actions that cannot be undone. With `href` it renders a native link. Inside a form, `type="submit"` submits and `type="reset"` resets it.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** etiketi fiil yap, test için kararlı bir `data-testid` ver, simgeyi `start` ya da `end` yuvasına koy.
-**Yapma:** etikete emoji koyma, "Tamam" ya da "Evet" yazma, durumu yalnızca renkle anlatma.
+**Do:** use a verb as the label, set a stable `data-testid`, put the icon in the `start` or `end` slot.
+**Don't:** put emoji in the label, write "OK" or "Yes", or show a state by color alone.
 
-## Vurgu renkleri
+## Accent colors
 
-Renk, kapsayıcıdaki `data-accent` değerinden gelir.
+The color comes from `data-accent` on a container.
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
-`loading` düğmeyi odaklanabilir bırakır, tıklamayı engeller, `aria-busy` ekler ve `bb-loading-dots` gösterir. `pressed` ile düğme açılıp kapanır (`aria-pressed`). Devre dışı düğme hareket etmez.
+`loading` keeps the button focusable, blocks clicks, adds `aria-busy` and shows `bb-loading-dots`. `pressed` turns it into a toggle (`aria-pressed`). A disabled button does not move.
 
 <Canvas of={Stories.States} />
 
 ## API
 
-Öznitelikler, olaylar, parçalar ve yuvalar Custom Elements Manifest'ten gelir; yukarıdaki kontrol paneli aynı kaynağı kullanır.
+Attributes, events, parts and slots come from the Custom Elements Manifest; the controls panel above uses the same source.
 
-| Öznitelik             | Değerler                                         |
-| --------------------- | ------------------------------------------------ |
-| `variant`             | `solid`, `ghost`, `danger`                       |
-| `size`                | `sm`, `md`, `lg`                                 |
-| `type`                | `button`, `submit`, `reset`                      |
-| `href`                | bağlantı adresi                                  |
-| `loading`, `disabled` | mantıksal                                        |
-| `pressed`             | yok (düz düğme), `true`/`false` (açılır kapanır) |
-| `name`, `value`       | gönderen düğmenin form değeri                    |
+| Attribute             | Values                                         |
+| --------------------- | ---------------------------------------------- |
+| `variant`             | `solid`, `ghost`, `danger`                     |
+| `size`                | `sm`, `md`, `lg`                               |
+| `type`                | `button`, `submit`, `reset`                    |
+| `href`                | link address                                   |
+| `loading`, `disabled` | boolean                                        |
+| `pressed`             | absent (plain button), `true`/`false` (toggle) |
+| `name`, `value`       | form value of the submitting button            |
 
-## Test sözleşmesi
+## Test contract
 
-| Parça          | `data-testid`                        | Not                          |
-| -------------- | ------------------------------------ | ---------------------------- |
-| `base`         | `${testid}__base`                    | yerel `<button>` ya da `<a>` |
-| `label`        | `${testid}__label`                   | etiket sarmalayıcısı         |
-| `start`, `end` | `${testid}__start`, `${testid}__end` | simge yuvaları               |
-| `spinner`      | `${testid}__spinner`                 | yalnızca `loading` iken      |
+| Part           | `data-testid`                        | Note                       |
+| -------------- | ------------------------------------ | -------------------------- |
+| `base`         | `${testid}__base`                    | native `<button>` or `<a>` |
+| `label`        | `${testid}__label`                   | label wrapper              |
+| `start`, `end` | `${testid}__start`, `${testid}__end` | icon slots                 |
+| `spinner`      | `${testid}__spinner`                 | only while `loading`       |
 
-`data-state` değerleri: `idle`, `loading`. Açılır kapanır düğmede ayrıca `data-pressed="on|off"`.
+`data-state` values: `idle`, `loading`. A toggle also has `data-pressed="on|off"`.
 
-## Erişilebilirlik
+## Accessibility
 
-- Yerel `<button>` ya da `<a>` kullanılır; Enter ve Boşluk (tuş kalkınca) çalışır.
-- `loading` iken `aria-busy="true"` ve `aria-disabled="true"` vardır, odak kaybolmaz.
-- Düğme içindeki noktalar yalnızca görseldir (`aria-hidden`); meşguliyeti düğmenin `aria-busy` değeri bildirir.
-- `pressed` varsa `aria-pressed` yansıtılır.
-- Odak halkası 3px, kaldırılmaz.
+- A native `<button>` or `<a>`; Enter and Space (on key up) work.
+- While `loading` it has `aria-busy="true"` and `aria-disabled="true"`, and focus is not lost.
+- The dots inside the button are visual only (`aria-hidden`); its `aria-busy` tells that it is busy.
+- With `pressed`, `aria-pressed` is reflected.
+- The focus ring is 3px and is never removed.
 
-## Hareket
+## Motion
 
-Üzerine gelince 1px kalkar, basınca `--bb-depth` kadar çöker ve gölge sıfırlanır; bırakınca yaylanarak döner. Devre dışı ve yükleniyor durumlarında hareket yoktur. Yükleniyor iken etiket solar, noktalar `pop` ile belirir. Azaltılmış harekette süreler kısalır, noktalar zıplamaz.
+It lifts 1px on hover, sinks by `--bb-depth` while the shadow goes to zero on press, and springs back on release. Disabled and loading buttons do not move. While loading the label fades and the dots `pop` in. Reduced motion shortens the durations and the dots do not bounce.
 
 <Canvas of={Stories.Motion} />
 

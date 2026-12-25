@@ -89,7 +89,7 @@ function render(args: Args): HTMLElement {
 export default {
   title: 'Email/Templates',
   parameters: { layout: 'padded' },
-  args: { template: 'welcome', locale: 'tr', theme: 'light', width: 600, showSource: false },
+  args: { template: 'welcome', locale: 'en', theme: 'light', width: 600, showSource: false },
   argTypes: {
     template: { control: 'select', options: NAMES },
     locale: { control: 'inline-radio', options: ['tr', 'en'] },

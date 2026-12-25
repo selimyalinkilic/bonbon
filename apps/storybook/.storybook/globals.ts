@@ -29,7 +29,7 @@ export const initialGlobals: BonbonGlobals = {
   motion: 'mechanical',
   radius: 'soft',
   depth: 'base',
-  locale: 'tr',
+  locale: 'en',
 };
 
 function pick<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {

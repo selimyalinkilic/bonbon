@@ -1,7 +1,7 @@
 /**
  * Post-build proof: every element in the Custom Elements Manifest has a built page, the llms
  * files are in the output, and the consumer skill has valid front matter and mentions every
- * element and every data-state value, and no page holds Turkish text. Exits non-zero on the first problem list.
+ * element and every data-state value, and no page or llms file holds Turkish text. Exits non-zero on the first problem list.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -65,7 +65,7 @@ export function turkishText(page: string): string[] {
 
 function languageProblems(): string[] {
   return readdirSync(dist, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith('.html'))
+    .filter((file) => /\.html$|^llms.*\.txt$|^api\.json$/.test(file))
     .flatMap((file) =>
       turkishText(readFileSync(join(dist, file), 'utf8')).map((t) => `Turkish in ${file}: ${t}`),
     );

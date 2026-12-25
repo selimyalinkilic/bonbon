@@ -3,38 +3,38 @@ import * as Stories from './bb-card.stories';
 
 <Meta of={Stories} />
 
-# Kart
+# Card
 
-İçeriği bir araya toplayan `<article>`. Yuvalar: `media`, `eyebrow`, `heading`, gövde ve `footer`.
+An `<article>` that groups content. Slots: `media`, `eyebrow`, `heading`, the body and `footer`.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Başlığı `heading` yuvasına bir başlık öğesi olarak koy. Tüm kartı tıklanır yapmak için `interactive` ve `href` ver: kart tek bir ana bağlantı çizer ve bağlantının adı başlık metni olur. `href` yoksa `heading` yuvasına doğrudan tek bir `a` ya da `button` koy.
+Put a heading element in the `heading` slot. To make the whole card clickable, set `interactive` and `href`: the card renders one main link, named by the heading text. Without `href`, put a single `a` or `button` straight into the `heading` slot.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** kartta tek bir ana eylem olsun; ikincil düğmeleri `footer` yuvasına koy, bağlantının üstünde tıklanır kalırlar.
-**Yapma:** bağlantı kartının içine ikinci bir ana bağlantı koyma, görselin anlamını yalnızca renkle verme.
+**Do:** keep one main action per card; put secondary buttons in the `footer` slot, where they stay clickable above the link.
+**Don't:** put a second main link inside a link card, or give the meaning of the image by color alone.
 
-## Vurgu ve durumlar
+## Accent and states
 
-`accent` başlık bandını pastel bir renkle doldurur. Yalnızca etkileşimli kart hover'da kalkar ve basınca çöker.
+`accent` fills the heading band with a pastel color. Only an interactive card lifts on hover and sinks on press.
 
 <Canvas of={Stories.Accents} />
 <Canvas of={Stories.States} />
 
-## Test sözleşmesi
+## Test contract
 
-Karta `data-testid` ver; iç parçalar `${testid}__base`, `__media`, `__header`, `__body`, `__footer` olur. Kart statiktir, `data-state` hep `idle` olur.
+Give the card a `data-testid`; the inner parts become `${testid}__base`, `__media`, `__header`, `__body` and `__footer`. A card is static: `data-state` is always `idle`.
 
-## Erişilebilirlik
+## Accessibility
 
-Kart bir `article`'dır. Etkileşimli kartta tek bir ana bağlantı vardır ve sahte öğesi tüm kartı kaplar; bu yüzden tek bir Tab durağı vardır ve iç düğmelere ayrıca ulaşılır. Odak halkası tüm kartı çevreler. Hedef boyutu en az 24px'tir.
+The card is an `article`. An interactive card has one main link whose pseudo-element covers the whole card, so there is a single Tab stop and the inner buttons are reached separately. The focus ring goes around the whole card. The target size is at least 24px.
 
-## Hareket
+## Motion
 
-Etkileşimli kart hover'da 1px yukarı kalkar, basınca gölgesine çöker (Düğme ile aynı ilkeller). Hareket karakteri `data-motion` ile değişir.
+An interactive card lifts 1px on hover and sinks into its shadow on press (the same primitives as Button). `data-motion` changes the motion character.
 
 <Canvas of={Stories.Motion} />

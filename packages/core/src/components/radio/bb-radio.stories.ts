@@ -16,11 +16,11 @@ export default {
 export const Default = {
   render: () => html`
     <bb-radio-group data-testid="plan" name="plan" value="pro">
-        <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
-        <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
-      </bb-radio-group>
+      <span slot="label">Plan</span>
+      <bb-radio value="free">Free</bb-radio>
+      <bb-radio value="pro">Pro</bb-radio>
+      <bb-radio value="team">Team</bb-radio>
+    </bb-radio-group>
   `,
 };
 
@@ -29,15 +29,15 @@ export const Variants = {
     <div style=${col}>
       <bb-radio-group orientation="vertical" value="free">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
       <bb-radio-group orientation="horizontal" value="team">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
     </div>
   `,
@@ -48,21 +48,21 @@ export const Accents = {
     <div style=${col}>
       <bb-radio-group data-accent="mint" value="free">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
       <bb-radio-group data-accent="peach" value="pro">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
       <bb-radio-group data-accent="sky" value="team">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
     </div>
   `,
@@ -73,23 +73,23 @@ export const States = {
     <div style=${col}>
       <bb-radio-group disabled value="pro">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
+        <bb-radio value="team">Team</bb-radio>
       </bb-radio-group>
       <bb-radio-group required value="a">
-        <span slot="label">Tek seçenek kapalı</span>
-        <bb-radio value="a">Açık seçenek</bb-radio>
-        <bb-radio value="b" disabled>Kapalı seçenek</bb-radio>
+        <span slot="label">One option disabled</span>
+        <bb-radio value="a">Enabled option</bb-radio>
+        <bb-radio value="b" disabled>Disabled option</bb-radio>
       </bb-radio-group>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
         <bb-radio-group name="size" value="m" orientation="horizontal">
-          <span slot="label">Boyut</span>
+          <span slot="label">Size</span>
           <bb-radio value="s">S</bb-radio>
           <bb-radio value="m">M</bb-radio>
           <bb-radio value="l">L</bb-radio>
         </bb-radio-group>
-        <bb-button type="reset" variant="ghost">Sıfırla</bb-button>
+        <bb-button type="reset" variant="ghost">Reset</bb-button>
       </form>
     </div>
   `,
@@ -100,23 +100,23 @@ export const Sizes = {
   render: () => html`
     <div style=${col}>
       <bb-radio-group value="a" style="--bb-radio-size:34px">
-        <span slot="label">Büyük</span>
-        <bb-radio value="a">Bir</bb-radio>
-        <bb-radio value="b">İki</bb-radio>
+        <span slot="label">Large</span>
+        <bb-radio value="a">One</bb-radio>
+        <bb-radio value="b">Two</bb-radio>
       </bb-radio-group>
     </div>
   `,
 };
 
-/** Oklarla gez: nokta yaylanarak belirir, eskisi sakince küçülür. */
+/** Use the arrow keys: the dot springs in, the old one shrinks calmly. */
 export const Motion = {
   render: () => html`
     <bb-radio-group value="free">
-        <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
-        <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team">Takım</bb-radio>
-      </bb-radio-group>
+      <span slot="label">Plan</span>
+      <bb-radio value="free">Free</bb-radio>
+      <bb-radio value="pro">Pro</bb-radio>
+      <bb-radio value="team">Team</bb-radio>
+    </bb-radio-group>
   `,
 };
 
@@ -125,13 +125,13 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style=${col}>
       <bb-radio-group value="pro">
         <span slot="label">Plan</span>
-        <bb-radio value="free">Ücretsiz</bb-radio>
+        <bb-radio value="free">Free</bb-radio>
         <bb-radio value="pro">Pro</bb-radio>
-        <bb-radio value="team" disabled>Takım</bb-radio>
+        <bb-radio value="team" disabled>Team</bb-radio>
       </bb-radio-group>
     </div>
   </div>
@@ -162,9 +162,9 @@ export const Playground = {
       ?required=${args['required'] as boolean}
     >
       <span slot="label">Plan</span>
-      <bb-radio value="free">Ücretsiz</bb-radio>
+      <bb-radio value="free">Free</bb-radio>
       <bb-radio value="pro">Pro</bb-radio>
-      <bb-radio value="team">Takım</bb-radio>
+      <bb-radio value="team">Team</bb-radio>
     </bb-radio-group>
   `,
 };

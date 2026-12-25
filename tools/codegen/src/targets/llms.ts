@@ -159,7 +159,8 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
       .replace(/\n{3,}/g, '\n\n')
       .trimEnd()}\n`,
   );
-  files.set('api.json', `${JSON.stringify({ elements }, null, 2)}\n`);
+  const api = elements.map((el) => ({ ...el, description: firstLine(el.description) }));
+  files.set('api.json', `${JSON.stringify({ elements: api }, null, 2)}\n`);
   return files;
 }
 

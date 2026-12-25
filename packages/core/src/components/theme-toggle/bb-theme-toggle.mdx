@@ -3,55 +3,55 @@ import * as Stories from './bb-theme-toggle.stories';
 
 <Meta of={Stories} />
 
-# Tema düğmesi
+# Theme toggle
 
-Temayı açık, koyu ve sistem arasında değiştirir; seçimi hem `localStorage` hem çereze yazar.
+Switches the theme between light, dark and system, and stores the choice in both `localStorage` and a cookie.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Düğme, `target` ile verilen öğenin (varsayılan `:root`) `data-theme` özniteliğini ayarlar. `system` seçilince öznitelik kaldırılır ve işletim sistemi tercihi geçerli olur. İki durumlu düğme `aria-pressed` taşır; `cycle="three"` olan düğmenin etiketi sıradaki modu söyler.
+The button sets `data-theme` on the element given by `target` (default `:root`). Choosing `system` removes the attribute, so the preference of the operating system applies. The two-state button has `aria-pressed`; the label of a `cycle="three"` button names the next mode.
 
 <Canvas of={Stories.Variants} />
 
-### Yanıp sönmeyi önleme
+### Preventing a flash
 
-Kayıtlı tercih sayfa boyanmadan uygulanmalıdır. `<head>` içine, CSS'ten önce `bonbon-ui/theme-init` betiğini (ya da `themeInitScript` dizesini) koy. Betik `bb-theme` anahtarını okur; farklı bir `storage-key` kullanırsan kendi betiğini yaz. Sunucu tarafında çerezi okuyup `<html data-theme="...">` yazmak da mümkündür.
+The stored choice has to be applied before the page paints. Put the `bonbon-ui/theme-init` script (or the `themeInitScript` string) in `<head>`, before the CSS. It reads the `bb-theme` key; write your own script if you use another `storage-key`. You can also read the cookie on the server and write `<html data-theme="...">`.
 
-**Yap:** `<head>` içine `theme-init` koy, `meta name="color-scheme"` ekle.
-**Yapma:** temayı bileşen içinde JS ile dallandırma; renkler `light-dark()` tokenlarından gelir.
+**Do:** put `theme-init` in `<head>` and add `meta name="color-scheme"`.
+**Don't:** branch on the theme with JS in a component; the colors come from `light-dark()` tokens.
 
 ## API
 
-| Öznitelik     | Değerler                                                      |
-| ------------- | ------------------------------------------------------------- |
-| `mode`        | `light`, `dark`, `system` (verilmezse hedef ve depo belirler) |
-| `cycle`       | `two` (açık/koyu), `three` (+ sistem)                         |
-| `target`      | CSS seçici, varsayılan `:root`                                |
-| `storage-key` | varsayılan `bb-theme`; boş bırakılırsa kalıcılık kapalı       |
-| `transition`  | `none`, `fade`, `reveal`                                      |
+| Attribute     | Values                                                                     |
+| ------------- | -------------------------------------------------------------------------- |
+| `mode`        | `light`, `dark`, `system` (when absent, the target and the storage decide) |
+| `cycle`       | `two` (light/dark), `three` (+ system)                                     |
+| `target`      | CSS selector, default `:root`                                              |
+| `storage-key` | default `bb-theme`; an empty value turns storage off                       |
+| `transition`  | `none`, `fade`, `reveal`                                                   |
 
-Olay: `bb-theme-change`, `detail: { mode, resolved }`.
+Event: `bb-theme-change`, `detail: { mode, resolved }`.
 
-## Test sözleşmesi
+## Test contract
 
-| Parça    | `data-testid`       | Not                                   |
-| -------- | ------------------- | ------------------------------------- |
-| `button` | `${testid}__button` | yerel `<button>`                      |
-| `icon`   | `${testid}__icon`   | güneş, ay ve sistem simgelerinin kabı |
+| Part     | `data-testid`       | Note                                 |
+| -------- | ------------------- | ------------------------------------ |
+| `button` | `${testid}__button` | native `<button>`                    |
+| `icon`   | `${testid}__icon`   | holds the sun, moon and system icons |
 
-`data-state` değerleri: `light`, `dark`, `system`.
+`data-state` values: `light`, `dark`, `system`.
 
-## Erişilebilirlik
+## Accessibility
 
-- Yerel `<button>`; Enter ve Boşluk çalışır, odak halkası 3px.
-- İki durumlu: `aria-pressed` koyu temada `true`. Üç durumlu: etiket sıradaki modu söyler.
-- Düğme 44px, hedef boyutu şartını aşar.
+- A native `<button>`; Enter and Space work, the focus ring is 3px.
+- Two states: `aria-pressed` is `true` in the dark theme. Three states: the label names the next mode.
+- The button is 44px, above the required target size.
 
-## Hareket
+## Motion
 
-Güneş ve ay dönüp ölçeklenerek yer değiştirir. `reveal` geçişi düğmeden başlayan dairesel bir silmedir; azaltılmış harekette anında değişir.
+The sun and the moon swap places, turning and scaling. The `reveal` transition is a circular wipe that starts at the button; under reduced motion the theme changes at once.
 
 <Canvas of={Stories.Motion} />
 

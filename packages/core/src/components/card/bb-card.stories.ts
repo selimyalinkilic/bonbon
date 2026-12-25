@@ -9,7 +9,7 @@ const media = html`<div
   slot="media"
   style="block-size:8rem;background:var(--bb-sky)"
   role="img"
-  aria-label="Kapak görseli"
+  aria-label="Cover image"
 ></div>`;
 
 export default {
@@ -22,9 +22,9 @@ export const Default = {
   render: () => html`
     <bb-card data-testid="plan" style="max-inline-size:22rem">
       <span slot="eyebrow">Plan</span>
-      <h3 slot="heading">Başlangıç paketi</h3>
-      Küçük ekipler için gereken her şey.
-      <button slot="footer" type="button">Yönet</button>
+      <h3 slot="heading">Starter</h3>
+      Everything a small team needs.
+      <button slot="footer" type="button">Manage</button>
     </bb-card>
   `,
 };
@@ -33,19 +33,19 @@ export const Variants = {
   render: () => html`
     <div style=${row}>
       <bb-card>
-        <h3 slot="heading">Statik kart</h3>
-        Hover'da kalkmaz, basınca çökmez.
+        <h3 slot="heading">Static card</h3>
+        Does not lift on hover or sink on press.
       </bb-card>
       <bb-card interactive href="#kart" data-testid="link-card">
         ${media}
-        <span slot="eyebrow">Rehber</span>
-        <h3 slot="heading">Etkileşimli kart</h3>
-        Tüm kart tek bir bağlantıdır.
-        <button slot="footer" type="button">Kaydet</button>
+        <span slot="eyebrow">Guide</span>
+        <h3 slot="heading">Interactive card</h3>
+        The whole card is one link.
+        <button slot="footer" type="button">Save</button>
       </bb-card>
       <bb-card elevation="flat">
-        <h3 slot="heading">Düz kart</h3>
-        Gölgesiz görünüm.
+        <h3 slot="heading">Flat card</h3>
+        No shadow.
       </bb-card>
     </div>
   `,
@@ -58,8 +58,8 @@ export const Accents = {
         (a) =>
           html`<bb-card accent=${a}>
             <span slot="eyebrow">${a}</span>
-            <h3 slot="heading">Boyalı başlık bandı</h3>
-            Vurgu rengi başlık bandını doldurur.
+            <h3 slot="heading">Tinted heading band</h3>
+            The accent color fills the heading band.
           </bb-card>`,
       )}
     </div>
@@ -70,12 +70,12 @@ export const States = {
   render: () => html`
     <div style=${row}>
       <bb-card interactive href="#bir"
-        ><h3 slot="heading">Bağlantı kartı</h3>
-        Odaklanınca halka çıkar.</bb-card
+        ><h3 slot="heading">Link card</h3>
+        Focus shows the ring.</bb-card
       >
       <bb-card interactive>
-        <a slot="heading" href="#iki">Yuvadaki bağlantı</a>
-        Bağlantıyı başlık yuvasına koy.
+        <a slot="heading" href="#two">Link in the slot</a>
+        Put the link in the heading slot.
       </bb-card>
     </div>
   `,
@@ -85,12 +85,12 @@ export const Sizes = {
   render: () => html`
     <div style="display:flex;flex-direction:column;gap:var(--bb-space-5);max-inline-size:36rem">
       <bb-card style="--bb-card-padding:var(--bb-space-3)"
-        ><h3 slot="heading">Sıkı</h3>
-        Dar iç boşluk.</bb-card
+        ><h3 slot="heading">Tight</h3>
+        Small padding.</bb-card
       >
       <bb-card style="--bb-card-padding:var(--bb-space-6)"
-        ><h3 slot="heading">Ferah</h3>
-        Geniş iç boşluk.</bb-card
+        ><h3 slot="heading">Roomy</h3>
+        Large padding.</bb-card
       >
     </div>
   `,
@@ -103,7 +103,7 @@ export const Motion = {
         (m) =>
           html`<bb-card interactive href="#m" data-motion=${m}
             ><h3 slot="heading">${m}</h3>
-            Üzerine gel ve bas.</bb-card
+            Hover and press.</bb-card
           >`,
       )}
     </div>
@@ -117,8 +117,8 @@ export const DarkMode = {
         (t) =>
           html`<div data-theme=${t} style="padding:var(--bb-space-4);background:var(--bb-bg)">
             <bb-card accent="mint" interactive href="#t"
-              ><h3 slot="heading">Kart</h3>
-              Gövde metni.</bb-card
+              ><h3 slot="heading">Card</h3>
+              Body text.</bb-card
             >
           </div>`,
       )}
@@ -127,7 +127,7 @@ export const DarkMode = {
 };
 
 export const Playground = {
-  args: { interactive: false, elevation: 'rest', accent: '', heading: 'Kart başlığı' },
+  args: { interactive: false, elevation: 'rest', accent: '', heading: 'Card heading' },
   argTypes: {
     interactive: { control: 'boolean' },
     elevation: { control: 'inline-radio', options: ['rest', 'flat'] },
@@ -142,6 +142,6 @@ export const Playground = {
       accent=${args.accent || undefined}
       style="max-inline-size:22rem"
       ><h3 slot="heading">${args.heading}</h3>
-      Gövde metni.</bb-card
+      Body text.</bb-card
     >`,
 };

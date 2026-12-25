@@ -18,18 +18,18 @@ export default {
 export const Default = {
   render: () =>
     html`<div style=${col}>
-      <bb-progress data-testid="upload" label="Yükleme" value="40" show-value></bb-progress>
+      <bb-progress data-testid="upload" label="Upload" value="40" show-value></bb-progress>
     </div>`,
 };
 
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-progress label="Çubuk" value="65" show-value></bb-progress>
+      <bb-progress label="Bar" value="65" show-value></bb-progress>
     </div>
     <div style=${row}>
-      <bb-progress variant="ring" label="Halka" value="65" show-value></bb-progress>
-      <bb-progress variant="ring" label="Halka, belirsiz" indeterminate></bb-progress>
+      <bb-progress variant="ring" label="Ring" value="65" show-value></bb-progress>
+      <bb-progress variant="ring" label="Ring, indeterminate" indeterminate></bb-progress>
     </div>
   `,
 };
@@ -37,10 +37,10 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${col}>
-      <bb-progress label="Lila" value="70"></bb-progress>
-      <bb-progress data-accent="peach" label="Şeftali" value="55"></bb-progress>
-      <bb-progress data-accent="sky" label="Gökyüzü" value="40"></bb-progress>
-      <bb-progress data-accent="pink" label="Pembe" value="25"></bb-progress>
+      <bb-progress label="Lilac" value="70"></bb-progress>
+      <bb-progress data-accent="peach" label="Peach" value="55"></bb-progress>
+      <bb-progress data-accent="sky" label="Sky" value="40"></bb-progress>
+      <bb-progress data-accent="pink" label="Pink" value="25"></bb-progress>
     </div>
   `,
 };
@@ -48,14 +48,14 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${col}>
-      <p style=${caption}>Sürüyor</p>
-      <bb-progress label="Sürüyor" value="30" show-value></bb-progress>
-      <p style=${caption}>Belirsiz</p>
-      <bb-progress label="Hazırlanıyor" indeterminate></bb-progress>
-      <p style=${caption}>Tamamlandı</p>
-      <bb-progress label="Tamamlandı" value="100" show-value></bb-progress>
-      <p style=${caption}>Etiket yuvası</p>
-      <bb-progress value="50" show-value><span slot="label">Kopyalanan dosyalar</span></bb-progress>
+      <p style=${caption}>In progress</p>
+      <bb-progress label="In progress" value="30" show-value></bb-progress>
+      <p style=${caption}>Indeterminate</p>
+      <bb-progress label="Preparing" indeterminate></bb-progress>
+      <p style=${caption}>Complete</p>
+      <bb-progress label="Complete" value="100" show-value></bb-progress>
+      <p style=${caption}>Label slot</p>
+      <bb-progress value="50" show-value><span slot="label">Files copied</span></bb-progress>
     </div>
   `,
 };
@@ -63,15 +63,15 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-progress label="İnce" value="50" style="--bb-progress-height:8px"></bb-progress>
-      <bb-progress label="Kalın" value="50" style="--bb-progress-height:24px"></bb-progress>
+      <bb-progress label="Thin" value="50" style="--bb-progress-height:8px"></bb-progress>
+      <bb-progress label="Thick" value="50" style="--bb-progress-height:24px"></bb-progress>
     </div>
     <div style=${row}>
-      <bb-progress variant="ring" label="Küçük" value="50" style="--bb-progress-size:48px">
+      <bb-progress variant="ring" label="Small" value="50" style="--bb-progress-size:48px">
       </bb-progress>
       <bb-progress
         variant="ring"
-        label="Büyük"
+        label="Large"
         value="50"
         show-value
         style="--bb-progress-size:96px"
@@ -81,13 +81,13 @@ export const Sizes = {
   `,
 };
 
-/** Doluluk yaylanarak artar; %100'de küçük bir pop oynar. Belirsiz çubukta şeritler kayar. */
+/** The fill springs forward; a small pop plays at 100%. The stripes slide on an indeterminate bar. */
 export const Motion = {
   render: () => html`
     <div style=${col}>
       <bb-progress
         id="bb-progress-demo"
-        label="Deneme"
+        label="Try it"
         value="20"
         show-value
         celebrate
@@ -100,7 +100,7 @@ export const Motion = {
           if (p) p.value = p.value >= 100 ? 20 : Math.min(100, p.value + 40);
         }}
       >
-        İlerlet
+        Advance
       </button>
     </div>
   `,
@@ -111,12 +111,12 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style="display:grid;gap:var(--bb-space-4)">
-      <bb-progress label="Sürüyor" value="45" show-value></bb-progress>
-      <bb-progress label="Belirsiz" indeterminate></bb-progress>
-      <bb-progress label="Tamamlandı" value="100" show-value></bb-progress>
-      <bb-progress variant="ring" label="Halka" value="45" show-value></bb-progress>
+      <bb-progress label="In progress" value="45" show-value></bb-progress>
+      <bb-progress label="Indeterminate" indeterminate></bb-progress>
+      <bb-progress label="Complete" value="100" show-value></bb-progress>
+      <bb-progress variant="ring" label="Ring" value="45" show-value></bb-progress>
     </div>
   </div>
 `;
@@ -132,7 +132,7 @@ export const DarkMode = {
 
 export const Playground = {
   args: {
-    label: 'İlerleme',
+    label: 'Progress',
     value: 40,
     max: 100,
     indeterminate: false,

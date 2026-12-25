@@ -3,60 +3,60 @@ import * as Stories from './bb-segmented.stories';
 
 <Meta of={Stories} />
 
-# Segment seçici
+# Segmented control
 
-Tek seçimlik kısa liste: `bb-segmented` değeri ve odağı yönetir, `bb-segment` her bir seçenektir. Gösterge, seçili seçeneğin altına yaylanarak kayar.
+A short list with a single choice: `bb-segmented` manages the value and focus, each `bb-segment` is one option. The indicator springs under the selected option.
 
 <Canvas of={Stories.Default} />
 
-## Kullanım
+## Usage
 
-Gruba bir `aria-label` ver. Oklar odağı taşır ve seçer, Home/End ilk ve son seçeneğe gider, Tab gruba tek durakla girer. Seçenek sayısı sınırlı değildir; etiketleri kısa ve mono tut.
+Give the group an `aria-label`. The arrow keys move focus and select, Home and End go to the first and last option, and Tab enters the group with a single stop. There is no limit on the number of options; keep the labels short.
 
 <Canvas of={Stories.Variants} />
 
-**Yap:** kararlı bir `data-testid` ver, etiketleri kısa tut.
-**Yapma:** çoklu seçim için kullanma (`bb-checkbox`), etikete emoji koyma.
+**Do:** set a stable `data-testid` and keep the labels short.
+**Don't:** use it for more than one choice (`bb-checkbox`), or put emoji in the labels.
 
-## Vurgu renkleri
+## Accent colors
 
 <Canvas of={Stories.Accents} />
 
-## Durumlar
+## States
 
 <Canvas of={Stories.States} />
 
-## Boyutlar
+## Sizes
 
 <Canvas of={Stories.Sizes} />
 
 ## API
 
-| Öğe            | Öznitelik                                                          |
+| Element        | Attributes                                                         |
 | -------------- | ------------------------------------------------------------------ |
 | `bb-segmented` | `value`, `name`, `size` (`sm`, `md`, `lg`), `required`, `disabled` |
 | `bb-segment`   | `value`, `disabled`                                                |
 
-Olaylar (grupta): `input`, `change`.
+Events (on the group): `input`, `change`.
 
-## Test sözleşmesi
+## Test contract
 
-| Öğe     | Parça                      | `data-testid`                                    |
+| Element | Part                       | `data-testid`                                    |
 | ------- | -------------------------- | ------------------------------------------------ |
-| grup    | `base`, `indicator`        | `${testid}__base`, `${testid}__indicator`        |
+| group   | `base`, `indicator`        | `${testid}__base`, `${testid}__indicator`        |
 | segment | `segment`, `segment-label` | `${testid}__segment`, `${testid}__segment-label` |
 
-`bb-segment` `data-state`: `active`, `inactive`. Grup `data-value` taşır.
+`bb-segment` `data-state`: `active`, `inactive`. The group has `data-value`.
 
-## Erişilebilirlik
+## Accessibility
 
-- Grup `role="radiogroup"`, seçenekler `role="radio"` ve `aria-checked`; dolaşan `tabindex`.
-- Seçili seçenek (yoksa ilki) tek Tab durağıdır.
-- Seçim yalnızca renkle değil, gösterge ve ters çevrilen etiketle de anlatılır.
+- The group has `role="radiogroup"`, the options `role="radio"` and `aria-checked`; roving `tabindex`.
+- The selected option (or the first one) is the only Tab stop.
+- The selection is shown with the indicator and an inverted label, not only with color.
 
-## Hareket
+## Motion
 
-Gösterge `--bb-ease` ile `--bb-dur` boyunca kayar ve boyutlanır; etiket renkleri sürenin %30'unda değişir. RTL'de gösterge yine seçili seçeneğin tam altında biter.
+The indicator slides and resizes with `--bb-ease` over `--bb-dur`; the label colors change in 30% of that time. In RTL the indicator still ends exactly under the selected option.
 
 <Canvas of={Stories.Motion} />
 

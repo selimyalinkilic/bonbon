@@ -14,16 +14,16 @@ export default {
 };
 
 export const Default = {
-  render: () => html`<bb-button data-testid="save">Kaydet</bb-button>`,
+  render: () => html`<bb-button data-testid="save">Save</bb-button>`,
 };
 
 export const Variants = {
   render: () => html`
     <div style=${row}>
-      <bb-button variant="solid">Kaydet</bb-button>
-      <bb-button variant="ghost">Vazgeç</bb-button>
-      <bb-button variant="danger">Sil</bb-button>
-      <bb-button href="https://example.com">Siteye git</bb-button>
+      <bb-button variant="solid">Save</bb-button>
+      <bb-button variant="ghost">Cancel</bb-button>
+      <bb-button variant="danger">Delete</bb-button>
+      <bb-button href="https://example.com">Visit the site</bb-button>
     </div>
   `,
 };
@@ -32,19 +32,19 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style="margin:calc(var(--bb-space-5) - 1rem)">
-      <p style=${caption}>Vurgu rengi</p>
+      <p style=${caption}>Accent color</p>
       <div style=${row}>
-        <bb-button data-testid="save">Kaydet</bb-button>
-        <bb-button variant="ghost" data-testid="cancel">Vazgeç</bb-button>
-        <bb-button disabled>Devre dışı</bb-button>
+        <bb-button data-testid="save">Save</bb-button>
+        <bb-button variant="ghost" data-testid="cancel">Cancel</bb-button>
+        <bb-button disabled>Disabled</bb-button>
       </div>
-      <p style=${caption}>Diğer vurgular</p>
+      <p style=${caption}>Other accents</p>
       <div style=${row}>
-        <bb-button data-accent="mint">Nane</bb-button>
-        <bb-button data-accent="peach">Şeftali</bb-button>
-        <bb-button data-accent="sky">Gökyüzü</bb-button>
-        <bb-button data-accent="butter">Tereyağı</bb-button>
-        <bb-button data-accent="pink">Pembe</bb-button>
+        <bb-button data-accent="mint">Mint</bb-button>
+        <bb-button data-accent="peach">Peach</bb-button>
+        <bb-button data-accent="sky">Sky</bb-button>
+        <bb-button data-accent="butter">Butter</bb-button>
+        <bb-button data-accent="pink">Pink</bb-button>
       </div>
     </div>
   `,
@@ -53,17 +53,17 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${row}>
-      <bb-button>Varsayılan</bb-button>
-      <bb-button disabled>Devre dışı</bb-button>
-      <bb-button loading>Kaydediliyor</bb-button>
-      <bb-button variant="ghost" loading>Kaydediliyor</bb-button>
-      <bb-button pressed="false">Kapalı</bb-button>
-      <bb-button pressed>Açık</bb-button>
-      <bb-button href="https://example.com" disabled>Bağlantı devre dışı</bb-button>
+      <bb-button>Default</bb-button>
+      <bb-button disabled>Disabled</bb-button>
+      <bb-button loading>Saving</bb-button>
+      <bb-button variant="ghost" loading>Saving</bb-button>
+      <bb-button pressed="false">Off</bb-button>
+      <bb-button pressed>On</bb-button>
+      <bb-button href="https://example.com" disabled>Disabled link</bb-button>
     </div>
     <div style=${row}>
-      <bb-button><span slot="start" aria-hidden="true">+</span>Ekle</bb-button>
-      <bb-button>İleri<span slot="end" aria-hidden="true">&rarr;</span></bb-button>
+      <bb-button><span slot="start" aria-hidden="true">+</span>Add</bb-button>
+      <bb-button>Next<span slot="end" aria-hidden="true">&rarr;</span></bb-button>
     </div>
   `,
 };
@@ -71,14 +71,14 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${row}>
-      <bb-button size="sm">Küçük</bb-button>
-      <bb-button size="md">Orta</bb-button>
-      <bb-button size="lg">Büyük</bb-button>
+      <bb-button size="sm">Small</bb-button>
+      <bb-button size="md">Medium</bb-button>
+      <bb-button size="lg">Large</bb-button>
     </div>
   `,
 };
 
-/** Basılı tutarak çökmeyi, üzerine gelerek kalkmayı dene; düğmeler aynı hareketi kendi kendine oynatır. */
+/** Hold to see it sink, hover to see it lift; Replay plays the same movement. */
 export const Motion = {
   render: () => {
     const replay = (event: Event): void => {
@@ -91,12 +91,12 @@ export const Motion = {
     };
     return html`
       <div style=${row}>
-        <bb-button data-demo>Bas</bb-button>
-        <bb-button variant="ghost" @click=${replay}>Yeniden oynat</bb-button>
+        <bb-button data-demo>Press</bb-button>
+        <bb-button variant="ghost" @click=${replay}>Replay</bb-button>
       </div>
-      <p style=${caption}>Yükleniyor</p>
+      <p style=${caption}>Loading</p>
       <div style=${row}>
-        <bb-button loading>Kaydediliyor</bb-button>
+        <bb-button loading>Saving</bb-button>
       </div>
     `;
   },
@@ -107,13 +107,13 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style=${row}>
-      <bb-button>Kaydet</bb-button>
-      <bb-button variant="ghost">Vazgeç</bb-button>
-      <bb-button variant="danger">Sil</bb-button>
-      <bb-button disabled>Devre dışı</bb-button>
-      <bb-button loading>Kaydediliyor</bb-button>
+      <bb-button>Save</bb-button>
+      <bb-button variant="ghost">Cancel</bb-button>
+      <bb-button variant="danger">Delete</bb-button>
+      <bb-button disabled>Disabled</bb-button>
+      <bb-button loading>Saving</bb-button>
     </div>
   </div>
 `;
@@ -129,7 +129,7 @@ export const DarkMode = {
 
 export const Playground = {
   args: {
-    label: 'Kaydet',
+    label: 'Save',
     variant: 'solid',
     size: 'md',
     type: 'button',

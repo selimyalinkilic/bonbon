@@ -14,14 +14,14 @@ export default {
 };
 
 export const Default = {
-  render: () => html`<bb-switch data-testid="notify" checked>Bildirimler</bb-switch>`,
+  render: () => html`<bb-switch data-testid="notify" checked>Notifications</bb-switch>`,
 };
 
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-switch>Kapalı</bb-switch>
-      <bb-switch checked>Açık</bb-switch>
+      <bb-switch>Off</bb-switch>
+      <bb-switch checked>On</bb-switch>
     </div>
   `,
 };
@@ -29,12 +29,12 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${col}>
-      <bb-switch checked>Lila</bb-switch>
-      <bb-switch checked data-accent="mint">Nane</bb-switch>
-      <bb-switch checked data-accent="peach">Şeftali</bb-switch>
-      <bb-switch checked data-accent="sky">Gökyüzü</bb-switch>
-      <bb-switch checked data-accent="butter">Tereyağı</bb-switch>
-      <bb-switch checked data-accent="pink">Pembe</bb-switch>
+      <bb-switch checked>Lilac</bb-switch>
+      <bb-switch checked data-accent="mint">Mint</bb-switch>
+      <bb-switch checked data-accent="peach">Peach</bb-switch>
+      <bb-switch checked data-accent="sky">Sky</bb-switch>
+      <bb-switch checked data-accent="butter">Butter</bb-switch>
+      <bb-switch checked data-accent="pink">Pink</bb-switch>
     </div>
   `,
 };
@@ -42,14 +42,14 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${col}>
-      <bb-switch>Varsayılan</bb-switch>
-      <bb-switch checked>Açık</bb-switch>
-      <bb-switch disabled>Devre dışı</bb-switch>
-      <bb-switch disabled checked>Devre dışı, açık</bb-switch>
+      <bb-switch>Default</bb-switch>
+      <bb-switch checked>On</bb-switch>
+      <bb-switch disabled>Disabled</bb-switch>
+      <bb-switch disabled checked>Disabled, on</bb-switch>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
-        <bb-switch name="news" value="evet" id="news" aria-label="Bülten"></bb-switch>
-        <label for="news">Bülten (etikete tıkla)</label>
-        <bb-button type="reset" variant="ghost">Sıfırla</bb-button>
+        <bb-switch name="news" value="yes" id="news" aria-label="Newsletter"></bb-switch>
+        <label for="news">Newsletter (click the label)</label>
+        <bb-button type="reset" variant="ghost">Reset</bb-button>
       </form>
     </div>
   `,
@@ -59,17 +59,17 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-switch checked>Varsayılan (58 × 32)</bb-switch>
-      <bb-switch checked style="--bb-switch-width:72px;--bb-switch-height:40px">Büyük</bb-switch>
+      <bb-switch checked>Default (58 × 32)</bb-switch>
+      <bb-switch checked style="--bb-switch-width:72px;--bb-switch-height:40px">Large</bb-switch>
     </div>
   `,
 };
 
-/** Basılı tutunca tutamaç genişler, bırakınca yerine oturur; simge çizilerek belirir. */
+/** The thumb widens while held and settles on release; its icon is drawn in. */
 export const Motion = {
   render: () => html`
     <div style=${col}>
-      <bb-switch @change=${() => undefined}>Dokun ve izle</bb-switch>
+      <bb-switch @change=${() => undefined}>Press and watch</bb-switch>
     </div>
   `,
 };
@@ -79,11 +79,11 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style=${col}>
-      <bb-switch>Kapalı</bb-switch>
-      <bb-switch checked>Açık</bb-switch>
-      <bb-switch disabled>Devre dışı</bb-switch>
+      <bb-switch>Off</bb-switch>
+      <bb-switch checked>On</bb-switch>
+      <bb-switch disabled>Disabled</bb-switch>
     </div>
   </div>
 `;
@@ -98,7 +98,7 @@ export const DarkMode = {
 };
 
 export const Playground = {
-  args: { label: 'Bildirimler', checked: false, disabled: false, required: false },
+  args: { label: 'Notifications', checked: false, disabled: false, required: false },
   argTypes: {
     label: { control: 'text' },
     checked: { control: 'boolean' },

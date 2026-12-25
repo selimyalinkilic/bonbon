@@ -34,7 +34,7 @@ export class BbLoadingDots extends BonbonElement {
 
   /** Dot size: `sm`, `md` or `lg`. */
   declare size: 'sm' | 'md' | 'lg';
-  /** Status text for assistive technology; empty uses the built-in "Yükleniyor" / "Loading". */
+  /** Status text for assistive technology; empty uses the built-in "Loading" in the closest `lang`. */
   declare label: string;
 
   #observer: IntersectionObserver | undefined;

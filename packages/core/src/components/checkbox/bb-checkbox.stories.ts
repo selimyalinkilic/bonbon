@@ -14,18 +14,18 @@ export default {
 };
 
 export const Default = {
-  render: () => html`<bb-checkbox data-testid="terms">Koşulları okudum</bb-checkbox>`,
+  render: () => html`<bb-checkbox data-testid="terms">I have read the terms</bb-checkbox>`,
 };
 
 export const Variants = {
   render: () => html`
     <div style=${col}>
-      <bb-checkbox>İşaretsiz</bb-checkbox>
-      <bb-checkbox checked>İşaretli</bb-checkbox>
-      <bb-checkbox indeterminate>Karışık</bb-checkbox>
+      <bb-checkbox>Unchecked</bb-checkbox>
+      <bb-checkbox checked>Checked</bb-checkbox>
+      <bb-checkbox indeterminate>Indeterminate</bb-checkbox>
       <bb-checkbox checked>
-        Haftalık özet
-        <span slot="description">Her pazartesi sabahı e-posta ile gelir.</span>
+        Weekly summary
+        <span slot="description">Arrives by email every Monday morning.</span>
       </bb-checkbox>
     </div>
   `,
@@ -34,12 +34,12 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${col}>
-      <bb-checkbox checked>Lila</bb-checkbox>
-      <bb-checkbox checked data-accent="mint">Nane</bb-checkbox>
-      <bb-checkbox checked data-accent="peach">Şeftali</bb-checkbox>
-      <bb-checkbox checked data-accent="sky">Gökyüzü</bb-checkbox>
-      <bb-checkbox checked data-accent="butter">Tereyağı</bb-checkbox>
-      <bb-checkbox checked data-accent="pink">Pembe</bb-checkbox>
+      <bb-checkbox checked>Lilac</bb-checkbox>
+      <bb-checkbox checked data-accent="mint">Mint</bb-checkbox>
+      <bb-checkbox checked data-accent="peach">Peach</bb-checkbox>
+      <bb-checkbox checked data-accent="sky">Sky</bb-checkbox>
+      <bb-checkbox checked data-accent="butter">Butter</bb-checkbox>
+      <bb-checkbox checked data-accent="pink">Pink</bb-checkbox>
     </div>
   `,
 };
@@ -47,13 +47,13 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${col}>
-      <bb-checkbox disabled>Devre dışı</bb-checkbox>
-      <bb-checkbox disabled checked>Devre dışı, işaretli</bb-checkbox>
+      <bb-checkbox disabled>Disabled</bb-checkbox>
+      <bb-checkbox disabled checked>Disabled, checked</bb-checkbox>
       <form style="display:flex;gap:var(--bb-space-4);align-items:center">
-        <bb-checkbox name="terms" id="terms" required aria-label="Zorunlu"></bb-checkbox>
-        <label for="terms">Zorunlu (etikete tıkla)</label>
-        <bb-button type="submit">Gönder</bb-button>
-        <bb-button type="reset" variant="ghost">Sıfırla</bb-button>
+        <bb-checkbox name="terms" id="terms" required aria-label="Required"></bb-checkbox>
+        <label for="terms">Required (click the label)</label>
+        <bb-button type="submit">Send</bb-button>
+        <bb-button type="reset" variant="ghost">Reset</bb-button>
       </form>
     </div>
   `,
@@ -63,18 +63,18 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${col}>
-      <bb-checkbox checked>Varsayılan (26)</bb-checkbox>
-      <bb-checkbox checked style="--bb-checkbox-size:34px">Büyük</bb-checkbox>
+      <bb-checkbox checked>Default (26)</bb-checkbox>
+      <bb-checkbox checked style="--bb-checkbox-size:34px">Large</bb-checkbox>
     </div>
   `,
 };
 
-/** Basınca kutu 2px çöker; işaret çizilerek belirir, eksi ortadan açılır. */
+/** The box sinks 2px on press; the mark is drawn in, the minus opens from the middle. */
 export const Motion = {
   render: () => html`
     <div style=${col}>
-      <bb-checkbox>Dokun ve izle</bb-checkbox>
-      <bb-checkbox indeterminate>Karışık, dokununca işaretlenir</bb-checkbox>
+      <bb-checkbox>Press and watch</bb-checkbox>
+      <bb-checkbox indeterminate>Indeterminate, press to check</bb-checkbox>
     </div>
   `,
 };
@@ -84,12 +84,12 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     <div style=${col}>
-      <bb-checkbox>İşaretsiz</bb-checkbox>
-      <bb-checkbox checked>İşaretli</bb-checkbox>
-      <bb-checkbox indeterminate>Karışık</bb-checkbox>
-      <bb-checkbox disabled>Devre dışı</bb-checkbox>
+      <bb-checkbox>Unchecked</bb-checkbox>
+      <bb-checkbox checked>Checked</bb-checkbox>
+      <bb-checkbox indeterminate>Indeterminate</bb-checkbox>
+      <bb-checkbox disabled>Disabled</bb-checkbox>
     </div>
   </div>
 `;
@@ -104,7 +104,7 @@ export const DarkMode = {
 };
 
 export const Playground = {
-  args: { label: 'Koşulları okudum', checked: false, indeterminate: false, disabled: false },
+  args: { label: 'I have read the terms', checked: false, indeterminate: false, disabled: false },
   argTypes: {
     label: { control: 'text' },
     checked: { control: 'boolean' },

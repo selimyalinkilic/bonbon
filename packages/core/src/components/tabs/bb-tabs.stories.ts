@@ -15,24 +15,24 @@ export default {
 
 const three = () => html`
   <bb-tabs value="profile">
-    <bb-tab slot="tab" value="profile">Profil</bb-tab>
-    <bb-tab slot="tab" value="billing">Ödeme</bb-tab>
-    <bb-tab slot="tab" value="team">Takım</bb-tab>
-    <bb-tab-panel value="profile"><p>Profil bilgilerini buradan düzenle.</p></bb-tab-panel>
-    <bb-tab-panel value="billing"><p>Ödeme yöntemlerini ve faturalarını gör.</p></bb-tab-panel>
-    <bb-tab-panel value="team"><p>Takım üyelerini yönet.</p></bb-tab-panel>
+    <bb-tab slot="tab" value="profile">Profile</bb-tab>
+    <bb-tab slot="tab" value="billing">Billing</bb-tab>
+    <bb-tab slot="tab" value="team">Team</bb-tab>
+    <bb-tab-panel value="profile"><p>Edit your profile here.</p></bb-tab-panel>
+    <bb-tab-panel value="billing"><p>See your payment methods and invoices.</p></bb-tab-panel>
+    <bb-tab-panel value="team"><p>Manage the members of the team.</p></bb-tab-panel>
   </bb-tabs>
 `;
 
 export const Default = {
   render: () => html`
     <bb-tabs data-testid="settings" value="profile">
-      <bb-tab slot="tab" value="profile">Profil</bb-tab>
-      <bb-tab slot="tab" value="billing">Ödeme</bb-tab>
-      <bb-tab slot="tab" value="team">Takım</bb-tab>
-      <bb-tab-panel value="profile"><p>Profil bilgilerini buradan düzenle.</p></bb-tab-panel>
-      <bb-tab-panel value="billing"><p>Ödeme yöntemlerini ve faturalarını gör.</p></bb-tab-panel>
-      <bb-tab-panel value="team"><p>Takım üyelerini yönet.</p></bb-tab-panel>
+      <bb-tab slot="tab" value="profile">Profile</bb-tab>
+      <bb-tab slot="tab" value="billing">Billing</bb-tab>
+      <bb-tab slot="tab" value="team">Team</bb-tab>
+      <bb-tab-panel value="profile"><p>Edit your profile here.</p></bb-tab-panel>
+      <bb-tab-panel value="billing"><p>See your payment methods and invoices.</p></bb-tab-panel>
+      <bb-tab-panel value="team"><p>Manage the members of the team.</p></bb-tab-panel>
     </bb-tabs>
   `,
 };
@@ -41,18 +41,18 @@ export const Variants = {
   render: () => html`
     <div style=${col}>
       <bb-tabs orientation="horizontal" value="a">
-        <bb-tab slot="tab" value="a">Genel</bb-tab>
-        <bb-tab slot="tab" value="b">Güvenlik</bb-tab>
-        <bb-tab-panel value="a"><p>Yatay sekmeler.</p></bb-tab-panel>
-        <bb-tab-panel value="b"><p>Güvenlik ayarları.</p></bb-tab-panel>
+        <bb-tab slot="tab" value="a">General</bb-tab>
+        <bb-tab slot="tab" value="b">Security</bb-tab>
+        <bb-tab-panel value="a"><p>Horizontal tabs.</p></bb-tab-panel>
+        <bb-tab-panel value="b"><p>Security settings.</p></bb-tab-panel>
       </bb-tabs>
       <bb-tabs orientation="vertical" value="b">
-        <bb-tab slot="tab" value="a">Genel</bb-tab>
-        <bb-tab slot="tab" value="b">Güvenlik</bb-tab>
-        <bb-tab slot="tab" value="c">Bildirimler</bb-tab>
-        <bb-tab-panel value="a"><p>Genel ayarlar.</p></bb-tab-panel>
-        <bb-tab-panel value="b"><p>Dikey sekmeler.</p></bb-tab-panel>
-        <bb-tab-panel value="c"><p>Bildirim tercihleri.</p></bb-tab-panel>
+        <bb-tab slot="tab" value="a">General</bb-tab>
+        <bb-tab slot="tab" value="b">Security</bb-tab>
+        <bb-tab slot="tab" value="c">Notifications</bb-tab>
+        <bb-tab-panel value="a"><p>General settings.</p></bb-tab-panel>
+        <bb-tab-panel value="b"><p>Vertical tabs.</p></bb-tab-panel>
+        <bb-tab-panel value="c"><p>Notification preferences.</p></bb-tab-panel>
       </bb-tabs>
     </div>
   `,
@@ -62,12 +62,14 @@ export const Variants = {
 export const Manual = {
   render: () => html`
     <bb-tabs activation="manual" value="profile">
-      <bb-tab slot="tab" value="profile">Profil</bb-tab>
-      <bb-tab slot="tab" value="billing">Ödeme</bb-tab>
-      <bb-tab slot="tab" value="team">Takım</bb-tab>
-      <bb-tab-panel value="profile"><p>Oklarla gez, Enter ile seç.</p></bb-tab-panel>
-      <bb-tab-panel value="billing"><p>Ödeme yöntemleri.</p></bb-tab-panel>
-      <bb-tab-panel value="team"><p>Takım üyeleri.</p></bb-tab-panel>
+      <bb-tab slot="tab" value="profile">Profile</bb-tab>
+      <bb-tab slot="tab" value="billing">Billing</bb-tab>
+      <bb-tab slot="tab" value="team">Team</bb-tab>
+      <bb-tab-panel value="profile"
+        ><p>Move with the arrow keys, select with Enter.</p></bb-tab-panel
+      >
+      <bb-tab-panel value="billing"><p>Payment methods.</p></bb-tab-panel>
+      <bb-tab-panel value="team"><p>Team members.</p></bb-tab-panel>
     </bb-tabs>
   `,
 };
@@ -85,12 +87,12 @@ export const Accents = {
 export const States = {
   render: () => html`
     <bb-tabs value="a">
-      <bb-tab slot="tab" value="a">Açık</bb-tab>
-      <bb-tab slot="tab" value="b" disabled>Kapalı</bb-tab>
-      <bb-tab slot="tab" value="c">Açık</bb-tab>
-      <bb-tab-panel value="a"><p>Kapalı sekme atlanır.</p></bb-tab-panel>
-      <bb-tab-panel value="b"><p>Buraya ulaşılmaz.</p></bb-tab-panel>
-      <bb-tab-panel value="c"><p>Üçüncü panel.</p></bb-tab-panel>
+      <bb-tab slot="tab" value="a">Enabled</bb-tab>
+      <bb-tab slot="tab" value="b" disabled>Disabled</bb-tab>
+      <bb-tab slot="tab" value="c">Enabled</bb-tab>
+      <bb-tab-panel value="a"><p>The disabled tab is skipped.</p></bb-tab-panel>
+      <bb-tab-panel value="b"><p>Never reached.</p></bb-tab-panel>
+      <bb-tab-panel value="c"><p>Third panel.</p></bb-tab-panel>
     </bb-tabs>
   `,
 };
@@ -99,15 +101,15 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <bb-tabs value="a" style="--bb-tab-padding-block:13px;--bb-tab-padding-inline:24px">
-      <bb-tab slot="tab" value="a">Geniş</bb-tab>
-      <bb-tab slot="tab" value="b">Sekmeler</bb-tab>
-      <bb-tab-panel value="a"><p>Boşluklar değişkenlerle ayarlanır.</p></bb-tab-panel>
-      <bb-tab-panel value="b"><p>İkinci panel.</p></bb-tab-panel>
+      <bb-tab slot="tab" value="a">Wide</bb-tab>
+      <bb-tab slot="tab" value="b">Tabs</bb-tab>
+      <bb-tab-panel value="a"><p>The spacing is set with variables.</p></bb-tab-panel>
+      <bb-tab-panel value="b"><p>Second panel.</p></bb-tab-panel>
     </bb-tabs>
   `,
 };
 
-/** Sekmeler arasında gez: gösterge kayar ve boyutlanır, panel solarak gelir. */
+/** Move between the tabs: the indicator slides and resizes, the panel fades in. */
 export const Motion = {
   render: () => three(),
 };
@@ -117,7 +119,7 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
     ${three()}
   </div>
 `;
@@ -144,12 +146,12 @@ export const Playground = {
       activation=${args['activation'] as string}
       orientation=${args['orientation'] as string}
     >
-      <bb-tab slot="tab" value="profile">Profil</bb-tab>
-      <bb-tab slot="tab" value="billing">Ödeme</bb-tab>
-      <bb-tab slot="tab" value="team">Takım</bb-tab>
-      <bb-tab-panel value="profile"><p>Profil bilgileri.</p></bb-tab-panel>
-      <bb-tab-panel value="billing"><p>Ödeme bilgileri.</p></bb-tab-panel>
-      <bb-tab-panel value="team"><p>Takım bilgileri.</p></bb-tab-panel>
+      <bb-tab slot="tab" value="profile">Profile</bb-tab>
+      <bb-tab slot="tab" value="billing">Billing</bb-tab>
+      <bb-tab slot="tab" value="team">Team</bb-tab>
+      <bb-tab-panel value="profile"><p>Profile details.</p></bb-tab-panel>
+      <bb-tab-panel value="billing"><p>Billing details.</p></bb-tab-panel>
+      <bb-tab-panel value="team"><p>Team details.</p></bb-tab-panel>
     </bb-tabs>
   `,
 };

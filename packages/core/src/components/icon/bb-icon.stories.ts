@@ -138,7 +138,7 @@ export const States = {
     html`<div class="row">
       ${layout}
       <div class="cell"><bb-icon name="info" size="lg"></bb-icon>decorative</div>
-      <div class="cell"><bb-icon name="info" size="lg" label="Bilgi"></bb-icon>label</div>
+      <div class="cell"><bb-icon name="info" size="lg" label="Info"></bb-icon>label</div>
       <div class="cell">
         <bb-icon name="no-such-icon" size="lg" data-testid="missing"></bb-icon>missing
       </div>
@@ -180,7 +180,7 @@ class IconMotion extends LitElement {
             ${
               i.animation === 'press'
                 ? html`<button class="demo-button" type="button">
-                    <bb-icon name=${i.name} animation="press" size="lg"></bb-icon>Bas
+                    <bb-icon name=${i.name} animation="press" size="lg"></bb-icon>Press
                   </button>`
                 : keyed(
                     this.run,
@@ -199,7 +199,7 @@ class IconMotion extends LitElement {
           </div>`,
       )}
       <button class="demo-button" type="button" @click=${() => this.run++} data-testid="replay">
-        Yeniden oynat
+        Replay
       </button>
       <button
         class="demo-button"

@@ -19,19 +19,19 @@ const openById = (id: string) => () =>
 const closeById = (id: string) => () =>
   (document.getElementById(id) as HTMLElementTagNameMap['bb-dialog'] | null)?.close();
 
-const sample = (id: string, size = 'md', heading = 'Siparişi iptal et') => html`
+const sample = (id: string, size = 'md', heading = 'Cancel the order') => html`
   <bb-dialog id=${id} data-testid=${id} size=${size}>
     <h2 slot="heading">${heading}</h2>
-    <p>Bu işlem geri alınamaz. İptal edilen sipariş yeniden açılmaz.</p>
-    <bb-button slot="footer" variant="ghost" @click=${closeById(id)}>Vazgeç</bb-button>
-    <bb-button slot="footer" variant="danger" @click=${closeById(id)}>İptal et</bb-button>
+    <p>This cannot be undone. A canceled order cannot be reopened.</p>
+    <bb-button slot="footer" variant="ghost" @click=${closeById(id)}>Cancel</bb-button>
+    <bb-button slot="footer" variant="danger" @click=${closeById(id)}>Cancel order</bb-button>
   </bb-dialog>
 `;
 
 export const Default = {
   render: () => html`
     <div style=${row}>
-      <bb-button @click=${openById('dlg-default')}>Pencereyi aç</bb-button>
+      <bb-button @click=${openById('dlg-default')}>Open the dialog</bb-button>
     </div>
     ${sample('dlg-default')}
   `,
@@ -41,17 +41,17 @@ export const Variants = {
   render: () => html`
     <div style=${row}>
       <bb-button @click=${openById('dlg-modal')}>Modal</bb-button>
-      <bb-button variant="ghost" @click=${openById('dlg-non')}>Modal olmayan</bb-button>
-      <bb-button variant="ghost" @click=${openById('dlg-sticky')}>Kapatılamaz</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-non')}>Non-modal</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-sticky')}>Not dismissible</bb-button>
     </div>
     ${sample('dlg-modal')}
-    <bb-dialog id="dlg-non" non-modal label="Bilgilendirme">
-      <p>Arka plan etkileşimli kalır.</p>
-      <bb-button slot="footer" @click=${closeById('dlg-non')}>Kapat</bb-button>
+    <bb-dialog id="dlg-non" non-modal label="Notice">
+      <p>The background stays interactive.</p>
+      <bb-button slot="footer" @click=${closeById('dlg-non')}>Close</bb-button>
     </bb-dialog>
-    <bb-dialog id="dlg-sticky" non-dismissible label="Zorunlu adım">
-      <p>Escape ve arka plan tıklaması kapatmaz.</p>
-      <bb-button slot="footer" @click=${closeById('dlg-sticky')}>Devam et</bb-button>
+    <bb-dialog id="dlg-sticky" non-dismissible label="Required step">
+      <p>Escape and backdrop clicks do not close it.</p>
+      <bb-button slot="footer" @click=${closeById('dlg-sticky')}>Continue</bb-button>
     </bb-dialog>
   `,
 };
@@ -59,16 +59,16 @@ export const Variants = {
 export const Accents = {
   render: () => html`
     <div style=${row}>
-      <bb-button data-accent="mint" @click=${openById('dlg-mint')}>Nane</bb-button>
-      <bb-button data-accent="peach" @click=${openById('dlg-peach')}>Şeftali</bb-button>
+      <bb-button data-accent="mint" @click=${openById('dlg-mint')}>Mint</bb-button>
+      <bb-button data-accent="peach" @click=${openById('dlg-peach')}>Peach</bb-button>
     </div>
-    <bb-dialog id="dlg-mint" data-accent="mint" label="Nane pencere">
-      <p>Vurgu rengi düğmelere yansır.</p>
-      <bb-button slot="footer" @click=${closeById('dlg-mint')}>Kapat</bb-button>
+    <bb-dialog id="dlg-mint" data-accent="mint" label="Mint dialog">
+      <p>The buttons take the accent color.</p>
+      <bb-button slot="footer" @click=${closeById('dlg-mint')}>Close</bb-button>
     </bb-dialog>
-    <bb-dialog id="dlg-peach" data-accent="peach" label="Şeftali pencere">
-      <p>Vurgu rengi düğmelere yansır.</p>
-      <bb-button slot="footer" @click=${closeById('dlg-peach')}>Kapat</bb-button>
+    <bb-dialog id="dlg-peach" data-accent="peach" label="Peach dialog">
+      <p>The buttons take the accent color.</p>
+      <bb-button slot="footer" @click=${closeById('dlg-peach')}>Close</bb-button>
     </bb-dialog>
   `,
 };
@@ -76,16 +76,16 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${row}>
-      <bb-button @click=${openById('dlg-state')}>Kapatma isteğini engelle</bb-button>
+      <bb-button @click=${openById('dlg-state')}>Block the close request</bb-button>
     </div>
     <bb-dialog
       id="dlg-state"
-      label="Kaydedilmemiş değişiklikler"
+      label="Unsaved changes"
       @bb-request-close=${(e: CustomEvent<{ reason: string }>) => {
         if (e.detail.reason !== 'close-button') e.preventDefault();
       }}
     >
-      <p>Yalnızca kapat düğmesi pencereyi kapatır.</p>
+      <p>Only the close button closes the dialog.</p>
     </bb-dialog>
   `,
 };
@@ -93,21 +93,21 @@ export const States = {
 export const Sizes = {
   render: () => html`
     <div style=${row}>
-      <bb-button variant="ghost" @click=${openById('dlg-sm')}>Küçük</bb-button>
-      <bb-button variant="ghost" @click=${openById('dlg-md')}>Orta</bb-button>
-      <bb-button variant="ghost" @click=${openById('dlg-lg')}>Büyük</bb-button>
-      <bb-button variant="ghost" @click=${openById('dlg-full')}>Tam ekran</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-sm')}>Small</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-md')}>Medium</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-lg')}>Large</bb-button>
+      <bb-button variant="ghost" @click=${openById('dlg-full')}>Full screen</bb-button>
     </div>
-    ${sample('dlg-sm', 'sm', 'Küçük')} ${sample('dlg-md', 'md', 'Orta')}
-    ${sample('dlg-lg', 'lg', 'Büyük')} ${sample('dlg-full', 'full', 'Tam ekran')}
+    ${sample('dlg-sm', 'sm', 'Small')} ${sample('dlg-md', 'md', 'Medium')}
+    ${sample('dlg-lg', 'lg', 'Large')} ${sample('dlg-full', 'full', 'Full screen')}
   `,
 };
 
-/** Panel yaylanarak iner, gölgesi büyür; kapanış daha kısa ve yumuşaktır. */
+/** The panel springs down and its shadow grows; the exit is shorter and softer. */
 export const Motion = {
   render: () => html`
-    <div style=${row}><bb-button @click=${openById('dlg-motion')}>Aç ve izle</bb-button></div>
-    ${sample('dlg-motion', 'md', 'Hareket')}
+    <div style=${row}><bb-button @click=${openById('dlg-motion')}>Open and watch</bb-button></div>
+    ${sample('dlg-motion', 'md', 'Motion')}
   `,
 };
 
@@ -116,8 +116,8 @@ const panel = (theme: 'light' | 'dark') => html`
     data-theme=${theme}
     style="padding:var(--bb-space-5);background:var(--bb-bg);color:var(--bb-ink)"
   >
-    <p style=${caption}>${theme === 'light' ? 'Açık' : 'Koyu'}</p>
-    <bb-button @click=${openById(`dlg-${theme}`)}>Pencereyi aç</bb-button>
+    <p style=${caption}>${theme === 'light' ? 'Light' : 'Dark'}</p>
+    <bb-button @click=${openById(`dlg-${theme}`)}>Open the dialog</bb-button>
     ${sample(`dlg-${theme}`)}
   </div>
 `;
@@ -131,7 +131,7 @@ export const DarkMode = {
 };
 
 export const Playground = {
-  args: { heading: 'Başlık', size: 'md', nonModal: false, nonDismissible: false },
+  args: { heading: 'Heading', size: 'md', nonModal: false, nonDismissible: false },
   argTypes: {
     heading: { control: 'text' },
     size: { control: 'select', options: ['sm', 'md', 'lg', 'full'] },
@@ -139,7 +139,7 @@ export const Playground = {
     nonDismissible: { control: 'boolean' },
   },
   render: (args: Record<string, unknown>) => html`
-    <div style=${row}><bb-button @click=${openById('dlg-play')}>Aç</bb-button></div>
+    <div style=${row}><bb-button @click=${openById('dlg-play')}>Open</bb-button></div>
     <bb-dialog
       id="dlg-play"
       size=${args['size'] as string}
@@ -147,8 +147,8 @@ export const Playground = {
       ?non-dismissible=${args['nonDismissible'] as boolean}
     >
       <h2 slot="heading">${args['heading'] as string}</h2>
-      <p>Örnek içerik.</p>
-      <bb-button slot="footer" @click=${closeById('dlg-play')}>Kapat</bb-button>
+      <p>Sample content.</p>
+      <bb-button slot="footer" @click=${closeById('dlg-play')}>Close</bb-button>
     </bb-dialog>
   `,
 };
