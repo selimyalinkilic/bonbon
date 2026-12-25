@@ -30,8 +30,8 @@ export async function attachAnchor(
       middleware: [offset(options.offset ?? 8), flip(), shift({ padding: 8 })],
     }).then(({ x, y }) => {
       floating.style.position = 'absolute';
-      floating.style.inset = '0 auto auto 0';
-      floating.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
+      // Not `translate`: the components animate it, so the popup would fly in from the page corner.
+      floating.style.inset = `${Math.round(y)}px auto auto ${Math.round(x)}px`;
       options.onPosition?.();
     });
   });

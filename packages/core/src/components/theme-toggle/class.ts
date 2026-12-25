@@ -3,6 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { emit } from '../../internal/events.js';
+import { HostLabelMixin } from '../../internal/host-label.js';
 import { isReduced } from '../../motion/js/env.js';
 import { themeReveal } from '../../motion/js/index.js';
 import { lift } from '../../motion/primitives/lift.js';
@@ -38,7 +39,7 @@ const icon = (name: string, d: string) =>
  * @cssprop --bb-theme-toggle-size - Width and height of the button
  * @fires {CustomEvent<{ mode: string, resolved: string }>} bb-theme-change - The theme mode changed; `resolved` is `light` or `dark`
  */
-export class BbThemeToggle extends BonbonElement {
+export class BbThemeToggle extends HostLabelMixin(BonbonElement) {
   static override styles = [BonbonElement.styles, lift, press, styles];
   static override strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
@@ -225,7 +226,7 @@ export class BbThemeToggle extends BonbonElement {
     return html`<button
       part="button"
       type="button"
-      aria-label=${label}
+      aria-label=${this.ariaLabel || label}
       aria-pressed=${ifDefined(three ? undefined : String(this._resolved === 'dark'))}
       data-testid=${testid('button')}
       @click=${() => void this.#change()}

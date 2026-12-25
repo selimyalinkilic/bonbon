@@ -2,6 +2,7 @@ import { html, isServer, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 
 import { strings } from './checkbox.strings.js';
@@ -90,8 +91,8 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
   #toggle(): void {
     this.indeterminate = false;
     this.checked = !this.checked;
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    this.#syncForm();
+    emitChange(this);
   }
 
   override onFormReset(): void {
@@ -103,6 +104,18 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
     if (state === 'checked' || state === 'unchecked') this.checked = state === 'checked';
   }
 
+  /** Before `input` and `change` too: their handlers read the form, and the next render is too late. */
+  #syncForm(): void {
+    // A mixed box has no definite value, so it submits nothing until the user settles it.
+    const submits = this.checked && !this.indeterminate;
+    this.setFormValue(submits ? this.value : null, this.checked ? 'checked' : 'unchecked');
+    this.setValidity(
+      this.required && !this.checked ? { valueMissing: true } : {},
+      this.t('required'),
+      this.shadowRoot?.querySelector<HTMLElement>('[part~="box"]') ?? undefined,
+    );
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     const state = this.indeterminate ? 'indeterminate' : this.checked ? 'checked' : 'unchecked';
     if (changed.has('checked') || changed.has('indeterminate')) {
@@ -110,11 +123,6 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
       this.setAttribute('aria-checked', this.indeterminate ? 'mixed' : String(this.checked));
       this.setCustomState('checked', this.checked);
       this.setCustomState('indeterminate', this.indeterminate);
-    }
-    if (changed.has('checked') || changed.has('indeterminate') || changed.has('value')) {
-      // A mixed box has no definite value, so it submits nothing until the user settles it.
-      const submits = this.checked && !this.indeterminate;
-      this.setFormValue(submits ? this.value : null, this.checked ? 'checked' : 'unchecked');
     }
     if (changed.has('disabled')) {
       if (this.disabled) {
@@ -125,13 +133,13 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
         this.removeAttribute('aria-disabled');
       }
     }
-    if (changed.has('checked') || changed.has('required')) {
-      this.setValidity(
-        this.required && !this.checked ? { valueMissing: true } : {},
-        this.t('required'),
-        this.shadowRoot?.querySelector<HTMLElement>('[part~="box"]') ?? undefined,
-      );
-    }
+    if (
+      changed.has('checked') ||
+      changed.has('indeterminate') ||
+      changed.has('value') ||
+      changed.has('required')
+    )
+      this.#syncForm();
   }
 
   override render() {

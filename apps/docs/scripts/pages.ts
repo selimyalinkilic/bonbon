@@ -57,6 +57,9 @@ function brandLine(text: string): string | undefined {
   return lines[1];
 }
 
+const EVENT_NOTE =
+  'Open and close events (`bb-open`, `bb-close` and the like) stay on the element, like the native `toggle`. All others bubble and are composed.';
+
 export function renderComponentPage(el: DocElement, a11y: A11y | undefined): string {
   const lead = firstLine(el.description);
   const tr = brandLine(el.description);
@@ -103,7 +106,7 @@ export function renderComponentPage(el: DocElement, a11y: A11y | undefined): str
     out.push(
       section(
         'Events',
-        `All events bubble and are composed.\n\n${table(
+        `${EVENT_NOTE}\n\n${table(
           ['Event', 'Detail', 'Description'],
           el.events.map((e) => [
             code(e.name),

@@ -79,7 +79,7 @@ export const styles = css`
     position-area: right span-top;
   }
 
-  /* Fallback (Floating UI) writes inset and translate; hold it back until the first position. */
+  /* Fallback (Floating UI) writes inset; hold it back until the first position. */
   :host([data-anchor='js']) [part~='tooltip'] {
     margin: 0;
     visibility: hidden;

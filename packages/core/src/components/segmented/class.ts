@@ -2,6 +2,7 @@ import { html, isServer, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { RovingFocus } from '../../internal/roving-focus.js';
 import { placeIndicator } from '../../motion/indicator.js';
@@ -154,8 +155,8 @@ export class BbSegmented extends FormControlMixin(BonbonElement) {
   #select(segment: BbSegment): void {
     if (segment.isDisabled || segment.value === this.value) return;
     this.value = segment.value;
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    this.#syncForm();
+    emitChange(this);
   }
 
   readonly #onClick = (event: Event): void => {
@@ -211,12 +212,21 @@ export class BbSegmented extends FormControlMixin(BonbonElement) {
     this.#defaultValue = preset.value;
   }
 
+  /** Before `input` and `change` too: their handlers read the form, and the next render is too late. */
+  #syncForm(): void {
+    this.setFormValue(this.value || null, this.value);
+    this.setValidity(
+      this.required && !this.value ? { valueMissing: true } : {},
+      this.t('required'),
+      this.shadowRoot?.querySelector<HTMLElement>('[part~="base"]') ?? undefined,
+    );
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (!isServer && changed.has('value')) this.#adoptPreset();
     if (changed.has('value')) {
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
-      this.setFormValue(this.value || null, this.value);
     }
     if (changed.has('disabled')) {
       if (this.disabled) this.setAttribute('aria-disabled', 'true');
@@ -226,13 +236,7 @@ export class BbSegmented extends FormControlMixin(BonbonElement) {
       if (this.required) this.setAttribute('aria-required', 'true');
       else this.removeAttribute('aria-required');
     }
-    if (changed.has('value') || changed.has('required')) {
-      this.setValidity(
-        this.required && !this.value ? { valueMissing: true } : {},
-        this.t('required'),
-        this.shadowRoot?.querySelector<HTMLElement>('[part~="base"]') ?? undefined,
-      );
-    }
+    if (changed.has('value') || changed.has('required')) this.#syncForm();
   }
 
   protected override updated(changed: PropertyValues<this>): void {

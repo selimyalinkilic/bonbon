@@ -3,6 +3,7 @@ export * from './base.js';
 export * from './define.js';
 export * from './events.js';
 export * from './form-mixin.js';
+export * from './host-label.js';
 export * from './i18n.js';
 export * from './icon.js';
 export * from './id.js';

@@ -16,5 +16,7 @@ export default defineConfig({
       formats: ['es'],
       fileName: () => 'bonbon.js',
     },
+    // Vite keeps the whitespace of ES library builds (for tree shaking); nobody bundles this file again.
+    rolldownOptions: { output: { minify: true } },
   },
 });

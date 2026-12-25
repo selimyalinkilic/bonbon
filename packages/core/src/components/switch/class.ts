@@ -2,6 +2,7 @@ import { html, isServer, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 
 import { strings } from './switch.strings.js';
@@ -87,8 +88,8 @@ export class BbSwitch extends FormControlMixin(BonbonElement) {
 
   #toggle(): void {
     this.checked = !this.checked;
-    this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    this.#syncForm();
+    emitChange(this);
   }
 
   override onFormReset(): void {
@@ -99,14 +100,21 @@ export class BbSwitch extends FormControlMixin(BonbonElement) {
     if (state === 'on' || state === 'off') this.checked = state === 'on';
   }
 
+  /** Before `input` and `change` too: their handlers read the form, and the next render is too late. */
+  #syncForm(): void {
+    this.setFormValue(this.checked ? this.value : null, this.checked ? 'on' : 'off');
+    this.setValidity(
+      this.required && !this.checked ? { valueMissing: true } : {},
+      this.t('required'),
+      this.shadowRoot?.querySelector<HTMLElement>('[part~="track"]') ?? undefined,
+    );
+  }
+
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('checked')) {
       this.setState(this.checked ? 'on' : 'off');
       this.setAttribute('aria-checked', String(this.checked));
       this.setCustomState('checked', this.checked);
-    }
-    if (changed.has('checked') || changed.has('value')) {
-      this.setFormValue(this.checked ? this.value : null, this.checked ? 'on' : 'off');
     }
     if (changed.has('disabled')) {
       if (this.disabled) {
@@ -118,13 +126,7 @@ export class BbSwitch extends FormControlMixin(BonbonElement) {
       }
     }
     if (!this.hasAttribute('role')) this.setAttribute('role', 'switch');
-    if (changed.has('checked') || changed.has('required')) {
-      this.setValidity(
-        this.required && !this.checked ? { valueMissing: true } : {},
-        this.t('required'),
-        this.shadowRoot?.querySelector<HTMLElement>('[part~="track"]') ?? undefined,
-      );
-    }
+    if (changed.has('checked') || changed.has('value') || changed.has('required')) this.#syncForm();
   }
 
   override render() {
