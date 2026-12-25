@@ -148,13 +148,70 @@ header.header {
   line-height: 1.02;
   letter-spacing: var(--bb-tracking-display);
 }
-.lp h1 em {
+/* The three words are keys that do what they say. */
+.lp h1 {
+  line-height: 1.22;
+}
+.lp-keep {
+  white-space: nowrap;
+}
+.lp-word {
+  display: inline-block;
+  padding: 0 0.14em 0.04em;
+  border: 3px solid var(--bb-line);
+  border-radius: 0.2em;
+  background: var(--word);
+  color: var(--bb-on-pastel);
   font-style: normal;
-  /* A bar under the word: readable on light and dark, unlike a band behind the letters. */
-  background: linear-gradient(transparent 84%, var(--lp-accent) 84% 96%, transparent 96%);
-  padding-inline: 0.04em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  line-height: 1;
+  box-shadow: 5px 5px 0 var(--bb-line);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s,
+    background 0.35s,
+    color 0.35s;
+}
+.lp-word--press {
+  --word: var(--lp-accent);
+}
+.lp-word--spring {
+  --word: var(--bb-mint);
+}
+.lp-word--dim {
+  --word: var(--bb-butter);
+}
+.lp-word--press.is-acting {
+  animation: lp-press 0.5s;
+}
+.lp-word--spring.is-acting {
+  animation: lp-spring 0.8s;
+}
+.lp-word--dim.is-acting {
+  background: var(--bb-on-pastel);
+  color: var(--bb-butter);
+}
+@keyframes lp-press {
+  25%,
+  55% {
+    translate: 5px 5px;
+    box-shadow: 0 0 0 var(--bb-line);
+  }
+}
+@keyframes lp-spring {
+  30% {
+    translate: 0 -0.1em;
+    rotate: -3deg;
+    scale: 1.04;
+  }
+  60% {
+    translate: 0 0.06em;
+    rotate: 2deg;
+  }
+}
+.lp-pause {
+  margin: 1rem 0 0;
 }
 .lp-lead {
   max-inline-size: 34rem;
@@ -307,6 +364,7 @@ header.header {
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
+  align-content: center;
   justify-content: center;
   min-block-size: 9.5rem;
   padding: 1.25rem;
@@ -362,6 +420,236 @@ header.header {
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--bb-ink-2);
+}
+/* A small scene on top of each reason. It runs while the card is on screen. */
+.lp-feature {
+  overflow: hidden;
+}
+.lp-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 7.5rem;
+  margin: -1.25rem -1.4rem 1.2rem;
+  border-block-end: 2px solid var(--bb-line);
+  background: var(--scene);
+  color: var(--bb-on-pastel);
+  font-family: var(--bb-font-mono);
+  font-size: 0.8rem;
+}
+.lp-scene > span {
+  inline-size: 100%;
+}
+.lp-scene i {
+  font-style: normal;
+}
+.lp-feature:nth-child(1) {
+  --scene: var(--bb-lilac);
+}
+.lp-feature:nth-child(3) {
+  --scene: var(--bb-peach);
+}
+.lp-feature:nth-child(4) {
+  --scene: var(--bb-sky);
+}
+.lp-feature:nth-child(5) {
+  --scene: var(--bb-mint);
+}
+.lp-feature:nth-child(6) {
+  --scene: var(--bb-pink);
+}
+.lp-fw,
+.lp-checks,
+.lp-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+.lp-fw i,
+.lp-checks i,
+.lp-keys i {
+  padding: 0.3rem 0.65rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 9px;
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  box-shadow: 3px 3px 0 var(--bb-line);
+}
+.lp-half {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  block-size: 100%;
+  background: var(--bb-bg);
+}
+.lp-half b {
+  inline-size: 4.6rem;
+  block-size: 2.2rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 11px;
+  background: var(--lp-accent);
+  box-shadow: 4px 4px 0 var(--bb-line);
+}
+.lp-race {
+  display: grid;
+  gap: 0.45rem;
+  margin-inline: 1.4rem;
+  container-type: inline-size;
+}
+.lp-race i {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 50%;
+  background: var(--bb-surface);
+  transition: translate calc(var(--bb-dur) * 2.4) var(--bb-ease);
+}
+.lp-race.is-far i {
+  translate: calc(100cqi - 1.6rem) 0;
+}
+.lp-lines {
+  display: grid;
+  gap: 0.5rem;
+  max-inline-size: 11rem;
+  padding: 0.8rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 12px;
+  background: var(--bb-surface);
+}
+.lp-lines i,
+.lp-lines b {
+  block-size: 0.5rem;
+  border-radius: 9px;
+  background: var(--bb-line);
+  transform-origin: 0 50%;
+}
+.lp-lines i:nth-child(2) {
+  inline-size: 75%;
+}
+.lp-lines i:nth-child(3) {
+  inline-size: 50%;
+}
+.lp-lines b {
+  inline-size: 3.5rem;
+  block-size: 1rem;
+  border: 2px solid var(--bb-line);
+  background: var(--lp-accent);
+}
+.lp-checks i::before {
+  content: '✓';
+  display: inline-block;
+  margin-inline-end: 0.35rem;
+  font-weight: 700;
+}
+.lp--live .lp-feature.is-on {
+  :is(.lp-fw, .lp-keys) i {
+    animation: lp-tap 4.8s infinite;
+  }
+  .lp-lines > * {
+    animation: lp-line 4.8s infinite;
+  }
+  .lp-checks i::before {
+    animation: lp-check 4.8s infinite;
+  }
+  .lp-half b {
+    animation: lp-tap 3.6s infinite;
+  }
+  .lp-half--dark b,
+  :is(.lp-fw, .lp-keys, .lp-lines, .lp-checks) > :nth-child(2),
+  .lp-checks i:nth-child(2)::before {
+    animation-delay: 0.6s;
+  }
+  :is(.lp-fw, .lp-keys, .lp-lines, .lp-checks) > :nth-child(3),
+  .lp-checks i:nth-child(3)::before {
+    animation-delay: 1.2s;
+  }
+  :is(.lp-fw, .lp-lines) > :nth-child(4) {
+    animation-delay: 1.8s;
+  }
+  .lp-fw > :nth-child(5) {
+    animation-delay: 2.4s;
+  }
+  .lp-fw > :nth-child(6) {
+    animation-delay: 3s;
+  }
+}
+@keyframes lp-tap {
+  0%,
+  10%,
+  100% {
+    translate: 0 0;
+    box-shadow: 3px 3px 0 var(--bb-line);
+  }
+  3%,
+  7% {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 var(--bb-line);
+  }
+}
+@keyframes lp-line {
+  0% {
+    scale: 0 1;
+  }
+  10%,
+  100% {
+    scale: 1 1;
+  }
+}
+@keyframes lp-check {
+  0% {
+    scale: 0;
+  }
+  6% {
+    scale: 1.5;
+  }
+  10%,
+  100% {
+    scale: 1;
+  }
+}
+
+/* Cards drop into place when they scroll into view. They never fade, so text is always readable. */
+.lp--reveal :is(.lp-tile, .lp-feature) {
+  translate: 0 3.5rem;
+  rotate: 1.5deg;
+  transition:
+    translate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+    rotate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1),
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.lp--reveal :is(.lp-tile, .lp-feature):nth-child(3n + 2) {
+  rotate: -1.5deg;
+  transition-delay: 0.08s, 0.08s, 0s, 0s;
+}
+.lp--reveal :is(.lp-tile, .lp-feature):nth-child(3n) {
+  transition-delay: 0.16s, 0.16s, 0s, 0s;
+}
+.lp--reveal :is(.lp-tile, .lp-feature).is-in {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+.lp-result {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: 1.25rem;
+  padding: 1rem 1.5rem;
+  border: 2px dashed var(--bb-line);
+  border-radius: 18px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-word,
+  .lp-stage__card,
+  .lp-tile {
+    transition: none;
+  }
 }
 .lp-start .lp-code {
   margin-block: 1.25rem 0;
