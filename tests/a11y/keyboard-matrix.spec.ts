@@ -200,6 +200,31 @@ const matrix: Record<string, Matrix> = {
       Space: closeButton('Space'),
     },
   },
+  drawer: {
+    html: `<button id="opener">Open</button><bb-drawer id="d"><span slot="heading">Title</span><button id="in">In</button></bb-drawer>`,
+    start: 'opener',
+    keys: {
+      Escape: async (page) => {
+        await press(page, 'Escape');
+        await expectProp(page, 'd', 'open', false);
+        await expectFocus(page, 'opener');
+      },
+      Tab: async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+      'Shift+Tab': async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Shift+Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+      Enter: closeButton('Enter'),
+      Space: closeButton('Space'),
+    },
+  },
   icon: { html: '<bb-icon id="x" name="check"></bb-icon>', start: '', keys: {} },
   input: {
     html: `<form id="f"><bb-input id="x" label="Name" name="n" clearable value="abc"></bb-input></form>`,

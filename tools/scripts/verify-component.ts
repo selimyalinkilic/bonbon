@@ -16,7 +16,7 @@ import { bonbonRules } from '../cem/validate.ts';
 import { assertDsd, renderComponent } from '../../tests/ssr/harness.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const BIG = new Set(['dialog', 'select', 'toast']);
+const BIG = new Set(['dialog', 'drawer', 'select', 'toast']);
 
 interface Check {
   name: string;

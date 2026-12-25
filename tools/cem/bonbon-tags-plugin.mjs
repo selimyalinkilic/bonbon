@@ -66,9 +66,37 @@ export function parseBonbonTags(tags) {
   return out;
 }
 
+const isKnobOf = (name, className) =>
+  name.startsWith(`--${className.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}-`);
+
+/**
+ * For a component that extends another one (bb-drawer extends bb-dialog) the analyzer replaces the
+ * types of its events with the parent's and copies the parent's CSS knobs. Put the own types back
+ * and drop the knobs, which carry the parent's name.
+ */
+export function restoreOwnApi(decl, ownEventTypes) {
+  for (const event of decl.events ?? []) {
+    const own = ownEventTypes?.get(event.name);
+    if (own) event.type = own;
+  }
+  if (decl.cssProperties) {
+    decl.cssProperties = decl.cssProperties.filter(
+      (prop) => !prop.inheritedFrom || !isKnobOf(prop.name, prop.inheritedFrom.name),
+    );
+  }
+}
+
 export function bonbonTagsPlugin() {
+  const ownEventTypes = new Map();
   return {
     name: 'bonbon-tags',
+    // Before the inheritance step, which runs in the package link phase.
+    moduleLinkPhase({ moduleDoc }) {
+      for (const decl of moduleDoc.declarations ?? []) {
+        const typed = (decl.events ?? []).filter((event) => event.type);
+        ownEventTypes.set(decl.name, new Map(typed.map((event) => [event.name, event.type])));
+      }
+    },
     // Point the manifest at the published output: src/**/*.ts becomes dist/**/*.js.
     packageLinkPhase({ customElementsManifest }) {
       const toDist = (path) =>
@@ -81,6 +109,7 @@ export function bonbonTagsPlugin() {
         }
         for (const decl of mod.declarations ?? []) {
           if (decl.kind === 'class') decl.module = undefined;
+          restoreOwnApi(decl, ownEventTypes.get(decl.name));
         }
       }
     },

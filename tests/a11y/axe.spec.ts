@@ -25,6 +25,7 @@ const pages = [
   'progress',
   'theme-toggle',
   'dialog',
+  'drawer',
   'toast',
 ] as const;
 const themes = ['light', 'dark'] as const;

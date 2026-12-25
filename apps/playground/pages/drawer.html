@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-drawer</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <style>
+      button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Drawer</h1>
+      <button type="button" data-testid="open-end">Open the filters</button>
+      <button type="button" data-testid="open-start">Open the menu</button>
+      <button type="button" data-testid="open-top">Open the search</button>
+      <button type="button" data-testid="open-bottom">Open the sheet</button>
+      <button type="button" data-testid="open-sticky">Open the required step</button>
+      <button type="button" data-testid="open-modeless">Open the notes</button>
+      <button type="button" data-testid="page-action">Page action</button>
+
+      <bb-drawer data-testid="end">
+        <h2 slot="heading">Filters</h2>
+        <p>Pick what you want to see.</p>
+        <button type="button" data-testid="end-inner">Reset</button>
+        <button type="button" slot="footer" data-testid="end-apply">Show results</button>
+      </bb-drawer>
+      <bb-drawer data-testid="start" placement="start" label="Menu"><p>Links.</p></bb-drawer>
+      <bb-drawer data-testid="top" placement="top" label="Search"><p>Search here.</p></bb-drawer>
+      <bb-drawer data-testid="bottom" placement="bottom" label="Share">
+        <p>Share the list.</p>
+      </bb-drawer>
+      <bb-drawer data-testid="sticky" non-dismissible label="Required step">
+        <p>Finish this step.</p>
+        <button type="button" slot="footer" data-testid="sticky-done">Continue</button>
+      </bb-drawer>
+      <bb-drawer data-testid="modeless" non-modal size="sm" label="Notes">
+        <p>The page stays usable.</p>
+      </bb-drawer>
+    </main>
+  </body>
+</html>

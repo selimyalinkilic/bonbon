@@ -31,6 +31,7 @@ const SAMPLES: Record<string, string> = {
   'bb-card': `<bb-card elevation="flat"><h3 slot="heading">Kargo takibi</h3><p>Takip kodu</p></bb-card>`,
   'bb-checkbox': `<bb-checkbox checked>Haber bülteni</bb-checkbox>`,
   'bb-dialog': `<bb-dialog label="Silme onayı">Bu kayıt silinecek.</bb-dialog>`,
+  'bb-drawer': `<bb-drawer label="Filters" placement="start">Pick a color.</bb-drawer>`,
   'bb-icon': `<bb-icon name="check"></bb-icon>`,
   'bb-input': `<bb-input label="Ad soyad" value="Deniz"></bb-input>`,
   'bb-loading-dots': `<bb-loading-dots label="Yükleniyor"></bb-loading-dots>`,
