@@ -14,6 +14,7 @@ export interface FocusAppearanceOptions {
 /**
  * WCAG 2.4.7 / 2.4.13: focus the element with focus-visible, then check the computed outline: not
  * `none`, at least minWidth wide, and at least minContrast against the colour inside and outside.
+ * A field may draw the ring on the box around its native control: that box is then checked.
  */
 export async function focusAppearance(
   page: Page,
@@ -29,6 +30,16 @@ export async function focusAppearance(
       let active: Element | null = document.activeElement;
       while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
       if (!active) return ['nothing received focus'];
+      const hasOutline = (node: Element) => {
+        const css = getComputedStyle(node);
+        return css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) > 0;
+      };
+      if (!hasOutline(active))
+        for (let box = active.parentElement; box; box = box.parentElement)
+          if (hasOutline(box) && box.matches(':focus-within')) {
+            active = box;
+            break;
+          }
 
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 1;
