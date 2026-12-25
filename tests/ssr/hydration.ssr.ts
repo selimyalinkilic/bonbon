@@ -36,6 +36,7 @@ const SAMPLES: Record<string, string> = {
   'bb-input': `<bb-input label="Ad soyad" value="Deniz"></bb-input>`,
   'bb-loading-dots': `<bb-loading-dots label="Yükleniyor"></bb-loading-dots>`,
   'bb-menu': `<bb-menu><bb-button slot="trigger">File</bb-button><bb-menu-item value="copy">Copy</bb-menu-item><bb-menu-item type="checkbox" checked>Grid</bb-menu-item></bb-menu>`,
+  'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,
   'bb-progress': `<bb-progress label="Yükleme" value="40" show-value></bb-progress>`,
   'bb-radio-group': `<bb-radio-group label="İletişim" value="mail"><bb-radio value="mail">E-posta</bb-radio><bb-radio value="sms">SMS</bb-radio></bb-radio-group>`,
   'bb-segmented': `<bb-segmented value="week"><bb-segment value="day">Gün</bb-segment><bb-segment value="week">Hafta</bb-segment></bb-segmented>`,

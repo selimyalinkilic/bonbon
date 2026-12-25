@@ -25,5 +25,6 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
 - `bb-drawer`: the same as `bb-dialog`; with `non-modal` the page behind stays reachable.
 - `bb-menu`: the trigger says it opens a menu and whether it is open; items are read with their position, a checkbox item with its state; Escape returns to the trigger.
+- `bb-popover`: opening moves focus to the named panel; tabbing past its content closes it and goes on in the page.
 - `bb-toast`: a normal toast is read without moving focus, an error toast interrupts, the close button is reachable.
 - `bb-select`: options, position ("2 of 5") and selection are announced; typing Turkish letters finds the option.

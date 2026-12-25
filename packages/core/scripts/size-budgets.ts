@@ -78,6 +78,7 @@ const COMPONENTS = [
   'input',
   'loading-dots',
   'menu',
+  'popover',
   'progress',
   'radio',
   'segmented',

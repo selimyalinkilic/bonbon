@@ -1,14 +1,12 @@
 import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { attachAnchor, supportsAnchorPositioning } from '../../internal/anchor.js';
 import { BonbonElement } from '../../internal/base.js';
-import { emit, emitChange, emitLifecycle } from '../../internal/events.js';
+import { emit, emitChange } from '../../internal/events.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
 import { closestLang } from '../../internal/i18n.js';
-import { setPopoverOpen } from '../../internal/popover.js';
+import { Popup } from '../../internal/popup.js';
 import { RovingFocus } from '../../internal/roving-focus.js';
-import { focusTarget } from '../../internal/trigger.js';
 import { Typeahead } from '../../internal/typeahead.js';
 
 import { strings } from './menu.strings.js';
@@ -159,10 +157,13 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   readonly #roving = new RovingFocus({ orientation: 'vertical', items: () => this.#enabled() });
   /** What takes the focus when the menu opens. */
   #enter: 'first' | 'last' | 'menu' = 'first';
-  #wasOpen = false;
-  #suppressClick = false;
-  #cleanup: (() => void) | undefined;
-  #generation = 0;
+  readonly #popup = new Popup(this, {
+    surface: 'menu',
+    haspopup: 'menu',
+    // Without a pointer (detail 0) the first item takes the focus, as the arrow keys expect.
+    onTrigger: (event) => this.#show(event.detail === 0 ? 'first' : 'menu'),
+    focusInside: () => this.#focusInside(),
+  });
 
   constructor() {
     super();
@@ -180,10 +181,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.#cleanup?.();
-    this.#cleanup = undefined;
-    this.#wasOpen = false;
-    this.open = false;
+    this.#popup.disconnect();
     this.#typeahead.reset();
   }
 
@@ -194,15 +192,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   /** Close the menu; the focus returns to the trigger if it was inside. */
   close(): void {
-    this.#close();
-  }
-
-  get #menu(): HTMLElement | null {
-    return this.renderRoot.querySelector<HTMLElement>('[part~="menu"]');
-  }
-
-  get #trigger(): HTMLElement | null {
-    return this.querySelector<HTMLElement>(':scope > [slot="trigger"]');
+    this.#popup.close();
   }
 
   #items(): BbMenuItem[] {
@@ -220,35 +210,18 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
     return item?.closest('bb-menu') === this ? item : null;
   }
 
-  /** The focused element, when it is an item or the menu surface. */
-  #hasFocus(): boolean {
-    const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
-    return !!active && this.contains(active) && !this.#trigger?.contains(active);
-  }
-
   #show(enter: 'first' | 'last' | 'menu'): void {
     this.#enter = enter;
     this.open = true;
   }
 
-  #close(): void {
-    // Before the popover goes: hiding the focused element would drop the focus to the page.
-    if (this.#hasFocus()) this.#trigger?.focus({ preventScroll: true });
-    this.open = false;
-  }
-
-  #syncTrigger = async (): Promise<void> => {
-    const trigger = this.#trigger;
-    if (isServer || !trigger) return;
-    this._name = (trigger.getAttribute('aria-label') ?? trigger.textContent ?? '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    const target = await focusTarget(trigger);
-    target.setAttribute('aria-haspopup', 'menu');
-    target.setAttribute('aria-expanded', String(this.open));
+  readonly #syncTrigger = (): void => {
+    if (isServer) return;
+    this._name = this.#popup.triggerName;
+    void this.#popup.syncTrigger();
   };
 
-  #syncItems = (): void => {
+  readonly #syncItems = (): void => {
     this.#items().forEach((item, i) => item.style.setProperty('--bb-i', String(i)));
   };
 
@@ -258,59 +231,16 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   protected override firstUpdated(): void {
     if (isServer) return;
-    if (!supportsAnchorPositioning()) this.setAttribute('data-anchor', 'js');
-    // Set from script: the CSS baseline gate does not list `position-try-fallbacks` yet.
-    else
-      this.#menu?.style.setProperty(
-        'position-try-fallbacks',
-        'flip-block, flip-inline, flip-block flip-inline',
-      );
-    this.#menu?.setAttribute('role', 'menu');
-    // The control in the slot brings the keyboard; these only follow its clicks.
-    const anchor = this.renderRoot.querySelector<HTMLElement>('[part~="anchor"]');
-    anchor?.addEventListener('pointerdown', this.#onTriggerPointerDown);
-    anchor?.addEventListener('click', this.#onTriggerClick);
+    this.#popup.connect();
+    // Client only: the SSR markup carries no role on its items either.
+    this.#popup.surface?.setAttribute('role', 'menu');
   }
 
   protected override updated(changed: PropertyValues<this>): void {
-    if (isServer || !changed.has('open') || this.open === this.#wasOpen) return;
-    const menu = this.#menu;
-    const anchor = this.renderRoot.querySelector<HTMLElement>('[part~="anchor"]');
-    if (!menu || !anchor) return;
-    this.#wasOpen = this.open;
-    const generation = ++this.#generation;
-    void this.#syncTrigger();
-    if (this.open) {
-      this.removeAttribute('data-positioned');
-      this.setAttribute('data-side', this.placement.startsWith('top') ? 'top' : 'bottom');
-      setPopoverOpen(menu, true);
-      const native = !this.hasAttribute('data-anchor');
-      if (native) this.#focusInside();
-      emitLifecycle(this, 'bb-open');
-      void attachAnchor(anchor, menu, { placement: this.placement, offset: 6 }).then((cleanup) => {
-        if (generation !== this.#generation || !this.open) {
-          cleanup();
-          return;
-        }
-        this.#cleanup = cleanup;
-        requestAnimationFrame(() => {
-          if (generation !== this.#generation) return;
-          this.setAttribute('data-positioned', '');
-          this.#measureSide(anchor, menu);
-          // The fallback keeps the menu invisible until it is placed, and that cannot take focus.
-          if (!native) this.#focusInside();
-        });
-      });
-    } else {
-      this.#cleanup?.();
-      this.#cleanup = undefined;
-      // `open` was set from outside while the focus was in the menu.
-      if (this.#hasFocus()) this.#trigger?.focus({ preventScroll: true });
-      setPopoverOpen(menu, false);
+    if (isServer || !changed.has('open') || !this.#popup.sync()) return;
+    if (!this.open) {
       this.#typeahead.reset();
       this.#enter = 'first';
-      this.removeAttribute('data-positioned');
-      emitLifecycle(this, 'bb-close');
     }
     void this.trackMotion();
   }
@@ -318,16 +248,10 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   #focusInside(): void {
     const items = this.#enabled();
     const target = this.#enter === 'menu' ? undefined : items.at(this.#enter === 'last' ? -1 : 0);
-    (target ?? this.#menu)?.focus({ preventScroll: true });
+    const menu = this.#popup.surface;
+    (target ?? menu)?.focus({ preventScroll: true });
     // Only the menu may scroll to the item; the page stays where it is.
-    const menu = this.#menu;
     if (menu) menu.scrollTop = this.#enter === 'last' ? menu.scrollHeight : 0;
-  }
-
-  /** Which side of the trigger the menu really opened on (it flips near the viewport edge). */
-  #measureSide(anchor: HTMLElement, menu: HTMLElement): void {
-    const below = menu.getBoundingClientRect().top >= anchor.getBoundingClientRect().bottom - 1;
-    this.setAttribute('data-side', below ? 'bottom' : 'top');
   }
 
   #choose(item: BbMenuItem, stay: boolean): void {
@@ -336,7 +260,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
       emitChange(item);
     }
     const detail = { value: item.value, checked: item.checked };
-    if (emit(this, 'bb-choose', detail, { cancelable: true }) && !stay) this.#close();
+    if (emit(this, 'bb-choose', detail, { cancelable: true }) && !stay) this.#popup.close();
   }
 
   readonly #onItemClick = (event: MouseEvent): void => {
@@ -354,33 +278,6 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   /** Enter closes the menu for a checkbox item too. */
   #entering = false;
 
-  readonly #onTriggerPointerDown = (): void => {
-    // Light dismiss closes the menu on pointerdown; the click that follows must not reopen it.
-    this.#suppressClick = this.open;
-  };
-
-  readonly #onTriggerClick = (event: MouseEvent): void => {
-    if (this.#suppressClick) {
-      this.#suppressClick = false;
-      this.#close();
-      return;
-    }
-    if (event.defaultPrevented) return;
-    if (this.open) this.#close();
-    // Without a pointer (detail 0) the first item takes the focus, as the arrow keys expect.
-    else this.#show(event.detail === 0 ? 'first' : 'menu');
-  };
-
-  readonly #onToggle = (event: Event): void => {
-    // Light dismiss closes the popover natively; keep our state in step.
-    if (
-      (event as ToggleEvent).newState === 'closed' &&
-      this.open &&
-      !this.#menu?.matches(':popover-open')
-    )
-      this.open = false;
-  };
-
   readonly #onPointerOver = (event: PointerEvent): void => {
     const item = this.#itemOf(event);
     if (item && !item.disabled && this.open) item.focus({ preventScroll: true });
@@ -389,7 +286,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   readonly #onKeydown = (event: KeyboardEvent): void => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const { key } = event;
-    if (this.#trigger?.contains(event.target as Node)) {
+    if (this.#popup.trigger?.contains(event.target as Node)) {
       if (key !== 'ArrowDown' && key !== 'ArrowUp') return;
       event.preventDefault();
       this.#show(key === 'ArrowUp' ? 'last' : 'first');
@@ -400,10 +297,10 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
     if (key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
-      this.#close();
+      this.#popup.close();
     } else if (key === 'Tab') {
       // Not prevented: the browser moves on from the trigger.
-      this.#close();
+      this.#popup.close();
     } else if (key === 'Enter' || key === ' ') {
       event.preventDefault();
       this.#entering = key === 'Enter';
@@ -434,7 +331,6 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
         tabindex="-1"
         aria-label=${name}
         data-testid=${testid('menu')}
-        @toggle=${this.#onToggle}
       >
         <slot @slotchange=${this.#syncItems}></slot>
       </div>`;

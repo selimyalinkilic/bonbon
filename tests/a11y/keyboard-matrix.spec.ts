@@ -325,6 +325,42 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  popover: {
+    html: around(
+      `<bb-popover id="p"><bb-button id="t" slot="trigger">View</bb-button><button id="a">One</button><button id="b">Two</button></bb-popover>`,
+    ),
+    start: 't',
+    keys: {
+      Enter: toggles('p', 'open', 'Enter', false, true),
+      Space: toggles('p', 'open', 'Space', false, true),
+      Escape: async (page) => {
+        await press(page, 'Enter');
+        await expectFocus(page, 'p');
+        await press(page, 'Escape');
+        await expectProp(page, 'p', 'open', false);
+        await expectFocus(page, 't');
+      },
+      Tab: async (page) => {
+        await press(page, 'Enter');
+        await expectFocus(page, 'p');
+        await press(page, 'Tab');
+        await expectFocus(page, 'a');
+        await press(page, 'Tab');
+        await expectFocus(page, 'b');
+        await expectProp(page, 'p', 'open', true);
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+        await expectProp(page, 'p', 'open', false);
+      },
+      'Shift+Tab': async (page) => {
+        await press(page, 'Enter');
+        await expectFocus(page, 'p');
+        await press(page, 'Shift+Tab');
+        await expectFocus(page, 't');
+        await expectProp(page, 'p', 'open', true);
+      },
+    },
+  },
   progress: { html: '<bb-progress id="x" value="40"></bb-progress>', start: '', keys: {} },
   radio: { html: around(radios), start: 'b', keys: arrows('c') },
   segmented: { html: around(segments), start: 'b', keys: arrows('c') },
