@@ -82,8 +82,9 @@ export const budgets = (): Budget[] => [
     entry: 'dist/cdn/bonbon.js',
     pkg: 'core',
     asIs: true,
-    target: 45 * KB,
-    limit: 45 * KB,
+    // 45 KB held for the first 19 components; it grows with the list, the budget per component does not.
+    target: 50 * KB,
+    limit: 50 * KB,
   },
   {
     name: 'bonbon-ui/button + Lit',

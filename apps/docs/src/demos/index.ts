@@ -34,6 +34,20 @@ const segmented: DemoDef = {
 </bb-segmented>`,
 };
 
+const menu: DemoDef = {
+  html: `<bb-menu>
+  <bb-button slot="trigger">File actions</bb-button>
+  <bb-menu-item value="rename">Rename</bb-menu-item>
+  <bb-menu-item value="copy">Make a copy</bb-menu-item>
+  <hr>
+  <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
+</bb-menu>
+<bb-menu>
+  <bb-button slot="trigger" variant="ghost">View</bb-button>
+  <bb-menu-item type="checkbox" value="grid" checked>Show the grid</bb-menu-item>
+  <bb-menu-item type="checkbox" value="rulers">Show the rulers</bb-menu-item>
+</bb-menu>`,
+};
 const select: DemoDef = {
   html: `<bb-select name="fruit" label="Fruit" placeholder="Pick one">
   <bb-option value="apple">Apple</bb-option>
@@ -129,6 +143,8 @@ export const demos: Record<string, DemoDef> = {
 <bb-loading-dots></bb-loading-dots>
 <bb-loading-dots size="lg" data-accent="mint"></bb-loading-dots>`,
   },
+  'bb-menu': menu,
+  'bb-menu-item': menu,
   'bb-option': select,
   'bb-progress': {
     stack: true,

@@ -26,6 +26,7 @@ const pages = [
   'theme-toggle',
   'dialog',
   'drawer',
+  'menu',
   'toast',
 ] as const;
 const themes = ['light', 'dark'] as const;

@@ -58,6 +58,8 @@ Per framework:
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
+- `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
+- `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
 - `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select list, with a check that draws on when selected.
 - `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
 - `bb-radio` (`bonbon-ui/radio`): Radio option with a dot that pops in when selected.
@@ -98,6 +100,8 @@ Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` 
 | `bb-icon`           | `ready`, `missing`                      |
 | `bb-input`          | `valid`, `invalid`                      |
 | `bb-loading-dots`   | `loading`                               |
+| `bb-menu`           | `open`, `closed`                        |
+| `bb-menu-item`      | `idle`, `checked`, `unchecked`          |
 | `bb-option`         | `selected`, `unselected`                |
 | `bb-progress`       | `loading`, `complete`, `indeterminate`  |
 | `bb-radio`          | `checked`, `unchecked`                  |

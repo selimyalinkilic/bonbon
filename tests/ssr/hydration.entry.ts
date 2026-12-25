@@ -10,6 +10,7 @@ import '../../packages/core/dist/components/drawer/index.js';
 import '../../packages/core/dist/components/icon/index.js';
 import '../../packages/core/dist/components/input/index.js';
 import '../../packages/core/dist/components/loading-dots/index.js';
+import '../../packages/core/dist/components/menu/index.js';
 import '../../packages/core/dist/components/progress/index.js';
 import '../../packages/core/dist/components/radio/index.js';
 import '../../packages/core/dist/components/segmented/index.js';
