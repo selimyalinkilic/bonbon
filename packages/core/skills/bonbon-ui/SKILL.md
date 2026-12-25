@@ -54,6 +54,7 @@ Per framework:
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
+- `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
@@ -93,6 +94,7 @@ Forms: `bb-input`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` 
 | `bb-card`           | `idle`                                  |
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
 | `bb-dialog`         | `open`, `closed`                        |
+| `bb-drawer`         | `open`, `closed`                        |
 | `bb-icon`           | `ready`, `missing`                      |
 | `bb-input`          | `valid`, `invalid`                      |
 | `bb-loading-dots`   | `loading`                               |

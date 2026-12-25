@@ -22,6 +22,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-accordion', display: 'block', minBlock: '3.5rem' },
   { tag: 'bb-accordion-item', display: 'block', minBlock: '3.5rem' },
   { tag: 'bb-dialog', display: 'none' },
+  { tag: 'bb-drawer', display: 'none' },
   { tag: 'bb-tabs', display: 'block', minBlock: '3rem' },
   { tag: 'bb-tab', display: 'inline-block', minInline: '4rem', minBlock: '2.5rem' },
   { tag: 'bb-tab-panel', display: 'block' },

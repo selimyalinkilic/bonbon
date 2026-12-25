@@ -6,6 +6,7 @@ import '../../packages/core/dist/components/button/index.js';
 import '../../packages/core/dist/components/card/index.js';
 import '../../packages/core/dist/components/checkbox/index.js';
 import '../../packages/core/dist/components/dialog/index.js';
+import '../../packages/core/dist/components/drawer/index.js';
 import '../../packages/core/dist/components/icon/index.js';
 import '../../packages/core/dist/components/input/index.js';
 import '../../packages/core/dist/components/loading-dots/index.js';

@@ -1,0 +1,74 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-drawer.stories';
+
+<Meta of={Stories} />
+
+# Drawer
+
+A panel that slides in from an edge of the screen: filters, a cart, navigation, or a bottom sheet on a phone. It builds on `bb-dialog`, so the focus trap, Escape and returning focus come from the browser.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+Pick the edge with `placement`: `end` (default) and `start` follow the text direction, `bottom` suits phones. Put a heading element in the `heading` slot; it names the drawer.
+
+<Canvas of={Stories.Variants} />
+
+**Do:** use it for content that belongs to the page behind it, and keep the main action in the `footer` slot.
+**Don't:** use it for a short yes or no question; `bb-dialog` is clearer. Don't open one drawer from another.
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+`bb-request-close` is cancelable; `preventDefault()` keeps the drawer open. With `non-modal` there is no backdrop and the page behind stays usable.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+A side drawer takes its width from `size`, a top or bottom one its largest height. `--bb-drawer-size` overrides both.
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute         | Values                                                           |
+| ----------------- | ---------------------------------------------------------------- |
+| `open`            | boolean, shows the drawer                                        |
+| `placement`       | `start`, `end`, `top`, `bottom`                                  |
+| `size`            | `sm`, `md`, `lg`, `full`                                         |
+| `non-modal`       | opens without a focus trap                                       |
+| `non-dismissible` | Escape, the backdrop and swipes do not close it, no close button |
+| `label`           | accessible name when the heading slot is empty                   |
+
+Slots: `heading`, default, `footer`, `close`. Methods: `show()`, `close()` (reason `api`).
+
+Events: `bb-open`, `bb-after-open`, `bb-request-close` (cancelable, `detail.reason`: `escape`, `backdrop`, `close-button`, `swipe`, `api`), `bb-close`, `bb-after-close` (when the exit animation is done).
+
+## Test contract
+
+| Part                                | `data-testid`                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `dialog`, `backdrop`, `panel`       | `${testid}__dialog`, `${testid}__backdrop`, `${testid}__panel`                  |
+| `header`, `body`, `footer`, `close` | `${testid}__header`, `${testid}__body`, `${testid}__footer`, `${testid}__close` |
+
+`data-state` values: `open`, `closed`. `data-animating` is set while it animates; `waitForMotionIdle` waits for it.
+
+## Accessibility
+
+- Native `<dialog>` and `showModal()`: focus stays in the drawer, the background is `inert` and Escape sends a close request.
+- The heading slot names the drawer; when it is empty, `label` or the built-in text does.
+- Focus returns to the element that opened it.
+- Swiping is an extra for touch. The close button, Escape and the backdrop do the same.
+
+## Motion
+
+The panel travels in from its edge with a calm curve and settles with a small spring, while the backdrop fades in. The footer buttons appear in turn. The exit is faster. On touch the panel follows the finger from its header: let go far enough or fast enough and it closes, otherwise it moves back. Under reduced motion it appears in place.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

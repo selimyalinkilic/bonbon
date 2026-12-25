@@ -73,6 +73,7 @@ const COMPONENTS = [
   'card',
   'checkbox',
   'dialog',
+  'drawer',
   'icon',
   'input',
   'loading-dots',
@@ -90,6 +91,7 @@ const COMPONENTS = [
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   dialog: 9 * KB,
+  drawer: 9 * KB,
   select: 9 * KB,
   toast: 9 * KB,
 };

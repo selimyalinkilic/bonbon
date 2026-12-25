@@ -1,4 +1,10 @@
-import { html, isServer, type PropertyValues } from 'lit';
+import {
+  html,
+  isServer,
+  type CSSResultGroup,
+  type PropertyDeclarations,
+  type PropertyValues,
+} from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
@@ -9,7 +15,8 @@ import { isReduced, readMotion } from '../../motion/js/env.js';
 import { strings } from './dialog.strings.js';
 import { styles } from './dialog.styles.js';
 
-type DialogCloseReason = 'escape' | 'backdrop' | 'close-button' | 'api';
+/** `swipe` comes from `bb-drawer`, which builds on this class. */
+type DialogCloseReason = 'escape' | 'backdrop' | 'close-button' | 'api' | 'swipe';
 
 const CLOSE_ICON = 'M6 6l12 12M18 6L6 18';
 
@@ -54,9 +61,9 @@ function deepActiveElement(): HTMLElement | null {
  * @fires {Event} bb-after-close - The exit animation finished
  */
 export class BbDialog extends HostLabelMixin(BonbonElement) {
-  static override styles = [BonbonElement.styles, styles];
-  static override strings = strings;
-  static override properties = {
+  static override styles: CSSResultGroup[] = [BonbonElement.styles, styles];
+  static override strings: typeof BonbonElement.strings = strings;
+  static override properties: PropertyDeclarations = {
     open: { type: Boolean, reflect: true },
     nonModal: { type: Boolean, reflect: true, attribute: 'non-modal' },
     nonDismissible: { type: Boolean, reflect: true, attribute: 'non-dismissible' },
@@ -114,7 +121,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
 
   /** Ask to close (reason `api`); the request can be cancelled. Returns whether it closed. */
   close(): boolean {
-    return this.#requestClose('api');
+    return this.requestClose('api');
   }
 
   get #dialog(): HTMLDialogElement | null {
@@ -126,7 +133,8 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
     else if (event.command === 'close' || event.command === '--close') this.close();
   };
 
-  #requestClose(reason: DialogCloseReason): boolean {
+  /** Fires the cancelable `bb-request-close` and closes unless it was prevented. */
+  protected requestClose(reason: DialogCloseReason): boolean {
     if (!this.open) return true;
     const ok = emitLifecycle(this, 'bb-request-close', { reason }, { cancelable: true });
     if (ok) this.open = false;
@@ -136,7 +144,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
   readonly #onCancel = (event: Event): void => {
     // Escape: never let the platform close it; our request decides.
     event.preventDefault();
-    if (!this.nonDismissible) this.#requestClose('escape');
+    if (!this.nonDismissible) this.requestClose('escape');
   };
 
   readonly #onNativeClose = (): void => {
@@ -146,7 +154,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
   };
 
   #onBackdrop(): void {
-    if (!this.nonDismissible) this.#requestClose('backdrop');
+    if (!this.nonDismissible) this.requestClose('backdrop');
   }
 
   /** Resolve once animations running inside the dialog are done (or a safety timeout passes). */
@@ -237,7 +245,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
                   type="button"
                   aria-label=${this.t('close')}
                   data-testid=${testid('close')}
-                  @click=${() => this.#requestClose('close-button')}
+                  @click=${() => this.requestClose('close-button')}
                 >
                   <slot name="close"
                     ><svg viewBox="0 0 24 24" aria-hidden="true"><path d=${CLOSE_ICON}></path></svg

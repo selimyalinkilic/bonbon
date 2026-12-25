@@ -97,6 +97,21 @@ export const demos: Record<string, DemoDef> = {
   <bb-button slot="footer" variant="danger" data-demo-close="#demo-dialog">Cancel order</bb-button>
 </bb-dialog>`,
   },
+  'bb-drawer': {
+    html: `<bb-button data-demo-open="#demo-drawer">Open the filters</bb-button>
+<bb-button variant="ghost" data-demo-open="#demo-sheet">Open a bottom sheet</bb-button>
+<bb-drawer id="demo-drawer">
+  <h2 slot="heading">Filters</h2>
+  <p><bb-checkbox checked>In stock</bb-checkbox></p>
+  <p><bb-checkbox>On sale</bb-checkbox></p>
+  <bb-button slot="footer" data-demo-close="#demo-drawer">Show results</bb-button>
+</bb-drawer>
+<bb-drawer id="demo-sheet" placement="bottom" size="sm">
+  <h2 slot="heading">Share the list</h2>
+  <p>On a phone you can swipe this sheet down.</p>
+  <bb-button slot="footer" data-demo-close="#demo-sheet">Copy the link</bb-button>
+</bb-drawer>`,
+  },
   'bb-icon': {
     html: `<bb-icon name="sparkle" size="lg" animation="pop" trigger="always"></bb-icon>
 <bb-icon name="bell" size="lg" animation="shake" trigger="hover" label="Notifications"></bb-icon>

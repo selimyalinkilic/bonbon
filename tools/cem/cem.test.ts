@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { NAME_PATTERN, pascal, plan, render } from '../scripts/new-component.ts';
 import { styleViolations } from '../scripts/verify-component.ts';
-import { parseBonbonTags } from './bonbon-tags-plugin.mjs';
+import { parseBonbonTags, restoreOwnApi } from './bonbon-tags-plugin.mjs';
 import { readFileSync } from 'node:fs';
 
 import { isNoState, STATE_DICTIONARY } from './state-dictionary.ts';
@@ -31,6 +31,30 @@ test('parseBonbonTags reads model, state, testid-part, motion, since and tag', (
     motion: ['press', 'slide(thumb)', 'draw(icon)'],
     since: '0.1.0',
   });
+});
+
+test('restoreOwnApi keeps the event types of a subclass and drops the CSS knobs of its parent', () => {
+  const inheritedFrom = { name: 'BbDialog' };
+  const drawer = {
+    events: [
+      { name: 'bb-request-close', type: { text: 'parent' }, inheritedFrom },
+      { name: 'bb-open', type: { text: 'Event' }, inheritedFrom },
+    ],
+    cssProperties: [
+      { name: '--bb-drawer-size' },
+      { name: '--bb-dialog-width', inheritedFrom },
+      { name: '--bb-dur', inheritedFrom },
+    ],
+  };
+  restoreOwnApi(drawer, new Map([['bb-request-close', { text: 'own' }]]));
+  assert.deepEqual(
+    drawer.events.map((event) => event.type.text),
+    ['own', 'Event'],
+  );
+  assert.deepEqual(
+    drawer.cssProperties.map((prop) => prop.name),
+    ['--bb-drawer-size', '--bb-dur'],
+  );
 });
 
 const decl = (extra: object) => ({
