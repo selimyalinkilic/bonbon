@@ -1,10 +1,10 @@
 import { css } from 'lit';
 
+// The space is padding inside, not a margin of the host: `* { margin: 0 }` would take that away.
 export const styles = css`
   :host {
     --_line: var(--bb-line-width, 2px) solid var(--bb-line);
     display: block;
-    margin-block: var(--bb-divider-gap, var(--bb-space-4));
   }
   :host([variant='dashed']) {
     --_line: var(--bb-line-width, 2px) dashed var(--bb-line);
@@ -13,6 +13,7 @@ export const styles = css`
     display: flex;
     align-items: center;
     gap: var(--bb-space-3);
+    padding-block: var(--bb-divider-gap, var(--bb-space-4));
     font: var(--bb-text-label);
     color: var(--bb-ink-2);
   }
@@ -30,12 +31,13 @@ export const styles = css`
     display: inline-block;
     align-self: stretch;
     min-block-size: 1.5em;
-    margin-block: 0;
-    margin-inline: var(--bb-divider-gap, var(--bb-space-3));
     vertical-align: middle;
   }
   :host([orientation='vertical']) [part~='base'] {
+    box-sizing: border-box;
     flex-direction: column;
+    padding-block: 0;
+    padding-inline: var(--bb-divider-gap, var(--bb-space-3));
     block-size: 100%;
     min-block-size: inherit;
   }
