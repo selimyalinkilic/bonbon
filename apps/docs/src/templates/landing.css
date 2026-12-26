@@ -13,6 +13,10 @@ html {
     scroll-behavior: smooth;
   }
 }
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.site-top {
+  display: contents;
+}
 .site-brand {
   color: var(--bb-ink);
   font: var(--bb-text-title);

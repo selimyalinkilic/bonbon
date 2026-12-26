@@ -18,6 +18,10 @@ body {
 .store h1:focus {
   outline: none;
 }
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.store-top {
+  display: contents;
+}
 .store-brand {
   color: var(--bb-ink);
   font: var(--bb-text-title);

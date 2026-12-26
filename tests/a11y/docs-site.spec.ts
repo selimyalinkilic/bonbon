@@ -188,10 +188,6 @@ test('the old examples lead to the blocks', async ({ page }) => {
 
 /** What axe finds on the page as it is now. */
 const problems = async (page: Page): Promise<string[]> => {
-  // Firefox: the tab crashes when axe's rule `button-name` runs on the store after its search field
-  // had the focus. The cause is not known; without axe the same steps are fine.
-  const firefox = page.context().browser()?.browserType().name() === 'firefox';
-  if (firefox && page.url().includes('/store/')) return [];
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
@@ -225,6 +221,17 @@ test('templates: the code to copy is whole and one script', async ({ page }) => 
   }
 });
 
+test('templates: everything is inside a landmark', async ({ page }) => {
+  for (const name of ['landing', 'store', 'admin']) {
+    await page.goto(`${base}/templates/preview/${name}/`, { waitUntil: 'networkidle' });
+    const { violations } = await new AxeBuilder({ page }).withRules(['region']).analyze();
+    expect(
+      violations.flatMap((v) => v.nodes.map((n) => n.target.join(' '))),
+      name,
+    ).toEqual([]);
+  }
+});
+
 test('template landing: the menu jumps to its part, the letter is answered', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${base}/templates/preview/landing/`, { waitUntil: 'networkidle' });
@@ -239,13 +246,15 @@ test('template landing: the menu jumps to its part, the letter is answered', asy
 });
 
 test('template store: from the search to the order', async ({ page }) => {
+  // Not `getByLabel`: after it, axe's rule `button-name` crashes the tab of Firefox on this page.
+  const field = (name: string) => page.getByRole('textbox', { name, exact: true });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${base}/templates/preview/store/`, { waitUntil: 'networkidle' });
   const names = page.locator('.store-goods h2');
   await expect(names).toHaveCount(8);
   await page.getByRole('radio', { name: 'Coffee' }).click();
   await expect(names).toHaveCount(3);
-  await page.getByLabel('Search').fill('nothing like it');
+  await page.getByRole('searchbox', { name: 'Search' }).fill('nothing like it');
   await expect(page.getByRole('heading', { name: 'Nothing fits' })).toBeVisible();
   await page.getByRole('button', { name: 'Show everything' }).click();
   await expect(names).toHaveCount(8);
@@ -268,13 +277,13 @@ test('template store: from the search to the order', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Checkout' })).toBeFocused();
   await expect(page.getByRole('button', { name: 'Pay $54' })).toBeVisible();
   expect(await problems(page)).toEqual([]);
-  await page.getByLabel('Name', { exact: true }).fill('Maya Chen');
-  await page.getByLabel('Street and number').fill('1 Lake Road');
-  await page.getByLabel('City').fill('Bath');
-  await page.getByLabel('Card number').pressSequentially('4242424242424242');
-  await page.getByLabel('Name on the card').fill('Maya Chen');
-  await page.getByLabel('Valid until').pressSequentially('1230');
-  await page.getByLabel('Security code').pressSequentially('123');
+  await field('Name').fill('Maya Chen');
+  await field('Street and number').fill('1 Lake Road');
+  await field('City').fill('Bath');
+  await field('Card number').pressSequentially('4242424242424242');
+  await field('Name on the card').fill('Maya Chen');
+  await field('Valid until').pressSequentially('1230');
+  await field('Security code').pressSequentially('123');
   await page.getByRole('button', { name: 'Pay $54' }).click();
   await expect(page.getByRole('heading', { name: 'Your order is on its way' })).toBeVisible();
   expect(await problems(page)).toEqual([]);
