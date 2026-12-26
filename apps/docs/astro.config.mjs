@@ -60,7 +60,7 @@ export default defineConfig({
         },
         {
           label: 'Resources',
-          items: [{ slug: 'icons' }, { slug: 'email' }, { slug: 'cli' }, { slug: 'ai' }],
+          items: [{ slug: 'editor' }, { slug: 'icons' }, { slug: 'email' }, { slug: 'cli' }, { slug: 'ai' }],
         },
         {
           label: 'Testing',

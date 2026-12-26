@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-editor</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/editor.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Editor</h1>
+      <form>
+        <bb-editor
+          data-testid="body"
+          name="body"
+          label="Message"
+          description="Everybody can read it."
+          placeholder="Write something"
+          required
+        ></bb-editor>
+      </form>
+      <bb-rich-text
+        data-testid="view"
+        value='{"type":"doc","content":[{"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Plan"}]},{"type":"paragraph","content":[{"type":"text","text":"Bring "},{"type":"text","marks":[{"type":"strong"}],"text":"warm"},{"type":"text","text":" clothes, see "},{"type":"text","marks":[{"type":"link","attrs":{"href":"https://example.com/list"}}],"text":"the list"},{"type":"text","text":"."}]},{"type":"bullet_list","content":[{"type":"list_item","content":[{"type":"paragraph","content":[{"type":"text","text":"Tent"}]}]},{"type":"list_item","content":[{"type":"paragraph","content":[{"type":"text","text":"Lamp"}]}]}]}]}'
+      ></bb-rich-text>
+    </main>
+  </body>
+</html>

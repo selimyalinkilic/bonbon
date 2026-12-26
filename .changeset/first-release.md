@@ -4,6 +4,7 @@
 '@bonbon-ui/icons': minor
 '@bonbon-ui/testing': minor
 '@bonbon-ui/email': minor
+'@bonbon-ui/editor': minor
 '@bonbon-ui/react': minor
 '@bonbon-ui/vue': minor
 '@bonbon-ui/svelte': minor

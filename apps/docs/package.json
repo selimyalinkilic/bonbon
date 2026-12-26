@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "catalog:",
+    "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/email": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",
     "astro": "catalog:",

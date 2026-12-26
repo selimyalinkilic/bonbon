@@ -30,15 +30,16 @@ import 'bonbon-ui/button';
 
 ## Packages
 
-| Package                                                                                                                                                     | What it is                                 |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| [`bonbon-ui`](packages/core)                                                                                                                                | The elements                               |
-| [`@bonbon-ui/tokens`](packages/tokens)                                                                                                                      | CSS variables and themes                   |
-| [`@bonbon-ui/icons`](packages/icons)                                                                                                                        | Line icons                                 |
-| [`react`](packages/react), [`vue`](packages/vue), [`svelte`](packages/svelte), [`angular`](packages/angular), [`solid`](packages/solid) under `@bonbon-ui/` | Typed framework packages                   |
-| [`@bonbon-ui/email`](packages/email)                                                                                                                        | Email components, templates and a renderer |
-| [`@bonbon-ui/testing`](packages/testing)                                                                                                                    | Playwright helpers                         |
-| [`@bonbon-ui/cli`](packages/cli)                                                                                                                            | Setup, eject, theme and doctor             |
+| Package                                                                                                                                                     | What it is                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [`bonbon-ui`](packages/core)                                                                                                                                | The elements                                           |
+| [`@bonbon-ui/tokens`](packages/tokens)                                                                                                                      | CSS variables and themes                               |
+| [`@bonbon-ui/icons`](packages/icons)                                                                                                                        | Line icons                                             |
+| [`react`](packages/react), [`vue`](packages/vue), [`svelte`](packages/svelte), [`angular`](packages/angular), [`solid`](packages/solid) under `@bonbon-ui/` | Typed framework packages                               |
+| [`@bonbon-ui/email`](packages/email)                                                                                                                        | Email components, templates and a renderer             |
+| [`@bonbon-ui/editor`](packages/editor)                                                                                                                      | Rich text editor and viewer; JSON content, no raw HTML |
+| [`@bonbon-ui/testing`](packages/testing)                                                                                                                    | Playwright helpers                                     |
+| [`@bonbon-ui/cli`](packages/cli)                                                                                                                            | Setup, eject, theme and doctor                         |
 
 Bonbon is in `0.x`: a minor version may contain breaking changes.
 

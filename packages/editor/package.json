@@ -1,0 +1,77 @@
+{
+  "name": "@bonbon-ui/editor",
+  "version": "0.0.0",
+  "description": "Rich text editor and viewer: JSON content, a fixed schema, no raw HTML.",
+  "keywords": [
+    "bonbon",
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "web-components",
+    "prosemirror"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "directory": "packages/editor"
+  },
+  "homepage": "https://bonbon.sylab.dev/editor/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./rich-text": {
+      "types": "./dist/rich-text/index.d.ts",
+      "default": "./dist/rich-text/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/editor/index.js",
+    "./dist/rich-text/index.js",
+    "./src/**/index.ts"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "size": "tsx scripts/size.ts"
+  },
+  "dependencies": {
+    "bonbon-ui": "workspace:*",
+    "lit": "catalog:",
+    "prosemirror-commands": "catalog:",
+    "prosemirror-history": "catalog:",
+    "prosemirror-inputrules": "catalog:",
+    "prosemirror-keymap": "catalog:",
+    "prosemirror-model": "catalog:",
+    "prosemirror-schema-list": "catalog:",
+    "prosemirror-state": "catalog:",
+    "prosemirror-view": "catalog:"
+  },
+  "devDependencies": {
+    "@lit-labs/ssr": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
