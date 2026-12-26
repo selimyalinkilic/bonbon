@@ -54,7 +54,6 @@ import '../../packages/core/dist/components/navbar/index.js';
 import '../../packages/core/dist/components/footer/index.js';
 import '../../packages/core/dist/components/scrollspy/index.js';
 import '../../packages/core/dist/components/range-slider/index.js';
-import '../../packages/core/dist/components/lightbox/index.js';
 import '../../packages/core/dist/components/field-group/index.js';
 import '../../packages/core/dist/components/sidebar/index.js';
 import '../../packages/core/dist/components/time-picker/index.js';

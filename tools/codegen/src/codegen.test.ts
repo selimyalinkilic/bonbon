@@ -205,11 +205,34 @@ test(
     assert.equal(upload?.attr, undefined);
     // The viewer alone must not bring the editor with it.
     assert.doesNotMatch(
-      get(emitTarget('react', editor, true), 'rich-text.ts'),
+      get(emitTarget('react', editor, 'editor'), 'rich-text.ts'),
       /from '@bonbon-ui\/editor';/,
     );
-    assert.match(get(emitTarget('vue', editor, true), 'index.ts'), /const BonbonEditorVue/);
-    assert.match(get(emitTarget('angular', editor, true), 'index.ts'), /const BONBON_EDITOR/);
+    assert.match(get(emitTarget('vue', editor, 'editor'), 'index.ts'), /const BonbonEditorVue/);
+    assert.match(get(emitTarget('angular', editor, 'editor'), 'index.ts'), /const BONBON_EDITOR/);
     assert.match(get(emitLlms(editor), 'llms.txt'), /- bb-editor:/);
   },
 );
+
+const lightboxCem = join(
+  import.meta.dirname,
+  '../../../packages/lightbox/dist/custom-elements.json',
+);
+test('the lightbox has wrappers of its own as well', { skip: !existsSync(lightboxCem) }, () => {
+  const lightbox = buildModel(JSON.parse(readFileSync(lightboxCem, 'utf8')) as Cem);
+  assert.deepEqual(
+    lightbox.map((e) => [e.tag, e.module]),
+    [['bb-lightbox', '@bonbon-ui/lightbox']],
+  );
+  // What it takes from the dialog is there, too.
+  for (const name of ['open', 'label', 'index', 'autoplay', 'thumbnails'])
+    assert.ok(
+      lightbox[0]?.props.some((p) => p.name === name),
+      name,
+    );
+  assert.match(get(emitTarget('vue', lightbox, 'lightbox'), 'index.ts'), /const BonbonLightboxVue/);
+  assert.match(
+    get(emitTarget('angular', lightbox, 'lightbox'), 'index.ts'),
+    /const BONBON_LIGHTBOX/,
+  );
+});

@@ -22,7 +22,8 @@
   "sideEffects": [
     "./dist/index.js",
     "./dist/generated/*.js",
-    "./dist/editor/*"
+    "./dist/editor/*",
+    "./dist/lightbox/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -34,6 +35,10 @@
     "./editor": {
       "types": "./dist/editor/index.d.ts",
       "default": "./dist/editor/index.js"
+    },
+    "./lightbox": {
+      "types": "./dist/lightbox/index.d.ts",
+      "default": "./dist/lightbox/index.js"
     },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
@@ -47,7 +52,7 @@
   },
   "scripts": {
     "gen": "tsx ../../tools/codegen/src/run.ts vue --out .",
-    "build": "pnpm gen && tsc -p tsconfig.build.json",
+    "build": "pnpm gen && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "typecheck": "pnpm gen && tsc -p tsconfig.json",
     "wrappers": "pnpm build && tsc -p tsconfig.json && node --import tsx --test \"test/*.test.ts\"",
     "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\"",
@@ -55,11 +60,13 @@
   },
   "peerDependencies": {
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "bonbon-ui": "workspace:*",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
@@ -70,6 +77,9 @@
   },
   "peerDependenciesMeta": {
     "@bonbon-ui/editor": {
+      "optional": true
+    },
+    "@bonbon-ui/lightbox": {
       "optional": true
     }
   }

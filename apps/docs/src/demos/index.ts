@@ -796,15 +796,6 @@ export const demos: Record<string, DemoDef> = {
       },
     ],
   },
-  'bb-lightbox': {
-    html: `<bb-lightbox label="From the shop">
-  <div style="display:flex;flex-wrap:wrap;gap:1rem">
-    <a href="/demo/lake.svg" data-caption="The lake behind the roastery"><img src="/demo/lake.svg" alt="A lake between hills" width="160" /></a>
-    <a href="/demo/shop-kettle.svg"><img src="/demo/shop-kettle.svg" alt="A kettle with a long neck" width="160" /></a>
-    <a href="/demo/shop-mug.svg" data-caption="Our tall mug, 350 ml"><img src="/demo/shop-mug.svg" alt="A tall mug" width="160" /></a>
-  </div>
-</bb-lightbox>`,
-  },
   'bb-compare': {
     stack: true,
     html: `<bb-compare label="The lake in color and in black and white" before-label="Before" after-label="After" style="inline-size:min(100%,32rem)">

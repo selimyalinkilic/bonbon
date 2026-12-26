@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fixture: bb-lightbox</title>
     <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/lightbox.ts"></script>
   </head>
   <body>
     <main style="display: grid; gap: 16px; justify-items: start">
@@ -41,6 +42,107 @@
           ><img
             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
             alt="Alone"
+            width="80"
+            height="60"
+        /></a>
+      </bb-lightbox>
+      <bb-lightbox
+        data-testid="all"
+        label="Everything"
+        slideshow
+        loop
+        zoom
+        fullscreen
+        download
+        thumbnails
+        effect="slide"
+        interval="1000"
+      >
+        <a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Plum"
+            width="80"
+            height="60" /></a
+        ><a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='1400'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='1400'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Khaki"
+            width="80"
+            height="60" /></a
+        ><a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='pink'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='pink'/%3E%3C/svg%3E"
+            alt="Pink"
+            width="80"
+            height="60"
+        /></a>
+      </bb-lightbox>
+      <bb-lightbox data-testid="auto" label="By itself" autoplay interval="1000">
+        <a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="First"
+            width="80"
+            height="60" /></a
+        ><a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Second"
+            width="80"
+            height="60"
+        /></a>
+      </bb-lightbox>
+      <bb-lightbox data-testid="films" label="Films">
+        <a
+          href="#boat"
+          data-film
+          data-type="video"
+          data-captions="data:text/vtt,WEBVTT"
+          data-caption="A boat on a lake"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Boat"
+            width="80"
+            height="60"
+        /></a>
+        <a href="#boat" data-film data-type="video" data-muted
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Boat again"
+            width="80"
+            height="60"
+        /></a>
+        <a href="https://youtu.be/aqz-KE-bpKQ?t=12"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='pink'/%3E%3C/svg%3E"
+            alt="Talk"
+            width="80"
+            height="60"
+        /></a>
+        <a href="https://vimeo.com/1084537"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Old film"
+            width="80"
+            height="60"
+        /></a>
+        <a href="/none.mp4"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Gone"
+            width="80"
+            height="60"
+        /></a>
+        <a href="javascript:alert(1)"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Bad"
             width="80"
             height="60"
         /></a>

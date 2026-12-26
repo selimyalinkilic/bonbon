@@ -9,7 +9,8 @@ import { definedProps } from '../src/glue.js';
 
 const dir = join(import.meta.dirname, '..', 'src', 'generated');
 const editor = join(dir, '..', 'editor');
-const files = [dir, editor].flatMap((from) =>
+const lightbox = join(dir, '..', 'lightbox');
+const files = [dir, editor, lightbox].flatMap((from) =>
   readdirSync(from)
     .filter((f) => f.endsWith('.svelte'))
     .map((f) => join(from, f)),
@@ -50,7 +51,7 @@ test('a snippet that collides with a prop is suffixed', () => {
 });
 
 test('index exports one component per element file', () => {
-  for (const from of [dir, editor]) {
+  for (const from of [dir, editor, lightbox]) {
     const index = readFileSync(join(from, 'index.js'), 'utf8');
     for (const file of readdirSync(from).filter((f) => f.endsWith('.svelte')))
       assert.ok(index.includes(file), file);

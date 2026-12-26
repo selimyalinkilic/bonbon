@@ -38,7 +38,7 @@ setStrings('de', {
 });
 ```
 
-- [`strings.json`](/strings.json) lists every element with its keys and English texts. It is also in the packages, as `bonbon-ui/strings.json` and `@bonbon-ui/editor/strings.json`.
+- [`strings.json`](/strings.json) lists every element with its keys and English texts. It is also in the packages, as `bonbon-ui/strings.json`, `@bonbon-ui/editor/strings.json` and `@bonbon-ui/lightbox/strings.json`.
 - Keep what stands in braces, such as `{day}`: a value goes there.
 - `de` also serves `de-AT`; add `de-AT` for what is different there. A text you leave out stays English.
 - `setStrings('en', …)` changes the English ones.

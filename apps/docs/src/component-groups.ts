@@ -63,7 +63,7 @@ export const groups: { label: string; items: string[] }[] = [
       'footer',
     ],
   },
-  { label: 'Overlays', items: ['dialog', 'drawer', 'lightbox', 'popover', 'tooltip'] },
+  { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip'] },
   {
     label: 'Feedback',
     items: ['alert', 'toast', 'progress', 'skeleton', 'loading-dots', 'empty-state'],

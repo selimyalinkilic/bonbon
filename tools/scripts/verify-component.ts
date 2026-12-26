@@ -36,7 +36,6 @@ const BIG: Readonly<Record<string, number>> = {
   'masked-input': 10,
   combobox: 12,
   dialog: 9,
-  lightbox: 7,
   drawer: 9,
   'file-drop': 9,
   input: 7,

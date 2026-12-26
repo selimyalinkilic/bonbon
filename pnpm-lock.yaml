@@ -420,6 +420,9 @@ importers:
       '@bonbon-ui/email':
         specifier: workspace:*
         version: link:../../packages/email
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../../packages/lightbox
       '@bonbon-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -451,6 +454,9 @@ importers:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../../packages/editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../../packages/lightbox
       '@bonbon-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -761,6 +767,9 @@ importers:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../lightbox
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -945,11 +954,42 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  packages/lightbox:
+    dependencies:
+      bonbon-ui:
+        specifier: workspace:*
+        version: link:../core
+      lit:
+        specifier: 'catalog:'
+        version: 3.3.3
+    devDependencies:
+      '@custom-elements-manifest/analyzer':
+        specifier: 'catalog:'
+        version: 0.11.0
+      '@lit-labs/ssr':
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.19.2)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+
   packages/react:
     devDependencies:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../lightbox
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.65.1
@@ -986,6 +1026,9 @@ importers:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../lightbox
       '@solidjs/web':
         specifier: ~2.0.5
         version: 2.0.5(solid-js@2.0.5)
@@ -1010,6 +1053,9 @@ importers:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../lightbox
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -1067,6 +1113,9 @@ importers:
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
+      '@bonbon-ui/lightbox':
+        specifier: workspace:*
+        version: link:../lightbox
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.65.1

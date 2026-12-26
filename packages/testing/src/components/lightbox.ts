@@ -23,6 +23,14 @@ export interface LightboxHandle {
   readonly next: LocatorLike;
   readonly count: LocatorLike;
   readonly close: LocatorLike;
+  /** The video, or the player of another site. */
+  readonly video: LocatorLike;
+  readonly play: LocatorLike;
+  readonly zoom: LocatorLike;
+  readonly fullscreen: LocatorLike;
+  readonly download: LocatorLike;
+  readonly thumbnails: LocatorLike;
+  readonly progress: LocatorLike;
   /** `data-state` of the host. */
   state(): Promise<string | null>;
 }
@@ -40,6 +48,13 @@ export function lightbox(page: PageLike, testId: string): LightboxHandle {
     next: part('next'),
     count: part('count'),
     close: part('close'),
+    video: part('video'),
+    play: part('play'),
+    zoom: part('zoom'),
+    fullscreen: part('fullscreen'),
+    download: part('download'),
+    thumbnails: part('thumbnails'),
+    progress: part('progress'),
     state: () => host.getAttribute('data-state'),
   };
 }

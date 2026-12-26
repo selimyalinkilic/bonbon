@@ -1,0 +1,136 @@
+---
+title: 'Lightbox'
+description: 'Pictures and videos that open large over the page, with slideshow, zoom, thumbnails and full screen.'
+---
+
+import LightboxDemo from '../../components/LightboxDemo.astro';
+
+`@bonbon-ui/lightbox` is a package of its own, so apps without a gallery do not load it. Here is everything turned on at once; below, each part alone.
+
+<LightboxDemo name="everything" />
+
+```sh
+npm install @bonbon-ui/lightbox bonbon-ui
+```
+
+```js
+import '@bonbon-ui/lightbox'; // <bb-lightbox>
+```
+
+## Pictures
+
+Put links to the large pictures inside, each with a small `img`. How the links are laid out is up to you. Without script they still open their picture, and so does a click with Ctrl or Command.
+
+<LightboxDemo name="pictures" />
+
+## Video
+
+A link to an `mp4`, `webm`, `ogv` or `mov` file opens a player. It starts when people click its link; when they come to it with the arrows, it waits. `autoplay-videos` starts it then, too. Add `data-captions` when somebody speaks.
+
+<LightboxDemo name="video" />
+
+## YouTube and Vimeo
+
+Use the usual address of the film. Nothing is loaded from the other site before somebody opens it, and YouTube is asked through its variant without cookies.
+
+<LightboxDemo name="embed" />
+
+With a Content Security Policy, allow the players: `frame-src https://www.youtube-nocookie.com https://player.vimeo.com`.
+
+## Autoplay
+
+`autoplay` starts a slideshow on opening, `interval` is the time of each picture in milliseconds, and `loop` begins anew after the last one. A video stays until its end; at a film of YouTube or Vimeo the slideshow stops. People who asked for less motion start it themselves.
+
+<LightboxDemo name="autoplay" />
+
+## Slideshow button
+
+`slideshow` shows the button alone and waits for a click.
+
+<LightboxDemo name="slideshow" />
+
+## Zoom
+
+With the button, a double click, the wheel, two fingers, or the keys + and -. Then drag the picture, or move it with the arrow keys.
+
+<LightboxDemo name="zoom" />
+
+## Thumbnails
+
+<LightboxDemo name="thumbnails" />
+
+## Sliding
+
+`effect="slide"` moves the next picture in from its side.
+
+<LightboxDemo name="slide" />
+
+## Full screen
+
+The button is missing where the browser cannot do it, for example on an iPhone.
+
+<LightboxDemo name="fullscreen" />
+
+## Download
+
+Browsers save a file only from your own site; one from elsewhere opens instead.
+
+<LightboxDemo name="download" />
+
+## From a button
+
+The links can be hidden. `show()` opens the viewer, `show(2)` at the third slide.
+
+<LightboxDemo name="button" />
+
+## Attributes
+
+| Attribute         | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| `label`           | the name of the viewer for screen readers             |
+| `open`, `index`   | whether it is open, and the slide shown (from 0)      |
+| `loop`            | the first slide comes after the last one              |
+| `slideshow`       | a button that goes through the slides                 |
+| `autoplay`        | the slideshow starts on opening                       |
+| `interval`        | time of a picture in the slideshow, `5000` by default |
+| `autoplay-videos` | videos also start when people come with the arrows    |
+| `zoom`            | pictures can be made larger                           |
+| `thumbnails`      | a row of small pictures                               |
+| `fullscreen`      | a button for full screen                              |
+| `download`        | a link that saves the file                            |
+| `effect`          | `fade` or `slide`                                     |
+| `non-dismissible` | only the close button closes                          |
+
+On each link:
+
+| Attribute                                                    | What it does                                                                                                               |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `data-caption`                                               | text below the slide                                                                                                       |
+| `data-type`                                                  | `image`, `video` or `embed` (YouTube, Vimeo); needed when the address does not tell and for a link without a small picture |
+| `data-srcset`, `data-sizes`                                  | the picture in several sizes                                                                                               |
+| `data-poster`                                                | the picture of a video before it plays                                                                                     |
+| `data-captions`, `data-captions-lang`, `data-captions-label` | the WebVTT file of a video, its language and its name                                                                      |
+| `data-muted`, `data-loop`                                    | a video without sound, or again and again                                                                                  |
+
+`bb-slide-change` tells the `index` of the new slide. `bb-open`, `bb-after-open`, `bb-request-close`, `bb-close` and `bb-after-close` work as in the [dialog](/components/dialog/).
+
+## Frameworks
+
+| Package              | Import                                                                     |
+| -------------------- | -------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Lightbox } from '@bonbon-ui/react/lightbox'`                     |
+| `@bonbon-ui/vue`     | `import { BbLightbox } from '@bonbon-ui/vue/lightbox'`                     |
+| `@bonbon-ui/svelte`  | `import { Lightbox } from '@bonbon-ui/svelte/lightbox'`                    |
+| `@bonbon-ui/angular` | `import { BONBON_LIGHTBOX } from '@bonbon-ui/angular/lightbox'`            |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/lightbox'` for the types of the tag |
+
+## Keyboard
+
+| Key           | What it does                                    |
+| ------------- | ----------------------------------------------- |
+| Left, Right   | previous and next slide; moves a zoomed picture |
+| Home, End     | first and last slide                            |
+| `+`, `-`, `0` | larger, smaller, as before (with `zoom`)        |
+| Escape        | leaves full screen, then closes                 |
+
+After closing, the focus is on the link of the slide last shown. The place in the row and the name of each slide are read aloud, except while a slideshow runs. On a touch screen, swipe sideways for the next slide and down to close.

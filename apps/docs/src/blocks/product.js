@@ -1,3 +1,4 @@
+import '@bonbon-ui/lightbox';
 import { toast } from 'bonbon-ui';
 
 const product = document.querySelector('.product form');
