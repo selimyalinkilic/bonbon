@@ -1,0 +1,55 @@
+<div class="talk">
+  <bb-sidebar label="Rooms" collapsible>
+    <div slot="header" class="talk-brand">Harbour</div>
+    <bb-sidebar-group label="Rooms" class="talk-rooms"></bb-sidebar-group>
+    <bb-sidebar-group label="People" class="talk-people"></bb-sidebar-group>
+  </bb-sidebar>
+
+  <main>
+    <header>
+      <bb-button class="talk-menu" size="sm" variant="ghost">Rooms</bb-button>
+      <div class="talk-title">
+        <h1 tabindex="-1"></h1>
+        <p></p>
+      </div>
+      <bb-button class="talk-find" size="sm" variant="ghost" aria-label="Search">
+        <bb-icon name="search" size="sm"></bb-icon>
+      </bb-button>
+      <bb-button class="talk-more" size="sm" variant="ghost" aria-label="About this room">
+        <bb-icon name="info" size="sm"></bb-icon>
+      </bb-button>
+    </header>
+    <div class="talk-log" role="log" tabindex="0"></div>
+    <form>
+      <bb-textarea
+        name="text"
+        aria-label="Message"
+        placeholder="Write a message"
+        rows="1"
+        max-rows="5"
+        resize="auto"
+      ></bb-textarea>
+      <bb-button type="submit" aria-label="Send">
+        <bb-icon name="send" size="sm"></bb-icon>
+      </bb-button>
+    </form>
+  </main>
+
+  <bb-drawer class="talk-about">
+    <h2 slot="heading"></h2>
+    <p></p>
+    <h3>Members</h3>
+    <bb-list plain label="Members"></bb-list>
+    <bb-switch class="talk-quiet">Mute this room</bb-switch>
+    <bb-button slot="footer" class="talk-clear" variant="danger">Delete the messages</bb-button>
+  </bb-drawer>
+
+  <bb-dialog class="talk-sure" size="sm">
+    <h2 slot="heading">Delete all messages?</h2>
+    <p>They disappear for everybody in this room and cannot be brought back.</p>
+    <bb-button slot="footer" variant="ghost" data-no>Keep them</bb-button>
+    <bb-button slot="footer" variant="danger" data-yes>Delete</bb-button>
+  </bb-dialog>
+
+  <bb-command class="talk-go" label="Go to a room" placeholder="Room or person"></bb-command>
+</div>

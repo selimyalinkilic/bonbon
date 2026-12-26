@@ -17,6 +17,21 @@ export const templates: Block[] = [
     title: 'Admin panel',
     what: 'Numbers of the day, orders with search and paging, customers and settings.',
   },
+  {
+    slug: 'blog',
+    title: 'Blog',
+    what: 'Stories with topics and search, a page to read them, likes and comments.',
+  },
+  {
+    slug: 'portfolio',
+    title: 'Portfolio',
+    what: 'The work of an illustrator with large pictures, the way they work and a form for requests.',
+  },
+  {
+    slug: 'chat',
+    title: 'Chat app',
+    what: 'Rooms and people, unread messages, search, members and somebody who writes back.',
+  },
 ];
 
 /** The Starlight sidebar entries. */
