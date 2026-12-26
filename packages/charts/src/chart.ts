@@ -281,8 +281,9 @@ export class Chart extends BonbonElement {
     const { offsetWidth: w, offsetHeight: h } = tip;
     const x = this.rtl ? this._wide - spot.x : spot.x;
     let left = x - w / 2;
-    let top = spot.y - h - 14;
-    if (top < 0) {
+    let top = spot.y - h - 16;
+    // A bit above the picture is better than on the marks beside it.
+    if (top < -40) {
       top = Math.max(0, Math.min(spot.y - h / 2, this._high - h));
       left = x + spot.half + 12;
       if (left + w > this._wide) left = x - spot.half - 12 - w;

@@ -114,6 +114,30 @@ test.describe('charts', () => {
     await expect(lines.locator('.value')).toHaveText(['171', '61']);
   });
 
+  test('the point that is looked at grows where it is', async ({ page }) => {
+    const { plot, points } = chart(page, 'lines');
+    await plot.scrollIntoViewIfNeeded();
+    const middles = () =>
+      page
+        .getByTestId('lines')
+        .locator('.picture .mark')
+        .evaluateAll((all) =>
+          all.map((one) => {
+            const { x, y, width, height } = one.getBoundingClientRect();
+            const { fill } = getComputedStyle(one);
+            return { x: Math.round(x + width / 2), y: Math.round(y + height / 2), width, fill };
+          }),
+        );
+    const before = await middles();
+    await points.focus();
+    await page.keyboard.press('End');
+    await page.waitForTimeout(300);
+    const after = await middles();
+    const rest = (all: typeof before) => all.map(({ x, fill }) => ({ x, fill }));
+    expect(rest(after)).toEqual(rest(before));
+    expect(after.some(({ width }, i) => width > before[i]!.width * 1.3)).toBe(true);
+  });
+
   test('the donut: shares, and the part under the pointer in the middle', async ({ page }) => {
     const { plot, center, legend, points } = chart(page, 'donut');
     await expect(center).toHaveText(/100\s*Total/);

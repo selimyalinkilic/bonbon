@@ -99,7 +99,8 @@ export class BbLineChart extends AxesChart {
       (_, i) => {
         const point = this.#point(one, i);
         if (!point || !(every || i === last || i === this._at)) return nothing;
-        return svg`<path class=${i === this._at ? 'mark at' : 'mark'} data-i=${i} fill=${one.paint} d=${markerOf(one.index)} transform=${`translate(${point.x} ${point.y})`}/>`;
+        // The group has the place: `scale` on the point itself would move it as well.
+        return svg`<g transform=${`translate(${point.x} ${point.y})`}><path class=${i === this._at ? 'mark at' : 'mark'} data-i=${i} fill=${one.paint} d=${markerOf(one.index)}/></g>`;
       },
     )}`;
   }
