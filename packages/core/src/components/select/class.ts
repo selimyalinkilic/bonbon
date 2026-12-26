@@ -10,6 +10,7 @@ import { BonbonElement } from '../../internal/base.js';
 import { emitChange, emitLifecycle } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
+import { startOf } from '../../internal/chosen.js';
 import { uniqueId } from '../../internal/id.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { Typeahead } from '../../internal/typeahead.js';
@@ -106,7 +107,7 @@ export class BbOption extends BonbonElement {
  * @tag bb-select
  * @summary Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
  * @state open | closed
- * @testid-part trigger value chevron listbox
+ * @testid-part trigger icon value chevron listbox
  * @motion list unfolds from the trigger (clip-path and scale-y), options stagger in, chevron flips, check draws on
  * @since 0.1.0
  * @model value (input, change)
@@ -115,8 +116,9 @@ export class BbOption extends BonbonElement {
  * @attr {boolean} required - A value must be chosen (from FormControlMixin)
  * @slot - The `bb-option` elements
  * @slot label - Rich label (replaces the `label` attribute)
- * @slot start - Content before the value, such as an icon
+ * @slot start - Content before the value; without it the icon of the chosen option shows
  * @csspart trigger - The button that shows the value and opens the list
+ * @csspart icon - A copy of the `start` content of the chosen option
  * @csspart value - The selected label or the placeholder
  * @csspart chevron - The arrow that flips while open
  * @csspart listbox - The popover with the options
@@ -141,6 +143,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     placement: { type: String, reflect: true },
     _open: { state: true },
     _text: { state: true },
+    _icon: { state: true },
     _hasLabelSlot: { state: true },
   };
 
@@ -156,6 +159,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   declare placement: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
   declare _open: boolean;
   declare _text: string;
+  declare _icon: Node[];
   declare _hasLabelSlot: boolean;
 
   readonly #typeahead = new Typeahead({ lang: () => this.language });
@@ -176,6 +180,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     this.placement = 'bottom-start';
     this._open = false;
     this._text = '';
+    this._icon = [];
     this._hasLabelSlot = false;
     if (!isServer) {
       // Options are light-DOM children, so their events reach the host.
@@ -240,6 +245,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       if (on) text = option.label;
     }
     this._text = text;
+    this._icon = startOf(options.find((o) => o.selected));
     options.forEach((option, i) => option.style.setProperty('--bb-i', String(i)));
   }
 
@@ -547,7 +553,9 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
         @keyup=${this.#onTriggerKeyup}
         @blur=${this.#onTriggerBlur}
       >
-        <slot name="start"></slot>
+        <slot name="start"
+          >${this._icon.length > 0 ? html`<span part="icon" data-testid=${testid('icon')}>${this._icon}</span>` : nothing}</slot
+        >
         <span part="value" id="value" data-testid=${testid('value')}>${shown}</span>
         <svg part="chevron" viewBox="0 0 24 24" aria-hidden="true" data-testid=${testid('chevron')}>
           ${svg`<path d=${CHEVRON}></path>`}

@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-pin-input.stories';
+
+<Meta of={Stories} />
+
+# Pin input
+
+Boxes for a short code: from an SMS, an app, or the PIN of a card.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** send the code as soon as `bb-complete` comes.
+**Don't:** use it for passwords or for codes longer than twelve characters.
+
+Inside is one native input, so pasting a code, filling it in from an SMS and password managers work.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                            |
+| ---------------------------------------------- | --------------------------------- |
+| `length`                                       | number of boxes, 1 to 12          |
+| `letters`                                      | boolean; takes A to Z as well     |
+| `masked`                                       | boolean; draws dots               |
+| `value`                                        | the code                          |
+| `label`, `description`, `error`, `placeholder` | text, as in `bb-input`            |
+| `size`                                         | `sm`, `md`, `lg`                  |
+| `name`, `required`, `disabled`, `readonly`     | form attributes, as in `bb-input` |
+
+Events: `input`, `change`, and `bb-complete` with `{ value }` when the user filled the last box. `data-state` is `valid` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__label`, `x__control`, `x__input`, `x__description`, `x__error`.
+
+## Accessibility
+
+Assistive technology meets one text input with one name, not six. Typing goes on at the end; Backspace empties the last box.
+
+## Motion
+
+Characters pop into their boxes and the active box lifts.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

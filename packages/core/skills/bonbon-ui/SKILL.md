@@ -58,6 +58,7 @@ Per framework:
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
+- `bb-country-select` (`bonbon-ui/country-select`): Form-associated country picker: a searchable list with flags, named in the language of the page.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
 - `bb-divider` (`bonbon-ui/divider`): Horizontal or vertical separator with an optional label.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
@@ -66,10 +67,14 @@ Per framework:
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
 - `bb-kbd` (`bonbon-ui/kbd`): Keyboard shortcut as key caps; `Mod` is Command on a Mac and Control elsewhere.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
+- `bb-masked-input` (`bonbon-ui/masked-input`): Text input for card numbers, expiry dates, security codes, IBANs and custom masks, with a check of the number.
 - `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
 - `bb-number-field` (`bonbon-ui/number-field`): Form-associated number input with step buttons, limits and rolling digits.
 - `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select or bb-combobox list, with a check that draws on when selected.
+- `bb-password-input` (`bonbon-ui/password-input`): Password input with show and hide, strength meter, rule checklist and a Caps Lock hint.
+- `bb-phone-input` (`bonbon-ui/phone-input`): Phone number input with a searchable country picker; the value is international (E.164).
+- `bb-pin-input` (`bonbon-ui/pin-input`): One-time code or PIN input drawn as boxes; pasting and codes from SMS fill all of them.
 - `bb-popover` (`bonbon-ui/popover`): Non-modal panel anchored to its trigger, closed by Escape, a click elsewhere or tabbing out.
 - `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
 - `bb-radio` (`bonbon-ui/radio`): Radio option with a dot that pops in when selected.
@@ -83,6 +88,7 @@ Per framework:
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
 - `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
 - `bb-tabs` (`bonbon-ui/tabs`): WAI-ARIA tabs (tablist, tab, tabpanel) with a sliding indicator and auto or manual activation.
+- `bb-tag-input` (`bonbon-ui/tag-input`): Text input that collects tags, email addresses or keywords as removable chips.
 - `bb-textarea` (`bonbon-ui/textarea`): Form-associated multi-line text field with auto-grow, a character counter and inline errors.
 - `bb-theme-toggle` (`bonbon-ui/theme-toggle`): Theme switch that sets data-theme on its target and persists to cookie and localStorage.
 - `bb-toast` (`bonbon-ui/toast`): Status message with variant icon, timer bar, swipe to dismiss and an optional action.
@@ -113,6 +119,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
 | `bb-chip`           | `idle`                                  |
 | `bb-combobox`       | `open`, `closed`                        |
+| `bb-country-select` | `valid`, `invalid`                      |
 | `bb-dialog`         | `open`, `closed`                        |
 | `bb-divider`        | `idle`                                  |
 | `bb-drawer`         | `open`, `closed`                        |
@@ -121,10 +128,14 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-input`          | `valid`, `invalid`                      |
 | `bb-kbd`            | `idle`                                  |
 | `bb-loading-dots`   | `loading`                               |
+| `bb-masked-input`   | `valid`, `invalid`                      |
 | `bb-menu`           | `open`, `closed`                        |
 | `bb-menu-item`      | `idle`, `checked`, `unchecked`          |
 | `bb-number-field`   | `valid`, `invalid`                      |
 | `bb-option`         | `selected`, `unselected`                |
+| `bb-password-input` | `valid`, `invalid`                      |
+| `bb-phone-input`    | `valid`, `invalid`                      |
+| `bb-pin-input`      | `valid`, `invalid`                      |
 | `bb-popover`        | `open`, `closed`                        |
 | `bb-progress`       | `loading`, `complete`, `indeterminate`  |
 | `bb-radio`          | `checked`, `unchecked`                  |
@@ -138,6 +149,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-tab`            | `active`, `inactive`                    |
 | `bb-tab-panel`      | `active`, `inactive`                    |
 | `bb-tabs`           | none                                    |
+| `bb-tag-input`      | `valid`, `invalid`                      |
 | `bb-textarea`       | `valid`, `invalid`                      |
 | `bb-theme-toggle`   | `light`, `dark`, `system`               |
 | `bb-toast`          | `open`, `closed`                        |

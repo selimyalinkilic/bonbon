@@ -51,6 +51,7 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     description: { type: String, reflect: true },
     error: { type: String, reflect: true },
     placeholder: { type: String },
+    inputMode: { type: String, attribute: 'inputmode' },
     readonly: { type: Boolean, reflect: true },
     minlength: { type: Number },
     maxlength: { type: Number },
@@ -74,6 +75,8 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   declare error: string;
   /** Placeholder text. */
   declare placeholder: string;
+  /** Keyboard of a phone: `text`, `email`, `url` or `search`. */
+  declare inputMode: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
   /** The value cannot be edited. */
   declare readonly: boolean;
   /** Minimum length in characters (0 = none). */
@@ -108,6 +111,7 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     this.description = '';
     this.error = '';
     this.placeholder = '';
+    this.inputMode = '' as 'text'; // not set
     this.readonly = false;
     this.minlength = 0;
     this.maxlength = 0;
@@ -254,6 +258,7 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
           .value=${this.value}
           rows=${Math.max(1, this.rows)}
           placeholder=${ifDefined(this.placeholder || undefined)}
+          inputmode=${ifDefined(this.inputMode || undefined)}
           autocomplete=${ifDefined(this.autocomplete || undefined)}
           minlength=${ifDefined(this.minlength > 0 ? this.minlength : undefined)}
           maxlength=${ifDefined(this.maxlength > 0 ? this.maxlength : undefined)}

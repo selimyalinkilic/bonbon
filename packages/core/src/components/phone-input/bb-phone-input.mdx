@@ -1,0 +1,62 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-phone-input.stories';
+
+<Meta of={Stories} />
+
+# Phone input
+
+A phone number with its country: pick the flag, type the number, and it groups itself.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** store the value as it is: it is international, for example `+905321234567`.
+**Don't:** ask for the country in a field of its own as well.
+
+Typing or pasting a number that starts with `+` or `00` picks the country. A 0 in front of a national number is left out where it does not belong. The first country is the one of the page language, or the first of `countries`.
+
+The length is checked, for many countries exactly. Whether the number exists only a message to it can tell. Flags are emoji; Windows shows the two letters of the country instead.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                                |
+| ---------------------------------------------- | ------------------------------------- |
+| `value`                                        | international number (E.164)          |
+| `country`                                      | ISO code of the chosen country        |
+| `countries`                                    | only these, in this order: `TR DE NL` |
+| `label`, `description`, `error`, `placeholder` | text, as in `bb-input`                |
+| `size`                                         | `sm`, `md`, `lg`                      |
+| `name`, `required`, `disabled`, `readonly`     | form attributes, as in `bb-input`     |
+
+Events: `input`, `change`, `bb-clear`. Slots: `label`, `description`, `error`, `start`, `end`. `data-state` is `valid` or `invalid`. `bb-open` and `bb-close` tell about the country list.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__country`, `x__input`, `x__listbox`, `x__search`, `x__error`.
+
+## Accessibility
+
+The button is read as "Country code: Türkiye +90". The list has a search field; ArrowDown, ArrowUp, Enter and Escape work from there. Countries are named in the language of the page.
+
+## Motion
+
+The field lifts on focus and shakes with an error. The list unfolds from the field.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

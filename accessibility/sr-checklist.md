@@ -27,6 +27,12 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-avatar`: name and status are read once; a group reads its name and how many more there are.
 - `bb-chip`: the remove button is read with the text of its chip; the focus lands on the next one.
 - `bb-kbd`: symbols are read as key names.
+- `bb-masked-input`: the number is read as it is written; the network of the card is read after it.
+- `bb-password-input`: the strength is announced when it changes; each rule is read with "done" or "missing".
+- `bb-pin-input`: one input, read once with its name; pasting a code reads the whole code.
+- `bb-phone-input`: the button is read with country and dial code; the list reads each country with its dial code.
+- `bb-country-select`: countries are read by name in the language of the page, without the flag.
+- `bb-tag-input`: adding and removing a tag is announced; each remove button is read with its tag.
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.

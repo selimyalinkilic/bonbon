@@ -7,8 +7,9 @@ import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange, emitLifecycle } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
+import { startOf } from '../../internal/chosen.js';
 import { uniqueId } from '../../internal/id.js';
-import { localeLower } from '../../internal/intl.js';
+import { fold } from '../../internal/intl.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { styles as fieldStyles } from '../input/input.styles.js';
 import type { BbOption } from '../select/class.js';
@@ -23,15 +24,6 @@ const CLEAR = 'M6 6l12 12M18 6L6 18';
 
 const icon = (path: string) =>
   html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d=${path}></path>`}</svg>`;
-
-/** Without case and accents, so that `mugla` finds `Muğla` and `istanbul` finds `İstanbul`. */
-const fold = (text: string, lang: string): string =>
-  localeLower(text, lang)
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/ı/g, 'i')
-    .replace(/\s+/g, ' ')
-    .trim();
 
 /**
  * A text field that filters a list of `bb-option`s while you type.
@@ -51,7 +43,7 @@ const fold = (text: string, lang: string): string =>
  * @slot label - Rich label (replaces the `label` attribute)
  * @slot description - Helper text (replaces the `description` attribute)
  * @slot error - Rich error content, shown in the error live region (the `error` attribute marks the field invalid)
- * @slot start - Content before the text, such as an icon
+ * @slot start - Content before the text; without it the icon of the chosen option shows
  * @slot empty - Shown in the list when nothing matches (replaces the built-in text)
  * @csspart field - The bordered box around the control
  * @csspart label - The label
@@ -87,6 +79,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     clearable: { type: Boolean, reflect: true },
     _open: { state: true },
     _text: { state: true },
+    _icon: { state: true },
     _count: { state: true },
     _typed: { state: true },
     _touched: { state: true },
@@ -109,6 +102,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   declare clearable: boolean;
   declare _open: boolean;
   declare _text: string;
+  declare _icon: Node[];
   /** Options that match the typed text. */
   declare _count: number;
   /** The text is a search and not the label of the chosen option. */
@@ -136,6 +130,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     this.clearable = false;
     this._open = false;
     this._text = '';
+    this._icon = [];
     this._count = 0;
     this._typed = false;
     this._touched = false;
@@ -222,6 +217,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     const chosen =
       this.value === '' ? undefined : this.#options().find((o) => o.value === this.value);
     this._text = chosen?.label ?? '';
+    this._icon = startOf(chosen);
   }
 
   /** Hide the options without the typed text; all of them show until something is typed. */
@@ -523,7 +519,9 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
         @click=${this.#onFieldClick}
         @keydown=${this.#onKeydown}
       >
-        <span part="start" data-testid=${testid('start')}><slot name="start"></slot></span>
+        <span part="start" data-testid=${testid('start')}
+          ><slot name="start">${this._typed ? null : this._icon}</slot></span
+        >
         <span part="control" data-testid=${testid('control')}
           ><input
             part="input"

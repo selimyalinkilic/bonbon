@@ -76,6 +76,7 @@ const COMPONENTS = [
   'checkbox',
   'chip',
   'combobox',
+  'country-select',
   'dialog',
   'divider',
   'drawer',
@@ -84,17 +85,22 @@ const COMPONENTS = [
   'input',
   'kbd',
   'loading-dots',
+  'masked-input',
   'menu',
   'number-field',
+  'password-input',
+  'phone-input',
+  'pin-input',
   'popover',
   'progress',
   'radio',
   'segmented',
-  'skeleton',
   'select',
+  'skeleton',
   'slider',
   'switch',
   'tabs',
+  'tag-input',
   'textarea',
   'theme-toggle',
   'toast',
@@ -103,6 +109,18 @@ const COMPONENTS = [
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // Built on bb-input and bb-chip.
+  'tag-input': 12 * KB,
+  // Contains bb-combobox and bb-select.
+  'country-select': 16 * KB,
+  // Built on bb-input, with the dial codes of all countries and a list of its own.
+  'phone-input': 14 * KB,
+  // Built on bb-input, whose code it carries.
+  'pin-input': 9 * KB,
+  // Built on bb-input, whose code it carries.
+  'password-input': 10 * KB,
+  // Built on bb-input, whose code it carries.
+  'masked-input': 10 * KB,
   // Shares the module of bb-select for bb-option, and the bb-input styles.
   combobox: 12 * KB,
   dialog: 9 * KB,

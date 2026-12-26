@@ -1,10 +1,19 @@
-import { html, isServer, svg, type PropertyValues } from 'lit';
+import {
+  html,
+  isServer,
+  nothing,
+  svg,
+  type PropertyDeclarations,
+  type PropertyValues,
+  type TemplateResult,
+} from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
+import type { Strings } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 
 import { strings } from './input.strings.js';
@@ -12,6 +21,7 @@ import { styles } from './input.styles.js';
 
 const icon = (path: string) =>
   svg`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d=${path}></path>`}</svg>`;
+const SEARCH = 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5';
 const CLEAR = 'M6 6l12 12M18 6L6 18';
 const EYE = 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z';
 const EYE_OFF =
@@ -54,12 +64,12 @@ const ALERT = 'M12 8v5M12 17h.01M12 3l10 18H2L12 3z';
  */
 export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   static override styles = [BonbonElement.styles, styles];
-  static override strings = strings;
+  static override strings: Strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
     mode: 'open',
     delegatesFocus: true,
   };
-  static override properties = {
+  static override properties: PropertyDeclarations = {
     type: { type: String, reflect: true },
     value: { type: String },
     label: { type: String, reflect: true },
@@ -71,6 +81,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     maxlength: { type: Number },
     pattern: { type: String },
     autocomplete: { type: String },
+    inputMode: { type: String, attribute: 'inputmode' },
     size: { type: String, reflect: true },
     clearable: { type: Boolean, reflect: true },
     reveal: { type: Boolean, reflect: true },
@@ -101,9 +112,11 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   declare pattern: string;
   /** Passed to the native input (`autocomplete`), for example `email` or `current-password`. */
   declare autocomplete: string;
+  /** Keyboard of a phone: `numeric`, `decimal`, `tel`, `email`, `url` or `search`. */
+  declare inputMode: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
   /** Field size: sm, md or lg. */
   declare size: 'sm' | 'md' | 'lg';
-  /** Show a clear button while the field has a value. */
+  /** Show a clear button while the field has a value; a search field always does. */
   declare clearable: boolean;
   /** Show a show/hide button on password fields. */
   declare reveal: boolean;
@@ -115,6 +128,9 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   #defaultValue: string | undefined;
   #probe: HTMLInputElement | undefined;
   #message = '';
+  /** What stood in the field at the last `change`, or when it got the focus. */
+  #committed = '';
+  #edited = false;
 
   constructor() {
     super();
@@ -129,6 +145,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     this.maxlength = 0;
     this.pattern = '';
     this.autocomplete = '';
+    this.inputMode = '' as 'text'; // not set
     this.size = 'md';
     this.clearable = false;
     this.reveal = false;
@@ -177,7 +194,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       message = this.error;
     } else if (!isServer) {
       const probe = (this.#probe ??= document.createElement('input'));
-      probe.type = this.type;
+      probe.type = this.kind;
       probe.required = this.required;
       if (this.pattern) probe.setAttribute('pattern', this.pattern);
       else probe.removeAttribute('pattern');
@@ -200,6 +217,13 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       else if (flags.patternMismatch) message = this.t('pattern');
       else if (flags.tooShort) message = this.t('short');
       else if (flags.tooLong) message = this.t('long');
+      else if (value !== '') {
+        const problem = this.check();
+        if (problem) {
+          flags = { patternMismatch: true };
+          message = problem;
+        }
+      }
     }
     this.#message = message;
     this.setValidity(flags, message || undefined, this.#input ?? undefined);
@@ -212,13 +236,44 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     this.setCustomState('invalid', Boolean(shown));
     this.toggleAttribute('data-empty', this.value === '');
     this.toggleAttribute('data-focused', this._focused);
-    if (changed.has('value')) this.setFormValue(this.value, this.value);
+    if (changed.has('value')) this.setFormValue(this.formValue(), this.value);
+  }
+
+  /** What the native input shows. Fields with a format of their own change this and `read`. */
+  protected get shown(): string {
+    return this.value;
+  }
+
+  /** The value for what the user typed into the native input. */
+  protected read(input: HTMLInputElement, _event: Event): string {
+    return input.value;
+  }
+
+  /** The message for a value that the native constraints cannot judge. */
+  protected check(): string | undefined {
+    return undefined;
+  }
+
+  /** What the form sends. */
+  protected formValue(): string | FormData {
+    return this.value;
+  }
+
+  /** Type of the native input; fixed in fields that are for one thing. */
+  protected get kind(): BbInput['type'] {
+    return this.type;
+  }
+
+  /** Attributes of the native input that a kind of field brings along. */
+  protected get hints(): { autocomplete?: string; inputmode?: string } {
+    if (this.kind === 'search') return { inputmode: 'search' };
+    return this.kind === 'password' ? { autocomplete: 'current-password' } : {};
   }
 
   /** Before `input` and `change`: their handlers read the form, and the next render is too late. */
-  #syncForm(): void {
+  protected syncForm(): void {
     this.#validate();
-    this.setFormValue(this.value, this.value);
+    this.setFormValue(this.formValue(), this.value);
   }
 
   get #shownError(): string {
@@ -226,23 +281,44 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   }
 
   #onInput = (event: Event): void => {
-    this.value = (event.target as HTMLInputElement).value;
-    this.#syncForm();
+    this.#edited = true;
+    this.value = this.read(event.target as HTMLInputElement, event);
+    this.syncForm();
   };
 
-  #onChange = (): void => {
+  #onFocus = (): void => {
+    this._focused = true;
+    this.#edited = false;
+    this.#committed = this.shown;
+  };
+
+  #onBlur = (): void => {
+    this._focused = false;
+    // Safari sends no `change` for a text that a script wrote last, as every field with a format does.
+    if (this.#edited && this.shown !== this.#committed) this.onChange();
+  };
+
+  protected onChange(): void {
     this._touched = true;
+    this.#edited = false;
     // The native `change` event does not cross the shadow boundary.
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-  };
+  }
 
-  #onKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Enter' && !event.isComposing) this.form?.requestSubmit();
-  };
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.isComposing || event.target !== this.#input) return;
+    if (event.key === 'Enter') this.form?.requestSubmit();
+    // Only with something to clear: otherwise Escape is for the dialog around the field.
+    if (event.key === 'Escape' && this.kind === 'search' && this.value !== '' && !this.readonly) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.#onClear();
+    }
+  }
 
   #onClear = (): void => {
     this.value = '';
-    this.#syncForm();
+    this.syncForm();
     emitChange(this);
     emit(this, 'bb-clear');
     this.#input?.focus();
@@ -252,82 +328,126 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     if (event.target === event.currentTarget) this.#input?.focus();
   };
 
-  override render() {
-    const testid = (part: string) => ifDefined(this.testIdFor(part));
-    const descId = `${this.#id}-description`;
-    const errId = `${this.#id}-error`;
+  protected get ids(): { input: string; description: string; error: string } {
+    const id = this.#id;
+    return { input: id, description: `${id}-description`, error: `${id}-error` };
+  }
+
+  protected testid(part: string) {
+    return ifDefined(this.testIdFor(part));
+  }
+
+  protected renderInput(): TemplateResult {
+    const { ids, hints } = this;
     const shown = this.#shownError;
-    const isPassword = this.type === 'password';
-    const showReveal = isPassword && this.reveal && !this.disabled;
-    const showClear = this.clearable && this.value !== '' && !this.disabled && !this.readonly;
+    const { kind } = this;
+    const search = kind === 'search';
+    // As text a search field has no clear button of the browser beside ours.
+    const type = search || (kind === 'password' && this._revealed) ? 'text' : kind;
+    return html`<input
+      part="input"
+      id=${ids.input}
+      data-testid=${this.testid('input')}
+      type=${type}
+      role=${ifDefined(search ? 'searchbox' : undefined)}
+      enterkeyhint=${ifDefined(search ? 'search' : undefined)}
+      .value=${this.shown}
+      placeholder=${ifDefined(this.placeholder || undefined)}
+      autocomplete=${ifDefined(this.autocomplete || hints.autocomplete)}
+      inputmode=${ifDefined(this.inputMode || hints.inputmode)}
+      minlength=${ifDefined(this.minlength > 0 ? this.minlength : undefined)}
+      maxlength=${ifDefined(this.maxlength > 0 ? this.maxlength : undefined)}
+      pattern=${ifDefined(this.pattern || undefined)}
+      ?required=${this.required}
+      ?disabled=${this.disabled}
+      ?readonly=${this.readonly}
+      aria-label=${ifDefined(this.ariaLabel || undefined)}
+      aria-invalid=${shown ? 'true' : 'false'}
+      aria-describedby="${ids.description} ${ids.error}"
+      aria-errormessage=${ifDefined(shown ? ids.error : undefined)}
+      @input=${this.#onInput}
+      @change=${() => this.onChange()}
+      @focus=${this.#onFocus}
+      @blur=${this.#onBlur}
+    />`;
+  }
+
+  /** Between the edge of the field and the text. */
+  protected renderStart(): TemplateResult {
+    return html`<span part="start" data-testid=${this.testid('start')}
+      ><slot name="start">${this.kind === 'search' ? icon(SEARCH) : nothing}</slot></span
+    >`;
+  }
+
+  /** Between the text and the buttons. */
+  protected renderEnd(): TemplateResult {
+    return html`<span part="end" data-testid=${this.testid('end')}><slot name="end"></slot></span>`;
+  }
+
+  protected renderField(): TemplateResult {
+    const showReveal = this.kind === 'password' && this.reveal && !this.disabled;
+    const showClear =
+      (this.clearable || this.kind === 'search') &&
+      this.value !== '' &&
+      !this.disabled &&
+      !this.readonly;
+    return html`<div
+      part="field"
+      data-testid=${this.testid('field')}
+      @click=${this.#onFieldClick}
+      @keydown=${(event: KeyboardEvent) => this.onKeydown(event)}
+    >
+      ${this.renderStart()}
+      <span part="control" data-testid=${this.testid('control')}>${this.renderInput()}</span>
+      ${this.renderEnd()}
+      ${
+        showClear
+          ? html`<button
+              part="clear"
+              type="button"
+              aria-label=${this.t('clear')}
+              data-testid=${this.testid('clear')}
+              @click=${this.#onClear}
+            >
+              ${icon(CLEAR)}
+            </button>`
+          : null
+      }
+      ${
+        showReveal
+          ? html`<button
+              part="reveal"
+              type="button"
+              aria-label=${this.t(this._revealed ? 'hide' : 'show')}
+              data-testid=${this.testid('reveal')}
+              @click=${() => (this._revealed = !this._revealed)}
+            >
+              ${icon(this._revealed ? EYE_OFF : EYE)}
+            </button>`
+          : null
+      }
+    </div>`;
+  }
+
+  /** Between the helper text and the error. */
+  protected renderBelow(): TemplateResult | typeof nothing {
+    return nothing;
+  }
+
+  override render() {
+    const { ids } = this;
+    const shown = this.#shownError;
     return html`<div class="root">
-      <label part="label" for=${this.#id} data-testid=${testid('label')}
+      <label part="label" for=${ids.input} data-testid=${this.testid('label')}
         ><slot name="label">${this.label}</slot></label
       >
-      <div
-        part="field"
-        data-testid=${testid('field')}
-        @click=${this.#onFieldClick}
-        @keydown=${this.#onKeydown}
-      >
-        <span part="start" data-testid=${testid('start')}><slot name="start"></slot></span>
-        <span part="control" data-testid=${testid('control')}
-          ><input
-            part="input"
-            id=${this.#id}
-            data-testid=${testid('input')}
-            type=${isPassword && this._revealed ? 'text' : this.type}
-            .value=${this.value}
-            placeholder=${ifDefined(this.placeholder || undefined)}
-            autocomplete=${ifDefined(this.autocomplete || (this.type === 'password' ? 'current-password' : undefined))}
-            minlength=${ifDefined(this.minlength > 0 ? this.minlength : undefined)}
-            maxlength=${ifDefined(this.maxlength > 0 ? this.maxlength : undefined)}
-            pattern=${ifDefined(this.pattern || undefined)}
-            ?required=${this.required}
-            ?disabled=${this.disabled}
-            ?readonly=${this.readonly}
-            aria-label=${ifDefined(this.ariaLabel || undefined)}
-            aria-invalid=${shown ? 'true' : 'false'}
-            aria-describedby="${descId} ${errId}"
-            aria-errormessage=${ifDefined(shown ? errId : undefined)}
-            @input=${this.#onInput}
-            @change=${this.#onChange}
-            @focus=${() => (this._focused = true)}
-            @blur=${() => (this._focused = false)}
-        /></span>
-        <span part="end" data-testid=${testid('end')}><slot name="end"></slot></span>
-        ${
-          showClear
-            ? html`<button
-                part="clear"
-                type="button"
-                aria-label=${this.t('clear')}
-                data-testid=${testid('clear')}
-                @click=${this.#onClear}
-              >
-                ${icon(CLEAR)}
-              </button>`
-            : null
-        }
-        ${
-          showReveal
-            ? html`<button
-                part="reveal"
-                type="button"
-                aria-label=${this.t(this._revealed ? 'hide' : 'show')}
-                data-testid=${testid('reveal')}
-                @click=${() => (this._revealed = !this._revealed)}
-              >
-                ${icon(this._revealed ? EYE_OFF : EYE)}
-              </button>`
-            : null
-        }
-      </div>
-      <div part="description" id=${descId} data-testid=${testid('description')}>
+      ${this.renderField()}
+      <div part="description" id=${ids.description} data-testid=${this.testid('description')}>
         <slot name="description">${this.description}</slot>
       </div>
+      ${this.renderBelow()}
       <div class="error-wrap">
-        <div part="error" id=${errId} aria-live="polite" data-testid=${testid('error')}>
+        <div part="error" id=${ids.error} aria-live="polite" data-testid=${this.testid('error')}>
           ${shown ? html`${icon(ALERT)}<span>${shown}</span>` : null}<slot name="error"></slot>
         </div>
       </div>

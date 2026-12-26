@@ -82,10 +82,14 @@ test.describe('bb-input on a phone', () => {
   test('the type reaches the native input and picks the keyboard', async ({ page }) => {
     const host = page.getByTestId('plain');
     const control = page.getByTestId('plain__input');
-    for (const type of ['email', 'tel', 'url', 'number', 'search', 'password', 'text']) {
+    for (const type of ['email', 'tel', 'url', 'number', 'password', 'text']) {
       await setOnHost(host, 'type', type);
       await expect(control).toHaveAttribute('type', type);
     }
+    // A text field with the keyboard of a search: the clear button of the browser would be a second one.
+    await setOnHost(host, 'type', 'search');
+    await expect(control).toHaveRole('searchbox');
+    await expect(control).toHaveAttribute('inputmode', 'search');
   });
 
   test('autocomplete reaches the native input', async ({ page }) => {

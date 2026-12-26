@@ -53,6 +53,11 @@ const select: DemoDef = {
   <bb-option value="apple">Apple</bb-option>
   <bb-option value="pear">Pear</bb-option>
   <bb-option value="fig">Fig</bb-option>
+</bb-select>
+<bb-select label="Drink" value="coffee">
+  <bb-option value="coffee"><span slot="start" aria-hidden="true">☕️</span>Coffee</bb-option>
+  <bb-option value="tea"><span slot="start" aria-hidden="true">🍵</span>Tea</bb-option>
+  <bb-option value="juice"><span slot="start" aria-hidden="true">🧃</span>Juice</bb-option>
 </bb-select>`,
 };
 
@@ -234,6 +239,35 @@ export const demos: Record<string, DemoDef> = {
     <bb-skeleton lines="3"></bb-skeleton>
   </div>
 </div>`,
+  },
+  'bb-masked-input': {
+    stack: true,
+    html: `<bb-masked-input label="Card number" value="4242424242424242"></bb-masked-input>
+<bb-masked-input format="expiry" label="Valid until" placeholder="MM / YY"></bb-masked-input>
+<bb-masked-input format="cvc" label="Security code"></bb-masked-input>
+<bb-masked-input format="iban" label="IBAN"></bb-masked-input>`,
+  },
+  'bb-password-input': {
+    stack: true,
+    html: `<bb-password-input label="New password" meter rules="8 upper number symbol" value="Plum7"></bb-password-input>`,
+  },
+  'bb-pin-input': {
+    stack: true,
+    html: `<bb-pin-input label="Code from the SMS" value="482"></bb-pin-input>
+<bb-pin-input label="PIN" length="4" masked value="12"></bb-pin-input>`,
+  },
+  'bb-phone-input': {
+    stack: true,
+    html: `<bb-phone-input label="Phone" value="+905321234567"></bb-phone-input>
+<bb-phone-input label="Only a few countries" countries="NL DE BE"></bb-phone-input>`,
+  },
+  'bb-country-select': {
+    stack: true,
+    html: `<bb-country-select label="Country" value="TR"></bb-country-select>`,
+  },
+  'bb-tag-input': {
+    stack: true,
+    html: `<bb-tag-input label="Keywords" value="tea,coffee,cocoa" placeholder="Add one"></bb-tag-input>`,
   },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,

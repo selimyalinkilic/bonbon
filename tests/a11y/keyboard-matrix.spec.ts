@@ -107,6 +107,29 @@ const fileKey = (key: string) => async (page: Page) => {
   await press(page, key);
   await expect(page.locator('#g').getByRole('listitem')).toHaveCount(0);
 };
+const submits = async (page: Page) => {
+  await page.locator('#f').evaluate((form) =>
+    form.addEventListener(
+      'submit',
+      (event) => {
+        event.preventDefault();
+        document.body.dataset['sent'] = 'yes';
+      },
+      { once: true },
+    ),
+  );
+  await page.locator('#f').evaluate((form: HTMLFormElement) => (form.noValidate = true));
+  await press(page, 'Enter');
+  await expect(page.locator('body')).toHaveAttribute('data-sent', 'yes');
+};
+const openCountries = async (page: Page, key: string) => {
+  await page
+    .locator('#i')
+    .getByRole('button', { name: /Country code/ })
+    .focus();
+  await press(page, key);
+  await expect.poll(() => focused(page)).toBe('i > search');
+};
 const closesAlert = (key: string) => async (page: Page) => {
   await page.locator('#x').getByRole('button', { name: 'Close' }).focus();
   await press(page, key);
@@ -171,6 +194,148 @@ const matrix: Record<string, Matrix> = {
   divider: { html: '<bb-divider id="x"></bb-divider>', start: '', keys: {} },
   kbd: { html: '<bb-kbd id="x" keys="Mod+K"></bb-kbd>', start: '', keys: {} },
   skeleton: { html: '<bb-skeleton id="x"></bb-skeleton>', start: '', keys: {} },
+  'masked-input': {
+    html: '<form id="f"><bb-masked-input id="i" label="Card"></bb-masked-input></form>',
+    start: 'i',
+    keys: {
+      'Printable characters': async (page) => {
+        await page.keyboard.type('42x424');
+        await expectProp(page, 'i', 'value', '42424');
+        await expect(page.locator('#i').getByRole('textbox')).toHaveValue('4242 4');
+      },
+      Backspace: async (page) => {
+        await page.keyboard.type('42424');
+        await press(page, 'ArrowLeft');
+        await press(page, 'Backspace');
+        await expectProp(page, 'i', 'value', '4244');
+      },
+      Enter: submits,
+    },
+  },
+  'password-input': {
+    html: '<form id="f"><bb-password-input id="i" label="Password" value="abc"></bb-password-input></form>',
+    start: 'i',
+    keys: {
+      Enter: submits,
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect.poll(() => focused(page)).toBe('i > reveal');
+      },
+      Space: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Space');
+        await expect(page.locator('#i input')).toHaveAttribute('type', 'text');
+      },
+    },
+  },
+  'pin-input': {
+    html: '<form id="f"><bb-pin-input id="i" label="Code" length="4"></bb-pin-input></form>',
+    start: 'i',
+    keys: {
+      'Printable characters': async (page) => {
+        await page.keyboard.type('1a2');
+        await expectProp(page, 'i', 'value', '12');
+      },
+      Backspace: async (page) => {
+        await page.keyboard.type('123');
+        await press(page, 'ArrowLeft');
+        await press(page, 'Backspace');
+        await expectProp(page, 'i', 'value', '12');
+      },
+      Enter: submits,
+    },
+  },
+  'phone-input': {
+    html: '<form id="f"><bb-phone-input id="i" label="Phone" countries="TR DE NL"></bb-phone-input></form>',
+    start: 'i',
+    keys: {
+      'Printable characters': async (page) => {
+        await page.locator('#i input').focus();
+        await page.keyboard.type('532x1');
+        await expectProp(page, 'i', 'value', '+905321');
+      },
+      Space: async (page) => {
+        await openCountries(page, 'Space');
+      },
+      ArrowDown: async (page) => {
+        await openCountries(page, 'ArrowDown');
+        await press(page, 'ArrowDown');
+        await press(page, 'Enter');
+        await expectProp(page, 'i', 'country', 'DE');
+      },
+      ArrowUp: async (page) => {
+        await openCountries(page, 'ArrowDown');
+        await press(page, 'ArrowDown');
+        await press(page, 'ArrowDown');
+        await press(page, 'ArrowUp');
+        await press(page, 'Enter');
+        await expectProp(page, 'i', 'country', 'DE');
+      },
+      Enter: async (page) => {
+        await page.locator('#i input').focus();
+        await submits(page);
+      },
+      Escape: async (page) => {
+        await openCountries(page, 'Space');
+        await press(page, 'Escape');
+        await expect.poll(() => focused(page)).toBe('i > country');
+      },
+    },
+  },
+  'country-select': {
+    html: '<bb-country-select id="i" label="Country" countries="TR DE NL"></bb-country-select>',
+    start: 'i',
+    keys: {
+      'Printable characters': async (page) => {
+        await page.keyboard.type('germ');
+        await expect(page.locator('#i bb-option:visible')).toHaveText(/Germany/);
+      },
+      ArrowDown: async (page) => {
+        await press(page, 'ArrowDown');
+        await press(page, 'ArrowDown');
+        await press(page, 'Enter');
+        await expectProp(page, 'i', 'value', 'DE');
+      },
+      Enter: async (page) => {
+        await press(page, 'ArrowDown');
+        await press(page, 'Enter');
+        await expectProp(page, 'i', 'value', 'TR');
+      },
+      Escape: async (page) => {
+        await page.keyboard.type('germ');
+        await press(page, 'Escape');
+        await expect(page.locator('#i').getByRole('combobox')).toHaveValue('');
+      },
+    },
+  },
+  'tag-input': {
+    html: '<form id="f"><bb-tag-input id="i" label="Tags" value="tea,cocoa"></bb-tag-input></form>',
+    start: 'i',
+    keys: {
+      Enter: async (page) => {
+        await page.locator('#i input').focus();
+        await page.keyboard.type('milk');
+        await press(page, 'Enter');
+        await expectProp(page, 'i', 'value', 'tea,cocoa,milk');
+        await submits(page);
+      },
+      'Printable characters': async (page) => {
+        await page.locator('#i input').focus();
+        await page.keyboard.type('milk,');
+        await expectProp(page, 'i', 'value', 'tea,cocoa,milk');
+      },
+      Backspace: async (page) => {
+        await page.locator('#i input').focus();
+        await press(page, 'Backspace');
+        await expectProp(page, 'i', 'value', 'tea');
+      },
+      Delete: async (page) => {
+        await page.locator('#i').getByRole('button', { name: 'Remove tea' }).focus();
+        await press(page, 'Delete');
+        await expectProp(page, 'i', 'value', 'cocoa');
+      },
+    },
+  },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',
@@ -288,6 +453,11 @@ const matrix: Record<string, Matrix> = {
       Space: async (page) => {
         await press(page, 'Tab');
         await press(page, 'Space');
+        await expectProp(page, 'x', 'value', '');
+      },
+      Escape: async (page) => {
+        await page.locator('#x').evaluate((el) => el.setAttribute('type', 'search'));
+        await press(page, 'Escape');
         await expectProp(page, 'x', 'value', '');
       },
     },
