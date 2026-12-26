@@ -1,0 +1,35 @@
+<section class="news" aria-labelledby="news-title">
+  <bb-card>
+    <div slot="heading" class="news-head">
+      <h2 id="news-title">Notifications</h2>
+      <bb-badge size="sm">2 new</bb-badge>
+    </div>
+    <bb-segmented value="all" size="sm" aria-label="Show">
+      <bb-segment value="all">All</bb-segment>
+      <bb-segment value="new">New</bb-segment>
+    </bb-segmented>
+    <bb-list plain label="Notifications">
+      <bb-list-item interactive data-new description="10 minutes ago"
+        ><bb-avatar slot="start" name="Maya Chen" src="/demo/person-1.svg"></bb-avatar>Maya wrote a
+        review of Winter roast<span slot="end" class="news-dot" role="img" aria-label="New"></span
+      ></bb-list-item>
+      <bb-list-item interactive data-new description="An hour ago"
+        ><span slot="start" class="news-icon"><bb-icon name="inbox"></bb-icon></span>Three orders
+        are waiting to be packed<span slot="end" class="news-dot" role="img" aria-label="New"></span
+      ></bb-list-item>
+      <bb-list-item interactive description="Yesterday"
+        ><bb-avatar slot="start" name="Leo Novak" src="/demo/person-3.svg"></bb-avatar>Leo changed
+        the price of Lake cup</bb-list-item
+      >
+      <bb-list-item interactive description="Monday"
+        ><span slot="start" class="news-icon"><bb-icon name="lock"></bb-icon></span>Somebody signed
+        in from a new place</bb-list-item
+      >
+    </bb-list>
+    <bb-empty-state size="sm" hidden>
+      <h3 slot="heading">All read</h3>
+      New ones appear here.
+    </bb-empty-state>
+    <bb-button slot="footer" size="sm" variant="ghost">Mark all as read</bb-button>
+  </bb-card>
+</section>

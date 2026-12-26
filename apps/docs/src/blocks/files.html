@@ -1,0 +1,42 @@
+<section class="files">
+  <h1>Files</h1>
+  <bb-file-drop
+    label="Add files"
+    description="Up to 10 MB each"
+    max-size="10000000"
+    multiple
+  ></bb-file-drop>
+  <bb-list label="Files">
+    <bb-list-item description="PDF, 1.2 MB, today"
+      ><span slot="start" class="files-kind" data-accent="pink">PDF</span>Price list 2026
+      <bb-menu slot="end" label="Price list 2026" placement="bottom-end">
+        <bb-button slot="trigger" size="sm" variant="ghost" aria-label="More for Price list 2026"
+          ><bb-icon name="more"></bb-icon
+        ></bb-button>
+        <bb-menu-item value="download">Download</bb-menu-item>
+        <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
+      </bb-menu>
+    </bb-list-item>
+    <bb-list-item description="Pictures, 8.4 MB, yesterday"
+      ><span slot="start" class="files-kind" data-accent="sky">ZIP</span>Farm photos
+      <bb-menu slot="end" label="Farm photos" placement="bottom-end">
+        <bb-button slot="trigger" size="sm" variant="ghost" aria-label="More for Farm photos"
+          ><bb-icon name="more"></bb-icon
+        ></bb-button>
+        <bb-menu-item value="download">Download</bb-menu-item>
+        <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
+      </bb-menu>
+    </bb-list-item>
+    <bb-list-item description="Table, 90 KB, 12 December"
+      ><span slot="start" class="files-kind" data-accent="mint">CSV</span>Orders of November
+      <bb-menu slot="end" label="Orders of November" placement="bottom-end">
+        <bb-button slot="trigger" size="sm" variant="ghost" aria-label="More for Orders of November"
+          ><bb-icon name="more"></bb-icon
+        ></bb-button>
+        <bb-menu-item value="download">Download</bb-menu-item>
+        <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
+      </bb-menu>
+    </bb-list-item>
+  </bb-list>
+  <bb-progress label="2.1 of 5 GB used" value="42"></bb-progress>
+</section>

@@ -1,0 +1,91 @@
+.chat {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5);
+}
+.chat-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-surface);
+  box-shadow: var(--bb-shadow-rest);
+  overflow: hidden;
+}
+.chat h2 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+}
+.chat nav {
+  padding: var(--bb-space-4);
+}
+.chat nav h2 {
+  padding-block-end: var(--bb-space-3);
+}
+.chat-room {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  block-size: 34rem;
+}
+.chat header {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-4);
+  border-block-end: 2px solid var(--bb-line);
+}
+.chat header span {
+  color: var(--bb-ink-2);
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat-log:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: -3px;
+}
+/* Few messages stand at the bottom, next to the field. */
+.chat-log > :first-child {
+  margin-block-start: auto;
+}
+.chat form {
+  display: flex;
+  align-items: end;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-4);
+  border-block-start: 2px solid var(--bb-line);
+}
+.chat form bb-button {
+  margin-block-end: var(--bb-space-1);
+}
+.chat bb-textarea {
+  flex: 1;
+  min-inline-size: 0;
+}
+@media (width >= 48rem) {
+  .chat-box {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+  .chat nav {
+    border-inline-end: 2px solid var(--bb-line);
+  }
+}
+@media (width < 48rem) {
+  .chat {
+    padding: 0;
+  }
+  .chat-box {
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .chat nav {
+    border-block-end: 2px solid var(--bb-line);
+  }
+}

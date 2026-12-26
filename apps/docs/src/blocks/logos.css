@@ -1,0 +1,40 @@
+.logos {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+  text-align: center;
+}
+.logos h2 {
+  margin: 0 0 var(--bb-space-5);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.logos ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bb-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (width >= 40rem) {
+  .logos ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Names set in type; put your own logo files in their place. */
+.logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-2);
+  min-block-size: 5rem;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-surface);
+  font: var(--bb-text-title);
+  font-size: 1.15rem;
+}
+.logos p {
+  margin: var(--bb-space-5) 0 0;
+}

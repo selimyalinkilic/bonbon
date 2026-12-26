@@ -87,6 +87,10 @@ test.describe('bb-lightbox', () => {
     await expect(photos.host).toHaveBbState('closed');
   });
 
+  test('it is one box on the page, so a grid does not tear its links apart', async ({ page }) => {
+    await expect(lightbox(page, 'photos').host).toHaveCSS('display', 'block');
+  });
+
   test('one picture has no arrows', async ({ page }) => {
     const one = lightbox(page, 'one');
     await one.host.getByRole('link').click();

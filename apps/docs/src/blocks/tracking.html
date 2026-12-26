@@ -1,0 +1,37 @@
+<section class="track">
+  <header>
+    <div>
+      <h1>On its way</h1>
+      <p>Order 1042, for Maya Chen</p>
+    </div>
+    <bb-badge variant="info">Arrives on Thursday</bb-badge>
+  </header>
+  <bb-progress label="Way of the parcel" value="66"></bb-progress>
+  <div class="track-columns">
+    <bb-timeline label="Way of the parcel">
+      <bb-timeline-item time="Monday, 09:12" heading="Order placed"
+        >We wrote to maya@example.com.</bb-timeline-item
+      >
+      <bb-timeline-item time="Tuesday, 07:30" heading="Roasted and packed"></bb-timeline-item>
+      <bb-timeline-item time="Wednesday, 16:40" heading="With the courier" status="current"
+        >It left the roastery.</bb-timeline-item
+      >
+      <bb-timeline-item time="Thursday" heading="At your door" status="upcoming"></bb-timeline-item>
+    </bb-timeline>
+    <bb-card>
+      <h2 slot="heading">In the parcel</h2>
+      <ul>
+        <li><span>2 × Winter roast</span><span>$36</span></li>
+        <li><span>1 × Lake cup</span><span>$24</span></li>
+      </ul>
+      <p class="track-number">
+        <span>Number <code id="track-code">BC 4471 0932</code></span>
+        <bb-copy-button from="track-code" size="sm" variant="ghost" icon-only
+          >Copy the number</bb-copy-button
+        >
+      </p>
+      <bb-button slot="footer" size="sm" href="#courier">Follow the courier</bb-button>
+      <bb-button slot="footer" size="sm" variant="ghost" href="#help">Get help</bb-button>
+    </bb-card>
+  </div>
+</section>

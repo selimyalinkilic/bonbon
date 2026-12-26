@@ -1,0 +1,28 @@
+.files {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-5);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5);
+}
+.files h1 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.files bb-file-drop {
+  inline-size: 100%;
+}
+.files-kind {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-accent);
+  color: var(--bb-on-accent);
+  font: var(--bb-text-label);
+}

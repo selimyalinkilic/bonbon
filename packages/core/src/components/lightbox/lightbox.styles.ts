@@ -2,6 +2,11 @@ import { css } from 'lit';
 
 /** On top of the dialog styles: no card, the picture and its buttons lie on a dark layer. */
 export const styles = css`
+  /* Unlike a dialog it has content on the page. */
+  :host {
+    display: block;
+  }
+
   /* Dark in both themes, so that the picture stands out. */
   [part~='backdrop'] {
     background: color-mix(in srgb, var(--bb-on-pastel) 88%, transparent);
