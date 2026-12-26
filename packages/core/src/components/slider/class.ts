@@ -3,6 +3,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { isRtl, logicalStep } from '../../internal/dir.js';
+import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
 import { closestLang } from '../../internal/i18n.js';
@@ -176,6 +178,13 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     if (changed.has('value') || !this.hasUpdated) this.#syncForm();
   }
 
+  protected override firstUpdated(): void {
+    // Two frames: the first one paints the thumb in its place, and only then may it move.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => this.toggleAttribute('data-ready', true)),
+    );
+  }
+
   protected override updated(changed: PropertyValues<this>): void {
     // Not a `style` attribute in the template: a strict Content Security Policy blocks those.
     this.shadowRoot
@@ -207,6 +216,20 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   readonly #onChange = (): void => {
     // The native `change` event does not cross the shadow boundary.
     this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  };
+
+  /** WebKit draws the range from right to left but keeps the left and right keys as they were. */
+  readonly #onKeydown = (event: KeyboardEvent): void => {
+    const { step } = this.#range;
+    const by = logicalStep(event.key, true);
+    if (by === 0 || step === 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!isRtl(this)) return;
+    event.preventDefault();
+    const next = this.#fit(this.value + by * step);
+    if (next === this.value) return;
+    this.value = next;
+    this.#syncForm();
+    emitChange(this);
   };
 
   /** A click springs to its place; while dragging the thumb has to stay under the finger. */
@@ -278,6 +301,7 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
           aria-describedby="${this.#id}-d"
           @input=${this.#onInput}
           @change=${this.#onChange}
+          @keydown=${this.#onKeydown}
           @pointerdown=${this.#onPointerdown}
         />
         <span part="track" data-testid=${testid('track')}

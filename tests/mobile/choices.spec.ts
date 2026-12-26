@@ -240,6 +240,8 @@ test.describe('bb-checkbox on a phone', () => {
   }
 
   test('a disabled checkbox ignores a tap', async ({ page }) => {
+    // iOS gives a tap on something that takes none to a neighbor close by: keep them apart.
+    await page.addStyleTag({ content: 'bb-checkbox { margin: 40px }' });
     const events = await recordEvents(page);
     for (const id of ['disabled', 'checked-disabled']) {
       await fingerTap(page, page.getByTestId(`${id}__box`));
