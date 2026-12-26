@@ -52,12 +52,16 @@ export const lightboxDemos = {
     'label="One after the other" effect="slide" loop',
     ...row('shop-mug', 'coffee', 'lake'),
   ),
+  drag: box(
+    'label="With the finger only" drag="touch" no-pull-close',
+    ...row('coffee', 'shop-mug', 'lake'),
+  ),
   fullscreen: box('label="The whole screen" fullscreen', ...row('lake', 'coffee')),
   download: box('label="To take with you" download', ...row('shop-morning', 'coffee')),
   button: `<bb-button onclick="this.nextElementSibling.show()">Show 3 pictures</bb-button>
 ${box('label="Behind a button"', ...row('coffee', 'lake', 'shop-kettle')).replaceAll('<a ', '<a hidden ')}`,
   everything: box(
-    'label="All of it" autoplay-videos slideshow loop zoom fullscreen download thumbnails effect="slide"',
+    'label="All of it"',
     link('lake', ' data-caption="The lake behind the roastery"'),
     `  <a href="/demo/boat.webm" data-captions="/demo/boat.vtt" data-caption="The same lake at seven">
     <img src="/demo/lake.svg" alt="A boat crosses the lake" width="150" />

@@ -17,6 +17,8 @@ const TYPES: Record<string, string> = {
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.webm': 'video/webm',
+  '.vtt': 'text/vtt',
 };
 const pages = existsSync(root)
   ? readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -37,7 +39,20 @@ test.beforeAll(async () => {
       return;
     }
     res.setHeader('content-type', TYPES[extname(file)] ?? 'application/octet-stream');
-    createReadStream(file).pipe(res);
+    // A video asks for its parts; without them it loads again and again.
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+    if (!range) {
+      createReadStream(file).pipe(res);
+      return;
+    }
+    const { size } = statSync(file);
+    const [start, end] = [Number(range[1]), Math.min(size - 1, Number(range[2] || size - 1))];
+    res.writeHead(206, {
+      'accept-ranges': 'bytes',
+      'content-range': `bytes ${start}-${end}/${size}`,
+      'content-length': end - start + 1,
+    });
+    createReadStream(file, { start, end }).pipe(res);
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -89,7 +104,9 @@ for (const path of pages) {
   });
 }
 
-for (const path of pages.filter((page) => /^\/(components\/[^/]+|lightbox|editor)\/$/.test(page))) {
+for (const path of pages.filter((page) =>
+  /^\/(components\/[^/]+|lightbox|video|editor)\/$/.test(page),
+)) {
   test(`docs ${path}: nothing in the live demo collapsed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(base + path, { waitUntil: 'networkidle' });

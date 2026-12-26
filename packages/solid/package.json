@@ -23,7 +23,8 @@
     "./dist/index.js",
     "./dist/generated/*.js",
     "./dist/editor/*",
-    "./dist/lightbox/*"
+    "./dist/lightbox/*",
+    "./dist/video/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,6 +46,13 @@
     },
     "./lightbox/jsx": {
       "types": "./dist/lightbox/jsx.d.ts"
+    },
+    "./video": {
+      "types": "./dist/video/index.d.ts",
+      "default": "./dist/video/index.js"
+    },
+    "./video/jsx": {
+      "types": "./dist/video/jsx.d.ts"
     },
     "./jsx": {
       "types": "./dist/generated/jsx.d.ts"
@@ -69,6 +77,7 @@
   "peerDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "@solidjs/web": "^2.0.0",
     "bonbon-ui": "workspace:*",
     "solid-js": "^2.0.0"
@@ -76,6 +85,7 @@
   "devDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "@solidjs/web": "~2.0.5",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
@@ -88,6 +98,9 @@
       "optional": true
     },
     "@bonbon-ui/lightbox": {
+      "optional": true
+    },
+    "@bonbon-ui/video": {
       "optional": true
     }
   }

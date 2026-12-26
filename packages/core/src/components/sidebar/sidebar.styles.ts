@@ -129,6 +129,8 @@ export const itemStyles = css`
   [part~='base']:focus-visible {
     outline: 3px solid var(--bb-ink);
     outline-offset: 1px;
+    /* The ring stands in for the hard shadow: together they are one dark blot. */
+    --bb-shadow-small: none;
   }
   @media (hover: hover) {
     [part~='base']:hover:not(:disabled) {

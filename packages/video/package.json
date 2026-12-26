@@ -1,0 +1,64 @@
+{
+  "name": "@bonbon-ui/video",
+  "version": "0.0.0",
+  "description": "Video player: your own video element with controls that look the same everywhere.",
+  "keywords": [
+    "bonbon",
+    "video",
+    "player",
+    "media",
+    "captions",
+    "web-components"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "directory": "packages/video"
+  },
+  "homepage": "https://bonbon.sylab.dev/video/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "customElements": "dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./strings.json": "./dist/strings.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/video/index.js",
+    "./src/**/index.ts"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cem analyze --config ../../tools/cem/video.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json && tsx ../../tools/scripts/gen-strings.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "size": "tsx scripts/size.ts"
+  },
+  "dependencies": {
+    "bonbon-ui": "workspace:*",
+    "lit": "catalog:"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "catalog:",
+    "@lit-labs/ssr": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

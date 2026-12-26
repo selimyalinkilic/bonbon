@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-video</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/video.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 40rem); gap: 24px">
+      <h1>Video</h1>
+      <bb-video data-testid="all" label="Boat" skip="2" speed pip download>
+        <video data-film controls playsinline preload="metadata" width="960" height="480">
+          <track kind="captions" src="data:text/vtt,WEBVTT" srclang="en" label="English" />
+          <track kind="captions" src="data:text/vtt,WEBVTT" srclang="de" label="Deutsch" />
+        </video>
+      </bb-video>
+      <bb-video data-testid="plain" label="Plain">
+        <video data-film controls playsinline preload="metadata" width="960" height="480"></video>
+      </bb-video>
+      <bb-video data-testid="gone" label="Gone">
+        <video src="/none.webm" controls width="960" height="480"></video>
+      </bb-video>
+    </main>
+  </body>
+</html>

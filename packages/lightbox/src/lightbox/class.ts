@@ -86,6 +86,8 @@ export class BbLightbox extends BbDialog {
     download: { type: Boolean, reflect: true },
     thumbnails: { type: Boolean, reflect: true },
     effect: { type: String, reflect: true },
+    drag: { type: String, reflect: true },
+    noPullClose: { type: Boolean, reflect: true, attribute: 'no-pull-close' },
     _slides: { state: true },
     _slide: { state: true },
     _status: { state: true },
@@ -116,6 +118,10 @@ export class BbLightbox extends BbDialog {
   declare thumbnails: boolean;
   /** How the next slide comes in. */
   declare effect: 'fade' | 'slide';
+  /** What pulls the next slide in: finger and mouse, the finger alone, or nothing. */
+  declare drag: 'all' | 'touch' | 'none';
+  /** Pulling a slide down does not close the viewer. */
+  declare noPullClose: boolean;
   declare _slides: Slide[];
   declare _slide: Slide | undefined;
   declare _status: 'loading' | 'ready' | 'failed';
@@ -128,7 +134,9 @@ export class BbLightbox extends BbDialog {
   /** Where the new slide comes from: 0 on opening. */
   #from = 0;
   #timer: ReturnType<typeof setTimeout> | undefined;
-  #start: { id: number; x: number; y: number } | undefined;
+  #start: { id: number; x: number; y: number; mouse: boolean } | undefined;
+  /** The slide was moved: the click that ends it means nothing. */
+  #dragged = false;
   readonly #fingers = new Map<number, { x: number; y: number }>();
   readonly #zoom = new Zoom(
     () => this.renderRoot.querySelector<HTMLElement>('[part~="picture"]'),
@@ -151,6 +159,8 @@ export class BbLightbox extends BbDialog {
     this.download = false;
     this.thumbnails = false;
     this.effect = 'fade';
+    this.drag = 'all';
+    this.noPullClose = false;
     this._slides = [];
     this._slide = undefined;
     this._status = 'loading';
@@ -266,12 +276,13 @@ export class BbLightbox extends BbDialog {
     const mouse = event.pointerType === 'mouse';
     // A player has its own gestures.
     if (this._slide?.kind !== 'image' && event.target !== event.currentTarget) return;
-    if (mouse && (!this._zoomed || event.button !== 0)) return;
+    this.#dragged = false;
+    if (mouse && event.button !== 0) return;
     this.#fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     // A second finger zooms.
     this.#start =
       this.#fingers.size === 1 && !this._zoomed
-        ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY, mouse }
         : undefined;
     if (this.#fingers.size > 1) this.#follow(0, 0);
   };
@@ -290,13 +301,42 @@ export class BbLightbox extends BbDialog {
         x: (now.x + other.x) / 2,
         y: (now.y + other.y) / 2,
       });
-    } else if (this._zoomed) this.#zoom.move(now.x - before.x, now.y - before.y);
-    else if (this.#start && !this.#pinched) {
-      const [x, y] = [now.x - this.#start.x, now.y - this.#start.y];
-      if (Math.abs(x) > Math.abs(y)) this.#follow(x, 0);
-      else this.#follow(0, this.nonDismissible ? 0 : Math.max(0, y));
+      return;
     }
+    if (this._zoomed) {
+      this.#hold(event);
+      this.#zoom.move(now.x - before.x, now.y - before.y);
+      return;
+    }
+    if (!this.#start || this.#pinched) return;
+    const [x, y] = [now.x - this.#start.x, now.y - this.#start.y];
+    if (Math.abs(x) > Math.abs(y)) {
+      if (!this.#pulls(this.#start)) return;
+      this.#hold(event);
+      // At an end it moves a little, and shows that nothing follows.
+      const by = x < 0 === isRtl(this) ? -1 : 1;
+      this.#follow(this.#at(by) < 0 ? x / 4 : x, 0);
+    } else if (this.#closes(this.#start)) this.#follow(0, Math.max(0, y));
   };
+
+  #pulls({ mouse }: { mouse: boolean }): boolean {
+    return this._slides.length > 1 && this.drag !== 'none' && !(mouse && this.drag === 'touch');
+  }
+
+  #closes({ mouse }: { mouse: boolean }): boolean {
+    return !mouse && !this.nonDismissible && !this.noPullClose;
+  }
+
+  /** The slide belongs to this pointer now, also outside of the stage. */
+  #hold(event: PointerEvent): void {
+    this.#dragged = true;
+    const stage = event.currentTarget as HTMLElement;
+    try {
+      if (!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId);
+    } catch {
+      // The pointer is gone already.
+    }
+  }
 
   readonly #onPointerEnd = (event: PointerEvent): void => {
     this.#fingers.delete(event.pointerId);
@@ -307,8 +347,8 @@ export class BbLightbox extends BbDialog {
     if (event.type === 'pointercancel' || this.#pinched) return;
     const [x, y] = [event.clientX - start.x, event.clientY - start.y];
     if (Math.abs(x) > Math.abs(y)) {
-      if (Math.abs(x) >= SWIPE) this.#step(x < 0 === isRtl(this) ? -1 : 1);
-    } else if (y >= SWIPE * 2 && !this.nonDismissible) this.requestClose('swipe');
+      if (Math.abs(x) >= SWIPE && this.#pulls(start)) this.#step(x < 0 === isRtl(this) ? -1 : 1);
+    } else if (y >= SWIPE * 2 && this.#closes(start)) this.requestClose('swipe');
   };
 
   /** Zoomed by the browser: a finger then moves the page. */
@@ -351,7 +391,8 @@ export class BbLightbox extends BbDialog {
     const stage = this.renderRoot.querySelector<HTMLElement>('[part~="stage"]')!;
     // Beside the picture is the backdrop (Escape and the close button are the keyboard paths).
     stage.addEventListener('click', (event) => {
-      if (event.target === stage && !this.nonDismissible) this.requestClose('backdrop');
+      if (event.target === stage && !this.nonDismissible && !this.#dragged)
+        this.requestClose('backdrop');
     });
     stage.addEventListener('dblclick', (event) => {
       if (this.zoom && (event.target as Element).matches('[part~="picture"]'))
@@ -590,7 +631,7 @@ export class BbLightbox extends BbDialog {
           </div>
           <div
             part="stage"
-            class=${this._zoomed ? 'zoomed' : this.zoom ? 'zoomable' : ''}
+            class=${this._zoomed ? 'zoomed' : `${this.zoom ? 'zoomable' : ''} ${total > 1 && this.drag === 'all' && slide?.kind === 'image' ? 'pulls' : ''}`}
             data-testid=${testid('stage')}
             @pointerdown=${this.#onPointerDown}
             @pointermove=${this.#onPointerMove}

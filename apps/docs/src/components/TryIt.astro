@@ -1,0 +1,78 @@
+---
+/** A demo with a switch for each feature. The tag below it follows the switches. */
+interface Props {
+  /** Selector of the element inside the slot. */
+  tag: string;
+  /** Text of the switch, the attribute (with a value when it needs one) and whether it is on. */
+  options: { text: string; attribute: string; value?: string; on?: boolean; off?: string }[];
+}
+
+const { tag, options } = Astro.props;
+---
+
+<div class="bb-sample try-it" data-tag={tag}>
+  <div class="bb-demo bb-demo--stack lightbox-demo not-content">
+    <slot />
+    <div class="try-it-switches">
+      {
+        options.map(({ text, attribute, value = '', on, off }) => (
+          <bb-switch
+            checked={on}
+            size="sm"
+            data-attribute={attribute}
+            data-value={value}
+            data-off={off}
+          >
+            {text}
+          </bb-switch>
+        ))
+      }
+    </div>
+  </div>
+  <pre class="try-it-code not-content" tabindex="0"><code></code></pre>
+</div>
+
+<style>
+  .try-it-switches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: var(--bb-space-3);
+    inline-size: 100%;
+    padding-block-start: var(--bb-space-4);
+    border-block-start: 2px solid var(--bb-line);
+  }
+  .try-it-code {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border: 2px solid var(--bb-line);
+    border-block-start: 0;
+    border-radius: 0 0 var(--bb-radius-md, 12px) var(--bb-radius-md, 12px);
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+    font: 0.875rem/1.6 var(--bb-font-mono);
+    white-space: pre-wrap;
+  }
+</style>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('.try-it')) {
+    const tag = box.dataset['tag']!;
+    const element = box.querySelector(tag)!;
+    const switches = [...box.querySelectorAll<HTMLElement & { checked: boolean }>('bb-switch')];
+    const show = () => {
+      const parts = switches.flatMap(({ checked, dataset }) => {
+        const { attribute = '', value = '', off } = dataset;
+        const now = checked ? value : off;
+        if (now === undefined) element.removeAttribute(attribute);
+        else element.setAttribute(attribute, now);
+        // What is so anyway needs no attribute.
+        if (now === undefined || (off !== undefined && checked)) return [];
+        return [now ? `${attribute}="${now}"` : attribute];
+      });
+      box.querySelector('code')!.textContent = `<${[tag, ...parts].join(' ')}>`;
+    };
+    box.addEventListener('change', show);
+    void customElements.whenDefined('bb-switch').then(show);
+  }
+</script>
