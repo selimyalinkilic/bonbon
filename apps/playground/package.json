@@ -27,7 +27,13 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "prettier": "catalog:",
+    "react": "catalog:",
+    "react-dom": "~19.3.1",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "vue": "catalog:"
   }
 }

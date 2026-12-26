@@ -90,7 +90,11 @@ export class BbPinInput extends BbInput {
     super.updated(changed);
     if (!changed.has('value') || !this.#typed) return;
     this.#typed = false;
-    if (this.value.length === this.#size) emit(this, 'bb-complete', { value: this.value });
+    if (this.value.length !== this.#size) return;
+    // Lit draws between two listeners of the same `input` event. Whoever keeps the value outside
+    // (v-model) hears of the last character first and of the whole code after it.
+    const { value } = this;
+    setTimeout(() => emit(this, 'bb-complete', { value }));
   }
 
   protected override onKeydown(event: KeyboardEvent): void {

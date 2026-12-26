@@ -18,7 +18,6 @@ const { tag, options } = Astro.props;
         options.map(({ text, attribute, value = '', on, off }) => (
           <bb-switch
             checked={on}
-            size="sm"
             data-attribute={attribute}
             data-value={value}
             data-off={off}

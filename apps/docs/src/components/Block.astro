@@ -2,7 +2,7 @@
 /** One block or template: it runs in a frame, so that its width can be changed, with its code below. */
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 
-import { source, type Kind } from '../blocks/source.ts';
+import { frameworks, source, type Kind } from '../blocks/source.ts';
 
 interface Props {
   name: string;
@@ -14,6 +14,7 @@ const { title, html, css, js } = source(kind, name);
 const src = `/${kind}/preview/${name}/`;
 // A whole page scrolls in its frame, as it does in a window; a block is shown at its full height.
 const whole = kind === 'templates';
+const code = kind === 'blocks' ? await frameworks(name) : undefined;
 ---
 
 <div class="blk not-content">
@@ -30,13 +31,15 @@ const whole = kind === 'templates';
   </div>
 </div>
 
-<Tabs>
+<Tabs syncKey="block-code">
   <TabItem label="HTML"><Code code={html} lang="html" /></TabItem>
   <TabItem label="CSS"><Code code={css} lang="css" /></TabItem>
   {js && <TabItem label="JavaScript"><Code code={js} lang="js" /></TabItem>}
+  {code && <TabItem label="React"><Code code={code.react} lang="tsx" /></TabItem>}
+  {code && <TabItem label="Vue"><Code code={code.vue} lang="vue" /></TabItem>}
 </Tabs>
 
-The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
+{code && <>React and Vue use the same CSS and need no other script. </>}The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
 
 <style is:global>
   :root {
