@@ -39,4 +39,15 @@ describe('bb-avatar', () => {
     );
     expect(new Set(tints).size).toBeGreaterThan(3);
   });
+
+  it('is square on its own or through the group', async () => {
+    const el = await fixture(
+      '<bb-avatar-group shape="square"><bb-avatar name="A"></bb-avatar></bb-avatar-group>',
+    );
+    await document.querySelector('bb-avatar-group')!.updateComplete;
+    await el.updateComplete;
+    expect(el.shape).toBe('square');
+    const circle = el.shadowRoot!.querySelector('.circle')!;
+    expect(getComputedStyle(circle).borderTopLeftRadius).toBe('11px');
+  });
 });

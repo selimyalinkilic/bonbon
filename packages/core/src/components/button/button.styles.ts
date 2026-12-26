@@ -61,11 +61,12 @@ export const styles = css`
     display: inline-flex;
     align-items: center;
   }
+  /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
   ::slotted([slot='start']) {
-    margin-inline-end: var(--bb-space-2);
+    margin-inline-end: var(--bb-space-2) !important;
   }
   ::slotted([slot='end']) {
-    margin-inline-start: var(--bb-space-2);
+    margin-inline-start: var(--bb-space-2) !important;
   }
   [part~='label'] {
     display: inline-block;

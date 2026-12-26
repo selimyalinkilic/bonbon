@@ -1,10 +1,38 @@
 ---
 /** The editor with the text it writes shown below it. Its script is only on this page. */
-const value = "{\"type\": \"doc\", \"content\": [{\"type\": \"heading\", \"attrs\": {\"level\": 2}, \"content\": [{\"type\": \"text\", \"text\": \"Plan\"}]}, {\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Bring \"}, {\"type\": \"text\", \"marks\": [{\"type\": \"strong\"}], \"text\": \"warm\"}, {\"type\": \"text\", \"text\": \" clothes, see \"}, {\"type\": \"text\", \"marks\": [{\"type\": \"link\", \"attrs\": {\"href\": \"https://example.com/list\"}}], \"text\": \"the list\"}, {\"type\": \"text\", \"text\": \".\"}]}, {\"type\": \"bullet_list\", \"content\": [{\"type\": \"list_item\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Tent\"}]}]}, {\"type\": \"list_item\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Lamp\"}]}]}]}]}";
+const text = (text: string, marks?: unknown[]) => ({ type: 'text', text, ...(marks && { marks }) });
+const p = (...content: unknown[]) => ({ type: 'paragraph', content });
+const row = (type: string, ...cells: string[]) => ({
+  type: 'table_row',
+  content: cells.map((cell) => ({ type, content: [p(text(cell))] })),
+});
+const value = JSON.stringify({
+  type: 'doc',
+  content: [
+    { type: 'heading', attrs: { level: 2 }, content: [text('A weekend by the lake')] },
+    p(
+      text('Bring '),
+      text('warm', [{ type: 'strong' }]),
+      text(' clothes, see '),
+      text('the list', [{ type: 'link', attrs: { href: 'https://example.com/list' } }]),
+      text('.'),
+    ),
+    { type: 'image', attrs: { src: '/demo/lake.svg', alt: 'A lake between two hills' } },
+    {
+      type: 'table',
+      content: [
+        row('table_header', 'Day', 'Plan'),
+        row('table_cell', 'Saturday', 'Walk around the lake'),
+        row('table_cell', 'Sunday', 'Breakfast outside'),
+      ],
+    },
+    p(),
+  ],
+});
 ---
 
 <div class="bb-demo bb-demo--stack not-content" id="editor-demo">
-  <bb-editor label="Message" placeholder="Write something" style="width: 100%" value={value}
+  <bb-editor label="Message" images placeholder="Write something" style="width: 100%" value={value}
   ></bb-editor>
   <bb-divider label="The same text in the viewer" style="width: 100%"></bb-divider>
   <bb-rich-text style="width: 100%" value={value}></bb-rich-text>

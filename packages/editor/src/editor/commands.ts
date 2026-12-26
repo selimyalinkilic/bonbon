@@ -10,9 +10,26 @@ import {
 import { history, redo, undo } from 'prosemirror-history';
 import { inputRules, textblockTypeInputRule, wrappingInputRule } from 'prosemirror-inputrules';
 import { keymap } from 'prosemirror-keymap';
-import type { MarkType, NodeType } from 'prosemirror-model';
+import { DOMParser, type MarkType, type Node, type NodeType } from 'prosemirror-model';
 import { liftListItem, sinkListItem, splitListItem, wrapInList } from 'prosemirror-schema-list';
-import type { Command, EditorState, Plugin } from 'prosemirror-state';
+import {
+  Plugin,
+  TextSelection,
+  type Command,
+  type EditorState,
+  type Selection,
+  type Transaction,
+} from 'prosemirror-state';
+import {
+  addColumnAfter,
+  addRowAfter,
+  deleteColumn,
+  deleteRow,
+  deleteTable,
+  goToNextCell,
+  isInTable,
+  tableEditing,
+} from 'prosemirror-tables';
 
 import { schema } from '../schema.js';
 
@@ -68,6 +85,84 @@ const listTool = (name: string, icon: string, type: NodeType): Tool => {
   };
 };
 
+/**
+ * Puts blocks after the one the selection is in, or in place of an empty paragraph, and always
+ * leaves a paragraph behind them to go on writing in. Gives back where they are, or `undefined`
+ * where they are not allowed, such as inside a table.
+ */
+export function insertBlocks(
+  tr: Transaction,
+  selection: Selection,
+  blocks: readonly Node[],
+): number | undefined {
+  const { $from } = selection;
+  const type = blocks[0]!.type;
+  for (let depth = $from.depth; depth >= 0; depth--) {
+    const container = $from.node(depth);
+    if (container.isTextblock) continue;
+    const inner = depth < $from.depth;
+    const index = $from.index(depth);
+    const child = inner ? container.child(index) : undefined;
+    const end = inner ? $from.after(depth + 1) : selection.to;
+    let start = end;
+    if (
+      child?.type === node('paragraph') &&
+      child.content.size === 0 &&
+      container.canReplaceWith(index, index + 1, type)
+    )
+      start = $from.before(depth + 1);
+    else if (!container.canReplaceWith(index + 1, index + 1, type)) {
+      if (container.type.spec.isolating) return undefined;
+      continue;
+    }
+    tr.replaceWith(start, end, [...blocks]);
+    const after = start + blocks.reduce((sum, one) => sum + one.nodeSize, 0);
+    if (!tr.doc.resolve(after).nodeAfter?.isTextblock) tr.insert(after, node('paragraph').create());
+    tr.setSelection(TextSelection.create(tr.doc, after + 1)).scrollIntoView();
+    return start;
+  }
+  return undefined;
+}
+
+const insertTable: Command = (state, dispatch) => {
+  const row = (type: NodeType) =>
+    node('table_row').create(
+      null,
+      Array.from({ length: 3 }, () => type.createAndFill()!),
+    );
+  const table = node('table').create(null, [
+    row(node('table_header')),
+    row(node('table_cell')),
+    row(node('table_cell')),
+  ]);
+  const { tr } = state;
+  const at = insertBlocks(tr, state.selection, [table]);
+  if (at === undefined) return false;
+  // Table, row, cell, paragraph.
+  dispatch?.(tr.setSelection(TextSelection.create(tr.doc, at + 4)));
+  return true;
+};
+
+/** Shown while the cursor is in a table. */
+export const tableTools: readonly Tool[] = [
+  { name: 'row', icon: 'M3 4h18v8H3zM12 4v8M12 15v6M9 18h6', run: addRowAfter },
+  { name: 'column', icon: 'M4 3v18h8V3zM4 12h8M15 12h6M18 9v6', run: addColumnAfter },
+  { name: 'dropRow', icon: 'M3 4h18v8H3zM12 4v8M9 18h6', run: deleteRow },
+  { name: 'dropColumn', icon: 'M4 3v18h8V3zM4 12h8M15 12h6', run: deleteColumn },
+  {
+    name: 'dropTable',
+    icon: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+    run: deleteTable,
+  },
+];
+export { isInTable };
+
+/** Without the pictures of the page the text was copied from. */
+export const parserWithoutImages = new DOMParser(
+  schema,
+  DOMParser.fromSchema(schema).rules.filter((rule) => !('node' in rule && rule.node === 'image')),
+);
+
 /** The buttons of the toolbar, in groups. The icons are paths on a grid of 24. */
 export const tools: readonly (readonly Tool[])[] = [
   [
@@ -102,6 +197,7 @@ export const tools: readonly (readonly Tool[])[] = [
         (inside(state, node('blockquote')) ? lift : wrapIn(node('blockquote')))(state, dispatch),
     },
     blockTool('pre', 'M4 4h16v16H4zM8 10l2.500 2L8 14M13 15h3', node('code_block')),
+    { name: 'table', icon: 'M3 5h18v14H3zM3 10h18M9 10v9M15 10v9', run: insertTable },
   ],
   [
     { name: 'undo', icon: 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3', run: undo },
@@ -109,6 +205,7 @@ export const tools: readonly (readonly Tool[])[] = [
   ],
 ];
 
+export const IMAGE = 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 9h.01';
 export const LINK =
   'M10 14a4.500 4.500 0 006.500 0l3-3A4.600 4.600 0 0013 4.500l-1 1M14 10a4.500 4.500 0 00-6.500 0l-3 3a4.600 4.600 0 006.500 6.500l1-1';
 
@@ -144,8 +241,9 @@ export function plugins(openLink: () => void): Plugin[] {
       Enter: splitListItem(item),
       'Shift-Enter': chainCommands(exitCode, lineBreak),
       // Only where there is something to move: otherwise Tab leaves the editor, as in every field.
-      Tab: sinkListItem(item),
+      Tab: chainCommands(goToNextCell(1), sinkListItem(item)),
       'Shift-Tab': (state, dispatch) => {
+        if (isInTable(state)) return goToNextCell(-1)(state, dispatch);
         const { $from } = state.selection;
         // An entry of the outermost list stays, and the focus goes back to the toolbar.
         return $from.depth > 4 && inside(state, item) && liftListItem(item)(state, dispatch);
@@ -153,5 +251,14 @@ export function plugins(openLink: () => void): Plugin[] {
     }),
     keymap(baseKeymap),
     history(),
+    tableEditing(),
+    new Plugin({
+      // Nobody could write below a picture or table that ends the text.
+      appendTransaction: (transactions, _, { doc, tr }) =>
+        transactions.some((one) => one.docChanged) &&
+        [node('image'), node('table')].includes(doc.lastChild!.type)
+          ? tr.insert(doc.content.size, node('paragraph').create())
+          : null,
+    }),
   ];
 }

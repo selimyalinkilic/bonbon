@@ -91,7 +91,8 @@ export const styles = css`
   }
   ::slotted([slot='description']) {
     display: block;
-    margin-block-start: var(--bb-space-1);
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    margin-block-start: var(--bb-space-1) !important;
   }
 
   @media (hover: hover) {

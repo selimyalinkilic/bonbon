@@ -104,7 +104,7 @@ const PRIMITIVES = new Set([
 ]);
 
 /** Browser types a wrapper can name without an import. */
-const DOM_TYPES = new Set(['CustomEvent', 'Event', 'File']);
+const DOM_TYPES = new Set(['CustomEvent', 'Event', 'File', 'Promise']);
 
 /** Collapse whitespace and drop a leading pipe from multi-line unions. */
 function tidyType(text: string | undefined): string {
@@ -161,9 +161,13 @@ export function cleanModelEvent(raw: string): string {
   );
 }
 
-function moduleSubpath(path: string): string | undefined {
-  const m = /components\/([^/]+)\//.exec(path);
-  return m?.[1] ? `bonbon-ui/${m[1]}` : undefined;
+/** `dist/components/switch/class.js` of the core, `dist/rich-text/class.js` of the editor. */
+function moduleOf(path: string): string {
+  const core = /components\/([^/]+)\//.exec(path)?.[1];
+  if (core) return `bonbon-ui/${core}`;
+  const editor = /^dist\/([^/]+)\/class\.js$/.exec(path)?.[1];
+  if (!editor) return 'bonbon-ui';
+  return editor === 'editor' ? '@bonbon-ui/editor' : `@bonbon-ui/editor/${editor}`;
 }
 
 const isPublicName = (n: string): boolean =>
@@ -227,7 +231,6 @@ function buildEvents(d: CemDeclaration): EventModel[] {
 export function buildModel(cem: Cem): ElementModel[] {
   const elements: ElementModel[] = [];
   for (const mod of cem.modules ?? []) {
-    const subpath = moduleSubpath(mod.path);
     for (const d of mod.declarations ?? []) {
       if (!d.tagName || !d.name) continue;
       const rawModel = d.bonbon?.model;
@@ -238,7 +241,7 @@ export function buildModel(cem: Cem): ElementModel[] {
         tag: d.tagName,
         className: d.name,
         pascal: pascal(d.tagName.replace(/^bb-/, '')),
-        module: subpath ?? 'bonbon-ui',
+        module: moduleOf(mod.path),
         summary: d.summary ?? '',
         description: d.description ?? '',
         props: buildProps(d),

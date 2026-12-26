@@ -125,12 +125,17 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const usage = options.usage ?? readIfExists(join(contentDir, 'usage.md'));
   const tokens = options.tokens ?? readIfExists(join(repoRoot, 'packages/tokens/dist/tokens.md'));
   const extras =
-    options.extras ?? loadExtras(join(repoRoot, 'packages/core/dist/custom-elements.json'));
+    options.extras ??
+    new Map(
+      ['core', 'editor'].flatMap((name) => [
+        ...loadExtras(join(repoRoot, 'packages', name, 'dist/custom-elements.json')),
+      ]),
+    );
 
   const files = new Map<string, string>();
   files.set(
     'llms.txt',
-    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
+    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*; the rich text editor is in @bonbon-ui/editor). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
       .map((el) => `- ${el.tag}: ${el.summary || firstLine(el.description)}`)
       .join(
         '\n',
@@ -140,7 +145,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const parts = [
     '# bonbonUI API',
     '',
-    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-.',
+    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-. The rich text editor and viewer are in a package of their own, @bonbon-ui/editor; its text is JSON, and a server checks it with parseContent() from @bonbon-ui/editor/schema.',
   ];
   if (usage) parts.push('', usage);
   if (guidelines) parts.push('', guidelines);

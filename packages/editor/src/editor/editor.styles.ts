@@ -79,12 +79,12 @@ export const styles = css`
   }
   button[aria-pressed='true'],
   button[aria-pressed='true']:hover,
-  .link button[type='submit'] {
+  .row button[type='submit'] {
     border-color: var(--bb-line);
     background: var(--bb-accent);
     color: var(--bb-on-accent);
   }
-  .link {
+  .row {
     display: flex;
     flex-wrap: wrap;
     gap: var(--bb-space-2);
@@ -93,7 +93,7 @@ export const styles = css`
     border-block-end: var(--bb-line-width, 2px) solid var(--bb-line);
     background: var(--bb-bg);
   }
-  .link input {
+  .row input {
     flex: 1 1 12rem;
     min-inline-size: 0;
     block-size: 36px;
@@ -104,17 +104,30 @@ export const styles = css`
     color: inherit;
     font: inherit;
   }
-  .link button {
+  .row button {
     padding-inline: var(--bb-space-3);
     border-color: var(--bb-line);
   }
-  .link [role='alert'] {
+  .row [role='alert'] {
     flex-basis: 100%;
     font-size: 0.875em;
     font-weight: 600;
   }
-  .link [role='alert']:empty {
+  .row [role='alert']:empty {
     display: none;
+  }
+  .note {
+    padding: var(--bb-space-2) var(--bb-space-4);
+    border-block-end: var(--bb-line-width, 2px) solid var(--bb-line);
+    font-size: 0.875em;
+    font-weight: 600;
+  }
+  img.ProseMirror-selectednode {
+    outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
+    outline-offset: 2px;
+  }
+  .selectedCell {
+    background: color-mix(in srgb, var(--bb-accent) 45%, transparent);
   }
   .area {
     position: relative;
@@ -143,7 +156,7 @@ export const styles = css`
   }
   @media (pointer: coarse) {
     [part~='content'] > *,
-    .link input {
+    .row input {
       /* iOS zooms into a focused field with smaller text. */
       font-size: max(16px, 1em);
     }

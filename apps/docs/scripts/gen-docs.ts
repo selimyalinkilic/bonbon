@@ -70,7 +70,15 @@ async function main(): Promise<void> {
   const elements = loadElements(cem);
   const model = buildModel(JSON.parse(readFileSync(cem, 'utf8')) as Cem);
 
-  const sections = skillSections(model);
+  // The editor has a hand-written page; its API is for the llms files and the skill.
+  const editor = buildModel(
+    JSON.parse(
+      readFileSync(join(repoRoot, 'packages/editor/dist/custom-elements.json'), 'utf8'),
+    ) as Cem,
+  );
+  const everything = [...model, ...editor];
+
+  const sections = skillSections(everything);
   const skill = readFileSync(skillFile, 'utf8');
   const nextSkill = replaceBetween(
     replaceBetween(skill, SKILL_MARKERS.components, sections.components),
@@ -110,8 +118,15 @@ async function main(): Promise<void> {
     renderReport(loadReport(join(repoRoot, 'accessibility')), rows),
   );
 
-  for (const [name, content] of emitLlms(model))
+  for (const [name, content] of emitLlms(everything))
     await write(join(docsRoot, 'public', name), content);
+  const texts = ['core', 'editor'].map(
+    (name) =>
+      JSON.parse(
+        readFileSync(join(repoRoot, 'packages', name, 'dist/strings.json'), 'utf8'),
+      ) as object,
+  );
+  await write(join(docsRoot, 'public/strings.json'), JSON.stringify(Object.assign({}, ...texts)));
   console.log(`docs gen: ${elements.length} component pages, llms files, skill sections`);
 }
 

@@ -1,22 +1,51 @@
 import { BonbonElement, FormControlMixin } from 'bonbon-ui/internal';
 import { html, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { EditorState, TextSelection } from 'prosemirror-state';
+import { EditorState, NodeSelection, Selection, TextSelection } from 'prosemirror-state';
+import { fixTables } from 'prosemirror-tables';
 import { EditorView } from 'prosemirror-view';
 
-import { isEmpty, isSafeHref, read, schema } from '../schema.js';
+import { isEmpty, isSafeHref, isSafeImage, read, schema } from '../schema.js';
 import { textStyles } from '../text.styles.js';
 
-import { hasMark, LINK, plugins, tools, type Tool } from './commands.js';
+import {
+  hasMark,
+  IMAGE,
+  insertBlocks,
+  isInTable,
+  LINK,
+  parserWithoutImages,
+  plugins,
+  tableTools,
+  tools,
+  type Tool,
+} from './commands.js';
 import { strings } from './editor.strings.js';
 import { styles } from './editor.styles.js';
 
 const icon = (path: string) =>
   html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d=${path}></path>`}</svg>`;
 const link = schema.marks['link']!;
+const image = schema.nodes['image']!;
+
+export type { EditorState };
+
+interface Picture {
+  src: string;
+  alt: string;
+}
+
+/** `example.com` is what people type. */
+const complete = (address: string): string => {
+  const text = address.trim();
+  return /^[\w-]+(?:\.[\w-]+)+(?:[/?#]|$)/.test(text) ? `https://${text}` : text;
+};
+
+const pictures = (data: DataTransfer | null): File[] =>
+  [...(data?.files ?? [])].filter((file) => file.type.startsWith('image/'));
 
 /**
- * A field for formatted text: headings, lists, quotes, code and links.
+ * A field for formatted text: headings, lists, quotes, code, links, tables and pictures.
  *
  * @tag bb-editor
  * @summary Form-associated rich text editor whose value is JSON of a fixed schema, never HTML.
@@ -49,8 +78,13 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     error: { type: String },
     placeholder: { type: String },
     readonly: { type: Boolean, reflect: true },
+    images: { type: Boolean, reflect: true },
+    upload: { attribute: false },
     _state: { state: true },
     _link: { state: true },
+    _image: { state: true },
+    _sending: { state: true },
+    _failed: { state: true },
     _wrong: { state: true },
     _touched: { state: true },
   };
@@ -67,9 +101,17 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
   declare placeholder: string;
   /** The text can be read and copied, not changed. */
   declare readonly: boolean;
+  /** The text may have pictures; without it there is no button and a pasted picture is left out. */
+  declare images: boolean;
+  /** Stores a file and gives back its address; people can then choose, paste and drop pictures. */
+  declare upload: ((file: File) => Promise<string>) | undefined;
   declare _state: EditorState;
   /** The address being edited, while its row is open. */
   declare _link: string | undefined;
+  /** The picture being added or edited, while its row is open. */
+  declare _image: { src: string; alt: string } | undefined;
+  declare _sending: number;
+  declare _failed: boolean;
   declare _wrong: boolean;
   declare _touched: boolean;
 
@@ -78,6 +120,8 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
   #written = '';
   #default: string | undefined;
   #committed = '';
+  /** Where the pictures that are being uploaded belong; they move with the text. */
+  readonly #spots = new Set<{ at: number }>();
 
   constructor() {
     super();
@@ -87,19 +131,27 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     this.error = '';
     this.placeholder = '';
     this.readonly = false;
+    this.images = false;
+    this.upload = undefined;
     this._state = this.#open('');
     this._link = undefined;
+    this._image = undefined;
+    this._sending = 0;
+    this._failed = false;
     this._wrong = false;
     this._touched = false;
   }
 
   #open(value: string): EditorState {
     const doc = value ? read(value) : undefined;
-    return EditorState.create({
+    const state = EditorState.create({
       schema,
       ...(doc ? { doc } : {}),
       plugins: plugins(() => this.#openLink()),
     });
+    // Cells that overlap would break the table tools.
+    const fixed = fixTables(state);
+    return fixed ? state.apply(fixed) : state;
   }
 
   override connectedCallback(): void {
@@ -160,6 +212,7 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     if (!place || this.#view) return;
     this.#view = new EditorView(place, {
       state: this._state,
+      ...(this.images ? {} : { clipboardParser: parserWithoutImages }),
       editable: () => !this.#locked,
       attributes: () => ({
         class: 'text',
@@ -173,7 +226,21 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
         'aria-readonly': String(this.readonly),
         'aria-disabled': String(this.disabled),
       }),
+      handlePaste: (_, event) => {
+        const files = pictures(event.clipboardData);
+        // Office programs add a picture of the text they copy.
+        if (!files.length || event.clipboardData?.getData('text/plain')) return false;
+        return this.#receive(files, this._state.selection.from);
+      },
+      handleDrop: (view, event, _, moved) => {
+        // Without an answer the browser would leave the page and open the file.
+        if (moved || !event.dataTransfer?.files.length) return false;
+        const at = view.posAtCoords({ left: event.clientX, top: event.clientY })?.pos;
+        this.#receive(pictures(event.dataTransfer), at ?? this._state.doc.content.size);
+        return true;
+      },
       dispatchTransaction: (transaction) => {
+        for (const spot of this.#spots) spot.at = transaction.mapping.map(spot.at);
         this._state = this._state.apply(transaction);
         this.#view?.updateState(this._state);
         if (!transaction.docChanged) return;
@@ -206,6 +273,7 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     if (changed.has('value') && this.value !== this.#written) {
       this.#written = this.value;
       this._state = this.#open(this.value);
+      this.#spots.clear();
     }
     this.setState(this.#shownError ? 'invalid' : 'valid');
   }
@@ -220,6 +288,8 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
     if (this.#view && this.#view.state !== this._state) this.#view.updateState(this._state);
+    if (changed.has('images'))
+      this.#view?.setProps({ clipboardParser: this.images ? undefined : parserWithoutImages });
     // The attributes above are read again.
     if (
       ['label', 'error', 'readonly', 'disabled', 'required', '_touched'].some((key) =>
@@ -228,8 +298,9 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     )
       this.#view?.setProps({});
     this.#syncForm();
-    if (changed.has('_link') && this._link !== undefined && changed.get('_link') === undefined)
-      this.renderRoot.querySelector<HTMLInputElement>('.link input')?.select();
+    for (const row of ['_link', '_image'] as const)
+      if (changed.has(row) && this[row] !== undefined && changed.get(row) === undefined)
+        this.renderRoot.querySelector<HTMLInputElement>('.row input')?.select();
   }
 
   #run(tool: Tool): void {
@@ -258,19 +329,87 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
 
   #openLink(): void {
     if (this.#locked || this._state.selection.$from.parent.type.spec.code) return;
-    this._wrong = false;
+    this.#closeRow();
     this._link = this.#range().href;
   }
 
-  #closeLink(): void {
+  #closeRow(): void {
     this._link = undefined;
+    this._image = undefined;
+    this._wrong = false;
+    this._failed = false;
+  }
+
+  #back(): void {
+    this.#closeRow();
     this.#view?.focus();
   }
 
+  /** The picture that is selected. */
+  get #picture(): Picture | undefined {
+    const { selection } = this._state;
+    return selection instanceof NodeSelection && selection.node.type === image
+      ? (selection.node.attrs as Picture)
+      : undefined;
+  }
+
+  #openImage(): void {
+    this.#closeRow();
+    this._image = this.#picture ?? { src: '', alt: '' };
+  }
+
+  #setImage(picture: Picture | undefined): void {
+    const { tr, selection } = this._state;
+    if (!picture) tr.deleteSelection();
+    else {
+      const attrs = { src: complete(picture.src), alt: picture.alt.trim() };
+      if (!isSafeImage(attrs.src)) {
+        this._wrong = true;
+        return;
+      }
+      if (this.#picture) tr.setNodeMarkup(selection.from, null, attrs);
+      else insertBlocks(tr, selection, [image.create(attrs)]);
+    }
+    this.#view?.dispatch(tr);
+    this.#back();
+  }
+
+  #receive(files: File[], at: number, alt = ''): boolean {
+    if (!this.images || !this.upload || this.#locked || !files.length) return false;
+    void this.#send(files, at, alt, this.upload);
+    return true;
+  }
+
+  async #send(
+    files: File[],
+    at: number,
+    alt: string,
+    upload: NonNullable<BbEditor['upload']>,
+  ): Promise<void> {
+    const spot = { at };
+    this.#spots.add(spot);
+    this._failed = false;
+    this._sending++;
+    const sent = await Promise.allSettled(files.map(async (file) => upload(file)));
+    this._sending--;
+    const ready = sent.flatMap((one) =>
+      one.status === 'fulfilled' && isSafeImage(one.value)
+        ? [image.create({ src: one.value, alt })]
+        : [],
+    );
+    this._failed = ready.length < files.length;
+    // Another text, or the element is gone: the pictures belong nowhere.
+    if (!this.#spots.delete(spot) || !this.#view || !ready.length) return;
+    const { tr, doc, selection } = this._state;
+    const place = Selection.near(doc.resolve(Math.min(spot.at, doc.content.size)));
+    if (insertBlocks(tr, place, ready) === undefined) return;
+    // Who went on writing elsewhere stays there.
+    if (place.from !== selection.from) tr.setSelection(selection.map(tr.doc, tr.mapping));
+    this.#view.dispatch(tr);
+  }
+
   #setLink(address: string): void {
-    const text = address.trim();
-    // `example.com` is what people type.
-    const href = /^[\w-]+(?:\.[\w-]+)+(?:[/?#]|$)/.test(text) ? `https://${text}` : text;
+    const href = complete(address);
     if (href && !isSafeHref(href)) {
       this._wrong = true;
       return;
@@ -285,7 +424,7 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
       if (href) tr.addMark(from, to, link.create({ href }));
     }
     this.#view?.dispatch(tr);
-    this.#closeLink();
+    this.#back();
   }
 
   /** The press must not take the focus, and with it the selection, out of the text. */
@@ -307,47 +446,110 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
     </button>`;
   }
 
-  #renderLink(address: string) {
-    const close = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.#closeLink();
-    };
+  /** A line of fields under the toolbar. */
+  #renderRow(submit: (field: (name: string) => string) => void, fields: unknown, wrong: unknown) {
     return html`<form
-      class="link"
+      class="row"
       @submit=${(event: SubmitEvent) => {
         event.preventDefault();
         event.stopPropagation();
-        this.#setLink(this.renderRoot.querySelector<HTMLInputElement>('.link input')!.value);
+        const form = event.currentTarget as HTMLFormElement;
+        submit((name) => form.querySelector<HTMLInputElement>(`[data-field="${name}"]`)!.value);
       }}
-      @keydown=${close}
+      @keydown=${(event: KeyboardEvent) => {
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.#back();
+      }}
     >
-      <input
-        type="text"
-        inputmode="url"
-        autocomplete="off"
-        placeholder="https://"
-        aria-label=${this.t('address')}
-        aria-invalid=${this._wrong ? 'true' : 'false'}
-        .value=${address}
-      />
-      <button type="submit">${this.t('apply')}</button>
-      ${
-        address
-          ? html`<button type="button" @click=${() => this.#setLink('')}>
-              ${this.t('remove')}
-            </button>`
-          : nothing
-      }
-      <div role="alert">${this._wrong ? this.t('unsafe') : nothing}</div>
+      ${fields}
+      <div role="alert">${wrong}</div>
     </form>`;
+  }
+
+  #renderAddress(name: string, value: string) {
+    return html`<input
+      type="text"
+      inputmode="url"
+      autocomplete="off"
+      placeholder="https://"
+      data-field=${name}
+      aria-label=${this.t(name)}
+      aria-invalid=${this._wrong ? 'true' : 'false'}
+      .value=${value}
+    />`;
+  }
+
+  #renderButtons(remove: (() => void) | undefined) {
+    return html`<button type="submit">${this.t('apply')}</button>${
+        remove ? html`<button type="button" @click=${remove}>${this.t('remove')}</button>` : nothing
+      }`;
+  }
+
+  #renderLink(address: string) {
+    return this.#renderRow(
+      (field) => this.#setLink(field('address')),
+      html`${this.#renderAddress('address', address)}
+      ${this.#renderButtons(address ? () => this.#setLink('') : undefined)}`,
+      this._wrong ? this.t('unsafe') : nothing,
+    );
+  }
+
+  #renderImage({ src, alt }: Picture) {
+    const choose = (event: Event) => {
+      const input = event.target as HTMLInputElement;
+      const text = this.renderRoot.querySelector<HTMLInputElement>('[data-field="alt"]')!.value;
+      if (this.#receive([...(input.files ?? [])], this._state.selection.from, text.trim()))
+        this.#back();
+    };
+    return this.#renderRow(
+      (field) => this.#setImage({ src: field('src'), alt: field('alt') }),
+      html`${this.#renderAddress('src', src)}
+        <input
+          type="text"
+          autocomplete="off"
+          data-field="alt"
+          placeholder=${this.t('alt')}
+          aria-label=${this.t('alt')}
+          .value=${alt}
+        />
+        ${this.#renderButtons(src ? () => this.#setImage(undefined) : undefined)}
+        ${
+          this.upload && !src
+            ? html`<input type="file" accept="image/*" hidden @change=${choose} /><button
+                  type="button"
+                  @click=${() =>
+                    this.renderRoot.querySelector<HTMLInputElement>('[type="file"]')!.click()}
+                >
+                  ${this.t('file')}
+                </button>`
+            : nothing
+        }`,
+      this._wrong ? this.t('unsafe') : nothing,
+    );
+  }
+
+  #renderTools(group: readonly Tool[], more: unknown = nothing) {
+    const off = this.#locked;
+    return html`<span class="group"
+      >${group.map((tool) =>
+        this.#button(
+          tool.name,
+          tool.icon,
+          () => this.#run(tool),
+          tool.on?.(this._state),
+          off || !tool.run(this._state),
+        ),
+      )}${more}</span
+    >`;
   }
 
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const state = this._state;
     const locked = this.#locked;
+    const note = this._sending ? this.t('sending') : this._failed ? this.t('failed') : '';
     return html`<div part="label" data-testid=${testid('label')}>${this.label}</div>
       <div part="description" id="description" data-testid=${testid('description')}>
         ${this.description}
@@ -360,32 +562,27 @@ export class BbEditor extends FormControlMixin(BonbonElement) {
           ?hidden=${this.readonly}
           data-testid=${testid('toolbar')}
         >
-          ${tools.map(
-            (group, i) =>
-              html`<span class="group"
-                >${group.map((tool) =>
-                  this.#button(
-                    tool.name,
-                    tool.icon,
-                    () => this.#run(tool),
-                    tool.on?.(state),
-                    locked || !tool.run(state),
-                  ),
-                )}${
-                  i === 0
-                    ? this.#button(
-                        'link',
-                        LINK,
-                        () => this.#openLink(),
-                        hasMark(state, link),
-                        locked,
-                      )
-                    : nothing
-                }</span
-              >`,
+          ${tools.map((group, i) =>
+            this.#renderTools(
+              group,
+              i === 0
+                ? this.#button('link', LINK, () => this.#openLink(), hasMark(state, link), locked)
+                : i === 1 && this.images
+                  ? this.#button(
+                      'image',
+                      IMAGE,
+                      () => this.#openImage(),
+                      Boolean(this.#picture),
+                      locked || isInTable(state),
+                    )
+                  : nothing,
+            ),
           )}
+          ${isInTable(state) ? this.#renderTools(tableTools) : nothing}
         </bb-toolbar>
         ${this._link === undefined ? nothing : this.#renderLink(this._link)}
+        ${this._image === undefined ? nothing : this.#renderImage(this._image)}
+        <div role="status">${note ? html`<div class="note">${note}</div>` : nothing}</div>
         <div class="area">
           ${
             isEmpty(state.doc)

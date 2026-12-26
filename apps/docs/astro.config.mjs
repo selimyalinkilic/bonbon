@@ -45,6 +45,7 @@ export default defineConfig({
             { slug: 'getting-started/angular' },
             { slug: 'getting-started/solid' },
             { slug: 'getting-started/ssr' },
+            { slug: 'getting-started/languages' },
           ],
         },
         {

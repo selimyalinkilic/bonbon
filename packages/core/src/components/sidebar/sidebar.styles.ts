@@ -42,7 +42,8 @@ export const styles = css`
   }
   slot[name='header']::slotted(*),
   slot[name='footer']::slotted(*) {
-    padding: var(--bb-space-4);
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    padding: var(--bb-space-4) !important;
   }
   [part~='content'] {
     flex: 1;

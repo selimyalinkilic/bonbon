@@ -98,4 +98,14 @@ describe('bb-menu-item', () => {
     expect(item(el).label).toBe('Zoom in');
     expect(item(el).getAttribute('role')).toBe('menuitem');
   });
+
+  it('a danger item looks active only when it is', async () => {
+    const el = await fixture(
+      '<bb-menu-item>Copy</bb-menu-item><bb-menu-item variant="danger">Delete</bb-menu-item>',
+    );
+    el.show();
+    await el.updateComplete;
+    const row = (i: number) => item(el, i).shadowRoot!.querySelector('[part~="item"]')!;
+    expect(getComputedStyle(row(1)).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  });
 });

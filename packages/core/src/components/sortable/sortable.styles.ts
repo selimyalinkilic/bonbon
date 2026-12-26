@@ -82,8 +82,9 @@ export const styles = css`
   .before ::slotted(*) {
     box-sizing: border-box;
     min-block-size: calc(36px + var(--bb-space-2) * 2 + var(--bb-line-width, 2px) * 2);
-    padding: var(--bb-space-2);
-    padding-inline-start: calc(36px + var(--bb-space-2) * 2);
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    padding: var(--bb-space-2) !important;
+    padding-inline-start: calc(36px + var(--bb-space-2) * 2) !important;
     border: var(--bb-line-width, 2px) solid var(--bb-line);
     border-radius: var(--bb-radius-md);
     background: var(--bb-surface);

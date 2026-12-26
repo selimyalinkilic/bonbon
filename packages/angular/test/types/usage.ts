@@ -1,6 +1,7 @@
 /** Type-level usage of the Angular wrappers; checked by tsc via test/types.test.ts. */
 import type { OutputEmitterRef } from '@angular/core';
 
+import type { BbEditor } from '../../src/editor/index.js';
 import type { BbButton, BbInput, BbSwitch } from '../../src/index.js';
 import { BbTabs } from '../../src/index.js';
 
@@ -18,3 +19,7 @@ export const tabsChange: OutputEmitterRef<CustomEvent<{ value: string }>> = new 
 
 // @ts-expect-error unknown output name
 export const unknownOutput = new BbTabs().bbExplode;
+
+export const upload: InputValue<BbEditor['upload']> = async (file) => file.name;
+// @ts-expect-error upload gives back an address
+export const wrongUpload: InputValue<BbEditor['upload']> = async () => 4;

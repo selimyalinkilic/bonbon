@@ -34,8 +34,49 @@ The form sends the text as JSON. `value` holds the same string and is empty when
 | `label`, `description`, `placeholder` | texts around the field                    |
 | `error`                               | your own message; makes the field invalid |
 | `required`, `readonly`, `disabled`    | as on a native field                      |
+| `images`                              | allows pictures, see below                |
 
 `--bb-editor-min-block-size` and `--bb-editor-max-block-size` set the height.
+
+## Pictures
+
+Without `images` there is no button for them and pasted ones are left out. With it, people give the address of a picture and say what it shows.
+
+Set `upload` as well, and they can choose a file, paste a screenshot or drop pictures into the text. It gets the file and gives back the address:
+
+```js
+editor.upload = async (file) => {
+  const response = await fetch('/pictures', { method: 'POST', body: file });
+  if (!response.ok) throw new Error('Not stored');
+  return (await response.json()).url;
+};
+```
+
+Check the type and the size of the file on your server. SVG files can hold scripts: refuse them, or serve them from another domain.
+
+## Frameworks
+
+The typed packages have the editor behind a path of its own, so nobody loads it by accident. Install `@bonbon-ui/editor` next to them.
+
+| Package              | Import                                                                           |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Editor, RichText } from '@bonbon-ui/react/editor'`                     |
+| `@bonbon-ui/vue`     | `import { BbEditor, BbRichText } from '@bonbon-ui/vue/editor'`, with `v-model`   |
+| `@bonbon-ui/svelte`  | `import { Editor, RichText } from '@bonbon-ui/svelte/editor'`, with `bind:value` |
+| `@bonbon-ui/angular` | `import { BONBON_EDITOR } from '@bonbon-ui/angular/editor'`, also for forms      |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/editor'` for the types of the tags        |
+
+```tsx
+import type { BbEditor } from '@bonbon-ui/editor';
+import { Editor } from '@bonbon-ui/react/editor';
+
+<Editor
+  label="Message"
+  images
+  upload={store}
+  onInput={(e) => save((e.currentTarget as BbEditor).value)}
+/>;
+```
 
 ## Show
 
@@ -49,8 +90,9 @@ The form sends the text as JSON. `value` holds the same string and is empty when
 
 Rich text is where foreign markup likes to get in, so there is no way to put HTML into either element.
 
-- Only paragraphs, two levels of headings, lists, quotes, code, lines and links exist, with bold, italic, underline, strikethrough and code. Everything else is dropped when it is pasted.
+- Only paragraphs, two levels of headings, lists, quotes, code, lines, tables, pictures and links exist, with bold, italic, underline, strikethrough and code. Everything else is dropped when it is pasted.
 - Links may point to `https:`, `http:`, `mailto:`, `tel:` and to places on the same site. `javascript:` and `data:` are refused.
+- Pictures may come from `https:`, `http:` and the same site. `data:` is refused, which also keeps files out of your database. The other site is not told on which page they are shown.
 - A `value` with anything else in it is not shown at all, and the viewer has `data-state="invalid"`.
 - Both work under a strict Content Security Policy with Trusted Types.
 
@@ -64,6 +106,12 @@ if (!body) throw new Error('Not a text of the editor');
 await save(body);
 ```
 
+A picture on a foreign server can count your readers. To allow only your own storage:
+
+```js
+parseContent(request.body, { images: (src) => src.startsWith('https://cdn.example.com/') });
+```
+
 `parseContent` needs no browser. Limit the size of the request as well.
 
 ## Keyboard
@@ -73,6 +121,7 @@ await save(body);
 | Ctrl or Cmd with B, I, U                  | bold, italic, underline                                              |
 | Ctrl or Cmd with K                        | link                                                                 |
 | Ctrl or Cmd with Z, and with Shift        | undo, redo                                                           |
+| Tab, Shift+Tab in a table                 | next or previous cell; in the last cell Tab leaves the text          |
 | Tab, Shift+Tab                            | moves an entry in or out of a list; anywhere else it leaves the text |
 | `## `, `- `, `1. `, `> `, three backticks | heading, lists, quote, code block at the start of a line             |
 

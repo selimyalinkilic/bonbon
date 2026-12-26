@@ -26,3 +26,7 @@ Svelte also renders the elements directly (`<bb-button>`); the package ships typ
 ## SvelteKit
 
 SvelteKit renders custom elements as plain placeholders on the server and upgrades them on load. Load `undefined.css` to avoid layout shift. See [Server rendering](/getting-started/ssr/).
+
+## Editor
+
+The rich text editor is behind a path of its own: `@bonbon-ui/svelte/editor`. See [Editor](/editor/#frameworks).

@@ -18,6 +18,10 @@ export const styles = css`
     margin-block-end: var(--bb-space-3);
   }
   [part~='label'] {
+    font: var(--bb-text-label);
+    font-size: 1.1em;
+  }
+  :host([framed]) [part~='label'] {
     font: var(--bb-text-title);
   }
   [part~='description'] {

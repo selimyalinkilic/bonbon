@@ -129,7 +129,8 @@ export const styles = css`
 
   ::slotted(hr) {
     block-size: 0;
-    margin: var(--bb-space-1) var(--bb-space-2);
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    margin: var(--bb-space-2) !important;
     border: 0;
     border-block-start: var(--bb-line-width, 2px) solid
       color-mix(in srgb, var(--bb-line) 20%, transparent);
@@ -172,7 +173,7 @@ export const itemStyles = css`
     min-inline-size: 0;
   }
   ::slotted([slot='end']) {
-    margin-inline-start: var(--bb-space-4);
+    margin-inline-start: var(--bb-space-4) !important; /* see the hr above */
     color: var(--bb-ink-2);
     font: var(--bb-text-label);
   }
@@ -180,8 +181,15 @@ export const itemStyles = css`
   :host(:focus) [part~='item'] {
     background: color-mix(in srgb, var(--bb-accent) 30%, var(--bb-surface));
   }
-  :host([variant='danger']) [part~='item'] {
-    background: color-mix(in srgb, var(--bb-pink) 18%, var(--bb-surface));
+  /* A dot, not a tinted row: that would look like the active one. */
+  :host([variant='danger']) [part~='item']::after {
+    content: '';
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    border: var(--bb-line-width, 2px) solid var(--bb-line);
+    border-radius: 50%;
+    background: var(--bb-pink);
   }
   :host([variant='danger']:focus) [part~='item'] {
     background: color-mix(in srgb, var(--bb-pink) 50%, var(--bb-surface));

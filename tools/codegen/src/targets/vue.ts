@@ -83,7 +83,7 @@ ${slotTypes.length ? `  slots: Object as SlotsType<{\n${slotTypes.join('\n')}\n 
 `;
 }
 
-export function emitVue(elements: ElementModel[]): Files {
+export function emitVue(elements: ElementModel[], plugin = 'BonbonVue'): Files {
   const files: Files = new Map();
   for (const el of elements) files.set(`${fileName(el)}.ts`, elementFile(el));
   const names = elements.map(vueName);
@@ -100,8 +100,8 @@ export const components = {
 ${names.map((n) => `  ${n},`).join('\n')}
 };
 
-/** Registers every wrapper globally: \`app.use(BonbonVue)\`. */
-export const BonbonVue: Plugin = {
+/** Registers every wrapper globally: \`app.use(${plugin})\`. */
+export const ${plugin}: Plugin = {
   install(app) {
     for (const [name, component] of Object.entries(components)) app.component(name, component);
   },

@@ -47,7 +47,8 @@ export const styles = css`
     box-sizing: border-box;
     inline-size: 0.45em;
     block-size: 0.45em;
-    margin-inline: 0.55em 0.75em;
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    margin-inline: 0.55em 0.75em !important;
     border: 0 solid var(--bb-ink-2);
     border-block-start-width: 2px;
     border-inline-end-width: 2px;

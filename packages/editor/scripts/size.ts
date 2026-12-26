@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
 
 const KB = 1024;
-const LIMITS = { 'index.js': 85, 'rich-text/index.js': 20, 'schema.js': 18 };
+const LIMITS = { 'index.js': 95, 'rich-text/index.js': 20, 'schema.js': 18 };
 
 for (const [file, limit] of Object.entries(LIMITS)) {
   const result = await build({

@@ -93,7 +93,8 @@ export const budgets = (): Budget[] => [
     target: 10 * KB,
     // Debt: 10.8 KB when measured (December 2026), Lit itself is about 5.8 KB of it. Lower it as button
     // and loading-dots shrink.
-    limit: 11 * KB,
+    // 11.1 KB since every element can take the texts of the app (`setStrings()`).
+    limit: 11.25 * KB,
   },
   {
     name: 'bonbon-ui/motion',
@@ -111,8 +112,8 @@ export const budgets = (): Budget[] => [
     limit: 400,
   },
   iconBudget(),
-  // Debt: bb-accordion is just over its 6 KB target (6.0 KB) when measured.
-  ...componentBudgets({ accordion: 6.25 * KB }),
+  // Debt: bb-accordion is over its 6 KB target: 6.3 KB with the texts of the app in the base class.
+  ...componentBudgets({ accordion: 6.5 * KB }),
 ];
 
 async function main(): Promise<void> {

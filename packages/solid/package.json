@@ -21,7 +21,8 @@
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",
-    "./dist/generated/*.js"
+    "./dist/generated/*.js",
+    "./dist/editor/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,6 +30,13 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "default": "./dist/editor/index.js"
+    },
+    "./editor/jsx": {
+      "types": "./dist/editor/jsx.d.ts"
     },
     "./jsx": {
       "types": "./dist/generated/jsx.d.ts"
@@ -51,16 +59,23 @@
     "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
   },
   "peerDependencies": {
+    "@bonbon-ui/editor": "workspace:*",
+    "@solidjs/web": "^2.0.0",
     "bonbon-ui": "workspace:*",
-    "solid-js": "^2.0.0",
-    "@solidjs/web": "^2.0.0"
+    "solid-js": "^2.0.0"
   },
   "devDependencies": {
+    "@bonbon-ui/editor": "workspace:*",
     "@solidjs/web": "~2.0.5",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
     "solid-js": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@bonbon-ui/editor": {
+      "optional": true
+    }
   }
 }

@@ -22,6 +22,7 @@
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "customElements": "dist/custom-elements.json",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -35,6 +36,8 @@
       "types": "./dist/schema.d.ts",
       "default": "./dist/schema.js"
     },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./strings.json": "./dist/strings.json",
     "./package.json": "./package.json"
   },
   "sideEffects": [
@@ -50,7 +53,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && cem analyze --config ../../tools/cem/editor.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json && tsx ../../tools/scripts/gen-strings.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "size": "tsx scripts/size.ts"
@@ -65,9 +68,11 @@
     "prosemirror-model": "catalog:",
     "prosemirror-schema-list": "catalog:",
     "prosemirror-state": "catalog:",
+    "prosemirror-tables": "catalog:",
     "prosemirror-view": "catalog:"
   },
   "devDependencies": {
+    "@custom-elements-manifest/analyzer": "catalog:",
     "@lit-labs/ssr": "catalog:",
     "@types/node": "catalog:",
     "tsx": "catalog:",

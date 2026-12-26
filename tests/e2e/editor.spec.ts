@@ -94,7 +94,7 @@ test('sets, changes and removes a link, and refuses a dangerous one', async ({ p
   await address.press('Enter');
   await expect(address).toBeHidden();
   await expect(box(page).locator('a')).toHaveAttribute('href', 'https://example.com/a');
-  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowLeft');
   await tool(page, 'Link').click();
   await expect(address).toHaveValue('https://example.com/a');
@@ -213,4 +213,215 @@ test('works under a strict policy', async ({ page }) => {
   await paste(page, '<b>kept</b>');
   await expect(box(page).locator('strong')).toHaveText('kept');
   expect(blocked).toEqual([]);
+});
+
+test.describe('tables', () => {
+  test('are added, filled with Tab, changed and left', async ({ page }) => {
+    await box(page).click();
+    await page.keyboard.type('before');
+    await tool(page, 'Table').click();
+    await expect(box(page).locator('th')).toHaveCount(3);
+    await expect(box(page).locator('td')).toHaveCount(6);
+    await page.keyboard.type('Day');
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('Place');
+    await page.keyboard.press('Shift+Tab');
+    // The cell is selected, so writing replaces what is in it.
+    await page.keyboard.type('Days');
+    await expect(box(page).locator('th').first()).toHaveText('Days');
+    await tool(page, 'Add a row below').click();
+    await expect(box(page).locator('tr')).toHaveCount(4);
+    await tool(page, 'Add a column after').click();
+    await expect(box(page).locator('tr').first().locator('th')).toHaveCount(4);
+    await tool(page, 'Delete the column').click();
+    await tool(page, 'Delete the row').click();
+    await expect(box(page).locator('tr')).toHaveCount(3);
+    // A list has no place in a cell, and neither has another table.
+    await expect(tool(page, 'Table')).toBeDisabled();
+    await expect(tool(page, 'Bulleted list')).toBeDisabled();
+    await tool(page, 'Delete the table').click();
+    await expect(box(page).locator('table')).toHaveCount(0);
+    await expect(tool(page, 'Add a row below')).toHaveCount(0);
+    await expect(box(page)).toHaveText('before');
+  });
+
+  test('leave a line to write on, and Tab in the last cell leaves the text', async ({ page }) => {
+    await box(page).click();
+    await tool(page, 'Table').click();
+    for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
+    await expect(box(page)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(box(page)).not.toBeFocused();
+    await box(page).locator('> p').click();
+    await page.keyboard.type('after');
+    await expect(box(page).locator('> p')).toHaveText('after');
+  });
+
+  test('are pasted without what is not theirs', async ({ page }) => {
+    await box(page).click();
+    await paste(
+      page,
+      `<table onclick="hit()" style="position:fixed"><tr><th colspan="2" bgcolor="red">Head</th></tr>
+        <tr><td colspan="999999">wide</td></tr><tr><td><ul><li>a</li></ul></td><td><img src="https://a.example/x.png">b</td></tr></table>`,
+    );
+    await expect(box(page).locator('th')).toHaveText('Head');
+    expect(await inner(page)).not.toMatch(/onclick|position|bgcolor|999999|<img src/);
+  });
+});
+
+test.describe('pictures', () => {
+  const PIXEL =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const rich = (page: Page) => page.getByTestId('rich').getByRole('textbox', { name: 'Page' });
+  const button = (page: Page, name: string) =>
+    page.getByTestId('rich').getByRole('button', { name, exact: true });
+  /** A file on the clipboard or dropped, as from a phone or a folder. */
+  const give = (page: Page, kind: 'paste' | 'drop', names: string[], text = '') =>
+    rich(page).evaluate(
+      (el, { kind, names, pixel, text }) => {
+        const data = new DataTransfer();
+        for (const name of names)
+          data.items.add(
+            new File([Uint8Array.from(atob(pixel), (c) => c.charCodeAt(0))], name, {
+              type: 'image/png',
+            }),
+          );
+        if (text) data.setData('text/plain', text);
+        const box = el.getBoundingClientRect();
+        const event =
+          kind === 'paste'
+            ? new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true })
+            : new DragEvent('drop', {
+                dataTransfer: data,
+                bubbles: true,
+                cancelable: true,
+                clientX: box.x + 20,
+                clientY: box.y + 20,
+              });
+        const key = kind === 'paste' ? 'clipboardData' : 'dataTransfer';
+        Object.defineProperty(event, key, { value: data });
+        el.dispatchEvent(event);
+        return event.defaultPrevented;
+      },
+      { kind, names, pixel: PIXEL, text },
+    );
+  const upload = (page: Page, how: 'ok' | 'fail' | 'bad') =>
+    page.getByTestId('rich').evaluate((el, how) => {
+      (el as HTMLElement & { upload: unknown }).upload = (file: File) =>
+        new Promise((done, stop) =>
+          setTimeout(
+            () =>
+              how === 'fail'
+                ? stop(new Error('no'))
+                : done(how === 'bad' ? 'javascript:alert(1)' : `https://cdn.example/${file.name}`),
+            300,
+          ),
+        );
+    }, how);
+
+  test.beforeEach(({ page }) =>
+    page.route('https://*.example/**', (route) =>
+      route.fulfill({
+        contentType: 'image/svg+xml',
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><path d="M0 0h120v60H0z"/></svg>',
+      }),
+    ),
+  );
+
+  test('have no place unless they are allowed', async ({ page }) => {
+    await expect(tool(page, 'Picture')).toHaveCount(0);
+    await box(page).click();
+    await paste(page, '<p>text</p><img src="https://a.example/x.png" alt="x">');
+    await expect(box(page)).toContainText('text');
+    await expect(box(page).locator('img[src]')).toHaveCount(0);
+  });
+
+  test('are added by address, described, changed and removed', async ({ page }) => {
+    await rich(page).click();
+    await page.keyboard.type('before');
+    await button(page, 'Picture').click();
+    const src = page.getByRole('textbox', { name: 'Address of the picture' });
+    await expect(src).toBeFocused();
+    await src.fill('javascript:alert(1)');
+    await src.press('Enter');
+    await expect(page.getByTestId('rich').getByRole('alert')).toContainText('https://');
+    await src.fill('a.example/cat.png');
+    await page.getByRole('textbox', { name: 'What the picture shows' }).fill('A cat');
+    await src.press('Enter');
+    await expect(src).toHaveCount(0);
+    const cat = rich(page).getByRole('img', { name: 'A cat' });
+    await expect(cat).toHaveAttribute('src', 'https://a.example/cat.png');
+    await page.keyboard.type('after');
+    await expect(rich(page)).toContainText('after');
+    await cat.click();
+    await expect(button(page, 'Picture')).toHaveAttribute('aria-pressed', 'true');
+    await button(page, 'Picture').click();
+    await page.getByRole('textbox', { name: 'What the picture shows' }).fill('A dog');
+    await button(page, 'Apply').click();
+    await expect(rich(page).getByRole('img', { name: 'A dog' })).toBeVisible();
+    await rich(page).getByRole('img', { name: 'A dog' }).click();
+    await button(page, 'Picture').click();
+    await button(page, 'Remove').click();
+    await expect(rich(page).locator('img[src]')).toHaveCount(0);
+  });
+
+  test('are uploaded where they were dropped, in order, while writing goes on', async ({
+    page,
+  }) => {
+    await upload(page, 'ok');
+    await rich(page).click();
+    await page.keyboard.type('first');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('second');
+    expect(await give(page, 'drop', ['1.png', '2.png'])).toBe(true);
+    await expect(page.getByTestId('rich').getByRole('status')).toHaveText('Uploading the picture');
+    await page.keyboard.type(' line');
+    await expect(rich(page).locator('img[src]')).toHaveCount(2);
+    await page.keyboard.type(' end');
+    const kinds = await rich(page).evaluate((el) =>
+      [...el.children].map((one) => one.getAttribute('src') ?? one.textContent),
+    );
+    expect(kinds.slice(0, 3)).toEqual([
+      'first',
+      'https://cdn.example/1.png',
+      'https://cdn.example/2.png',
+    ]);
+    expect(kinds).toContain('second line end');
+    await expect(page.getByTestId('rich').getByRole('status')).toBeEmpty();
+  });
+
+  test('from the clipboard and from a file', async ({ page }) => {
+    await upload(page, 'ok');
+    await rich(page).click();
+    await give(page, 'paste', ['shot.png']);
+    await expect(rich(page).locator('img[src]')).toHaveCount(1);
+    // Office programs send a picture of the text along.
+    await give(page, 'paste', ['text.png'], 'words');
+    await expect(rich(page)).toContainText('words');
+    await button(page, 'Picture').click();
+    await page.getByRole('textbox', { name: 'What the picture shows' }).fill('A plan');
+    const chooser = page.waitForEvent('filechooser');
+    await button(page, 'Choose a file').click();
+    await (
+      await chooser
+    ).setFiles({ name: 'plan.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL, 'base64') });
+    await expect(rich(page).getByRole('img', { name: 'A plan' })).toBeVisible();
+    await expect(rich(page).locator('img[src]')).toHaveCount(2);
+  });
+
+  test('that fail or come back with a bad address say so', async ({ page }) => {
+    for (const how of ['fail', 'bad'] as const) {
+      await upload(page, how);
+      await rich(page).click();
+      await give(page, 'paste', ['x.png']);
+      await expect(page.getByTestId('rich').getByRole('status')).toContainText('could not');
+      await expect(rich(page).locator('img[src]')).toHaveCount(0);
+    }
+  });
+
+  test('a file dropped without upload does not leave the page', async ({ page }) => {
+    await rich(page).click();
+    expect(await give(page, 'drop', ['x.png'])).toBe(true);
+    await expect(rich(page).locator('img[src]')).toHaveCount(0);
+  });
 });
