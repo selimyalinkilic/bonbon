@@ -5,15 +5,18 @@
 import { blockGroups, type Block } from './index.ts';
 import { templates } from '../templates/index.ts';
 
-export type Kind = 'blocks' | 'templates';
+export type Kind = 'blocks' | 'templates' | 'themes';
 
-const files = import.meta.glob<string>(['./*.{html,css,js}', '../templates/*.{html,css,js}'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+const files = import.meta.glob<string>(
+  ['./*.{html,css,js}', '../{templates,themes}/*.{html,css,js}'],
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+);
 const read = (kind: Kind, slug: string, type: string): string =>
-  files[`${kind === 'blocks' ? '.' : '../templates'}/${slug}.${type}`] ?? '';
+  files[`${kind === 'blocks' ? '.' : `../${kind}`}/${slug}.${type}`] ?? '';
 
 const mark = /^( *)<!-- block: ([\w-]+) -->$/gm;
 
@@ -31,8 +34,13 @@ const join = (scripts: string[]): string => {
   return [[...imports].join('').trim(), ...rest].filter(Boolean).join('\n\n');
 };
 
-export const itemsOf = (kind: Kind): Block[] =>
-  kind === 'blocks' ? blockGroups.flatMap(({ items }) => items) : templates;
+const all: Record<Kind, Block[]> = {
+  blocks: blockGroups.flatMap(({ items }) => items),
+  templates,
+  // Shown by the theme builder only.
+  themes: [{ slug: 'elements', title: 'Elements', what: 'A bit of everything.' }],
+};
+export const itemsOf = (kind: Kind): Block[] => all[kind];
 
 export interface Source extends Block {
   html: string;
@@ -52,9 +60,15 @@ export function source(kind: Kind, slug: string): Source {
     if (!inner) throw new Error(`${slug}: no block "${name}".`);
     return inner.trimEnd().replace(/^(?=.)/gm, space);
   });
-  const all = (type: string) => [
+  const code = (type: string) => [
     ...parts.map((name) => read('blocks', name, type)),
     read(kind, slug, type),
   ];
-  return { ...item, html, css: all('css').filter(Boolean).join('\n'), js: join(all('js')), parts };
+  return {
+    ...item,
+    html,
+    css: code('css').filter(Boolean).join('\n'),
+    js: join(code('js')),
+    parts,
+  };
 }

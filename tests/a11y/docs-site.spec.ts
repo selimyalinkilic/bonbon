@@ -105,7 +105,9 @@ for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page)))
   });
 }
 
-for (const path of pages.filter((page) => /^\/(blocks|templates)\/preview\/[^/]+\/$/.test(page))) {
+for (const path of pages.filter((page) =>
+  /^\/(blocks|templates|themes)\/preview\/[^/]+\/$/.test(page),
+)) {
   test(`${path}: whole on a phone, a tablet and a desktop`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -340,4 +342,52 @@ test('templates: a page scrolls inside its frame', async ({ page }) => {
     ]);
   expect(heights[0]).toBeLessThan(900);
   expect(heights[1]).toBeGreaterThan(2000);
+});
+
+test('themes: the choices change the page in the frame, the code and the address', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+  await page.goto(`${base}/themes/`, { waitUntil: 'networkidle' });
+  const code = page.locator('#pg-code');
+  const inner = page.frameLocator('.pg-frame').locator('html');
+  const accent = () =>
+    inner.evaluate((root) => getComputedStyle(root).getPropertyValue('--bb-accent').trim());
+  await expect(code).toHaveText('<html>');
+
+  await page.getByRole('button', { name: 'Mint' }).click();
+  await page.getByText('Round', { exact: true }).click();
+  await expect(code).toHaveText('<html data-accent="mint" data-radius="round">');
+  await expect(inner).toHaveAttribute('data-accent', 'mint');
+  await expect(inner).toHaveAttribute('data-radius', 'round');
+
+  // A dark color gets white text, and the choice survives another page and a new visit.
+  const own = page.locator('#pg-own input').first();
+  await own.fill('#1f7a5c');
+  await own.press('Tab');
+  await expect(code).toContainText('--bb-accent: #1f7a5c;');
+  await expect(code).toContainText('--bb-on-accent: white;');
+  await page.locator('#pg-view').click();
+  await page.getByRole('option', { name: 'Store' }).click();
+  await expect(page.frameLocator('.pg-frame').getByText('Everything for a good cup')).toBeVisible();
+  await expect.poll(accent).toBe('#1f7a5c');
+  await page.reload();
+  await expect(code).toContainText('--bb-accent: #1f7a5c;');
+  await expect.poll(accent).toBe('#1f7a5c');
+  await expect(inner).toHaveAttribute('data-radius', 'round');
+
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(code).toHaveText('<html>');
+  expect(new URL(page.url()).search).toBe('');
+});
+
+test('themes: an address cannot bring in anything but known values', async ({ page }) => {
+  const bad = encodeURIComponent('red;}</style><script>');
+  await page.goto(`${base}/themes/?accent=${bad}&color=${bad}&depth=deep`);
+  await expect(page.locator('#pg-code')).toHaveText('<html data-depth="deep">');
+});
+
+test('the old playground leads to the themes', async ({ page }) => {
+  await page.goto(`${base}/playground/`);
+  await expect(page).toHaveURL(/\/themes\/$/);
 });

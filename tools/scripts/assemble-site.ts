@@ -3,7 +3,7 @@
  * bonbon.sylab.dev serves them:
  *
  *   /             docs (Astro)
- *   /playground/  the interactive playground (a docs page)
+ *   /themes/      the theme builder (a docs page)
  *   /fixtures/    the plain test pages of apps/playground
  *
  *   pnpm build:site   (builds only the packages the site needs)

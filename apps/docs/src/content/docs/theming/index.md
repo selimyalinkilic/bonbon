@@ -22,6 +22,8 @@ bb-button::part(base) {
 }
 ```
 
+The [theme builder](/themes/) writes this code for you.
+
 ## Layers
 
 The global stylesheets declare `@layer bonbon.tokens, bonbon.themes, bonbon.base;`. Your own unlayered CSS always wins, with no specificity wars.

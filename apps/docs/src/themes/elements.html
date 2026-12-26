@@ -1,0 +1,111 @@
+<div class="kit">
+  <h1>Elements</h1>
+  <div class="kit-grid">
+    <bb-card>
+      <h2 slot="heading">Buttons</h2>
+      <div class="kit-row">
+        <bb-button>Save</bb-button>
+        <bb-button variant="ghost">Cancel</bb-button>
+        <bb-button variant="danger">Delete</bb-button>
+      </div>
+      <div class="kit-row">
+        <bb-button size="sm">Small</bb-button>
+        <bb-button size="lg">Large</bb-button>
+        <bb-button loading>Saving</bb-button>
+      </div>
+      <div class="kit-row">
+        <bb-badge>New</bb-badge>
+        <bb-badge variant="success">Paid</bb-badge>
+        <bb-badge variant="warning">Waiting</bb-badge>
+        <bb-badge variant="error">Late</bb-badge>
+        <bb-chip>Coffee</bb-chip>
+      </div>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Form</h2>
+      <div class="kit-stack">
+        <bb-input label="Name" value="Maya Chen"></bb-input>
+        <bb-select label="Roast" value="dark">
+          <bb-option value="light">Light</bb-option>
+          <bb-option value="dark">Dark</bb-option>
+        </bb-select>
+        <bb-date-picker label="Delivery day" value="2026-12-17"></bb-date-picker>
+      </div>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Choices</h2>
+      <div class="kit-stack">
+        <bb-checkbox checked>Remember me</bb-checkbox>
+        <bb-switch checked>Notifications</bb-switch>
+        <bb-radio-group label="Plan" name="plan" value="pro">
+          <bb-radio value="free">Free</bb-radio>
+          <bb-radio value="pro">Pro</bb-radio>
+        </bb-radio-group>
+        <bb-segmented value="week" aria-label="View">
+          <bb-segment value="day">Day</bb-segment>
+          <bb-segment value="week">Week</bb-segment>
+          <bb-segment value="month">Month</bb-segment>
+        </bb-segmented>
+        <bb-slider label="Volume" value="40" show-value></bb-slider>
+        <bb-range-slider label="Price" value="20/80" show-value></bb-range-slider>
+      </div>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Calendar</h2>
+      <bb-calendar value="2026-12-17" plain label="Day"></bb-calendar>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Progress</h2>
+      <div class="kit-stack">
+        <bb-stat label="Income" value="$18.4k" change="6%">This month</bb-stat>
+        <bb-progress label="Parcels packed" value="64" show-value></bb-progress>
+        <bb-stepper step="2" label="Order">
+          <bb-step>Basket</bb-step>
+          <bb-step>Address</bb-step>
+          <bb-step>Done</bb-step>
+        </bb-stepper>
+        <bb-loading-dots label="Loading"></bb-loading-dots>
+      </div>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Messages</h2>
+      <div class="kit-stack">
+        <bb-alert variant="success" heading="Saved">Your changes are live.</bb-alert>
+        <bb-chat-bubble>Is the winter roast back?</bb-chat-bubble>
+        <bb-chat-bubble side="end">Since this morning.</bb-chat-bubble>
+      </div>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Panels</h2>
+      <bb-tabs value="one" aria-label="Order">
+        <bb-tab slot="tab" value="one">Details</bb-tab>
+        <bb-tab slot="tab" value="two">History</bb-tab>
+        <bb-tab-panel value="one">Two bags of Winter roast.</bb-tab-panel>
+        <bb-tab-panel value="two">Packed this morning.</bb-tab-panel>
+      </bb-tabs>
+      <bb-accordion>
+        <bb-accordion-item heading-level="3" open
+          ><span slot="summary">When does it leave?</span>On Wednesday.</bb-accordion-item
+        >
+        <bb-accordion-item heading-level="3"
+          ><span slot="summary">Can I skip a month?</span>Yes, any time.</bb-accordion-item
+        >
+      </bb-accordion>
+    </bb-card>
+    <bb-card>
+      <h2 slot="heading">Lists</h2>
+      <bb-list label="Customers">
+        <bb-list-item description="12 orders"
+          ><bb-avatar slot="start" name="Maya Chen" src="/demo/person-1.svg"></bb-avatar>Maya
+          Chen</bb-list-item
+        >
+        <bb-list-item description="31 orders" current
+          ><bb-avatar slot="start" name="Ada Park" src="/demo/person-2.svg"></bb-avatar>Ada
+          Park</bb-list-item
+        >
+      </bb-list>
+      <bb-pagination label="Pages" page="2" total="5" size="sm"></bb-pagination>
+      <bb-rating label="Taste" value="4"></bb-rating>
+    </bb-card>
+  </div>
+</div>
