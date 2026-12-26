@@ -1,10 +1,14 @@
 import { css } from 'lit';
 
-/** 16px on touch: iOS zooms the page into a focused field with smaller text. */
+/**
+ * Comments in the template ship to the browser, so the longer ones are here.
+ * - Heights and the icon-button box sit between --bb-space-* steps; override with
+ *   --bb-input-block-size. Icon buttons are 28px, above the 24px WCAG 2.2 minimum.
+ * - 16px on touch: iOS zooms the page into a focused field with smaller text.
+ * - The input is 100% wide: its own default width pushes a narrow field out of its box.
+ */
 export const styles = css`
   :host {
-    /* Heights and the icon-button box sit between --bb-space-* steps; override with
-       --bb-input-block-size. Icon buttons are 28px, above the 24px WCAG 2.2 minimum. */
     --_h: var(--bb-input-block-size, 48px);
     --_btn: 28px;
     display: inline-block;
@@ -94,7 +98,7 @@ export const styles = css`
     display: flex;
   }
   [part~='input'] {
-    flex: 1;
+    inline-size: 100%;
     min-inline-size: 0;
     block-size: calc(var(--_h) - 2 * var(--bb-line-width, 2px));
     padding: 0;

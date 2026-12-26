@@ -53,6 +53,7 @@ Per framework:
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
+- `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
@@ -61,7 +62,7 @@ Per framework:
 - `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
 - `bb-number-field` (`bonbon-ui/number-field`): Form-associated number input with step buttons, limits and rolling digits.
-- `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select list, with a check that draws on when selected.
+- `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select or bb-combobox list, with a check that draws on when selected.
 - `bb-popover` (`bonbon-ui/popover`): Non-modal panel anchored to its trigger, closed by Escape, a click elsewhere or tabbing out.
 - `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
 - `bb-radio` (`bonbon-ui/radio`): Radio option with a dot that pops in when selected.
@@ -82,7 +83,7 @@ Per framework:
 
 <!-- /bonbon:generated:components -->
 
-Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-slider` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
+Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-combobox`, `bb-slider` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
 
 ## Test contract
 
@@ -99,6 +100,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-button`         | `idle`, `loading`                       |
 | `bb-card`           | `idle`                                  |
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
+| `bb-combobox`       | `open`, `closed`                        |
 | `bb-dialog`         | `open`, `closed`                        |
 | `bb-drawer`         | `open`, `closed`                        |
 | `bb-icon`           | `ready`, `missing`                      |

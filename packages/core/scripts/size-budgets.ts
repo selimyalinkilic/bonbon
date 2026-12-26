@@ -72,6 +72,7 @@ const COMPONENTS = [
   'button',
   'card',
   'checkbox',
+  'combobox',
   'dialog',
   'drawer',
   'icon',
@@ -95,6 +96,8 @@ const COMPONENTS = [
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // Shares the module of bb-select for bb-option, and the bb-input styles.
+  combobox: 12 * KB,
   dialog: 9 * KB,
   drawer: 9 * KB,
   menu: 9 * KB,

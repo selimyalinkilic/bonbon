@@ -426,6 +426,72 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  combobox: {
+    html: `<form id="f">${around('<bb-combobox id="s" label="City"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option><bb-option value="denizli">Denizli</bb-option></bb-combobox>')}</form>`,
+    start: 's',
+    keys: {
+      'Printable characters': async (page) => {
+        await page.keyboard.type('bu');
+        await expectExpanded(page, true);
+        await expect(page.locator('#s bb-option:visible')).toHaveText(['Bursa']);
+      },
+      ArrowDown: async (page) => {
+        await openSelect(page);
+        await press(page, 'ArrowDown');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'bursa');
+      },
+      ArrowUp: async (page) => {
+        await press(page, 'ArrowUp');
+        await expectExpanded(page, true);
+        await press(page, 'ArrowUp');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'bursa');
+      },
+      PageDown: async (page) => {
+        await openSelect(page);
+        await press(page, 'PageDown');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'denizli');
+      },
+      PageUp: async (page) => {
+        await press(page, 'ArrowUp');
+        await expectExpanded(page, true);
+        await press(page, 'PageUp');
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'ankara');
+      },
+      Enter: async (page) => {
+        await page.locator('#f').evaluate((form) =>
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.body.dataset['sent'] = 'yes';
+          }),
+        );
+        await openSelect(page);
+        await press(page, 'Enter');
+        await expectProp(page, 's', 'value', 'ankara');
+        await expectExpanded(page, false);
+        await expect(page.locator('body')).not.toHaveAttribute('data-sent');
+        await press(page, 'Enter');
+        await expect(page.locator('body')).toHaveAttribute('data-sent', 'yes');
+      },
+      Escape: async (page) => {
+        await page.keyboard.type('bu');
+        await expectExpanded(page, true);
+        await press(page, 'Escape');
+        await expectExpanded(page, false);
+        await expectProp(page, 's', 'value', '');
+        await expect(page.locator('#s').getByRole('combobox')).toHaveValue('');
+      },
+      Tab: async (page) => {
+        await openSelect(page);
+        await press(page, 'Tab');
+        await expectProp(page, 's', 'value', 'ankara');
+        await expectFocus(page, 'after');
+      },
+    },
+  },
   'number-field': {
     html: `<form id="f">${around('<bb-number-field id="g" label="Cups" value="40"></bb-number-field>')}</form>`,
     start: 'g',

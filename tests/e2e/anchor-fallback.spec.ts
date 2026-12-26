@@ -8,6 +8,7 @@ const cases = [
   { page: 'tooltip', tag: 'bb-tooltip', testId: 'tip-right' },
   { page: 'tooltip', tag: 'bb-tooltip', testId: 'tip-edge' },
   { page: 'select', tag: 'bb-select', testId: undefined },
+  { page: 'combobox', tag: 'bb-combobox', testId: undefined },
 ];
 
 for (const { page: name, tag, testId } of cases) {
@@ -24,7 +25,8 @@ for (const { page: name, tag, testId } of cases) {
     const travel = await host.evaluate(async (el) => {
       const popup = el.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
       if (el.localName === 'bb-tooltip') el.setAttribute('open', '');
-      else el.shadowRoot!.querySelector<HTMLElement>('[part~="trigger"]')!.click();
+      else
+        el.shadowRoot!.querySelector<HTMLElement>('[part~="trigger"], [part~="toggle"]')!.click();
       const seen: { x: number; y: number }[] = [];
       const end = performance.now() + 700;
       while (performance.now() < end) {

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-combobox</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px; justify-items: start">
+      <h1>Combobox</h1>
+      <form data-testid="form" style="display: grid; gap: 16px">
+        <bb-combobox
+          data-testid="city"
+          name="city"
+          label="City"
+          description="Where we deliver"
+          placeholder="Type to search"
+          required
+          clearable
+        >
+          <bb-option data-testid="ankara" value="ankara">Ankara</bb-option>
+          <bb-option data-testid="istanbul" value="istanbul">İstanbul</bb-option>
+          <bb-option data-testid="izmir" value="izmir">İzmir</bb-option>
+          <bb-option data-testid="mugla" value="mugla">Muğla</bb-option>
+          <bb-option data-testid="van" value="van" disabled>Van</bb-option>
+        </bb-combobox>
+        <button type="submit" data-testid="send" style="min-height: 44px">Send</button>
+      </form>
+      <bb-combobox data-testid="preset" label="Fruit" value="pear" size="sm">
+        <bb-option data-testid="apple" value="apple">Apple</bb-option>
+        <bb-option data-testid="pear" value="pear">Pear</bb-option>
+      </bb-combobox>
+      <bb-combobox data-testid="wrong" label="Color" error="Pick another one" size="lg">
+        <bb-option value="red">Red</bb-option>
+      </bb-combobox>
+      <bb-combobox data-testid="off" label="Disabled" value="a" disabled>
+        <bb-option value="a">Fixed</bb-option>
+      </bb-combobox>
+    </main>
+  </body>
+</html>

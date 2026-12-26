@@ -16,7 +16,6 @@ export const styles = css`
     position: relative;
   }
   [part~='input'] {
-    inline-size: 100%;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
