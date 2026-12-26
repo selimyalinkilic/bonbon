@@ -31,7 +31,7 @@ const on = ref(true);
 </template>
 ```
 
-Elements that declare a model (`bb-switch`, `bb-checkbox`, `bb-input`, `bb-select`, `bb-slider`, `bb-segmented`, `bb-radio-group`, `bb-tabs`) support `v-model`.
+Elements that declare a model (`bb-switch`, `bb-checkbox`, `bb-input`, `bb-number-field`, `bb-select`, `bb-slider`, `bb-segmented`, `bb-radio-group`, `bb-tabs`) support `v-model`.
 
 ## Using the raw elements
 

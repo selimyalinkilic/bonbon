@@ -37,10 +37,10 @@ describe('lintBudgets', () => {
 });
 
 describe('componentBudgets', () => {
-  it('gives every component 6 KB except dialog, drawer, menu, select and toast with 9 KB', () => {
+  it('gives every component 6 KB except dialog, drawer, menu, number-field, select and toast with 9 KB', () => {
     const byName = new Map(componentBudgets().map((b) => [b.name, b]));
     assert.equal(byName.get('bb-button (without Lit and icons)')?.target, 6 * KB);
-    for (const name of ['dialog', 'drawer', 'menu', 'select', 'toast'])
+    for (const name of ['dialog', 'drawer', 'menu', 'number-field', 'select', 'toast'])
       assert.equal(byName.get(`bb-${name} (without Lit and icons)`)?.target, 9 * KB);
   });
 

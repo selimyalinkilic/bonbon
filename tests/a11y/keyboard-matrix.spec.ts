@@ -426,6 +426,27 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  'number-field': {
+    html: `<form id="f">${around('<bb-number-field id="g" label="Cups" value="40"></bb-number-field>')}</form>`,
+    start: 'g',
+    keys: {
+      ArrowUp: moves('g', 'ArrowUp', 41),
+      ArrowDown: moves('g', 'ArrowDown', 39),
+      PageUp: moves('g', 'PageUp', 50),
+      PageDown: moves('g', 'PageDown', 30),
+      Enter: async (page) => {
+        await page.locator('#f').evaluate((form) =>
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.body.dataset['sent'] = 'yes';
+          }),
+        );
+        await press(page, 'Enter');
+        await expect(page.locator('body')).toHaveAttribute('data-sent', 'yes');
+      },
+      Tab: oneStop('g'),
+    },
+  },
   slider: {
     html: around('<bb-slider id="g" label="Volume" value="40"></bb-slider>'),
     start: 'g',

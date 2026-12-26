@@ -171,6 +171,10 @@ export const demos: Record<string, DemoDef> = {
   'bb-segment': segmented,
   'bb-segmented': segmented,
   'bb-select': select,
+  'bb-number-field': {
+    html: `<bb-number-field label="Cups" value="2" min="0" max="12"></bb-number-field>
+<bb-number-field label="Weight" value="1.5" min="0" step="0.5" description="Hold a button to go on."><span slot="end">kg</span></bb-number-field>`,
+  },
   'bb-slider': {
     html: `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>
 <bb-slider label="Delivery distance" min="1" max="10" value="4" show-value unit="kilometer" description="Counted from the shop."></bb-slider>`,

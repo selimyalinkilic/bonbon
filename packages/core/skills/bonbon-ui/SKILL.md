@@ -60,6 +60,7 @@ Per framework:
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
 - `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
+- `bb-number-field` (`bonbon-ui/number-field`): Form-associated number input with step buttons, limits and rolling digits.
 - `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select list, with a check that draws on when selected.
 - `bb-popover` (`bonbon-ui/popover`): Non-modal panel anchored to its trigger, closed by Escape, a click elsewhere or tabbing out.
 - `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
@@ -81,7 +82,7 @@ Per framework:
 
 <!-- /bonbon:generated:components -->
 
-Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-slider` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
+Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-slider` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
 
 ## Test contract
 
@@ -105,6 +106,7 @@ Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented
 | `bb-loading-dots`   | `loading`                               |
 | `bb-menu`           | `open`, `closed`                        |
 | `bb-menu-item`      | `idle`, `checked`, `unchecked`          |
+| `bb-number-field`   | `valid`, `invalid`                      |
 | `bb-option`         | `selected`, `unselected`                |
 | `bb-popover`        | `open`, `closed`                        |
 | `bb-progress`       | `loading`, `complete`, `indeterminate`  |
