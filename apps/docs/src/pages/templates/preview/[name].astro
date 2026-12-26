@@ -1,0 +1,10 @@
+---
+import { itemsOf } from '../../../blocks/source.ts';
+import Preview from '../../../components/Preview.astro';
+
+export const getStaticPaths = () => itemsOf('templates').map(({ slug }) => ({ params: { name: slug } }));
+
+const { name } = Astro.params;
+---
+
+<Preview kind="templates" name={name} />

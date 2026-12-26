@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+/* The bar stays at the top: a heading that is jumped to stops below it. */
+html {
+  scroll-padding-block-start: 5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.site-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.way {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-7);
+  align-items: center;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.way img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-rest);
+}
+.way h2,
+.letter h2 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.way h2 {
+  margin-block-end: var(--bb-space-5);
+}
+.letter {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.letter-box {
+  padding: var(--bb-space-7) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-mint) 18%, var(--bb-surface));
+  box-shadow: var(--bb-shadow-rest);
+  text-align: center;
+}
+.letter form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: var(--bb-space-3);
+  margin-block-start: var(--bb-space-5);
+}
+.letter bb-input {
+  flex: 0 1 22rem;
+  text-align: start;
+}
+.letter [role='status'] {
+  margin: 0;
+}
+.letter [role='status']:not(:empty) {
+  margin-block-start: var(--bb-space-4);
+}

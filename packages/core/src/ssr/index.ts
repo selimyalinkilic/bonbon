@@ -9,7 +9,7 @@ import { setServerLang } from '../internal/i18n.js';
 import { resetIds } from '../internal/id.js';
 
 export interface RenderOptions {
-  /** Language of the page (`<html lang>`), for the built-in texts. Default: `tr`. */
+  /** Language of the page (`<html lang>`), for the built-in texts. Default: `en`. */
   lang?: string;
 }
 

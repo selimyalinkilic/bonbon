@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+.admin {
+  display: flex;
+  min-block-size: 100dvh;
+}
+/* The menu stays while the page beside it scrolls. */
+.admin > bb-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  block-size: 100dvh;
+}
+.admin-brand {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.admin-page {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--bb-space-5);
+}
+.admin-page > header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--bb-space-3);
+}
+.admin-menu {
+  margin-inline-end: auto;
+}
+.admin main {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+}
+.admin h1 {
+  margin: var(--bb-space-4) 0 var(--bb-space-5);
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.15;
+}
+.admin h1:focus {
+  outline: none;
+}
+.admin-stats,
+.admin-columns {
+  display: grid;
+  gap: var(--bb-space-5);
+}
+.admin-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.admin-columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  margin-block-start: var(--bb-space-5);
+}
+.admin-goals {
+  display: grid;
+  gap: var(--bb-space-5);
+}
+.admin-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--bb-space-4);
+  margin-block-end: var(--bb-space-5);
+}
+.admin-tools bb-input {
+  flex: 1 1 14rem;
+}
+.admin bb-pagination {
+  margin-block-start: var(--bb-space-5);
+}
+.admin-order dl {
+  margin: 0 0 var(--bb-space-5);
+}
+.admin-order dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bb-space-4);
+  padding-block: var(--bb-space-2);
+}
+.admin-order dd {
+  margin: 0;
+  color: var(--bb-ink);
+  font-weight: 700;
+}
+/* The settings block brings its own margins; the page has them already. */
+.admin .settings {
+  gap: var(--bb-space-5);
+  margin-inline: 0;
+  padding: 0;
+}
+.admin .settings h1 {
+  margin-block-end: 0;
+}
+/* The sidebar is a drawer on small screens; this button opens it. */
+@media (width >= 48rem) {
+  .admin-menu {
+    display: none;
+  }
+}

@@ -221,3 +221,26 @@ test('bb-slider springs to a clicked place, past it and back', async ({ page }) 
   expect(new Set(seen.map(Math.round)).size).toBeGreaterThan(5);
   expect(Math.max(...seen)).toBeGreaterThan(end + 1);
 });
+
+test('stays inside when it becomes narrower, without sliding there', async ({ page }) => {
+  await setMotion(page, 'soft');
+  await page.goto('/pages/slider.html');
+  const past = await page.getByTestId('volume').evaluate(async (host: HTMLElement) => {
+    // After the next paint: what a person sees, not what is only computed.
+    const painted = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0)));
+    const thumb = [...host.shadowRoot!.querySelectorAll('[part~="thumb"]')].at(-1)!;
+    const input = [...host.shadowRoot!.querySelectorAll('input')].at(-1)!;
+    input.value = '100';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    host.style.inlineSize = '700px';
+    await new Promise((done) => setTimeout(done, 1500));
+    const found: number[] = [];
+    for (const width of [500, 300, 200]) {
+      host.style.inlineSize = `${width}px`;
+      await painted();
+      found.push(thumb.getBoundingClientRect().right - host.getBoundingClientRect().right);
+    }
+    return Math.max(...found);
+  });
+  expect(past).toBeLessThan(6);
+});

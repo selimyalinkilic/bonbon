@@ -1,0 +1,62 @@
+---
+/** A block or a template alone on a page, for the frames of the docs. */
+import '@bonbon-ui/tokens/fonts.css';
+import '@bonbon-ui/tokens/tokens.css';
+import '@bonbon-ui/tokens/themes.css';
+import '@bonbon-ui/tokens/undefined.css';
+
+import { source, type Kind } from '../blocks/source.ts';
+
+interface Props {
+  kind: Kind;
+  name: string;
+}
+
+const { kind, name } = Astro.props;
+const page = source(kind, name);
+const scripts = [...page.parts.map((part) => `../blocks/${part}.js`), `../${kind}/${name}.js`];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${page.title} | bonbonUI ${kind}`}</title>
+    <script is:inline>
+      // The choice of the docs, before anything is painted.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('starlight-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <style is:inline set:html={page.css}></style>
+  </head>
+  <body data-block={page.slug} data-scripts={scripts.join(' ')}>
+    <Fragment set:html={page.html} />
+    <script>
+      import 'bonbon-ui';
+      import 'bonbon-ui/icon/lazy';
+
+      const files = import.meta.glob(['../blocks/*.js', '../templates/*.js']);
+      // One after the other: the page may count on its blocks.
+      for (const path of document.body.dataset['scripts']?.split(' ') ?? []) await files[path]?.();
+      // The links of a sample lead nowhere, except to a place on the page itself.
+      document.addEventListener('click', (event) => {
+        const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+        if (!link) return;
+        const hash = link.getAttribute('href')?.match(/^#([\w-]+)$/)?.[1];
+        if (!hash || !document.getElementById(hash)) event.preventDefault();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: var(--bb-bg);
+    color: var(--bb-ink);
+    font: var(--bb-text-body);
+  }
+</style>

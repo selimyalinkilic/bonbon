@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+.store {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+.store > main {
+  flex: 1;
+}
+.store > main[hidden] {
+  display: none;
+}
+.store h1:focus {
+  outline: none;
+}
+.store-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.store-shop {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 74rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5) var(--bb-space-7);
+}
+.store-shop h1 {
+  margin: 0 0 var(--bb-space-5);
+  font: var(--bb-text-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.store-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--bb-space-5);
+  align-items: start;
+}
+.store-filters > * {
+  inline-size: 100%;
+}
+.store-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-3);
+  margin-block: var(--bb-space-5);
+}
+.store-found {
+  color: var(--bb-ink-2);
+}
+.store-goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.store-goods li,
+.store-goods bb-card {
+  display: grid;
+}
+.store-goods h2,
+.store-goods p {
+  margin: 0;
+}
+.store-goods strong {
+  color: var(--bb-ink);
+}
+.store-goods img,
+.store-detail img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.store-detail img {
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+}
+.store-done {
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.store-basket bb-number-field {
+  inline-size: 8rem;
+}
+.store-pay {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-3);
+}
+.store-pay p {
+  margin: 0;
+}
+.store-pay strong {
+  font: var(--bb-text-title);
+}

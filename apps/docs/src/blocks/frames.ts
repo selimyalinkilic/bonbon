@@ -39,6 +39,8 @@ const start = (frame: HTMLIFrameElement): void => {
   // An empty page comes first while a lazy frame waits.
   if (!body?.dataset['block']) return;
   dress(frame);
+  // A whole page keeps the height of its frame and scrolls in it.
+  if (frame.hasAttribute('data-whole')) return;
   const card = frame.closest<HTMLElement>('.blk-thumb');
   const watch = new ResizeObserver(() => {
     if (card) place(frame, card, body);
