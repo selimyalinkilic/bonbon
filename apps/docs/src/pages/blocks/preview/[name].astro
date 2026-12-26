@@ -1,67 +1,10 @@
 ---
-/** A block alone on a page, for the frames of the docs. */
-import '@bonbon-ui/tokens/fonts.css';
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
+import { itemsOf } from '../../../blocks/source.ts';
+import Preview from '../../../components/Preview.astro';
 
-import { blockGroups, type Block } from '../../../blocks/index.ts';
+export const getStaticPaths = () => itemsOf('blocks').map(({ slug }) => ({ params: { name: slug } }));
 
-export const getStaticPaths = () =>
-  blockGroups
-    .flatMap(({ items }) => items)
-    .map((block) => ({ params: { name: block.slug }, props: { block } }));
-
-interface Props {
-  block: Block;
-}
-
-const { block } = Astro.props;
-const files = import.meta.glob<string>('../../../blocks/*.{html,css}', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-const file = (type: string) => files[`../../../blocks/${block.slug}.${type}`] ?? '';
+const { name } = Astro.params;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{`${block.title} | bonbonUI blocks`}</title>
-    <script is:inline>
-      // The choice of the docs, before anything is painted.
-      document.documentElement.dataset.theme =
-        localStorage.getItem('starlight-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    </script>
-    <style is:inline set:html={file('css')}></style>
-  </head>
-  <body data-block={block.slug}>
-    <Fragment set:html={file('html')} />
-    <script>
-      import 'bonbon-ui';
-      import 'bonbon-ui/icon/lazy';
-
-      const scripts = import.meta.glob('../../../blocks/*.js');
-      void scripts[`../../../blocks/${document.body.dataset['block']}.js`]?.();
-      // The links of a sample lead nowhere.
-      document.addEventListener('click', (event) => {
-        const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
-        if (link) event.preventDefault();
-      });
-    </script>
-  </body>
-</html>
-
-<style>
-  body {
-    margin: 0;
-    background: var(--bb-bg);
-    color: var(--bb-ink);
-    font: var(--bb-text-body);
-  }
-</style>
+<Preview kind="blocks" name={name} />

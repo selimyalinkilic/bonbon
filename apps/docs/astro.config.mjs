@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 
 import { blockSidebar } from './src/blocks/index.ts';
 import { sidebarGroups } from './src/component-groups.ts';
+import { templateSidebar } from './src/templates/index.ts';
 
 // The public address is not decided yet: it comes from the environment, never from code.
 const site = process.env.DOCS_SITE_URL || 'http://localhost:4321';
@@ -36,6 +37,7 @@ export default defineConfig({
         { label: 'Docs', link: '/getting-started/', ...mobileOnly },
         { label: 'Components', link: '/components/', ...mobileOnly },
         { label: 'Blocks', link: '/blocks/', ...mobileOnly },
+        { label: 'Templates', link: '/templates/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
         {
           label: 'Getting started',
@@ -92,6 +94,14 @@ export default defineConfig({
           label: 'Blocks',
           collapsed: false,
           items: [{ slug: 'blocks', label: 'Overview' }, ...blockSidebar],
+        },
+        {
+          label: 'Templates',
+          collapsed: false,
+          items: [
+            { slug: 'templates', label: 'Overview' },
+            { label: 'Pages', items: templateSidebar },
+          ],
         },
       ],
     }),

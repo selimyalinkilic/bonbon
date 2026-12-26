@@ -124,6 +124,7 @@ export const styles = css`
   }
   /* A transition would leave the thumb behind the finger. */
   :host([data-dragging]) :is(.rail, .cover, [part~='fill']),
+  :host([data-resizing]) :is(.rail, .cover, [part~='fill']),
   :host(:not([data-ready])) :is(.rail, .cover, [part~='fill']) {
     transition: none;
   }

@@ -8,6 +8,7 @@ import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { formatMeasure } from '../../internal/intl.js';
 import { fitStep, toNumber } from '../../internal/number.js';
+import { stillOnResize } from '../../internal/still-on-resize.js';
 
 import { strings } from './range-slider.strings.js';
 import { styles } from './range-slider.styles.js';
@@ -90,6 +91,7 @@ export class BbRangeSlider extends FormControlMixin(BonbonElement) {
 
   constructor() {
     super();
+    stillOnResize(this);
     this.value = '';
     this.min = 0;
     this.max = 100;

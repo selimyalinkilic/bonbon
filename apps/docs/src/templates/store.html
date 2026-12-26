@@ -1,0 +1,114 @@
+<div class="store">
+  <bb-navbar sticky label="Main">
+    <a slot="brand" class="store-brand" href="#shop">Bean &amp; Cup</a>
+    <a href="#shop" aria-current="page">Shop</a>
+    <a href="#stories">Stories</a>
+    <a href="#help">Help</a>
+    <bb-indicator slot="end" class="store-count" count="0" label="Things in the basket">
+      <bb-button class="store-open" size="sm" variant="ghost">Basket</bb-button>
+    </bb-indicator>
+  </bb-navbar>
+
+  <main class="store-shop" data-view="shop">
+    <h1 tabindex="-1">Everything for a good cup</h1>
+    <form class="store-filters" role="search">
+      <bb-input name="search" type="search" label="Search" clearable></bb-input>
+      <bb-select name="sort" label="Order by" value="popular">
+        <bb-option value="popular">Most loved</bb-option>
+        <bb-option value="low">Lowest price</bb-option>
+        <bb-option value="high">Highest price</bb-option>
+      </bb-select>
+      <bb-range-slider
+        name="price"
+        label="Price in dollars"
+        min="0"
+        max="60"
+        step="5"
+        value="0/60"
+        show-value
+      ></bb-range-slider>
+    </form>
+    <div class="store-kinds">
+      <bb-segmented value="all" aria-label="Kind">
+        <bb-segment value="all">All</bb-segment>
+        <bb-segment value="coffee">Coffee</bb-segment>
+        <bb-segment value="cups">Cups</bb-segment>
+        <bb-segment value="tools">Tools</bb-segment>
+      </bb-segmented>
+      <span class="store-found" role="status"></span>
+    </div>
+    <ul class="store-goods"></ul>
+    <bb-empty-state class="store-none" framed hidden>
+      <h2 slot="heading">Nothing fits</h2>
+      Try another word or a wider price.
+      <bb-button slot="actions" variant="ghost">Show everything</bb-button>
+    </bb-empty-state>
+  </main>
+
+  <main data-view="checkout" hidden>
+    <!-- block: checkout -->
+  </main>
+
+  <main data-view="done" hidden>
+    <bb-empty-state class="store-done">
+      <bb-sticker slot="picture" shape="burst" size="lg">Yes!</bb-sticker>
+      <h1 slot="heading" tabindex="-1">Your order is on its way</h1>
+      We roast on Tuesday and write to you when the parcel leaves.
+      <bb-button slot="actions" class="store-again">Back to the shop</bb-button>
+    </bb-empty-state>
+  </main>
+
+  <bb-footer>
+    <div slot="brand">
+      <strong class="store-brand">Bean &amp; Cup</strong>
+      <p>Free shipping from $40.</p>
+    </div>
+    <bb-footer-group label="Help">
+      <a href="#shipping">Shipping</a>
+      <a href="#returns">Returns</a>
+    </bb-footer-group>
+    <bb-footer-group label="About">
+      <a href="#farms">Our farms</a>
+      <a href="#stories">Stories</a>
+    </bb-footer-group>
+    <span slot="legal">2026 Bean &amp; Cup</span>
+  </bb-footer>
+
+  <bb-dialog class="store-detail">
+    <h2 slot="heading"></h2>
+    <img alt="" width="640" height="440" />
+    <p></p>
+    <bb-button slot="footer"></bb-button>
+  </bb-dialog>
+
+  <bb-drawer class="store-basket">
+    <h2 slot="heading">Your basket</h2>
+    <bb-list label="Basket"></bb-list>
+    <bb-empty-state size="sm">
+      <h3 slot="heading">Still empty</h3>
+      Pick a roast to begin.
+    </bb-empty-state>
+    <div slot="footer" class="store-pay">
+      <p>To pay <strong role="status"></strong></p>
+      <bb-button class="store-checkout">Go to checkout</bb-button>
+    </div>
+  </bb-drawer>
+
+  <template id="store-product">
+    <li>
+      <bb-card>
+        <img slot="media" alt="" width="640" height="440" />
+        <h2 slot="heading"></h2>
+        <p><strong></strong> <span></span></p>
+        <bb-button slot="footer" size="sm" data-add>Add</bb-button>
+        <bb-button slot="footer" size="sm" variant="ghost" data-more>Details</bb-button>
+      </bb-card>
+    </li>
+  </template>
+  <template id="store-line">
+    <bb-list-item>
+      <span></span>
+      <bb-number-field slot="end" min="0" max="9" size="sm"></bb-number-field>
+    </bb-list-item>
+  </template>
+</div>

@@ -1,0 +1,140 @@
+<div class="admin">
+  <bb-sidebar label="Main" collapsible>
+    <div slot="header" class="admin-brand">Bean &amp; Cup</div>
+    <bb-sidebar-group label="Shop">
+      <bb-sidebar-item href="#overview" current
+        ><bb-icon slot="icon" name="home"></bb-icon>Overview</bb-sidebar-item
+      >
+      <bb-sidebar-item href="#orders"
+        ><bb-icon slot="icon" name="inbox"></bb-icon>Orders<bb-badge slot="end" size="sm"></bb-badge
+      ></bb-sidebar-item>
+      <bb-sidebar-item href="#customers"
+        ><bb-icon slot="icon" name="user"></bb-icon>Customers</bb-sidebar-item
+      >
+    </bb-sidebar-group>
+    <bb-sidebar-group label="Account">
+      <bb-sidebar-item href="#settings"
+        ><bb-icon slot="icon" name="settings"></bb-icon>Settings</bb-sidebar-item
+      >
+    </bb-sidebar-group>
+  </bb-sidebar>
+
+  <div class="admin-page">
+    <header>
+      <bb-button class="admin-menu" size="sm" variant="ghost">Menu</bb-button>
+      <bb-popover placement="bottom-end" label="Messages">
+        <bb-button slot="trigger" size="sm" variant="ghost">Messages</bb-button>
+        <bb-list plain label="Messages">
+          <bb-list-item description="Ten minutes ago">The courier comes at three</bb-list-item>
+          <bb-list-item description="This morning">Winter roast is running low</bb-list-item>
+        </bb-list>
+      </bb-popover>
+      <bb-avatar name="Maya Chen" src="/demo/person-1.svg" size="sm"></bb-avatar>
+    </header>
+
+    <main>
+      <section data-view="overview">
+        <h1 tabindex="-1">Good morning, Maya</h1>
+        <div class="admin-stats">
+          <bb-stat framed size="sm" label="Orders" value="1,284" change="12%">This month</bb-stat>
+          <bb-stat framed size="sm" label="Income" value="$18.4k" change="6%">This month</bb-stat>
+          <bb-stat framed size="sm" label="Returns" value="18" change="4%" trend="down" tone="good"
+            >Fewer is better</bb-stat
+          >
+        </div>
+        <div class="admin-columns">
+          <bb-card>
+            <h2 slot="heading">This week</h2>
+            <div class="admin-goals">
+              <bb-progress label="Parcels packed" value="28" max="42" show-value></bb-progress>
+              <bb-progress label="Beans roasted" value="90" show-value></bb-progress>
+              <bb-progress label="Letters answered" value="45" show-value></bb-progress>
+            </div>
+          </bb-card>
+          <bb-card>
+            <h2 slot="heading">Today</h2>
+            <bb-timeline label="Today">
+              <bb-timeline-item time="08:10" heading="Roaster warmed up"></bb-timeline-item>
+              <bb-timeline-item
+                time="09:30"
+                heading="Packing 42 parcels"
+                status="current"
+              ></bb-timeline-item>
+              <bb-timeline-item
+                time="15:00"
+                heading="Courier arrives"
+                status="upcoming"
+              ></bb-timeline-item>
+            </bb-timeline>
+          </bb-card>
+        </div>
+      </section>
+
+      <section data-view="orders" hidden>
+        <h1 tabindex="-1">Orders</h1>
+        <div class="admin-tools">
+          <bb-input type="search" label="Search a customer" clearable></bb-input>
+          <bb-segmented value="all" aria-label="State">
+            <bb-segment value="all">All</bb-segment>
+            <bb-segment value="new">New</bb-segment>
+            <bb-segment value="packed">Packed</bb-segment>
+            <bb-segment value="sent">Sent</bb-segment>
+          </bb-segmented>
+          <bb-button class="admin-pack" disabled>Mark as packed</bb-button>
+        </div>
+        <bb-table label="Newest first" selectable empty="No order fits."></bb-table>
+        <bb-pagination label="Pages of orders" page="1" total="1"></bb-pagination>
+      </section>
+
+      <section data-view="customers" hidden>
+        <h1 tabindex="-1">Customers</h1>
+        <bb-list label="Customers">
+          <bb-list-item description="12 orders, Winter roast"
+            ><bb-avatar slot="start" name="Maya Chen" src="/demo/person-1.svg"></bb-avatar>Maya
+            Chen<bb-badge slot="end">Regular</bb-badge></bb-list-item
+          >
+          <bb-list-item description="31 orders, Office box"
+            ><bb-avatar slot="start" name="Ada Park" src="/demo/person-2.svg"></bb-avatar>Ada
+            Park<bb-badge slot="end" variant="info">Office</bb-badge></bb-list-item
+          >
+          <bb-list-item description="4 orders, Espresso"
+            ><bb-avatar slot="start" name="Leo Novak" src="/demo/person-3.svg"></bb-avatar>Leo
+            Novak<bb-badge slot="end">Regular</bb-badge></bb-list-item
+          >
+          <bb-list-item description="First order last week"
+            ><bb-avatar slot="start" name="Omar Haddad" src="/demo/person-4.svg"></bb-avatar>Omar
+            Haddad<bb-badge slot="end" variant="success">New</bb-badge></bb-list-item
+          >
+        </bb-list>
+      </section>
+
+      <section data-view="settings" hidden>
+        <!-- block: settings -->
+      </section>
+    </main>
+  </div>
+
+  <bb-drawer class="admin-order">
+    <h2 slot="heading"></h2>
+    <dl>
+      <div>
+        <dt>Customer</dt>
+        <dd data-of="who"></dd>
+      </div>
+      <div>
+        <dt>Order</dt>
+        <dd data-of="what"></dd>
+      </div>
+      <div>
+        <dt>Total</dt>
+        <dd data-of="total"></dd>
+      </div>
+    </dl>
+    <bb-timeline label="Way of the order">
+      <bb-timeline-item heading="Paid"></bb-timeline-item>
+      <bb-timeline-item heading="Packed"></bb-timeline-item>
+      <bb-timeline-item heading="Sent"></bb-timeline-item>
+    </bb-timeline>
+  </bb-drawer>
+  <bb-toast-region placement="bottom-end"></bb-toast-region>
+</div>

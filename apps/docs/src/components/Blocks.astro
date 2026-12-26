@@ -1,19 +1,28 @@
 ---
-/** All blocks with a small live picture of each. */
+/** All blocks, or all templates, with a small live picture of each. */
 import { blockGroups } from '../blocks/index.ts';
+import type { Kind } from '../blocks/source.ts';
+import { templates } from '../templates/index.ts';
+
+interface Props {
+  kind?: Kind;
+}
+
+const { kind = 'blocks' } = Astro.props;
+const groups = kind === 'blocks' ? blockGroups : [{ label: '', items: templates }];
 ---
 
 {
-  blockGroups.map(({ label, items }) => (
+  groups.map(({ label, items }) => (
     <>
-      <h2>{label}</h2>
+      {label && <h2>{label}</h2>}
       <ul class="blk-list not-content">
         {items.map(({ slug, title, what }) => (
           <li>
             <div class="blk-thumb" aria-hidden="true" inert>
-              <iframe src={`/blocks/preview/${slug}/`} title={title} loading="lazy" tabindex="-1" data-block-frame />
+              <iframe src={`/${kind}/preview/${slug}/`} title={title} loading="lazy" tabindex="-1" data-block-frame />
             </div>
-            <a href={`/blocks/${slug}/`}>{title}</a>
+            <a href={`/${kind}/${slug}/`}>{title}</a>
             <p>{what}</p>
           </li>
         ))}

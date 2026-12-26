@@ -1,0 +1,75 @@
+<div class="site" id="top">
+  <bb-navbar sticky label="Main">
+    <a slot="brand" class="site-brand" href="#top">Bean &amp; Cup</a>
+    <a href="#why">Why us</a>
+    <a href="#how">How it works</a>
+    <a href="#start">Prices</a>
+    <a href="#questions">Questions</a>
+    <bb-button slot="end" size="sm" href="#start">Start</bb-button>
+  </bb-navbar>
+  <main>
+    <!-- block: hero -->
+    <div id="why">
+      <!-- block: features -->
+    </div>
+    <section class="way" id="how" aria-labelledby="way-title">
+      <img src="/demo/lake.svg" alt="A boat on a lake in front of the mountains" loading="lazy" />
+      <div>
+        <h2 id="way-title">From the lake to your kitchen</h2>
+        <bb-timeline label="How it works">
+          <bb-timeline-item heading="You choose" status="done"
+            >A roast, a size and how often it comes.</bb-timeline-item
+          >
+          <bb-timeline-item heading="We roast" status="current"
+            >Every Tuesday, only what was ordered.</bb-timeline-item
+          >
+          <bb-timeline-item heading="It arrives" status="upcoming"
+            >On Friday, through the letter box.</bb-timeline-item
+          >
+        </bb-timeline>
+      </div>
+    </section>
+    <!-- block: testimonials -->
+    <div id="start">
+      <!-- block: pricing -->
+    </div>
+    <div id="questions">
+      <!-- block: questions -->
+    </div>
+    <section class="letter" aria-labelledby="letter-title">
+      <div class="letter-box">
+        <h2 id="letter-title">One letter a month</h2>
+        <p>The new roast, a recipe and nothing else.</p>
+        <form>
+          <bb-input
+            name="email"
+            type="email"
+            label="Email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+          ></bb-input>
+          <bb-button type="submit">Send it to me</bb-button>
+        </form>
+        <p role="status"></p>
+      </div>
+    </section>
+  </main>
+  <bb-footer>
+    <div slot="brand">
+      <strong class="site-brand">Bean &amp; Cup</strong>
+      <p>Roasted on Tuesdays by the lake.</p>
+    </div>
+    <bb-footer-group label="Coffee">
+      <a href="#why">Why us</a>
+      <a href="#how">How it works</a>
+      <a href="#start">Prices</a>
+    </bb-footer-group>
+    <bb-footer-group label="Help">
+      <a href="#questions">Questions</a>
+      <a href="mailto:hello@example.com">Write to us</a>
+    </bb-footer-group>
+    <span slot="legal">2026 Bean &amp; Cup</span>
+    <a slot="end" href="#privacy">Privacy</a>
+  </bb-footer>
+</div>

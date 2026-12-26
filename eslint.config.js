@@ -56,7 +56,7 @@ export default tseslint.config(
   },
   {
     // The blocks and the email preview of the docs run in the browser.
-    files: ['apps/docs/src/{blocks,email}/**/*.js'],
+    files: ['apps/docs/src/{blocks,email,templates}/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
   {

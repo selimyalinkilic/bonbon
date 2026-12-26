@@ -8,10 +8,12 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 const path = Astro.url.pathname;
 const onComponents = path.startsWith('/components');
 const onBlocks = path.startsWith('/blocks');
+const onTemplates = path.startsWith('/templates');
 const links = [
-  { label: 'Docs', href: '/getting-started/', current: hasSidebar && !onComponents && !onBlocks },
+  { label: 'Docs', href: '/getting-started/', current: hasSidebar && !onComponents && !onBlocks && !onTemplates },
   { label: 'Components', href: '/components/', current: onComponents },
   { label: 'Blocks', href: '/blocks/', current: onBlocks },
+  { label: 'Templates', href: '/templates/', current: onTemplates },
   { label: 'Playground', href: '/playground/', current: path.startsWith('/playground') },
 ];
 ---

@@ -1,6 +1,6 @@
 /**
- * Three menus instead of one long one: the component pages list the components, the block pages the
- * blocks, all other pages the guides. `astro.config.mjs` defines them; this picks the one that belongs to the page.
+ * Four menus instead of one long one: the pages of components, blocks and templates list their own
+ * kind, all other pages the guides. `astro.config.mjs` defines the menus; this picks the right one.
  */
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 
@@ -11,11 +11,13 @@ const isSiteLink = (entry: Entry): boolean =>
 
 export const onRequest = defineRouteMiddleware(({ locals }) => {
   const route = locals.starlightRoute;
-  const section = { components: 'Components', blocks: 'Blocks' }[route.id.split('/')[0] ?? ''];
+  const section = { components: 'Components', blocks: 'Blocks', templates: 'Templates' }[
+    route.id.split('/')[0] ?? ''
+  ];
   route.sidebar = route.sidebar.flatMap((entry): Entry[] => {
     // The page is marked in the menu itself, once.
     if (entry.type === 'link' && isSiteLink(entry)) return [{ ...entry, isCurrent: false }];
-    if (entry.type === 'group' && ['Components', 'Blocks'].includes(entry.label))
+    if (entry.type === 'group' && ['Components', 'Blocks', 'Templates'].includes(entry.label))
       return entry.label === section ? entry.entries : [];
     return section ? [] : [entry];
   });

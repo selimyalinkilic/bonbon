@@ -10,6 +10,7 @@ import { HostLabelMixin } from '../../internal/host-label.js';
 import { uniqueId } from '../../internal/id.js';
 import { formatMeasure } from '../../internal/intl.js';
 import { fitStep, toNumber } from '../../internal/number.js';
+import { stillOnResize } from '../../internal/still-on-resize.js';
 
 import { strings } from './slider.strings.js';
 import { styles } from './slider.styles.js';
@@ -90,6 +91,7 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
 
   constructor() {
     super();
+    stillOnResize(this);
     this.value = 0;
     this.min = 0;
     this.max = 100;

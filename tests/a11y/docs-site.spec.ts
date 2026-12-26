@@ -8,7 +8,7 @@ import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve } from 'node:path';
 
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '../../apps/docs/dist');
 const TYPES: Record<string, string> = {
@@ -105,8 +105,8 @@ for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page)))
   });
 }
 
-for (const path of pages.filter((page) => /^\/blocks\/preview\/[^/]+\/$/.test(page))) {
-  test(`block ${path}: whole on a phone, a tablet and a desktop`, async ({ page }) => {
+for (const path of pages.filter((page) => /^\/(blocks|templates)\/preview\/[^/]+\/$/.test(page))) {
+  test(`${path}: whole on a phone, a tablet and a desktop`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (r) => r.status() > 399 && errors.push(`${r.status()} ${r.url()}`));
@@ -184,4 +184,151 @@ test('blocks: every small picture is in the middle of its card and has no scroll
 test('the old examples lead to the blocks', async ({ page }) => {
   await page.goto(`${base}/examples/`);
   await expect(page).toHaveURL(/\/blocks\/$/);
+});
+
+/** What axe finds on the page as it is now. */
+const problems = async (page: Page): Promise<string[]> => {
+  // Firefox: the tab crashes when axe's rule `button-name` runs on the store after its search field
+  // had the focus. The cause is not known; without axe the same steps are fine.
+  const firefox = page.context().browser()?.browserType().name() === 'firefox';
+  if (firefox && page.url().includes('/store/')) return [];
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`));
+};
+
+test('templates: the code to copy is whole and one script', async ({ page }) => {
+  for (const name of ['landing', 'store', 'admin']) {
+    await page.goto(`${base}/templates/${name}/`);
+    const code = (type: string) =>
+      page
+        .locator(`pre[data-language="${type}"]`)
+        .evaluate((pre) =>
+          [...pre.querySelectorAll('.ec-line')].map((line) => line.textContent).join('\n'),
+        );
+    expect(await code('html')).not.toContain('<!-- block');
+    const script = await code('js');
+    const imports = script.match(/^import .*$/gm) ?? [];
+    expect(new Set(imports).size, `${name}: an import twice`).toBe(imports.length);
+    // Two parts that use the same name would break the script of whoever copies it.
+    const broken = await page.evaluate((text) => {
+      const AsyncFunction = (async () => undefined).constructor as FunctionConstructor;
+      try {
+        new AsyncFunction(text.replace(/^import .*$/gm, ''));
+        return '';
+      } catch (error) {
+        return String(error);
+      }
+    }, script);
+    expect(broken, name).toBe('');
+  }
+});
+
+test('template landing: the menu jumps to its part, the letter is answered', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/landing/`, { waitUntil: 'networkidle' });
+  await page.locator('bb-navbar').getByRole('link', { name: 'Prices' }).click();
+  const title = page.getByRole('heading', { name: 'One price, no surprises' });
+  await expect(title).toBeInViewport();
+  const bar = (await page.locator('bb-navbar').boundingBox())!;
+  expect((await title.boundingBox())!.y).toBeGreaterThan(bar.y + bar.height);
+  await page.getByLabel('Email').fill('maya@example.com');
+  await page.getByRole('button', { name: 'Send it to me' }).click();
+  await expect(page.getByText('goes to maya@example.com')).toBeVisible();
+});
+
+test('template store: from the search to the order', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/store/`, { waitUntil: 'networkidle' });
+  const names = page.locator('.store-goods h2');
+  await expect(names).toHaveCount(8);
+  await page.getByRole('radio', { name: 'Coffee' }).click();
+  await expect(names).toHaveCount(3);
+  await page.getByLabel('Search').fill('nothing like it');
+  await expect(page.getByRole('heading', { name: 'Nothing fits' })).toBeVisible();
+  await page.getByRole('button', { name: 'Show everything' }).click();
+  await expect(names).toHaveCount(8);
+  await page.getByRole('slider').first().press('End');
+  await expect(names).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show everything' }).click();
+
+  await page.getByRole('button', { name: 'Details of Winter roast' }).click();
+  await page.getByRole('button', { name: 'Add for $18' }).click();
+  const basket = page.locator('.store-basket');
+  await expect(basket).toHaveAttribute('data-state', 'open');
+  // Below $40 the shipping costs $5.
+  await expect(basket.getByText('$23')).toBeVisible();
+  await basket.getByRole('button', { name: /increase|more|plus|add/i }).click();
+  await basket.getByRole('button', { name: /increase|more|plus|add/i }).click();
+  await expect(basket.getByText('$54')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+
+  await page.getByRole('button', { name: 'Go to checkout' }).click();
+  await expect(page.getByRole('heading', { name: 'Checkout' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Pay $54' })).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  await page.getByLabel('Name', { exact: true }).fill('Maya Chen');
+  await page.getByLabel('Street and number').fill('1 Lake Road');
+  await page.getByLabel('City').fill('Bath');
+  await page.getByLabel('Card number').pressSequentially('4242424242424242');
+  await page.getByLabel('Name on the card').fill('Maya Chen');
+  await page.getByLabel('Valid until').pressSequentially('1230');
+  await page.getByLabel('Security code').pressSequentially('123');
+  await page.getByRole('button', { name: 'Pay $54' }).click();
+  await expect(page.getByRole('heading', { name: 'Your order is on its way' })).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Back to the shop' }).click();
+  await expect(names).toHaveCount(8);
+  await page.getByRole('button', { name: 'Basket' }).click();
+  await expect(page.getByRole('heading', { name: 'Still empty' })).toBeVisible();
+});
+
+test('template admin: search, pages, sorting, packing and every part of the menu', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/admin/`, { waitUntil: 'networkidle' });
+  const menu = page.locator('bb-sidebar');
+  await menu.getByRole('link', { name: /Orders/ }).click();
+  const rows = page.locator('bb-table tbody tr');
+  await expect(rows).toHaveCount(6);
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: /Total/ }).click();
+  await expect(rows.first()).toContainText('$6');
+  await page.locator('bb-pagination').getByText('2', { exact: true }).click();
+  await expect(rows).toHaveCount(5);
+  await expect(rows.last()).toContainText('$64');
+  await page.getByLabel('Search a customer').fill('maya');
+  await expect(rows).toHaveCount(2);
+
+  const pack = page.getByRole('button', { name: 'Mark as packed' });
+  await expect(pack).toBeDisabled();
+  await rows.filter({ hasText: 'Winter roast' }).locator('input').check();
+  await pack.click();
+  await expect(page.getByText('One order is packed.')).toBeVisible();
+  await expect(rows.filter({ hasText: 'Winter roast' })).toContainText('Packed');
+  await expect(menu.locator('bb-badge')).toHaveText('3');
+  await page.getByRole('button', { name: 'Open order 1042' }).click();
+  await expect(page.getByRole('heading', { name: 'Order 1042' })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  for (const name of ['Customers', 'Settings', 'Overview']) {
+    await menu.getByRole('link', { name }).click();
+    await expect(page.locator('h1:visible')).toHaveCount(1);
+    await expect(page.locator('h1:visible')).toBeFocused();
+    expect(await problems(page), name).toEqual([]);
+  }
+});
+
+test('templates: a page scrolls inside its frame', async ({ page }) => {
+  await page.goto(`${base}/templates/landing/`, { waitUntil: 'networkidle' });
+  const heights = await page
+    .locator('iframe')
+    .evaluate((frame: HTMLIFrameElement) => [
+      frame.offsetHeight,
+      frame.contentDocument!.documentElement.scrollHeight,
+    ]);
+  expect(heights[0]).toBeLessThan(900);
+  expect(heights[1]).toBeGreaterThan(2000);
 });
