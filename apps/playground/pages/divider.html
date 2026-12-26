@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-divider</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px">
+      <h1>Divider</h1>
+      <p>Above</p>
+      <bb-divider data-testid="plain"></bb-divider>
+      <p>Below</p>
+      <bb-divider data-testid="or" label="or"></bb-divider
+      ><bb-divider data-testid="dashed" variant="dashed"></bb-divider>
+      <p>Docs<bb-divider data-testid="upright" orientation="vertical"></bb-divider>Help</p>
+    </main>
+  </body>
+</html>

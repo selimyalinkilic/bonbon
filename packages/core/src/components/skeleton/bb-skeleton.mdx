@@ -1,0 +1,56 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-skeleton.stories';
+
+<Meta of={Stories} />
+
+# Skeleton
+
+The shape of content that is still loading.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give it the size of what will come, so nothing jumps.
+**Don't:** use it for waits under a second or for actions; `bb-loading-dots` fits a button.
+
+Set the size with CSS on the element. Lines of text follow the font size.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                                               |
+| --------- | ---------------------------------------------------- |
+| `shape`   | `text`, `circle`, `block`                            |
+| `lines`   | number of lines with `text`; the last one is shorter |
+
+No events. `data-state` is `loading`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+It is hidden from assistive technology. Set `aria-busy="true"` on the region that loads.
+
+## Motion
+
+A band of the accent sweeps over it. It rests off screen and under reduced motion.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

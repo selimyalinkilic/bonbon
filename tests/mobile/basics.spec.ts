@@ -74,7 +74,20 @@ async function expectTouchTarget(target: Locator): Promise<void> {
 }
 
 test.describe('simple components fit a phone', () => {
-  for (const name of ['button', 'card', 'badge', 'progress', 'loading-dots', 'theme-toggle']) {
+  for (const name of [
+    'button',
+    'card',
+    'badge',
+    'progress',
+    'loading-dots',
+    'theme-toggle',
+    'alert',
+    'avatar',
+    'chip',
+    'divider',
+    'kbd',
+    'skeleton',
+  ]) {
     test(`the ${name} page does not scroll sideways`, async ({ page }) => {
       await open(page, name);
       await expect(page.locator(`bb-${name} >> nth=0`)).toBeAttached();

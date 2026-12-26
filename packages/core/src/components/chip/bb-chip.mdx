@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-chip.stories';
+
+<Meta of={Stories} />
+
+# Chip
+
+A small piece of input or a filter that can be removed.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for chosen filters, tags or people.
+**Don't:** use it for a status; that is `bb-badge`. For a choice between options use `bb-segmented` or `bb-checkbox`.
+
+The chip does not take itself out of the page, because frameworks own their elements. It plays its exit, then sends `bb-remove`; remove it there. If nobody does, it comes back.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute   | Values                           |
+| ----------- | -------------------------------- |
+| `variant`   | `accent`, `neutral`              |
+| `size`      | `sm`, `md`                       |
+| `removable` | boolean; shows the remove button |
+
+Event: `bb-remove`. Slots: the text, and `start` for an icon or avatar. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__remove`.
+
+## Accessibility
+
+The remove button is named "Remove" and the text of the chip. Enter, Space and Delete remove it, and the focus moves to the next removable chip beside it.
+
+## Motion
+
+A removed chip shrinks and fades; the cross turns under the pointer.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

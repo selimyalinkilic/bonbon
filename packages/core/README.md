@@ -27,7 +27,7 @@ Each import registers its tag, so import only what you render. `import 'bonbon-u
 
 ## Elements
 
-`bb-accordion`, `bb-badge`, `bb-button`, `bb-card`, `bb-checkbox`, `bb-combobox`, `bb-dialog`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-loading-dots`, `bb-menu`, `bb-number-field`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-slider`, `bb-switch`, `bb-tabs`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-tooltip`
+`bb-accordion`, `bb-alert`, `bb-avatar`, `bb-badge`, `bb-button`, `bb-card`, `bb-checkbox`, `bb-chip`, `bb-combobox`, `bb-dialog`, `bb-divider`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-kbd`, `bb-loading-dots`, `bb-menu`, `bb-number-field`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-skeleton`, `bb-slider`, `bb-switch`, `bb-tabs`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-tooltip`
 
 ## Also in the package
 

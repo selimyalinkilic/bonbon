@@ -107,6 +107,18 @@ const fileKey = (key: string) => async (page: Page) => {
   await press(page, key);
   await expect(page.locator('#g').getByRole('listitem')).toHaveCount(0);
 };
+const closesAlert = (key: string) => async (page: Page) => {
+  await page.locator('#x').getByRole('button', { name: 'Close' }).focus();
+  await press(page, key);
+  await expect(page.locator('#x')).toBeHidden();
+};
+const removesChip = (key: string) => async (page: Page) => {
+  await page
+    .locator('#x')
+    .evaluate((el) => el.addEventListener('bb-remove', () => el.remove(), { once: true }));
+  await press(page, key);
+  await expect(page.locator('#x')).toHaveCount(0);
+};
 const closeButton = (key: string) => async (page: Page) => {
   await page
     .locator('#d')
@@ -141,6 +153,24 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  alert: {
+    html: '<bb-alert id="x" closable>Hello</bb-alert>',
+    start: '',
+    keys: { Enter: closesAlert('Enter'), Space: closesAlert('Space') },
+  },
+  avatar: { html: '<bb-avatar id="x" name="Ada"></bb-avatar>', start: '', keys: {} },
+  chip: {
+    html: '<bb-chip id="x" removable>Tea</bb-chip>',
+    start: 'x',
+    keys: {
+      Enter: removesChip('Enter'),
+      Space: removesChip('Space'),
+      Delete: removesChip('Delete'),
+    },
+  },
+  divider: { html: '<bb-divider id="x"></bb-divider>', start: '', keys: {} },
+  kbd: { html: '<bb-kbd id="x" keys="Mod+K"></bb-kbd>', start: '', keys: {} },
+  skeleton: { html: '<bb-skeleton id="x"></bb-skeleton>', start: '', keys: {} },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',

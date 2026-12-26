@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-alert</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px">
+      <h1>Alert</h1>
+      <bb-alert data-testid="info" heading="New version" closable
+        >Reload the page to get it.</bb-alert
+      >
+      <bb-alert data-testid="done" variant="success">Your order is on its way.</bb-alert>
+      <bb-alert data-testid="careful" variant="warning" heading="Almost full"
+        >You used 9 of 10 GB.</bb-alert
+      >
+      <bb-alert data-testid="failed" variant="error" heading="Payment failed" live
+        >Your card was declined.<bb-button slot="action" size="sm">Try again</bb-button></bb-alert
+      >
+      <p data-testid="after">What follows</p>
+    </main>
+  </body>
+</html>

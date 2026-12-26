@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-chip</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Chip</h1>
+      <div data-testid="row">
+        <bb-chip data-testid="fixed">Fixed</bb-chip>
+        <bb-chip data-testid="a" removable>Coffee</bb-chip>
+        <bb-chip data-testid="b" removable variant="neutral">Tea</bb-chip>
+        <bb-chip data-testid="c" removable size="sm">Cocoa</bb-chip>
+      </div>
+      <div style="max-width: 100%">
+        <bb-chip data-testid="long" removable
+          >A chip with a text that is far too long for the narrow screen of a phone, which cuts it
+          with dots</bb-chip
+        >
+      </div>
+    </main>
+  </body>
+</html>

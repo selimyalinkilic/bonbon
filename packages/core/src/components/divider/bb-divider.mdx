@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-divider.stories';
+
+<Meta of={Stories} />
+
+# Divider
+
+A line between two groups of content, with or without a word in it.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it where space alone does not separate enough.
+**Don't:** use it to decorate every row of a list.
+
+Change the space around it with `--bb-divider-gap`. A vertical one stands in a line of text or in a flex row.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute     | Values                             |
+| ------------- | ---------------------------------- |
+| `label`       | text in the line, for example "or" |
+| `orientation` | `horizontal`, `vertical`           |
+| `variant`     | `solid`, `dashed`                  |
+
+No events. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+It is a `separator`, named by its label.
+
+## Motion
+
+It does not move.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
