@@ -38,6 +38,39 @@ test.describe('bb-video', () => {
     await expect(all.host).toHaveBbState('active');
   });
 
+  test('the large button looks and moves like bb-button', async ({ page }) => {
+    const { start } = video(page, 'all');
+    const look = (el: Element) => {
+      const { borderRadius, borderColor, borderWidth, boxShadow, translate } = getComputedStyle(el);
+      return { borderRadius, borderColor, borderWidth, boxShadow, translate };
+    };
+    // A real button next to it, so that a theme that changes one changes both.
+    await page.evaluate(() => {
+      const button = document.createElement('bb-button');
+      button.dataset['testid'] = 'model';
+      button.textContent = 'Model';
+      document.querySelector('main')!.prepend(button);
+    });
+    const model = page.getByTestId('model__base');
+    for (const act of [
+      () => page.mouse.move(0, 0),
+      (one: typeof start) => one.hover(),
+      () => page.mouse.down(),
+    ]) {
+      const looks = [];
+      for (const one of [model, start]) {
+        if (act.length === 0) await one.hover();
+        await act(one);
+        await page.waitForTimeout(300);
+        looks.push(await one.evaluate(look));
+        // Up somewhere else: nothing is clicked.
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+      expect(looks[1]).toEqual(looks[0]);
+    }
+  });
+
   test('the position: line, skip buttons and the end', async ({ page }) => {
     const all = video(page, 'all');
     const line = all.seek.getByRole('slider', { name: 'Position' });
