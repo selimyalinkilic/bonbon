@@ -103,6 +103,16 @@ test('solid: intrinsic element map, prop: and camelCase handlers, no on: namespa
   assert.match(jsx, /declare module '@solidjs\/web\/jsx-runtime'/);
 });
 
+test('an element without attributes and events gives files without leftovers', () => {
+  const bare = [{ ...model[0]!, props: [], events: [], model: undefined }];
+  const text = (target: (typeof TARGETS)[number]) =>
+    [...emitTarget(target, bare).values()].join('\n');
+  assert.doesNotMatch(text('angular'), /#host|glue\.js|ElementRef/);
+  assert.doesNotMatch(text('vue'), /PropType/);
+  for (const target of ['solid', 'svelte'] as const)
+    assert.doesNotMatch(text(target), /interface Bb\w+Attributes[^{]*\{\s*\}/);
+});
+
 test('states, IDE data and the llms stub', () => {
   assert.match(emitStates(model), /'bb-toggle': 'on' \| 'off'/);
   const html = JSON.parse(emitHtmlData(model)) as { tags: { name: string }[] };

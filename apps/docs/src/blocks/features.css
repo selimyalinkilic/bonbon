@@ -1,0 +1,37 @@
+.features {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.features h2 {
+  max-inline-size: 36rem;
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.features-lead {
+  margin: var(--bb-space-3) 0 var(--bb-space-6);
+  color: var(--bb-ink-2);
+  font-size: 1.1rem;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--bb-space-5);
+}
+.features-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-accent);
+  color: var(--bb-on-accent);
+}
+.features-grid h3,
+.features-grid p {
+  margin: 0;
+}

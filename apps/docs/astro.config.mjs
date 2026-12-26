@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
+import { blockSidebar } from './src/blocks/index.ts';
 import { sidebarGroups } from './src/component-groups.ts';
 
 // The public address is not decided yet: it comes from the environment, never from code.
@@ -32,6 +33,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Docs', link: '/getting-started/', ...mobileOnly },
         { label: 'Components', link: '/components/', ...mobileOnly },
+        { label: 'Blocks', link: '/blocks/', ...mobileOnly },
         { label: 'Examples', link: '/examples/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
         {
@@ -61,7 +63,13 @@ export default defineConfig({
         },
         {
           label: 'Resources',
-          items: [{ slug: 'editor' }, { slug: 'icons' }, { slug: 'email' }, { slug: 'cli' }, { slug: 'ai' }],
+          items: [
+            { slug: 'editor' },
+            { slug: 'icons' },
+            { slug: 'email' },
+            { slug: 'cli' },
+            { slug: 'ai' },
+          ],
         },
         {
           label: 'Testing',
@@ -78,6 +86,11 @@ export default defineConfig({
           label: 'Components',
           collapsed: false,
           items: [{ slug: 'components', label: 'Overview' }, ...sidebarGroups],
+        },
+        {
+          label: 'Blocks',
+          collapsed: false,
+          items: [{ slug: 'blocks', label: 'Overview' }, ...blockSidebar],
         },
       ],
     }),

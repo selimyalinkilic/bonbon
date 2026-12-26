@@ -83,8 +83,8 @@ export const budgets = (): Budget[] => [
     pkg: 'core',
     asIs: true,
     // 45 KB held for the first 19 components, 50 KB for 22; it grows with the list, the budget per component does not.
-    target: 118 * KB,
-    limit: 118 * KB,
+    target: 128 * KB,
+    limit: 128 * KB,
   },
   {
     name: 'bonbon-ui/button + Lit',
@@ -112,8 +112,9 @@ export const budgets = (): Budget[] => [
     limit: 400,
   },
   iconBudget(),
+  // Debt: bb-range-slider is 6.2 KB, it draws two thumbs and takes the pointer itself.
   // Debt: bb-accordion is over its 6 KB target: 6.3 KB with the texts of the app in the base class.
-  ...componentBudgets({ accordion: 6.5 * KB }),
+  ...componentBudgets({ accordion: 6.5 * KB, 'range-slider': 6.5 * KB }),
 ];
 
 async function main(): Promise<void> {

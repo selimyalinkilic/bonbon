@@ -1,0 +1,51 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--bb-space-7);
+  align-items: center;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.hero h1 {
+  margin: var(--bb-space-4) 0;
+  font: var(--bb-text-display);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: var(--bb-tracking-display);
+  text-wrap: balance;
+}
+.hero p {
+  max-inline-size: 32rem;
+  margin: 0 0 var(--bb-space-5);
+  color: var(--bb-ink-2);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.hero-actions,
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-3);
+}
+.hero-proof {
+  margin-block-start: var(--bb-space-6);
+  color: var(--bb-ink-2);
+}
+.hero-picture {
+  position: relative;
+}
+.hero-picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-rest);
+}
+.hero-picture bb-sticker {
+  position: absolute;
+  inset-block-start: calc(var(--bb-space-5) * -1);
+  inset-inline-end: var(--bb-space-2);
+}

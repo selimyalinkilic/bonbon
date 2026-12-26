@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-range-slider.stories';
+
+<Meta of={Stories} />
+
+# Range slider
+
+A slider with two thumbs for a lowest and a highest number.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** show the values with `show-value`.
+**Don't:** use it when people know the exact numbers; give them two `bb-number-field`.
+
+The value is one text with a slash, `20/80`, and a form sends it like that. `formatValue` writes prices. A click moves the thumb that is nearer.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute            | Values                           |
+| -------------------- | -------------------------------- |
+| `value`              | `low/high`, such as `20/80`      |
+| `min`, `max`, `step` | numbers                          |
+| `show-value`         | boolean                          |
+| `unit`               | a unit of `Intl.NumberFormat`    |
+| `formatValue`        | property; writes a value as text |
+| `size`               | `sm`, `md`, `lg`                 |
+| `name`, `disabled`   | form field                       |
+
+`input` while a thumb moves, `change` when it is let go.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__label`, `x__value`, `x__field`, `x__low`, `x__high`, `x__track`, `x__fill`, `x__thumb-low`, `x__thumb-high`, `x__description`.
+
+## Accessibility
+
+Two native range inputs in a group with the name of the label.
+
+## Motion
+
+The thumbs slide to their place, lift and are pressed.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

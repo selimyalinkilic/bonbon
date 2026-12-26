@@ -1,0 +1,56 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-indicator.stories';
+
+<Meta of={Stories} />
+
+# Indicator
+
+A count or a dot on the corner of something else.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** write what is counted into `label`.
+**Don't:** use it for a status that needs words; that is `bb-badge`.
+
+Nothing is shown for 0. Use `round` on a circle such as `bb-avatar`: the badge moves onto its edge. The slot `badge` takes any other small thing.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute   | Values                                               |
+| ----------- | ---------------------------------------------------- |
+| `count`     | number; hidden for 0                                 |
+| `max`       | highest number that is written out, 99               |
+| `dot`       | boolean; a dot instead of the number                 |
+| `label`     | what is read                                         |
+| `placement` | `top-end`, `top-start`, `bottom-end`, `bottom-start` |
+| `round`     | boolean; it sits on a circle                         |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__badge`.
+
+## Accessibility
+
+The label is read after the control. It is not announced when it changes; do that in a live region when it matters.
+
+## Motion
+
+The badge pops when the count changes. Not with reduced motion.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

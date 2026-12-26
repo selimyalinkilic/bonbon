@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-navbar</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <bb-navbar data-testid="it" label="Shop">
+      <a slot="brand" href="#home">Bean &amp; Cup</a>
+      <a href="#coffee" aria-current="page">Coffee</a><a href="#cups">Cups</a
+      ><a href="#stories">Stories</a>
+      <bb-button slot="end" size="sm">Basket</bb-button>
+    </bb-navbar>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Navbar</h1>
+    </main>
+  </body>
+</html>

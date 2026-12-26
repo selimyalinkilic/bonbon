@@ -755,6 +755,123 @@ const matrix: Record<string, Matrix> = {
       ]),
     ),
   },
+  timeline: {
+    html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,
+    start: '',
+    keys: {},
+  },
+  stat: { html: `<bb-stat id="x" label="Orders" value="12"></bb-stat>`, start: '', keys: {} },
+  'chat-bubble': {
+    html: `<bb-chat-bubble id="x" name="Maya">Hello</bb-chat-bubble>`,
+    start: '',
+    keys: {},
+  },
+  indicator: {
+    html: `<bb-indicator id="x" count="3"><span>Inbox</span></bb-indicator>`,
+    start: '',
+    keys: {},
+  },
+  list: {
+    html: around(
+      `<bb-list label="Settings"><bb-list-item id="a" href="#a">Profile</bb-list-item><bb-list-item id="b" href="#b">Messages</bb-list-item></bb-list>`,
+    ),
+    start: 'a',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'b');
+      },
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expect(page).toHaveURL(/#a$/);
+      },
+    },
+  },
+  footer: {
+    html: '<bb-footer><bb-footer-group label="Shop"><a id="a" href="#a">Coffee</a><a id="b" href="#b">Cups</a></bb-footer-group></bb-footer>',
+    start: 'a',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'b');
+      },
+    },
+  },
+  scrollspy: {
+    html: '<bb-scrollspy><a id="a" href="#one">One</a><a id="b" href="#two">Two</a></bb-scrollspy><h2 id="one">One</h2><h2 id="two">Two</h2>',
+    start: 'a',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectFocus(page, 'b');
+      },
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expect(page).toHaveURL(/#one$/);
+      },
+    },
+  },
+  navbar: {
+    html: '<div style="inline-size:20rem"><bb-navbar id="m"><a id="a" href="#a">Coffee</a><a id="b" href="#b">Cups</a></bb-navbar></div>',
+    start: 'm',
+    keys: Object.fromEntries(
+      ['Tab', 'Enter', 'Space', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          const toggle = page.locator('#m').getByRole('button', { name: 'Menu' });
+          await toggle.focus();
+          await press(page, key === 'Enter' ? 'Enter' : 'Space');
+          await expectProp(page, 'm', 'open', true);
+          if (key === 'Enter' || key === 'Space') return;
+          await press(page, 'Tab');
+          await expectFocus(page, 'a');
+          if (key === 'Tab') return;
+          await press(page, 'Escape');
+          await expectProp(page, 'm', 'open', false);
+          await expect(toggle).toBeFocused();
+        },
+      ]),
+    ),
+  },
+  compare: {
+    html: '<bb-compare id="x" value="50"><p slot="before">A</p><p slot="after">B</p></bb-compare>',
+    start: 'x',
+    keys: Object.fromEntries(
+      Object.entries({ ArrowRight: 51, ArrowLeft: 49, Home: 0, End: 100 }).map(([key, to]) => [
+        key,
+        async (page: Page) => {
+          await press(page, key);
+          await expectProp(page, 'x', 'value', to);
+        },
+      ]),
+    ),
+  },
+  'range-slider': {
+    html: '<bb-range-slider id="x" label="Price" value="20/80"></bb-range-slider>',
+    start: 'x',
+    keys: {
+      ...Object.fromEntries(
+        Object.entries({
+          ArrowRight: '21/80',
+          ArrowUp: '21/80',
+          ArrowLeft: '19/80',
+          ArrowDown: '19/80',
+          Home: '0/80',
+          End: '80/80',
+        }).map(([key, to]) => [
+          key,
+          async (page: Page) => {
+            await press(page, key);
+            await expectProp(page, 'x', 'value', to);
+          },
+        ]),
+      ),
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('slider', { name: 'Highest' })).toBeFocused();
+      },
+    },
+  },
   'empty-state': {
     html: '<bb-empty-state id="x" heading="No recipes yet">Save one.</bb-empty-state>',
     start: 'x',

@@ -721,6 +721,164 @@ export const demos: Record<string, DemoDef> = {
       },
     ],
   },
+  'bb-timeline': {
+    stack: true,
+    html: `<bb-timeline label="Order" style="inline-size:min(100%,28rem)">
+  <bb-timeline-item time="Monday, 09:12" heading="Order placed">Two cups and a bag of beans.</bb-timeline-item>
+  <bb-timeline-item time="Tuesday, 16:40" heading="On its way" status="current">The courier has your parcel.</bb-timeline-item>
+  <bb-timeline-item time="Thursday" heading="Delivered" status="upcoming"></bb-timeline-item>
+</bb-timeline>`,
+    more: [
+      {
+        title: 'On both sides, with icons',
+        stack: true,
+        html: `<bb-timeline align="alternate" label="Our story">
+  <bb-timeline-item time="2019" heading="A cart at the harbor"><bb-icon slot="icon" name="sparkle" size="sm"></bb-icon>One grinder, one kettle.</bb-timeline-item>
+  <bb-timeline-item time="2022" heading="The first shop"><bb-icon slot="icon" name="heart" size="sm"></bb-icon>Twelve seats and a cat.</bb-timeline-item>
+  <bb-timeline-item time="2026" heading="Our own roastery"><bb-icon slot="icon" name="star" size="sm"></bb-icon>Beans leave on Tuesdays.</bb-timeline-item>
+</bb-timeline>`,
+      },
+    ],
+  },
+  'bb-stat': {
+    stack: true,
+    html: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem">
+  <bb-stat framed label="Orders" value="1,284" change="12%">Compared with last week</bb-stat>
+  <bb-stat framed label="Returns" value="18" change="4%" trend="down" tone="good">Fewer is better</bb-stat>
+  <bb-stat framed label="Rating" value="4.8" change="0" trend="flat">From 320 reviews</bb-stat>
+</div>`,
+    more: [
+      {
+        title: 'Without a frame, large',
+        html: `<bb-stat size="lg" label="Cups served" value="52k" change="8%">Since January</bb-stat>`,
+      },
+    ],
+  },
+  'bb-chat-bubble': {
+    stack: true,
+    html: `<div role="log" aria-label="Chat with Maya" style="display:grid;gap:0.75rem;inline-size:min(100%,30rem)">
+  <bb-chat-bubble name="Maya" time="09:41"><bb-avatar slot="avatar" name="Maya Chen" src="/demo/person-1.svg" size="sm"></bb-avatar>The parcel is here! Shall I open it?</bb-chat-bubble>
+  <bb-chat-bubble side="end" name="You" time="09:43" status="Read">Wait for me, I'll be there at ten.</bb-chat-bubble>
+</div>`,
+    more: [
+      {
+        title: 'Somebody is writing',
+        stack: true,
+        html: `<bb-chat-bubble name="Maya" typing><bb-avatar slot="avatar" name="Maya Chen" src="/demo/person-1.svg" size="sm"></bb-avatar></bb-chat-bubble>`,
+      },
+      {
+        title: 'Several messages in a row',
+        stack: true,
+        html: `<div style="display:grid;gap:0.25rem;inline-size:min(100%,30rem)">
+  <bb-chat-bubble side="end" name="You" joined>One more thing.</bb-chat-bubble>
+  <bb-chat-bubble side="end" time="09:44">Is the blue cup in it?</bb-chat-bubble>
+</div>`,
+      },
+    ],
+  },
+  'bb-compare': {
+    stack: true,
+    html: `<bb-compare label="The lake in color and in black and white" before-label="Before" after-label="After" style="inline-size:min(100%,32rem)">
+  <img slot="before" src="/demo/lake.svg" alt="The lake in black and white" style="filter:grayscale(1)" />
+  <img slot="after" src="/demo/lake.svg" alt="The lake in color" />
+</bb-compare>`,
+  },
+  'bb-indicator': {
+    html: `<bb-indicator count="3" label="3 unread messages"><bb-button variant="ghost">Inbox</bb-button></bb-indicator>
+<bb-indicator count="128" label="128 orders"><bb-button variant="ghost">Orders</bb-button></bb-indicator>`,
+    more: [
+      {
+        title: 'A dot on a picture',
+        html: `<bb-indicator dot round placement="bottom-end" label="New story"><bb-avatar name="Ada Park" src="/demo/person-2.svg" size="lg"></bb-avatar></bb-indicator>`,
+      },
+      {
+        title: 'Your own badge',
+        html: `<bb-indicator placement="top-start"><bb-badge slot="badge" variant="success" size="sm">New</bb-badge><bb-card style="inline-size:14rem">Oat biscuits</bb-card></bb-indicator>`,
+      },
+    ],
+  },
+  'bb-list': {
+    stack: true,
+    html: `<bb-list label="Settings" style="inline-size:min(100%,28rem)">
+  <bb-list-item href="#profile" description="Name, picture and address"><bb-icon slot="start" name="user"></bb-icon>Profile</bb-list-item>
+  <bb-list-item href="#messages" description="How we reach you"><bb-icon slot="start" name="bell"></bb-icon>Notifications<bb-badge slot="end" size="sm">New</bb-badge></bb-list-item>
+  <bb-list-item description="Follows the sun"><bb-icon slot="start" name="moon"></bb-icon>Dark theme<bb-switch slot="end" aria-label="Dark theme" checked></bb-switch></bb-list-item>
+</bb-list>`,
+    more: [
+      {
+        title: 'People, inside a card',
+        stack: true,
+        html: `<bb-card style="inline-size:min(100%,28rem)">
+  <h3 slot="heading">Team</h3>
+  <bb-list plain label="Team">
+    <bb-list-item description="Roasts"><bb-avatar slot="start" name="Ada Park" src="/demo/person-2.svg"></bb-avatar>Ada Park<bb-button slot="end" size="sm" variant="ghost">Write</bb-button></bb-list-item>
+    <bb-list-item description="Packs"><bb-avatar slot="start" name="Leo Novak" src="/demo/person-3.svg"></bb-avatar>Leo Novak<bb-button slot="end" size="sm" variant="ghost">Write</bb-button></bb-list-item>
+  </bb-list>
+</bb-card>`,
+      },
+    ],
+  },
+  'bb-navbar': {
+    stack: true,
+    html: `<bb-navbar label="Shop">
+  <a slot="brand" href="#home">Bean &amp; Cup</a>
+  <a href="#coffee" aria-current="page">Coffee</a>
+  <a href="#cups">Cups</a>
+  <a href="#stories">Stories</a>
+  <bb-button slot="end" size="sm">Basket</bb-button>
+</bb-navbar>`,
+    more: [
+      {
+        title: 'When there is no room',
+        stack: true,
+        html: `<bb-navbar floating label="Shop on a phone" style="inline-size:min(100%,22rem)">
+  <a slot="brand" href="#home">Bean &amp; Cup</a>
+  <a href="#coffee" aria-current="page">Coffee</a>
+  <a href="#cups">Cups</a>
+  <a href="#stories">Stories</a>
+  <bb-button slot="end" size="sm">Basket</bb-button>
+</bb-navbar>`,
+      },
+    ],
+  },
+  'bb-footer': {
+    stack: true,
+    html: `<bb-footer>
+  <span slot="brand"><strong>Bean &amp; Cup</strong><br />Coffee, roasted on Tuesdays.</span>
+  <bb-footer-group label="Shop"><a href="#coffee">Coffee</a><a href="#cups">Cups</a><a href="#gifts">Gifts</a></bb-footer-group>
+  <bb-footer-group label="Help"><a href="#shipping">Shipping</a><a href="#returns">Returns</a></bb-footer-group>
+  <span slot="legal">© 2026 Bean &amp; Cup</span>
+  <a slot="end" href="#privacy">Privacy</a>
+  <a slot="end" href="#terms">Terms</a>
+</bb-footer>`,
+  },
+  'bb-scrollspy': {
+    stack: true,
+    html: `<div style="display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.5rem">
+  <bb-scrollspy label="Brewing guide" offset="40">
+    <a href="#demo-beans">Beans</a>
+    <a href="#demo-water">Water</a>
+    <a href="#demo-time" data-level="2">Time</a>
+  </bb-scrollspy>
+  <div tabindex="0" role="group" aria-label="Guide" style="block-size:14rem;overflow:auto">
+    <h3 id="demo-beans">Beans</h3>
+    <p style="min-block-size:12rem">Grind them just before you brew, as coarse as sea salt.</p>
+    <h3 id="demo-water">Water</h3>
+    <p style="min-block-size:12rem">Just off the boil. Wet the coffee first and wait a moment.</p>
+    <h3 id="demo-time">Time</h3>
+    <p>Four minutes, then press slowly.</p>
+  </div>
+</div>`,
+  },
+  'bb-range-slider': {
+    html: `<bb-range-slider label="Price" value="20/80" show-value></bb-range-slider>`,
+    more: [
+      {
+        title: 'With a unit',
+        html: `<bb-range-slider label="Distance" min="1" max="10" value="2/6" show-value unit="kilometer" description="Counted from the shop."></bb-range-slider>`,
+      },
+    ],
+  },
   'bb-slider': {
     html: `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>`,
     more: [

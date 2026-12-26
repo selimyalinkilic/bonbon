@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-footer</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <bb-footer data-testid="it">
+      <span slot="brand">Bean &amp; Cup. Roasted on Tuesdays.</span>
+      <bb-footer-group label="Shop"
+        ><a href="#coffee">Coffee</a><a href="#cups">Cups</a></bb-footer-group
+      >
+      <bb-footer-group label="Help"
+        ><a href="#shipping">Shipping</a><a href="#returns">Returns</a></bb-footer-group
+      >
+      <span slot="legal">© Bean &amp; Cup</span><a slot="end" href="#privacy">Privacy</a>
+    </bb-footer>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Footer</h1>
+    </main>
+  </body>
+</html>

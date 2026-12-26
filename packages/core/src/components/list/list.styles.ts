@@ -1,0 +1,110 @@
+import { css } from 'lit';
+
+export const styles = css`
+  :host {
+    display: block;
+  }
+  [part~='base'] {
+    overflow: clip;
+    border: var(--bb-line-width, 2px) solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+    background: var(--bb-surface);
+    box-shadow: var(--bb-shadow-rest);
+  }
+  :host([plain]) [part~='base'] {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+`;
+
+export const itemStyles = css`
+  :host {
+    display: block;
+    font: var(--bb-text-body);
+    color: var(--bb-ink);
+  }
+  :host(:not(:last-child)) [part~='base'] {
+    border-block-end: var(--bb-line-width, 2px) solid var(--bb-line);
+  }
+  [part~='base'] {
+    display: flex;
+    align-items: center;
+  }
+  [part~='row'] {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--bb-space-3);
+    min-inline-size: 0;
+    min-block-size: 48px;
+    margin: 0;
+    padding: var(--bb-space-3) var(--bb-space-4);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    transition: background-color var(--bb-dur-fade) var(--bb-ease-calm);
+  }
+  a[part~='row'],
+  button[part~='row'] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  [part~='row']:focus-visible {
+    /* Inside: the frame of the list cuts off what is outside. */
+    outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
+    outline-offset: -5px;
+    border-radius: var(--bb-radius-sm);
+  }
+  @media (hover: hover) {
+    :host(:not([current])) :is(a, button):not(:disabled):hover {
+      background: color-mix(in srgb, var(--bb-accent) 35%, transparent);
+    }
+  }
+  :host([current]) [part~='base'] {
+    background: var(--bb-accent);
+    color: var(--bb-on-accent);
+  }
+  :host([current]) .title {
+    font-weight: 700;
+  }
+  [part~='row']:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .text {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .title {
+    display: block;
+    font: var(--bb-text-label);
+  }
+  [part~='description'] {
+    display: block;
+    color: var(--bb-ink-2);
+    font-size: 0.875em;
+  }
+  :host([current]) [part~='description'] {
+    color: inherit;
+  }
+  slot[name='start']::slotted(*) {
+    flex: none;
+  }
+  slot[name='end']::slotted(*) {
+    flex: none;
+    /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+    margin-inline-end: var(--bb-space-4) !important;
+  }
+  @media (forced-colors: active) {
+    :host([current]) [part~='base'] {
+      outline: 3px solid Highlight;
+      outline-offset: -3px;
+    }
+  }
+`;

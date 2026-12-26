@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-stat.stories';
+
+<Meta of={Stories} />
+
+# Stat
+
+One number that matters, with its name and how it changed.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** write the number the way people say it, and what it is compared with.
+**Don't:** rely on the color: the arrow and the note tell the direction.
+
+Up is green and down is pink. Say `tone="good"` when less is better, and `tone="neutral"` when it is neither.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                  | Values                           |
+| -------------------------- | -------------------------------- |
+| `label`, `value`, `change` | texts                            |
+| `trend`                    | `up`, `down`, `flat`             |
+| `tone`                     | `auto`, `good`, `bad`, `neutral` |
+| `size`                     | `sm`, `md`, `lg`                 |
+| `framed`                   | boolean; a card around it        |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__label`, `x__value`, `x__change`, `x__note`.
+
+## Accessibility
+
+Read as "Orders, 1,284, Up 12%, Compared with last week". When the number changes on its own, announce it in a live region of the page.
+
+## Motion
+
+None.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -5,7 +5,7 @@ import { css } from 'lit';
  * these are the only names browsers have for the parts of a range input.
  */
 // eslint-disable-next-line bonbon/no-vendor-prefix
-const nativeThumb = css`
+export const nativeThumb = css`
   [part~='input']::-webkit-slider-runnable-track {
     block-size: 100%;
   }

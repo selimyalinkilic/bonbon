@@ -1,0 +1,53 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-compare.stories';
+
+<Meta of={Stories} />
+
+# Compare
+
+Two pictures on top of each other with a divider to drag.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use two pictures of the same size and the same view.
+**Don't:** hide the only important difference behind the divider; say it in the text too.
+
+The picture in `after` gives the size, the one in `before` is cut to fit. Both need their own `alt` text.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute                     | Values                                         |
+| ----------------------------- | ---------------------------------------------- |
+| `value`                       | 0 to 100; how much of the left picture is seen |
+| `label`                       | accessible name                                |
+| `before-label`, `after-label` | names on the pictures                          |
+
+`input` while the divider moves, `change` when it is let go.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__input`, `x__divider`, `x__handle`, `x__before`, `x__after`.
+
+## Accessibility
+
+A native range input. Pictures keep their sides in a right-to-left page.
+
+## Motion
+
+The handle lifts and is pressed.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

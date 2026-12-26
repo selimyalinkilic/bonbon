@@ -1,0 +1,48 @@
+<section class="pricing" aria-labelledby="pricing-title">
+  <h2 id="pricing-title">One price, no surprises</h2>
+  <bb-segmented class="pricing-period" value="month" aria-label="Billing period">
+    <bb-segment value="month">Monthly</bb-segment>
+    <bb-segment value="year">Yearly, two months free</bb-segment>
+  </bb-segmented>
+  <div class="pricing-plans">
+    <bb-card data-accent="sky">
+      <h3 slot="heading">Taster</h3>
+      <p>One bag to find out what you like.</p>
+      <p class="pricing-price">
+        <strong data-month="$12" data-year="$120">$12</strong> <span data-per>a month</span>
+      </p>
+      <ul>
+        <li>250 g, one roast</li>
+        <li>Free shipping</li>
+      </ul>
+      <bb-button slot="footer" variant="ghost">Choose Taster</bb-button>
+    </bb-card>
+    <bb-card class="pricing-best" data-accent="lilac">
+      <bb-badge slot="eyebrow">Most chosen</bb-badge>
+      <h3 slot="heading">Regular</h3>
+      <p>Enough for two cups every morning.</p>
+      <p class="pricing-price">
+        <strong data-month="$21" data-year="$210">$21</strong> <span data-per>a month</span>
+      </p>
+      <ul>
+        <li>500 g, two roasts</li>
+        <li>Free shipping</li>
+        <li>Skip a month any time</li>
+      </ul>
+      <bb-button slot="footer">Choose Regular</bb-button>
+    </bb-card>
+    <bb-card data-accent="mint">
+      <h3 slot="heading">Office</h3>
+      <p>For a kitchen that never sleeps.</p>
+      <p class="pricing-price">
+        <strong data-month="$64" data-year="$640">$64</strong> <span data-per>a month</span>
+      </p>
+      <ul>
+        <li>2 kg, any roast</li>
+        <li>Free shipping</li>
+        <li>One invoice a month</li>
+      </ul>
+      <bb-button slot="footer" variant="ghost">Choose Office</bb-button>
+    </bb-card>
+  </div>
+</section>

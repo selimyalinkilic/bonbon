@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-indicator</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main
+      style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start"
+    >
+      <h1>Indicator</h1>
+      <bb-indicator data-testid="it" count="3" label="3 unread messages"
+        ><bb-button variant="ghost">Inbox</bb-button></bb-indicator
+      >
+      <bb-indicator data-testid="many" count="120" label="120 orders"
+        ><bb-button variant="ghost">Orders</bb-button></bb-indicator
+      ><bb-indicator data-testid="none" count="0"
+        ><bb-button variant="ghost">Drafts</bb-button></bb-indicator
+      >
+    </main>
+  </body>
+</html>

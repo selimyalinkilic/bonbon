@@ -42,6 +42,7 @@ export const groups: { label: string; items: string[] }[] = [
       'switch',
       'segmented',
       'slider',
+      'range-slider',
       'rating',
     ],
   },
@@ -51,7 +52,16 @@ export const groups: { label: string; items: string[] }[] = [
   },
   {
     label: 'Navigation',
-    items: ['sidebar', 'tabs', 'breadcrumbs', 'pagination', 'stepper'],
+    items: [
+      'navbar',
+      'sidebar',
+      'tabs',
+      'breadcrumbs',
+      'pagination',
+      'stepper',
+      'scrollspy',
+      'footer',
+    ],
   },
   { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip'] },
   {
@@ -62,14 +72,20 @@ export const groups: { label: string; items: string[] }[] = [
     label: 'Content',
     items: [
       'card',
+      'list',
       'table',
+      'stat',
+      'timeline',
+      'chat-bubble',
       'tree',
       'sortable',
       'accordion',
       'carousel',
+      'compare',
       'avatar',
       'avatar-group',
       'badge',
+      'indicator',
       'chip',
       'kbd',
       'icon',
@@ -84,6 +100,12 @@ export const groups: { label: string; items: string[] }[] = [
  * are not in the menu; their own page holds the API only, a second copy of the demo says nothing.
  */
 export const parts: Record<string, { of: string; what: string }> = {
+  'timeline-item': { of: 'timeline', what: 'One event: its marker, time, heading and text.' },
+  'list-item': {
+    of: 'list',
+    what: 'One row: text, a link with `href`, or a button with `interactive`.',
+  },
+  'footer-group': { of: 'footer', what: 'A column of links under a small heading.' },
   option: { of: 'select', what: 'One choice in the list. The combobox uses the same element.' },
   radio: { of: 'radio-group', what: 'One choice: the round button with its label.' },
   segment: { of: 'segmented', what: 'One choice in the row.' },

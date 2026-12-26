@@ -1,0 +1,42 @@
+.sign-in {
+  display: grid;
+  place-items: center;
+  min-block-size: 40rem;
+  padding: var(--bb-space-5);
+}
+.sign-in bb-card {
+  inline-size: min(100%, 26rem);
+}
+.sign-in h1 {
+  margin: 0;
+}
+.sign-in form {
+  display: grid;
+  gap: var(--bb-space-4);
+  margin-block: var(--bb-space-3) var(--bb-space-4);
+}
+/* The fields have a width of their own; here the form decides. */
+.sign-in :is(bb-input, bb-password-input) {
+  inline-size: 100%;
+}
+.sign-in bb-button {
+  display: grid;
+}
+.sign-in-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-2);
+}
+.sign-in-mail {
+  margin-block-start: var(--bb-space-4);
+}
+.sign-in p {
+  margin: var(--bb-space-4) 0 0;
+  text-align: center;
+}
+.sign-in a {
+  color: var(--bb-ink);
+  font-weight: 600;
+}

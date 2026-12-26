@@ -1,0 +1,94 @@
+---
+/** All blocks with a small live picture of each. */
+import { blockGroups } from '../blocks/index.ts';
+---
+
+{
+  blockGroups.map(({ label, items }) => (
+    <>
+      <h2>{label}</h2>
+      <ul class="blk-list not-content">
+        {items.map(({ slug, title, what }) => (
+          <li>
+            <div class="blk-thumb" aria-hidden="true" inert>
+              <iframe src={`/blocks/preview/${slug}/`} title={title} loading="lazy" tabindex="-1" data-block-frame />
+            </div>
+            <a href={`/blocks/${slug}/`}>{title}</a>
+            <p>{what}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))
+}
+
+<style is:global>
+  :root {
+    --sl-content-width: 72rem;
+  }
+  .blk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 1.5rem;
+    margin-block-start: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .blk-list li {
+    position: relative;
+  }
+  .blk-list a {
+    display: block;
+    margin-block-start: 0.75rem;
+    color: var(--sl-color-white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  /* The whole card is the link. */
+  .blk-list a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--bb-radius-md);
+  }
+  .blk-list a:focus-visible {
+    outline: none;
+  }
+  .blk-list a:focus-visible::after {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: 4px;
+  }
+  .blk-list p {
+    margin: 0.1rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .blk-thumb {
+    container-type: inline-size;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+    background: var(--bb-bg);
+    transition:
+      translate var(--bb-dur) var(--bb-ease),
+      box-shadow var(--bb-dur) var(--bb-ease);
+  }
+  .blk-list li:hover .blk-thumb {
+    translate: -2px -2px;
+    box-shadow: var(--bb-shadow-rest);
+  }
+  /* A page 1100 pixels wide, made as small as the card. */
+  .blk-thumb iframe {
+    inline-size: 1100px;
+    block-size: 690px;
+    border: 0;
+    transform-origin: 0 0;
+    scale: calc(100cqi / 1100px);
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import '../blocks/frames.ts';
+</script>

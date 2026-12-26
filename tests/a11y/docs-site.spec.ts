@@ -57,7 +57,9 @@ for (const path of pages) {
       await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: theme });
       await page.goto(base + path, { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.locator('h1:visible')).toHaveCount(1);
+      // A block alone may be a part from the middle of a page.
+      if (!path.startsWith('/blocks/preview/'))
+        await expect(page.locator('h1:visible')).toHaveCount(1);
       // Code blocks that scroll get their tabindex from a script shortly after load. If it never
       // comes, axe reports the block below.
       await page
@@ -102,3 +104,44 @@ for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page)))
     expect(collapsed).toEqual([]);
   });
 }
+
+for (const path of pages.filter((page) => /^\/blocks\/preview\/[^/]+\/$/.test(page))) {
+  test(`block ${path}: whole on a phone, a tablet and a desktop`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (r) => r.status() > 399 && errors.push(`${r.status()} ${r.url()}`));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(base + path, { waitUntil: 'networkidle' });
+    for (const width of [320, 390, 768, 1100]) {
+      await page.setViewportSize({ width, height: 800 });
+      const { wide, collapsed } = await page.evaluate(() => ({
+        wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        collapsed: [...document.body.querySelectorAll<HTMLElement>('*')]
+          .filter((el) => el.localName.startsWith('bb-') && el.getClientRects().length > 0)
+          .filter((el) => el.offsetWidth < 2 || el.offsetHeight < 2)
+          .map((el) => el.outerHTML.slice(0, 80)),
+      }));
+      expect.soft(wide, `${width}: wider than the screen`).toBe(0);
+      expect.soft(collapsed, `${width}`).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('blocks: the frame follows the width that is chosen and the theme of the page', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+  await page.goto(`${base}/blocks/pricing/`, { waitUntil: 'networkidle' });
+  const frame = page.locator('iframe');
+  const inner = page.frameLocator('iframe');
+  await inner.getByText('Yearly').click();
+  await expect(inner.getByText('$210')).toBeVisible();
+  const width = async () => (await frame.boundingBox())!.width;
+  const before = await width();
+  await page.getByText('Phone', { exact: true }).click();
+  await expect.poll(width).toBeCloseTo(390, 0);
+  expect(before).toBeGreaterThan(390);
+  await page.evaluate(() => (document.documentElement.dataset['theme'] = 'dark'));
+  await expect(inner.locator('html')).toHaveAttribute('data-theme', 'dark');
+});

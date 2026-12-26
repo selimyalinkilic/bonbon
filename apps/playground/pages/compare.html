@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-compare</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Compare</h1>
+      <bb-compare
+        data-testid="it"
+        label="Room before and after"
+        before-label="Before"
+        after-label="After"
+        ><div slot="before" style="block-size: 12rem; background: var(--bb-butter)"></div>
+        <div slot="after" style="block-size: 12rem; background: var(--bb-sky)"></div
+      ></bb-compare>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-chat-bubble</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Chat bubble</h1>
+      <bb-chat-bubble data-testid="it" name="Maya" time="09:41"
+        ><bb-avatar slot="avatar" name="Maya Chen" size="sm"></bb-avatar>The parcel is
+        here!</bb-chat-bubble
+      >
+      <bb-chat-bubble data-testid="mine" side="end" name="You" status="Read">Ten.</bb-chat-bubble
+      ><bb-chat-bubble data-testid="dots" name="Maya" typing></bb-chat-bubble>
+    </main>
+  </body>
+</html>

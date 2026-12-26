@@ -1,0 +1,90 @@
+---
+/** One block: it runs in a frame, so that its width can be changed, with its code below. */
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+import { blockGroups } from '../blocks/index.ts';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const files = import.meta.glob<string>('../blocks/*.{html,css,js}', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const code = (type: string) => files[`../blocks/${name}.${type}`];
+const html = code('html');
+const css = code('css');
+const js = code('js');
+const block = blockGroups.flatMap(({ items }) => items).find(({ slug }) => slug === name);
+if (!block || !html || !css) throw new Error(`No block "${name}" (src/blocks/index.ts).`);
+const src = `/blocks/preview/${name}/`;
+---
+
+<div class="blk not-content">
+  <div class="blk-bar">
+    <bb-segmented value="full" size="sm" aria-label="Width of the preview" data-block-width>
+      <bb-segment value="full">Desktop</bb-segment>
+      <bb-segment value="48rem">Tablet</bb-segment>
+      <bb-segment value="24.375rem">Phone</bb-segment>
+    </bb-segmented>
+    <a href={src} target="_blank">Open on its own</a>
+  </div>
+  <div class="blk-stage">
+    <iframe src={src} title={`${block.title}: live preview`} data-block-frame data-fit></iframe>
+  </div>
+</div>
+
+<Tabs>
+  <TabItem label="HTML"><Code code={html} lang="html" /></TabItem>
+  <TabItem label="CSS"><Code code={css} lang="css" /></TabItem>
+  {js && <TabItem label="JavaScript"><Code code={js} lang="js" /></TabItem>}
+</Tabs>
+
+The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
+
+<style is:global>
+  :root {
+    --sl-content-width: 72rem;
+  }
+  .blk {
+    margin-block: 1.5rem;
+  }
+  .blk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 0.75rem;
+  }
+  .blk-stage {
+    overflow: hidden;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+    background: var(--sl-color-gray-6);
+  }
+  .blk-stage iframe {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: var(--blk-width, 100%);
+    block-size: 36rem;
+    margin-inline: auto;
+    border: 0;
+    transition: max-inline-size var(--bb-dur) var(--bb-ease-calm);
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+
+  import '../blocks/frames.ts';
+
+  for (const pick of document.querySelectorAll<HTMLElement & { value: string }>('[data-block-width]'))
+    pick.addEventListener('change', () => {
+      const width = pick.value === 'full' ? '100%' : pick.value;
+      pick.closest('.blk')?.querySelector('iframe')?.style.setProperty('--blk-width', width);
+    });
+</script>

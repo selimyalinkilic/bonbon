@@ -54,3 +54,16 @@ export const fold = (text: string, lang: string): string =>
     .replace(/ı/g, 'i')
     .replace(/\s+/g, ' ')
     .trim();
+
+/** A number with its unit as `Intl.NumberFormat` knows it (`percent`, `kilometer`), or alone. */
+export function formatMeasure(value: number, lang: string, unit: string): string {
+  const digits = { maximumFractionDigits: 10 };
+  if (unit) {
+    try {
+      return formatNumber(value, lang, { ...digits, style: 'unit', unit });
+    } catch {
+      // Not a unit Intl knows: the number alone is still right.
+    }
+  }
+  return formatNumber(value, lang, digits);
+}

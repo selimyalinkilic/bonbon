@@ -40,13 +40,15 @@ export class ${cls}ValueAccessor extends BonbonValueAccessor {
 }
 `
     : '';
+  /** Nothing to pass on and nothing to listen to: the class only names the element. */
+  const bare = el.props.length === 0 && el.events.length === 0;
   const coreImports = [
     'ChangeDetectionStrategy',
     'Component',
     ...(mp ? ['Directive'] : []),
-    'ElementRef',
+    ...(bare ? [] : ['ElementRef']),
     ...(mp ? ['forwardRef'] : []),
-    'inject',
+    ...(bare ? [] : ['inject']),
     ...(el.props.length ? ['input'] : []),
     ...(el.events.length ? ['output'] : []),
   ];
@@ -59,21 +61,24 @@ export class ${cls}ValueAccessor extends BonbonValueAccessor {
 import { ${coreImports.join(', ')} } from '@angular/core';
 ${mp ? "import { NG_VALUE_ACCESSOR } from '@angular/forms';\n" : ''}
 import '${el.module}';
-import { ${glueImports.join(', ')} } from '../glue.js';
-
+${bare ? '' : `import { ${glueImports.join(', ')} } from '../glue.js';\n`}
 ${jsdoc([el.summary || el.description])}@Component({
   selector: ${q(el.tag)},
   template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ${cls} {
+export class ${cls} {${
+    bare
+      ? ''
+      : `
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
 ${[inputs, outputs].filter(Boolean).join('\n\n')}
 
   constructor() {
 ${effects ? effects + '\n' : ''}${listeners ? listeners + '\n' : ''}  }
-}
+`
+  }}
 ${accessor}`;
 }
 

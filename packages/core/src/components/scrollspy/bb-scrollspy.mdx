@@ -1,0 +1,52 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-scrollspy.stories';
+
+<Meta of={Stories} />
+
+# Scrollspy
+
+Contents of a page. It marks the section that is being read.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** link to every heading a reader might look for.
+**Don't:** use it for other pages; that is `bb-tabs` or `bb-sidebar`.
+
+The links are your own `<a href="#id">` elements; `data-level="2"` moves one in. The sections can scroll with the page or in a box. `offset` is the height of what covers the top, such as a sticky bar; give the sections the same `scroll-margin-top`.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute | Values                              |
+| --------- | ----------------------------------- |
+| `label`   | name of the navigation              |
+| `offset`  | distance from the top in pixels, 96 |
+
+`bb-reach` with `{ id }` when another section is being read.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__bar`.
+
+## Accessibility
+
+A `nav` landmark. The mark follows silently, nothing is announced while somebody scrolls.
+
+## Motion
+
+The bar slides to the current link.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

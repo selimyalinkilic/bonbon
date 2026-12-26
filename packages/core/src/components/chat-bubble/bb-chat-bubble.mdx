@@ -1,0 +1,55 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-chat-bubble.stories';
+
+<Meta of={Stories} />
+
+# Chat bubble
+
+One message of a conversation.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put the messages into an element with `role="log"`, so that new ones are read.
+**Don't:** set `arriving` on the messages that were there when the page opened.
+
+`side="end"` is the person who reads. Set `joined` on every message that the same person follows up on: only the last one has the tail. `typing` shows dots.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute                | Values                               |
+| ------------------------ | ------------------------------------ |
+| `side`                   | `start`, `end`                       |
+| `name`, `time`, `status` | texts around the bubble              |
+| `typing`                 | boolean; dots instead of the message |
+| `joined`                 | boolean; no tail                     |
+| `arriving`               | boolean; pops in                     |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__name`, `x__bubble`, `x__meta`.
+
+## Accessibility
+
+Name, message and time are read in this order. The side is not read, so give every speaker a name.
+
+## Motion
+
+With `arriving` the bubble grows out of its tail. Not with reduced motion.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

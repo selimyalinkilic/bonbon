@@ -1,0 +1,9 @@
+.lost {
+  display: grid;
+  place-items: center;
+  min-block-size: 32rem;
+  padding: var(--bb-space-5);
+}
+.lost bb-sticker {
+  --bb-accent: var(--bb-sky);
+}

@@ -56,7 +56,7 @@ ${propMeta}
   model: ${el.model && mp ? `{ prop: ${q(mp.name)}, event: ${q(el.model.event)} }` : 'undefined'},
 }`;
   return `${HEADER}import '${el.module}';
-import { defineComponent, type PropType${slotTypes.length ? ', type SlotsType' : ''} } from 'vue';
+import { defineComponent${el.props.length ? ', type PropType' : ''}${slotTypes.length ? ', type SlotsType' : ''} } from 'vue';
 import { renderElement, type ElementMeta } from '../runtime.js';
 
 const META: ElementMeta = ${meta};
