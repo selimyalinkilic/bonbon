@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-copy-button</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Copy button</h1>
+      <div><bb-copy-button data-testid="it" value="npm i bonbon-ui"></bb-copy-button></div>
+      <div>
+        <bb-copy-button
+          data-testid="small"
+          value="abc"
+          icon-only
+          size="sm"
+          variant="ghost"
+        ></bb-copy-button>
+      </div>
+    </main>
+  </body>
+</html>

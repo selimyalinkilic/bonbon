@@ -5,7 +5,16 @@
 export const groups: { label: string; items: string[] }[] = [
   {
     label: 'Actions',
-    items: ['button', 'toolbar', 'toggle-group', 'menu', 'command', 'theme-toggle'],
+    items: [
+      'button',
+      'copy-button',
+      'download-button',
+      'toolbar',
+      'toggle-group',
+      'menu',
+      'command',
+      'theme-toggle',
+    ],
   },
   {
     label: 'Text inputs',

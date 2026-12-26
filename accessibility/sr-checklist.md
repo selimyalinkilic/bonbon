@@ -47,6 +47,8 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-tree`: each entry says its level, open or closed, and chosen.
 - `bb-sortable`: each handle is named by its entry; picking up, moving and dropping are announced.
 - `bb-table`: the table has a name; sorted columns say their direction; each checkbox names its row.
+- `bb-copy-button`: "Copy, button"; after a press the status says "Copied".
+- `bb-download-button`: "Download, button"; the status says "Downloading", then "Downloaded".
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.

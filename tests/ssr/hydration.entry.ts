@@ -40,6 +40,8 @@ import '../../packages/core/dist/components/command/index.js';
 import '../../packages/core/dist/components/tree/index.js';
 import '../../packages/core/dist/components/sortable/index.js';
 import '../../packages/core/dist/components/table/index.js';
+import '../../packages/core/dist/components/copy-button/index.js';
+import '../../packages/core/dist/components/download-button/index.js';
 import '../../packages/core/dist/components/file-drop/index.js';
 import '../../packages/core/dist/components/number-field/index.js';
 import '../../packages/core/dist/components/popover/index.js';

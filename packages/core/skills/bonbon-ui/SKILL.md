@@ -64,10 +64,12 @@ Per framework:
 - `bb-color-picker` (`bonbon-ui/color-picker`): Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-command` (`bonbon-ui/command`): Command palette (Ctrl+K) over your own buttons and links, with search, groups and shortcuts.
+- `bb-copy-button` (`bonbon-ui/copy-button`): Button that copies its value, or the text of another element, and answers with a check mark.
 - `bb-country-select` (`bonbon-ui/country-select`): Form-associated country picker: a searchable list with flags, named in the language of the page.
 - `bb-date-picker` (`bonbon-ui/date-picker`): Date or date range input with a calendar; typed in the local order, sent as ISO 8601.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
 - `bb-divider` (`bonbon-ui/divider`): Horizontal or vertical separator with an optional label.
+- `bb-download-button` (`bonbon-ui/download-button`): Download button with progress, a check mark at the end and another try after an error.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
 - `bb-file-drop` (`bonbon-ui/file-drop`): Form-associated file field: drop or choose files, check type, size and count, remove them again.
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
@@ -125,74 +127,76 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 
 <!-- bonbon:generated:states -->
 
-| Element             | data-state values                           |
-| ------------------- | ------------------------------------------- |
-| `bb-accordion`      | `idle`                                      |
-| `bb-accordion-item` | `open`, `closed`                            |
-| `bb-alert`          | `open`, `closed`                            |
-| `bb-avatar`         | `idle`, `loading`, `ready`, `missing`       |
-| `bb-avatar-group`   | `idle`                                      |
-| `bb-badge`          | `idle`                                      |
-| `bb-breadcrumbs`    | `idle`                                      |
-| `bb-button`         | `idle`, `loading`                           |
-| `bb-calendar`       | `idle`, `active`                            |
-| `bb-card`           | `idle`                                      |
-| `bb-carousel`       | `idle`                                      |
-| `bb-celebrate`      | `idle`, `active`                            |
-| `bb-checkbox`       | `checked`, `unchecked`, `indeterminate`     |
-| `bb-chip`           | `idle`                                      |
-| `bb-color-picker`   | `valid`, `invalid`                          |
-| `bb-combobox`       | `open`, `closed`                            |
-| `bb-command`        | `open`, `closed`                            |
-| `bb-country-select` | `valid`, `invalid`                          |
-| `bb-date-picker`    | `valid`, `invalid`                          |
-| `bb-dialog`         | `open`, `closed`                            |
-| `bb-divider`        | `idle`                                      |
-| `bb-drawer`         | `open`, `closed`                            |
-| `bb-file-drop`      | `valid`, `invalid`                          |
-| `bb-icon`           | `ready`, `missing`                          |
-| `bb-input`          | `valid`, `invalid`                          |
-| `bb-kbd`            | `idle`                                      |
-| `bb-loading-dots`   | `loading`                                   |
-| `bb-marquee`        | `on`, `off`                                 |
-| `bb-masked-input`   | `valid`, `invalid`                          |
-| `bb-menu`           | `open`, `closed`                            |
-| `bb-menu-item`      | `idle`, `checked`, `unchecked`              |
-| `bb-number-field`   | `valid`, `invalid`                          |
-| `bb-option`         | `selected`, `unselected`                    |
-| `bb-pagination`     | `idle`                                      |
-| `bb-password-input` | `valid`, `invalid`                          |
-| `bb-phone-input`    | `valid`, `invalid`                          |
-| `bb-pin-input`      | `valid`, `invalid`                          |
-| `bb-popover`        | `open`, `closed`                            |
-| `bb-progress`       | `loading`, `complete`, `indeterminate`      |
-| `bb-radio`          | `checked`, `unchecked`                      |
-| `bb-radio-group`    | none                                        |
-| `bb-rating`         | `idle`, `invalid`                           |
-| `bb-segment`        | `active`, `inactive`                        |
-| `bb-segmented`      | none                                        |
-| `bb-select`         | `open`, `closed`                            |
-| `bb-skeleton`       | `loading`                                   |
-| `bb-slider`         | `idle`                                      |
-| `bb-sortable`       | `idle`, `active`                            |
-| `bb-step`           | `active`, `inactive`, `complete`, `invalid` |
-| `bb-stepper`        | `idle`, `complete`                          |
-| `bb-sticker`        | `idle`                                      |
-| `bb-switch`         | `on`, `off`                                 |
-| `bb-tab`            | `active`, `inactive`                        |
-| `bb-tab-panel`      | `active`, `inactive`                        |
-| `bb-table`          | `idle`                                      |
-| `bb-tabs`           | none                                        |
-| `bb-tag-input`      | `valid`, `invalid`                          |
-| `bb-textarea`       | `valid`, `invalid`                          |
-| `bb-theme-toggle`   | `light`, `dark`, `system`                   |
-| `bb-toast`          | `open`, `closed`                            |
-| `bb-toast-region`   | `open`                                      |
-| `bb-toggle-group`   | `idle`                                      |
-| `bb-toolbar`        | `idle`                                      |
-| `bb-tooltip`        | `open`, `closed`                            |
-| `bb-tree`           | `idle`                                      |
-| `bb-tree-item`      | `selected`, `unselected`                    |
+| Element              | data-state values                           |
+| -------------------- | ------------------------------------------- |
+| `bb-accordion`       | `idle`                                      |
+| `bb-accordion-item`  | `open`, `closed`                            |
+| `bb-alert`           | `open`, `closed`                            |
+| `bb-avatar`          | `idle`, `loading`, `ready`, `missing`       |
+| `bb-avatar-group`    | `idle`                                      |
+| `bb-badge`           | `idle`                                      |
+| `bb-breadcrumbs`     | `idle`                                      |
+| `bb-button`          | `idle`, `loading`                           |
+| `bb-calendar`        | `idle`, `active`                            |
+| `bb-card`            | `idle`                                      |
+| `bb-carousel`        | `idle`                                      |
+| `bb-celebrate`       | `idle`, `active`                            |
+| `bb-checkbox`        | `checked`, `unchecked`, `indeterminate`     |
+| `bb-chip`            | `idle`                                      |
+| `bb-color-picker`    | `valid`, `invalid`                          |
+| `bb-combobox`        | `open`, `closed`                            |
+| `bb-command`         | `open`, `closed`                            |
+| `bb-copy-button`     | `idle`, `complete`, `invalid`               |
+| `bb-country-select`  | `valid`, `invalid`                          |
+| `bb-date-picker`     | `valid`, `invalid`                          |
+| `bb-dialog`          | `open`, `closed`                            |
+| `bb-divider`         | `idle`                                      |
+| `bb-download-button` | `idle`, `loading`, `complete`, `invalid`    |
+| `bb-drawer`          | `open`, `closed`                            |
+| `bb-file-drop`       | `valid`, `invalid`                          |
+| `bb-icon`            | `ready`, `missing`                          |
+| `bb-input`           | `valid`, `invalid`                          |
+| `bb-kbd`             | `idle`                                      |
+| `bb-loading-dots`    | `loading`                                   |
+| `bb-marquee`         | `on`, `off`                                 |
+| `bb-masked-input`    | `valid`, `invalid`                          |
+| `bb-menu`            | `open`, `closed`                            |
+| `bb-menu-item`       | `idle`, `checked`, `unchecked`              |
+| `bb-number-field`    | `valid`, `invalid`                          |
+| `bb-option`          | `selected`, `unselected`                    |
+| `bb-pagination`      | `idle`                                      |
+| `bb-password-input`  | `valid`, `invalid`                          |
+| `bb-phone-input`     | `valid`, `invalid`                          |
+| `bb-pin-input`       | `valid`, `invalid`                          |
+| `bb-popover`         | `open`, `closed`                            |
+| `bb-progress`        | `loading`, `complete`, `indeterminate`      |
+| `bb-radio`           | `checked`, `unchecked`                      |
+| `bb-radio-group`     | none                                        |
+| `bb-rating`          | `idle`, `invalid`                           |
+| `bb-segment`         | `active`, `inactive`                        |
+| `bb-segmented`       | none                                        |
+| `bb-select`          | `open`, `closed`                            |
+| `bb-skeleton`        | `loading`                                   |
+| `bb-slider`          | `idle`                                      |
+| `bb-sortable`        | `idle`, `active`                            |
+| `bb-step`            | `active`, `inactive`, `complete`, `invalid` |
+| `bb-stepper`         | `idle`, `complete`                          |
+| `bb-sticker`         | `idle`                                      |
+| `bb-switch`          | `on`, `off`                                 |
+| `bb-tab`             | `active`, `inactive`                        |
+| `bb-tab-panel`       | `active`, `inactive`                        |
+| `bb-table`           | `idle`                                      |
+| `bb-tabs`            | none                                        |
+| `bb-tag-input`       | `valid`, `invalid`                          |
+| `bb-textarea`        | `valid`, `invalid`                          |
+| `bb-theme-toggle`    | `light`, `dark`, `system`                   |
+| `bb-toast`           | `open`, `closed`                            |
+| `bb-toast-region`    | `open`                                      |
+| `bb-toggle-group`    | `idle`                                      |
+| `bb-toolbar`         | `idle`                                      |
+| `bb-tooltip`         | `open`, `closed`                            |
+| `bb-tree`            | `idle`                                      |
+| `bb-tree-item`       | `selected`, `unselected`                    |
 
 <!-- /bonbon:generated:states -->
 

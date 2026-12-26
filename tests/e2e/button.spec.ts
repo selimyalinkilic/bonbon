@@ -97,3 +97,15 @@ test.describe('bb-button', () => {
     });
   });
 });
+
+test('a link button with `download` saves the file instead of opening it', async ({ page }) => {
+  await page.goto('/pages/button.html');
+  await page.evaluate(() => {
+    const button = document.createElement('bb-button');
+    Object.assign(button, { href: '/pages/button.html', download: 'page.html', id: 'save' });
+    button.textContent = 'Save';
+    document.body.prepend(button);
+  });
+  const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#save').click()]);
+  expect(file.suggestedFilename()).toBe('page.html');
+});

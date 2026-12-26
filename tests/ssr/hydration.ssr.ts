@@ -65,6 +65,8 @@ const SAMPLES: Record<string, string> = {
   'bb-tree': `<bb-tree data-testid="files" label="Files" value="card.ts"><bb-tree-item label="src" expanded><bb-tree-item label="components" expanded><bb-tree-item label="button.ts"></bb-tree-item><bb-tree-item label="card.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="main.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="tests"><bb-tree-item label="main.test.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="README.md"></bb-tree-item></bb-tree>`,
   'bb-sortable': `<bb-sortable data-testid="tasks" label="Tasks"><div>Water the plants</div><div>Buy milk</div><div>Call home</div><div>Write a letter</div></bb-sortable>`,
   'bb-table': `<bb-table data-testid="drinks" label="Drinks" columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]' rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12},{"id":"d","name":"Water","kind":"Cold"}]'></bb-table>`,
+  'bb-copy-button': `<bb-copy-button data-testid="it" value="npm i bonbon-ui"></bb-copy-button>`,
+  'bb-download-button': `<bb-download-button data-testid="it" href="/report.pdf"></bb-download-button>`,
   'bb-file-drop': `<bb-file-drop label="Papers" multiple></bb-file-drop>`,
   'bb-number-field': `<bb-number-field label="Cups" value="2" min="0"></bb-number-field>`,
   'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,

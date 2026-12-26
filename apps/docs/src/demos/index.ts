@@ -404,6 +404,19 @@ export const demos: Record<string, DemoDef> = {
   columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]'
   rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12}]'></bb-table>`,
   },
+  'bb-copy-button': {
+    html: `<bb-copy-button value="npm i bonbon-ui">Copy the command</bb-copy-button>
+<span style="display:inline-flex;align-items:center;gap:var(--bb-space-2)">
+  <code id="invite">https://example.com/invite/4242</code>
+  <bb-copy-button from="invite" icon-only variant="ghost" size="sm">Copy the link</bb-copy-button>
+</span>`,
+  },
+  'bb-download-button': {
+    html: `<bb-download-button href="/llms.txt" filename="bonbon.txt"></bb-download-button>
+<bb-download-button href="/llms-full.txt" variant="ghost">Get the full guide</bb-download-button>
+<bb-download-button href="/llms.txt" icon-only variant="ghost" size="sm"></bb-download-button>
+<bb-download-button href="/missing.pdf" variant="ghost">This one fails</bb-download-button>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },

@@ -56,6 +56,7 @@ export class BbButton extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     size: { type: String, reflect: true },
     type: { type: String, reflect: true },
     href: { type: String, reflect: true },
+    download: { type: String },
     loading: { type: Boolean, reflect: true },
     pressed: { converter: pressedConverter, reflect: true },
     value: { type: String },
@@ -69,6 +70,8 @@ export class BbButton extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   declare type: 'button' | 'submit' | 'reset';
   /** When set, a native link is rendered instead of a button. */
   declare href: string;
+  /** With `href`: save the file instead of opening it, under this name when one is given. */
+  declare download: string | undefined;
   /** Shows the loading dots, keeps focus, and blocks activation. */
   declare loading: boolean;
   /** Toggle state: unset for a plain button, `true` or `false` for a toggle button. */
@@ -150,6 +153,7 @@ export class BbButton extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       return html`<a
         part="base"
         href=${ifDefined(inert ? undefined : this.href)}
+        download=${ifDefined(this.download)}
         aria-label=${ifDefined(this.ariaLabel || undefined)}
         role=${ifDefined(inert ? 'link' : undefined)}
         aria-disabled=${ifDefined(inert || this.loading ? 'true' : undefined)}

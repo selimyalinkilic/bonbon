@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-download-button.stories';
+
+<Meta of={Stories} />
+
+# Download button
+
+Downloads a file and shows how far it is.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for files that take a moment or that the app has to ask for with a header.
+**Don't:** use it for a small public file; `<bb-button href download>` does that without script.
+
+`href` is the address. For a file behind a login set the `source` property to a function that gives a `Response` or a `Blob`. The file is kept in memory until it is whole, so very large ones belong in a plain link.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute   | Values                                         |
+| ----------- | ---------------------------------------------- |
+| `href`      | address; another origin has to allow it (CORS) |
+| `filename`  | name of the saved file                         |
+| `variant`   | `solid`, `ghost`                               |
+| `size`      | `sm`, `md`, `lg`                               |
+| `icon-only` | boolean; the label stays the name              |
+| `disabled`  | boolean                                        |
+
+Events: `bb-download` with name and size, `bb-error`. Methods: `download()`, `cancel()`. `data-state` is `idle`, `loading`, `complete` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__icon`, `x__label`, `x__fill`.
+
+## Accessibility
+
+The button is `aria-busy` while the file comes in. A status region says "Downloading", "Downloaded" or what went wrong.
+
+## Motion
+
+The button fills with the file while its icon turns. Under reduced motion the icon stands still.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
