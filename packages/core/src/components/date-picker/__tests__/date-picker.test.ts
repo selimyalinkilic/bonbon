@@ -55,6 +55,15 @@ describe('bb-date-picker', () => {
     );
   });
 
+  it('forgets a wrong text when the form is reset', async () => {
+    const el = await fixture('<form><bb-date-picker></bb-date-picker></form>');
+    await type(el, '99');
+    input(el).dispatchEvent(new Event('change'));
+    el.closest('form')!.reset();
+    await settled(el);
+    expect(input(el).value).toBe('');
+  });
+
   it('reads two days', async () => {
     const el = await fixture('<bb-date-picker lang="tr" range></bb-date-picker>');
     await type(el, '18.12.2026 - 9.12.2026');

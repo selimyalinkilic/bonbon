@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-context-menu</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Context menu</h1>
+      <bb-context-menu data-testid="it" label="File"
+        ><div slot="area" tabindex="0" id="area" style="height: 200px">
+          <a href="#gone" id="link">plan.pdf</a>
+        </div>
+        <bb-menu-item value="open">Open</bb-menu-item
+        ><bb-menu-item value="rename">Rename</bb-menu-item>
+        <hr />
+        <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item></bb-context-menu
+      >
+    </main>
+  </body>
+</html>

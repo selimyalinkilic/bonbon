@@ -12,6 +12,7 @@ export const groups: { label: string; items: string[] }[] = [
       'toolbar',
       'toggle-group',
       'menu',
+      'context-menu',
       'command',
       'theme-toggle',
     ],
@@ -27,6 +28,7 @@ export const groups: { label: string; items: string[] }[] = [
       'pin-input',
       'phone-input',
       'tag-input',
+      'field-group',
     ],
   },
   {
@@ -45,16 +47,16 @@ export const groups: { label: string; items: string[] }[] = [
   },
   {
     label: 'Pickers',
-    items: ['calendar', 'date-picker', 'color-picker', 'file-drop'],
+    items: ['calendar', 'date-picker', 'time-picker', 'color-picker', 'file-drop'],
   },
   {
     label: 'Navigation',
-    items: ['tabs', 'breadcrumbs', 'pagination', 'stepper'],
+    items: ['sidebar', 'tabs', 'breadcrumbs', 'pagination', 'stepper'],
   },
   { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip'] },
   {
     label: 'Feedback',
-    items: ['alert', 'toast', 'progress', 'skeleton', 'loading-dots'],
+    items: ['alert', 'toast', 'progress', 'skeleton', 'loading-dots', 'empty-state'],
   },
   {
     label: 'Content',
@@ -97,6 +99,8 @@ export const parts: Record<string, { of: string; what: string }> = {
     what: 'The corner of the screen that holds the messages. `toast()` adds it for you.',
   },
   'tree-item': { of: 'tree', what: 'One entry. Entries inside it fold away.' },
+  'sidebar-item': { of: 'sidebar', what: 'One entry: a link, or a button without `href`.' },
+  'sidebar-group': { of: 'sidebar', what: 'Entries under a small heading.' },
   'accordion-item': { of: 'accordion', what: 'One section: a heading that opens its content.' },
 };
 

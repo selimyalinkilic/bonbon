@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-sidebar.stories';
+
+<Meta of={Stories} />
+
+# Sidebar
+
+The main navigation of an app beside its pages.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** mark the open page with `current`, and give every entry an icon when the sidebar can fold.
+**Don't:** use it on a site with a handful of pages; a row at the top is enough.
+
+Below 768 px the sidebar is a drawer. Put a button into the header of your app that opens it: `<button commandfor="id" command="--show">`, or call `show()`. It closes when a page is chosen.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                     | Values                                  |
+| ----------------------------- | --------------------------------------- |
+| `label`                       | name of the navigation                  |
+| `collapsible`                 | boolean; shows the button that folds it |
+| `collapsed`                   | boolean; only the icons                 |
+| `open`                        | boolean; the drawer on a small screen   |
+| `href`, `current`, `disabled` | on `bb-sidebar-item`                    |
+| `label`                       | on `bb-sidebar-group`                   |
+
+Events: `bb-collapse` with the new state, so the app can remember it, `bb-open`, `bb-close`. Methods: `show()`, `close()`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__nav`, `x__header`, `x__content`, `x__footer`, `x__toggle`.
+
+## Accessibility
+
+A `navigation` landmark with a name. The open page has `aria-current="page"`. Folded entries keep their name and show it as a tooltip.
+
+## Motion
+
+The labels fade in and the arrow turns; the drawer slides in from its edge.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

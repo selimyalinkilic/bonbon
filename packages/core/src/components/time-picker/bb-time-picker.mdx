@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-time-picker.stories';
+
+<Meta of={Stories} />
+
+# Time picker
+
+A time field: type the time, or choose it from columns.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** set `min`, `max` and `step` to the times that are possible.
+**Don't:** use it for a length of time; a `bb-number-field` with minutes says that better.
+
+Typing is quick: `930`, `9.30`, `9:30 pm` and `21:30` all work. The language decides between 12 and 24 hours. The value has no time zone.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute    | Values                                                             |
+| ------------ | ------------------------------------------------------------------ |
+| `value`      | `HH:MM`, 24 hours                                                  |
+| `min`, `max` | earliest and latest time                                           |
+| `step`       | minutes between the entries, 5 by default; any minute can be typed |
+| `hours`      | `12` or `24`; without it that of the language                      |
+
+Events: `input`, `change`, `bb-open`, `bb-close`. The form sends `HH:MM`, as the native field does.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__input`, `x__open`, `x__popover`, `x__hours`, `x__minutes`, `x__halves`, `x__error`.
+
+## Accessibility
+
+The columns are listboxes in a dialog. Up and down choose, left and right change the column, Enter takes the time and gives the focus back.
+
+## Motion
+
+The columns unfold from the field; reduced motion only fades.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

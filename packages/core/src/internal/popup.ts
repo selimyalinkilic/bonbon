@@ -20,6 +20,8 @@ export interface PopupOptions {
   onTrigger: (event: MouseEvent) => void;
   /** Move the focus into the open popup. */
   focusInside: () => void;
+  /** Where the focus goes back to when there is no trigger. */
+  returnTo?: () => HTMLElement | null;
 }
 
 /** Where native positioning may go when the placement does not fit; the last ones suit phones. */
@@ -107,7 +109,8 @@ export class Popup {
 
   /** Before the popover goes: hiding the focused element would drop the focus to the page. */
   #returnFocus(): void {
-    if (this.hasFocus()) this.trigger?.focus({ preventScroll: true });
+    if (!this.hasFocus()) return;
+    (this.trigger ?? this.#options.returnTo?.())?.focus({ preventScroll: true });
   }
 
   /** Follow `open`. Returns whether something changed. */

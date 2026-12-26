@@ -146,6 +146,11 @@ export class BbDatePicker extends BbInput {
     super.willUpdate(changed);
   }
 
+  override onFormReset(): void {
+    super.onFormReset();
+    this._text = undefined;
+  }
+
   protected override read(input: HTMLInputElement, event: Event): string {
     let text = input.value;
     const { inputType, data } = event as InputEvent;

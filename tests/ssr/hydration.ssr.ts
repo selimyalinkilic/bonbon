@@ -67,6 +67,11 @@ const SAMPLES: Record<string, string> = {
   'bb-table': `<bb-table data-testid="drinks" label="Drinks" columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]' rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12},{"id":"d","name":"Water","kind":"Cold"}]'></bb-table>`,
   'bb-copy-button': `<bb-copy-button data-testid="it" value="npm i bonbon-ui"></bb-copy-button>`,
   'bb-download-button': `<bb-download-button data-testid="it" href="/report.pdf"></bb-download-button>`,
+  'bb-context-menu': `<bb-context-menu data-testid="it" label="File"><p slot="area">plan.pdf</p><bb-menu-item value="open">Open</bb-menu-item></bb-context-menu>`,
+  'bb-empty-state': `<bb-empty-state data-testid="it" heading="No recipes yet">Save the ones you like.</bb-empty-state>`,
+  'bb-field-group': `<bb-field-group data-testid="it" label="Delivery address" columns="2"><p>City</p></bb-field-group>`,
+  'bb-sidebar': `<bb-sidebar data-testid="it" label="Shop" collapsible><bb-sidebar-group label="Shop"><bb-sidebar-item href="#a" current>Orders</bb-sidebar-item><bb-sidebar-item>Customers</bb-sidebar-item></bb-sidebar-group></bb-sidebar>`,
+  'bb-time-picker': `<bb-time-picker data-testid="it" label="Start" value="09:30"></bb-time-picker>`,
   'bb-file-drop': `<bb-file-drop label="Papers" multiple></bb-file-drop>`,
   'bb-number-field': `<bb-number-field label="Cups" value="2" min="0"></bb-number-field>`,
   'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,
@@ -198,7 +203,8 @@ describe('hydration of every element', () => {
   let after_: Snapshot[] = [];
 
   it('covers every component folder of the core package', () => {
-    const covered = new Set(tags.map((t) => t.replace(/^bb-/, '').replace(/-region$|-group$/, '')));
+    const names = tags.map((t) => t.replace(/^bb-/, ''));
+    const covered = new Set([...names, ...names.map((n) => n.replace(/-region$|-group$/, ''))]);
     const folders = readdirSync(componentsDir);
     const missing = folders.filter((dir) => !covered.has(dir));
     assert.deepEqual(missing, [], 'components without a hydration sample');

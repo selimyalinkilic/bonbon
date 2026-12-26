@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-empty-state</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Empty state</h1>
+      <bb-empty-state data-testid="it" framed heading="No recipes yet"
+        >Save the ones you like.<bb-button slot="actions">Add a recipe</bb-button
+        ><bb-button slot="actions" variant="ghost">Look around</bb-button></bb-empty-state
+      >
+    </main>
+  </body>
+</html>
