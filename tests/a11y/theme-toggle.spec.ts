@@ -15,15 +15,15 @@ test.describe('bb-theme-toggle accessibility', () => {
 
   test('the toggle is a button named for the theme it switches to', async ({ page }) => {
     const button = page.getByTestId('default__button');
-    await expect(button).toHaveAccessibleName('Koyu tema');
+    await expect(button).toHaveAccessibleName('Dark theme');
     await expect(page.getByTestId('default')).toMatchAriaSnapshot(`
-      - button "Koyu tema" [pressed=false]
+      - button "Dark theme" [pressed=false]
     `);
   });
 
   test('the three-way cycle names the next mode and is not a pressed button', async ({ page }) => {
     const button = page.getByTestId('three__button');
-    await expect(button).toHaveAccessibleName('Açık temaya geç');
+    await expect(button).toHaveAccessibleName('Switch to light theme');
     await expect(button).not.toHaveAttribute('aria-pressed', /.*/);
   });
 

@@ -15,12 +15,12 @@ test.describe('bb-loading-dots accessibility', () => {
 
   test('each indicator is a status region with its label', async ({ page }) => {
     await expect(page.getByTestId('story-sizes')).toMatchAriaSnapshot(`
-      - status: Yükleniyor
-      - status: Yükleniyor
-      - status: Yükleniyor
+      - status: Loading
+      - status: Loading
+      - status: Loading
     `);
     await expect(page.getByTestId('story-label')).toMatchAriaSnapshot(`
-      - status: Veriler getiriliyor
+      - status: Fetching data
     `);
   });
 
@@ -36,9 +36,6 @@ test.describe('bb-loading-dots accessibility', () => {
     const host = page.getByTestId('loading');
     await expect(page.getByTestId('loading__spinner')).toHaveAttribute('aria-hidden', 'true');
     await expect(host.getByRole('status')).toHaveCount(0);
-    await expect(host.getByRole('button', { name: 'Kaydediliyor' })).toHaveAttribute(
-      'aria-busy',
-      'true',
-    );
+    await expect(host.getByRole('button', { name: 'Saving' })).toHaveAttribute('aria-busy', 'true');
   });
 });

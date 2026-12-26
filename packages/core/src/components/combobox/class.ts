@@ -27,7 +27,6 @@ const icon = (path: string) =>
 
 /**
  * A text field that filters a list of `bb-option`s while you type.
- * Yazdıkça süzülen seçim kutusu.
  *
  * @tag bb-combobox
  * @summary Form-associated combobox (APG list autocomplete): type to filter, then pick an option.

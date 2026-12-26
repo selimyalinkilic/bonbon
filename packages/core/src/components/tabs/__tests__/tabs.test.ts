@@ -62,12 +62,12 @@ function tablist(el: BbTabs): HTMLElement {
 
 /** Three tabs with one panel each, used by most tests. */
 const THREE = `
-  <bb-tab data-testid="ta" value="a">Birinci</bb-tab>
-  <bb-tab data-testid="tb" value="b">İkinci</bb-tab>
-  <bb-tab data-testid="tc" value="c">Üçüncü</bb-tab>
-  <bb-tab-panel data-testid="pa" value="a">A içerik</bb-tab-panel>
-  <bb-tab-panel data-testid="pb" value="b">B içerik</bb-tab-panel>
-  <bb-tab-panel data-testid="pc" value="c">C içerik</bb-tab-panel>`;
+  <bb-tab data-testid="ta" value="a">First</bb-tab>
+  <bb-tab data-testid="tb" value="b">Second</bb-tab>
+  <bb-tab data-testid="tc" value="c">Third</bb-tab>
+  <bb-tab-panel data-testid="pa" value="a">A content</bb-tab-panel>
+  <bb-tab-panel data-testid="pb" value="b">B content</bb-tab-panel>
+  <bb-tab-panel data-testid="pc" value="c">C content</bb-tab-panel>`;
 
 afterEach(() => {
   document.body.innerHTML = '';
@@ -145,10 +145,10 @@ describe('bb-tabs selection state', () => {
 
   it('a disabled tab is never the initial selection', async () => {
     const host = await fixture(`<bb-tabs>
-      <bb-tab data-testid="ta" value="a" disabled>Birinci</bb-tab>
-      <bb-tab data-testid="tb" value="b">İkinci</bb-tab>
-      <bb-tab-panel value="a">A içerik</bb-tab-panel>
-      <bb-tab-panel value="b">B içerik</bb-tab-panel>
+      <bb-tab data-testid="ta" value="a" disabled>First</bb-tab>
+      <bb-tab data-testid="tb" value="b">Second</bb-tab>
+      <bb-tab-panel value="a">A content</bb-tab-panel>
+      <bb-tab-panel value="b">B content</bb-tab-panel>
     </bb-tabs>`);
     expect(group(host).value).toBe('b');
     expect(tab(host, 'ta').getAttribute('aria-disabled')).toBe('true');
@@ -178,19 +178,19 @@ describe('bb-tabs roving tabindex', () => {
 
   it('a disabled tab is not a tab stop', async () => {
     const host = await fixture(`<bb-tabs value="a">
-      <bb-tab data-testid="ta" value="a">Birinci</bb-tab>
-      <bb-tab data-testid="tb" value="b" disabled>İkinci</bb-tab>
-      <bb-tab-panel value="a">A içerik</bb-tab-panel>
+      <bb-tab data-testid="ta" value="a">First</bb-tab>
+      <bb-tab data-testid="tb" value="b" disabled>Second</bb-tab>
+      <bb-tab-panel value="a">A content</bb-tab-panel>
     </bb-tabs>`);
     expect(tab(host, 'tb').tabIndex).toBe(-1);
   });
 
   it('the selected panel is a tab stop only when it has nothing focusable inside', async () => {
     const host = await fixture(`<bb-tabs value="a">
-      <bb-tab data-testid="ta" value="a">Birinci</bb-tab>
-      <bb-tab data-testid="tb" value="b">İkinci</bb-tab>
-      <bb-tab-panel data-testid="pa" value="a">Düz metin</bb-tab-panel>
-      <bb-tab-panel data-testid="pb" value="b"><button type="button">Düğme</button></bb-tab-panel>
+      <bb-tab data-testid="ta" value="a">First</bb-tab>
+      <bb-tab data-testid="tb" value="b">Second</bb-tab>
+      <bb-tab-panel data-testid="pa" value="a">Plain text</bb-tab-panel>
+      <bb-tab-panel data-testid="pb" value="b"><button type="button">Button</button></bb-tab-panel>
     </bb-tabs>`);
     expect(panel(host, 'pa').getAttribute('tabindex')).toBe('0');
     await vi.waitFor(() => expect(panel(host, 'pb').hasAttribute('tabindex')).toBe(false));
@@ -203,8 +203,8 @@ describe('bb-tabs roving tabindex', () => {
   it('a panel with one of our own fields inside is no extra tab stop', async () => {
     await import('../../textarea/index.js');
     const host = await fixture(`<bb-tabs value="a">
-      <bb-tab value="a">Not</bb-tab>
-      <bb-tab-panel data-testid="pa" value="a"><bb-textarea label="Not"></bb-textarea></bb-tab-panel>
+      <bb-tab value="a">Note</bb-tab>
+      <bb-tab-panel data-testid="pa" value="a"><bb-textarea label="Note"></bb-textarea></bb-tab-panel>
     </bb-tabs>`);
     await settle(host);
     expect(panel(host, 'pa').hasAttribute('tabindex')).toBe(false);
@@ -237,10 +237,10 @@ describe('bb-tabs click activation', () => {
 
   it('a disabled tab ignores clicks and dispatches nothing', async () => {
     const host = await fixture(`<bb-tabs value="a">
-      <bb-tab data-testid="ta" value="a">Birinci</bb-tab>
-      <bb-tab data-testid="tb" value="b" disabled>İkinci</bb-tab>
-      <bb-tab-panel value="a">A içerik</bb-tab-panel>
-      <bb-tab-panel value="b">B içerik</bb-tab-panel>
+      <bb-tab data-testid="ta" value="a">First</bb-tab>
+      <bb-tab data-testid="tb" value="b" disabled>Second</bb-tab>
+      <bb-tab-panel value="a">A content</bb-tab-panel>
+      <bb-tab-panel value="b">B content</bb-tab-panel>
     </bb-tabs>`);
     const spy = vi.fn();
     group(host).addEventListener('bb-change', spy);
@@ -290,9 +290,9 @@ describe('bb-tabs keyboard, automatic activation', () => {
 
   it('arrow keys skip a disabled tab', async () => {
     const host = await fixture(`<bb-tabs value="a">
-      <bb-tab data-testid="ta" value="a">Birinci</bb-tab>
-      <bb-tab data-testid="tb" value="b" disabled>İkinci</bb-tab>
-      <bb-tab data-testid="tc" value="c">Üçüncü</bb-tab>
+      <bb-tab data-testid="ta" value="a">First</bb-tab>
+      <bb-tab data-testid="tb" value="b" disabled>Second</bb-tab>
+      <bb-tab data-testid="tc" value="c">Third</bb-tab>
       <bb-tab-panel value="a">A</bb-tab-panel>
       <bb-tab-panel value="c">C</bb-tab-panel>
     </bb-tabs>`);
@@ -417,7 +417,7 @@ describe('bb-tabs indicator', () => {
     const host = await fixture(`<bb-tabs value="b">${THREE}</bb-tabs>`);
     const el = group(host);
     const target = tab(host, 'tb');
-    target.textContent = 'Çok daha uzun bir sekme adı';
+    target.textContent = 'A tab name that is much longer';
     await settle(host);
     await vi.waitFor(() => {
       const item = target.getBoundingClientRect();

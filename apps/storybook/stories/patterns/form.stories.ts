@@ -9,53 +9,29 @@ import '../../../../packages/core/src/components/radio/index.js';
 import '../../../../packages/core/src/components/switch/index.js';
 import '../../../../packages/core/src/components/button/index.js';
 
-import { card, heading, inner, note, output, page, pick, row, subheading } from './shared.js';
+import { card, heading, inner, note, output, page, row, subheading } from './shared.js';
 
 const copy = {
-  tr: {
-    title: 'Üyelik formu',
-    intro: 'Zorunlu alanlar boşsa gönderim durur ve hata alanın altında görünür.',
-    name: 'Ad',
-    nameDesc: 'En az iki karakter',
-    city: 'Şehir',
-    cityPlaceholder: 'Bir şehir seç',
-    plan: 'Plan',
-    free: 'Ücretsiz',
-    pro: 'Pro',
-    terms: 'Koşulları okudum',
-    news: 'Bülten gönder',
-    submit: 'Gönder',
-    reset: 'Temizle',
-    summary: (n: number) => `${n} alan eksik veya hatalı.`,
-    resultTitle: 'Gönderilen veri',
-    resultEmpty: 'Henüz gönderilmedi.',
-    ok: 'Form gönderildi.',
-    istanbul: 'İstanbul',
-    ankara: 'Ankara',
-    izmir: 'İzmir',
-  },
-  en: {
-    title: 'Membership form',
-    intro: 'Empty required fields stop the submit and show the error under the field.',
-    name: 'Name',
-    nameDesc: 'At least two characters',
-    city: 'City',
-    cityPlaceholder: 'Pick a city',
-    plan: 'Plan',
-    free: 'Free',
-    pro: 'Pro',
-    terms: 'I have read the terms',
-    news: 'Send the newsletter',
-    submit: 'Submit',
-    reset: 'Clear',
-    summary: (n: number) => `${n} field(s) missing or invalid.`,
-    resultTitle: 'Submitted data',
-    resultEmpty: 'Nothing submitted yet.',
-    ok: 'Form submitted.',
-    istanbul: 'Istanbul',
-    ankara: 'Ankara',
-    izmir: 'Izmir',
-  },
+  title: 'Membership form',
+  intro: 'Empty required fields stop the submit and show the error under the field.',
+  name: 'Name',
+  nameDesc: 'At least two characters',
+  city: 'City',
+  cityPlaceholder: 'Pick a city',
+  plan: 'Plan',
+  free: 'Free',
+  pro: 'Pro',
+  terms: 'I have read the terms',
+  news: 'Send the newsletter',
+  submit: 'Submit',
+  reset: 'Clear',
+  summary: (n: number) => `${n} field(s) missing or invalid.`,
+  resultTitle: 'Submitted data',
+  resultEmpty: 'Nothing submitted yet.',
+  ok: 'Form submitted.',
+  istanbul: 'Istanbul',
+  ankara: 'Ankara',
+  izmir: 'Izmir',
 };
 
 const meta: Meta = {
@@ -79,7 +55,7 @@ function invalidCount(form: HTMLFormElement): number {
 }
 
 function formTemplate() {
-  const c = pick(copy);
+  const c = copy;
   const onInvalid = (event: Event): void => {
     const form = (event.currentTarget as HTMLElement).closest('form');
     if (!form) return;
@@ -182,7 +158,7 @@ export const ValidationAndSubmit: Story = {
     expect(result.textContent).not.toContain('"name"');
 
     // 2. Fill every required control, then submit.
-    await userEvent.type(inner<HTMLInputElement>(nameField, 'input'), 'Deniz');
+    await userEvent.type(inner<HTMLInputElement>(nameField, 'input'), 'Robin');
     const city = canvas.getByTestId('form-city') as HTMLElement & {
       value: string;
       updateComplete: Promise<boolean>;
@@ -193,7 +169,7 @@ export const ValidationAndSubmit: Story = {
     await userEvent.click(canvas.getByTestId('form-news'));
     await userEvent.click(canvas.getByTestId('form-submit'));
 
-    await waitFor(() => expect(result.textContent).toContain('"name": "Deniz"'));
+    await waitFor(() => expect(result.textContent).toContain('"name": "Robin"'));
     const data = JSON.parse(result.textContent ?? '{}') as Record<string, string>;
     expect(data['city']).toBe('ankara');
     expect(data['plan']).toBe('free');
@@ -210,8 +186,8 @@ export const Reset: Story = {
     const canvas = within(canvasElement);
     const nameField = canvas.getByTestId('form-name');
     const control = inner<HTMLInputElement>(nameField, 'input');
-    await userEvent.type(control, 'Deniz');
-    await expect(control).toHaveValue('Deniz');
+    await userEvent.type(control, 'Robin');
+    await expect(control).toHaveValue('Robin');
     await userEvent.click(canvas.getByTestId('form-reset'));
     await waitFor(() => expect(control).toHaveValue(''));
     expect(canvas.getByTestId('form-summary').textContent).toBe('');

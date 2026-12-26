@@ -8,7 +8,7 @@ Thanks for your payment. The summary is below.
 
 Order no
 
-ORN-1042
+ORD-1042
 
 Date
 
@@ -16,23 +16,23 @@ Date
 
 Notebook, A5 (2 pcs)
 
-120.00 TRY
+120.00 EUR
 
 Pen set
 
-85.50 TRY
+85.50 EUR
 
 Paper clip box
 
-24.50 TRY
+24.50 EUR
 
 Shipping
 
-30.00 TRY
+30.00 EUR
 
 Total
 
-260.00 TRY
+260.00 EUR
 
 View order (https://shop.bonbon.test/orders/1042)
 

@@ -1,7 +1,7 @@
-Birden fazla seçime izin veren onay kutusu: işaretlenince vurgu rengiyle dolar, işareti CSS ile çizilir.
+A checkbox for more than one choice: it fills with the accent color when checked, and its mark is drawn in CSS.
 
-Yerel `<input type="checkbox" class="bb-check">` kullan ve bir `<label class="bb-field">` içine koy; etiket metnini sen verirsin. Durum yerel `checked` özniteliğinden okunur, test kodu `toBeChecked()` kullanır.
+Use a native `<input type="checkbox" class="bb-check">` inside a `<label class="bb-field">`; you give the label text. The state is the native `checked` attribute, and tests use `toBeChecked()`.
 
-- Tek seçim gerekiyorsa Segmented kullan.
-- Liste satırlarında etiketsiz kullanırsan `aria-label` ver.
-- Basınca kutu 2px çöker; işaret yayılarak belirir.
+- Use Segmented when only one can be chosen.
+- Give it an `aria-label` when it stands without a label, as in list rows.
+- The box sinks by 2px when pressed; the mark grows into place.

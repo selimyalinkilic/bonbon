@@ -10,7 +10,6 @@ import { styles } from './checkbox.styles.js';
 
 /**
  * A checkbox that fills with the accent color and draws its mark on.
- * Birden fazla seçime izin veren onay kutusu: işaretlenince vurgu rengiyle dolar.
  *
  * @tag bb-checkbox
  * @summary Form-associated checkbox with an indeterminate state and an optional description.
@@ -157,8 +156,7 @@ export class BbCheckbox extends FormControlMixin(BonbonElement) {
           data-testid=${testid('mark')}
         >
           <path class="check" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"></path>
-          <path class="minus" d="M6 12h12" pathLength="1"></path>
-        </svg></span
+          <path class="minus" d="M6 12h12" pathLength="1"></path></svg></span
       ><span class="text"
         ><span part="label" data-testid=${testid('label')}><slot></slot></span
         ><span part="description" data-testid=${testid('description')}

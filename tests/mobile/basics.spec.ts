@@ -81,7 +81,7 @@ test.describe('simple components fit a phone', () => {
     'progress',
     'loading-dots',
     'theme-toggle',
-  'editor',
+    'editor',
     'time-picker',
     'sidebar',
     'field-group',
@@ -233,7 +233,7 @@ test.describe('bb-card on a phone', () => {
       // The stretched link lies over the body, so tap the spot rather than the covered element.
       const { x, y } = await center(page.getByTestId(`${id}__body`));
       await page.touchscreen.tap(x, y);
-      await expect(page).toHaveURL(/#detay$/);
+      await expect(page).toHaveURL(/#detail$/);
       expect(await clicks()).toBe(1);
     });
   }
@@ -246,7 +246,7 @@ test.describe('bb-card on a phone', () => {
     await page.getByTestId('footer-action').tap();
     await expect.poll(clicks).toBe(1);
     expect(await links()).toBe(0);
-    expect(page.url()).not.toContain('#detay');
+    expect(page.url()).not.toContain('#detail');
   });
 
   test('a linked card does not stay lifted or pressed after a tap', async ({ page }) => {
@@ -255,7 +255,7 @@ test.describe('bb-card on a phone', () => {
     const rest = await depth(base);
     const { x, y } = await center(page.getByTestId('link__body'));
     await page.touchscreen.tap(x, y);
-    await expect(page).toHaveURL(/#detay$/);
+    await expect(page).toHaveURL(/#detail$/);
     await expect.poll(() => depth(base)).toEqual(rest);
   });
 
@@ -266,7 +266,7 @@ test.describe('bb-card on a phone', () => {
       const clicks = await count(page.getByTestId(id), 'click');
       await swipeUpFrom(page, page.getByTestId(id));
       expect(await clicks()).toBe(0);
-      expect(page.url()).not.toContain('#detay');
+      expect(page.url()).not.toContain('#detail');
     });
   }
 

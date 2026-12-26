@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,33 +12,33 @@
         <bb-toast
           data-testid="standalone"
           variant="success"
-          heading="Kaydedildi"
+          heading="Saved"
           duration="0"
           dismissible
-          >Değişiklikler kaydedildi.</bb-toast
+          >Changes saved.</bb-toast
         >
         <bb-toast data-testid="standalone-error" variant="error" duration="0" dismissible
-          >Bağlantı kurulamadı.</bb-toast
+          >No connection.</bb-toast
         >
       </section>
 
       <section data-testid="story-region">
         <bb-toast-region data-testid="region" placement="bottom-end" max="3"></bb-toast-region>
         <button type="button" data-testid="api-info-btn" style="min-width: 44px; min-height: 44px">
-          Bilgi bildirimi göster
+          Show an info message
         </button>
         <button type="button" data-testid="api-error-btn" style="min-width: 44px; min-height: 44px">
-          Hata bildirimi göster
+          Show an error message
         </button>
         <button
           type="button"
           data-testid="api-sticky-btn"
           style="min-width: 44px; min-height: 44px"
         >
-          Kalıcı bildirim göster
+          Show a message that stays
         </button>
         <button type="button" data-testid="api-burst-btn" style="min-width: 44px; min-height: 44px">
-          Beş bildirim göster
+          Show five messages
         </button>
         <output data-testid="action-result"></output>
       </section>
@@ -51,22 +51,27 @@
 
       document.querySelector('[data-testid="api-info-btn"]').addEventListener('click', () => {
         toast({
-          message: 'Paket yola çıktı.',
-          heading: 'Kargo',
+          message: 'The parcel is on its way.',
+          heading: 'Shipping',
           testId: 'api-info',
           duration: 4000,
         });
       });
       document.querySelector('[data-testid="api-error-btn"]').addEventListener('click', () => {
-        toast({ message: 'Ödeme alınamadı.', variant: 'error', testId: 'api-error', duration: 0 });
+        toast({
+          message: 'The payment failed.',
+          variant: 'error',
+          testId: 'api-error',
+          duration: 0,
+        });
       });
       document.querySelector('[data-testid="api-sticky-btn"]').addEventListener('click', () => {
         toast({
-          message: 'Silme işlemi geri alınabilir.',
+          message: 'You can undo the deletion.',
           testId: 'api-sticky',
           duration: 0,
           action: {
-            label: 'Geri al',
+            label: 'Undo',
             onClick: () => {
               result.textContent = 'undo';
             },
@@ -75,7 +80,7 @@
       });
       document.querySelector('[data-testid="api-burst-btn"]').addEventListener('click', () => {
         for (let i = 1; i <= 5; i += 1) {
-          toast({ message: `Bildirim ${i}`, testId: `burst-${i}`, duration: 0 });
+          toast({ message: `Notification ${i}`, testId: `burst-${i}`, duration: 0 });
         }
       });
     </script>

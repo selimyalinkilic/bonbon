@@ -21,7 +21,7 @@ test.describe('bb-loading-dots', () => {
 
   test('announces the custom label through a status region', async ({ page }) => {
     const status = page.getByTestId('dots-labelled').getByRole('status');
-    await expect(status).toContainText('Veriler getiriliyor');
+    await expect(status).toContainText('Fetching data');
   });
 
   test('sets data-state="loading" on the host', async ({ page }) => {

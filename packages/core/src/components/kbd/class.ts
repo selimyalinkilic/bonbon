@@ -31,7 +31,6 @@ const OTHER: Readonly<Record<string, Key>> = { mod: ['Ctrl', 'Control'], alt: ['
 
 /**
  * Keys to press, drawn as key caps.
- * Basılacak tuşlar, klavye tuşu gibi çizilir.
  *
  * @tag bb-kbd
  * @summary Keyboard shortcut as key caps; `Mod` is Command on a Mac and Control elsewhere.

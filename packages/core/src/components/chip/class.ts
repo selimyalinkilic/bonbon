@@ -12,7 +12,6 @@ const CLOSE = 'M6 6l12 12M18 6L6 18';
 
 /**
  * A small piece of input or a filter that can be removed.
- * Kaldırılabilen küçük etiket: bir filtre ya da seçim.
  *
  * @tag bb-chip
  * @summary Pill with text, an optional icon and an optional remove button.

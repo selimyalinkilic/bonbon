@@ -1,9 +1,9 @@
 # bb-loading-dots
 
-Üç pastel noktanın sırayla zıpladığı yükleniyor göstergesi. `role="status"` ve görünmez bir etiketi vardır.
+Three pastel dots that jump one after the other. It has `role="status"` and a hidden label.
 
-- `size`: `sm`, `md` (varsayılan) ya da `lg`.
-- `label`: boş bırakılırsa dilden gelir ("Yükleniyor" / "Loading").
-- Azaltılmış harekette noktalar zıplamaz, yalnızca solar.
+- `size`: `sm`, `md` (default) or `lg`.
+- `label`: "Loading" when it is empty.
+- Under reduced motion the dots only fade.
 
-Ayrıntılar için `bb-loading-dots.mdx` sayfasına bak.
+See `bb-loading-dots.mdx` for the details.

@@ -22,7 +22,7 @@ pnpm build && pnpm lint && pnpm typecheck && pnpm test
 ## Privacy
 
 No tracked file may contain personal data, employer or customer names, absolute local paths,
-credentials or internal hostnames. Use neutral example content (`example.com`, "Deniz").
+credentials or internal hostnames. Use neutral example content (`example.com`, "Robin").
 `pnpm guard:privacy` runs in the pre-commit hook and in CI. To add your own private patterns,
 copy `.guard-patterns.example` to `.guard-patterns` (untracked) and edit it. The guard reports
 only "private pattern #n", never the pattern.

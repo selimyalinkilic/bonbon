@@ -10,7 +10,6 @@ import { styles } from './popover.styles.js';
 
 /**
  * A small panel that opens next to its button and holds any content.
- * Düğmesinin yanında açılan, içine her şey konabilen küçük panel.
  *
  * @tag bb-popover
  * @summary Non-modal panel anchored to its trigger, closed by Escape, a click elsewhere or tabbing out.

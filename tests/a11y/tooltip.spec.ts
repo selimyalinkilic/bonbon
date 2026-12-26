@@ -17,13 +17,13 @@ test.describe('bb-tooltip accessibility', () => {
     page,
   }) => {
     const trigger = page.getByTestId('tip-trigger');
-    await expect(trigger).toHaveAccessibleName('Kargo');
-    await expect(trigger).toHaveAccessibleDescription('Kargo bilgisi');
+    await expect(trigger).toHaveAccessibleName('Shipping');
+    await expect(trigger).toHaveAccessibleDescription('About shipping');
   });
 
   test('a rich content slot is the description of the trigger', async ({ page }) => {
     await expect(page.getByTestId('tip-rich-trigger')).toHaveAccessibleDescription(
-      /yedi günde iade/,
+      /within seven days/,
     );
   });
 
@@ -42,7 +42,7 @@ test.describe('bb-tooltip accessibility', () => {
   test('a disabled tooltip keeps the trigger name without a description popup', async ({
     page,
   }) => {
-    await expect(page.getByTestId('tip-disabled-trigger')).toHaveAccessibleName('Kapalı ipucu');
+    await expect(page.getByTestId('tip-disabled-trigger')).toHaveAccessibleName('Disabled tooltip');
     await expect(tooltip(page, 'tip-disabled').tooltip).toBeHidden();
   });
 });

@@ -9,7 +9,6 @@ import { styles } from './sortable.styles.js';
 
 /**
  * A list whose entries can be put in another order, with the pointer or the keyboard.
- * Sırası sürükleyerek ya da klavyeyle değişen liste.
  *
  * @tag bb-sortable
  * @summary List with a drag handle on every entry; works with mouse, touch and keyboard.

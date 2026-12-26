@@ -16,7 +16,7 @@ import { renderEmail, welcome } from '@bonbon-ui/email';
 const { html, text, warnings } = renderEmail(
   welcome,
   {
-    name: 'Deniz',
+    name: 'Robin',
     ctaUrl: 'https://app.example.com/start',
     unsubscribeUrl: 'https://app.example.com/unsubscribe',
   },
@@ -24,7 +24,7 @@ const { html, text, warnings } = renderEmail(
 );
 ```
 
-Templates: `welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weeklyDigest`, `notification`, each in Turkish and English. `npx bonbon-email preview` shows them all in the browser.
+Templates: `welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weeklyDigest`, `notification`, in English. `npx bonbon-email preview` shows them all in the browser.
 
 ## Links
 

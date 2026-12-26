@@ -11,17 +11,17 @@ import { test } from 'node:test';
 import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-input renders Declarative Shadow DOM with its label', async (t) => {
-  const result = await renderComponent('input', { attrs: { label: 'Ad soyad' } });
+  const result = await renderComponent('input', { attrs: { label: 'Full name' } });
   assertDsd(result);
   assert.match(result.html, /part="label"/);
-  assert.match(result.html, /Ad soyad/);
+  assert.match(result.html, /Full name/);
   assert.match(result.html, /part="input"/);
   t.assert.snapshot(result.html);
 });
 
 test('bb-input password renders the native password type with a reveal button', async () => {
   const result = await renderComponent('input', {
-    attrs: { type: 'password', reveal: true, label: 'Parola' },
+    attrs: { type: 'password', reveal: true, label: 'Password' },
   });
   assertDsd(result);
   assert.match(result.html, /type="password"/);
@@ -30,9 +30,9 @@ test('bb-input password renders the native password type with a reveal button', 
 
 test('bb-input invalid error renders the live region with the custom message', async () => {
   const result = await renderComponent('input', {
-    attrs: { error: 'Bu ad alınmış', label: 'Kullanıcı adı' },
+    attrs: { error: 'This name is taken', label: 'User name' },
   });
   assertDsd(result);
   assert.match(result.html, /aria-live="polite"/);
-  assert.match(result.html, /Bu ad alınmış/);
+  assert.match(result.html, /This name is taken/);
 });

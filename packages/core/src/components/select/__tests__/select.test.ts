@@ -69,22 +69,22 @@ afterEach(() => {
 describe('bb-select value and display', () => {
   it('shows the text of an option rendered by Lit, without its binding markers', async () => {
     const { el } = await fixture(
-      'name="dil" label="Dil"',
-      '<bb-option value="tr" selected><!--?lit$747068023$-->Türkçe</bb-option><bb-option value="en"><!--?lit$747068024$-->English</bb-option>',
+      'name="lang" label="Language"',
+      '<bb-option value="de" selected><!--?lit$747068023$-->Deutsch</bb-option><bb-option value="en"><!--?lit$747068024$-->English</bb-option>',
     );
-    expect(option(el, 'tr').label).toBe('Türkçe');
-    expect(part(el, 'value').textContent?.trim()).toBe('Türkçe');
+    expect(option(el, 'de').label).toBe('Deutsch');
+    expect(part(el, 'value').textContent?.trim()).toBe('Deutsch');
   });
 
   it('takes the value of the option marked selected in markup', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     expect(el.value).toBe('bursa');
     expect(el.getAttribute('data-value')).toBe('bursa');
     expect(part(el, 'value').textContent?.trim()).toBe('Bursa');
   });
 
   it('marks only the chosen option as selected', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     expect(option(el, 'bursa').selected).toBe(true);
     expect(option(el, 'ankara').selected).toBe(false);
     expect(option(el, 'bursa').getAttribute('aria-selected')).toBe('true');
@@ -93,16 +93,16 @@ describe('bb-select value and display', () => {
 
   it('shows the placeholder and no data-value when nothing is chosen', async () => {
     const { el } = await fixture(
-      'name="sehir" label="Şehir" placeholder="Şehir seç"',
+      'name="city" label="City" placeholder="Choose a city"',
       OPTIONS.replace(' selected', ''),
     );
     expect(el.value).toBe('');
     expect(el.hasAttribute('data-value')).toBe(false);
-    expect(part(el, 'value').textContent?.trim()).toBe('Şehir seç');
+    expect(part(el, 'value').textContent?.trim()).toBe('Choose a city');
   });
 
   it('exposes the trigger as a combobox that is collapsed', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     expect(trigger(el).getAttribute('role')).toBe('combobox');
     expect(trigger(el).getAttribute('aria-expanded')).toBe('false');
   });
@@ -110,12 +110,12 @@ describe('bb-select value and display', () => {
 
 describe('bb-select form participation', () => {
   it('submits the value under its name', async () => {
-    const { form } = await fixture('name="sehir" label="Şehir"');
-    expect(new FormData(form).get('sehir')).toBe('bursa');
+    const { form } = await fixture('name="city" label="City"');
+    expect(new FormData(form).get('city')).toBe('bursa');
   });
 
   it('restores the initial value on form reset', async () => {
-    const { form, el } = await fixture('name="sehir" label="Şehir"');
+    const { form, el } = await fixture('name="city" label="City"');
     el.value = 'edirne';
     await el.updateComplete;
     form.reset();
@@ -124,7 +124,7 @@ describe('bb-select form participation', () => {
 
   it('is invalid when required and nothing is chosen', async () => {
     const { el } = await fixture(
-      'name="sehir" label="Şehir" required',
+      'name="city" label="City" required',
       OPTIONS.replace(' selected', ''),
     );
     expect(el.checkValidity()).toBe(false);
@@ -136,7 +136,7 @@ describe('bb-select form participation', () => {
 
 describe('bb-select keyboard (APG select-only combobox)', () => {
   it('opens with ArrowDown and moves past the disabled option', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     trigger(el).focus();
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
@@ -147,7 +147,7 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
   });
 
   it('commits the active option with Enter', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     trigger(el).focus();
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
@@ -158,7 +158,7 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
   });
 
   it('jumps to the first and last enabled option with Home and End', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     trigger(el).focus();
     await userEvent.keyboard('{Home}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
@@ -168,7 +168,7 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
   });
 
   it('closes with Escape and keeps the value', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     trigger(el).focus();
     await userEvent.keyboard('{ArrowDown}');
     await vi.waitFor(() => expect(el.getAttribute('data-state')).toBe('open'));
@@ -179,7 +179,7 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
   });
 
   it('changes the value by typing a letter while closed', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     trigger(el).focus();
     await userEvent.keyboard('d');
     expect(el.value).toBe('denizli');
@@ -188,7 +188,7 @@ describe('bb-select keyboard (APG select-only combobox)', () => {
 
 describe('bb-select options', () => {
   it('chooses an option on click and closes the list', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     await openList(el);
     option(el, 'ankara').click();
     expect(el.value).toBe('ankara');
@@ -196,14 +196,14 @@ describe('bb-select options', () => {
   });
 
   it('ignores a click on a disabled option', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     await openList(el);
     option(el, 'mugla').click();
     expect(el.value).toBe('bursa');
   });
 
   it('sets aria-disabled on a disabled option', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     expect(option(el, 'mugla').getAttribute('aria-disabled')).toBe('true');
     expect(option(el, 'ankara').hasAttribute('aria-disabled')).toBe(false);
   });
@@ -211,7 +211,7 @@ describe('bb-select options', () => {
 
 describe('bb-select events', () => {
   it('fires input and change once when the value changes', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     const input = vi.fn();
     const change = vi.fn();
     el.addEventListener('input', input);
@@ -223,7 +223,7 @@ describe('bb-select events', () => {
   });
 
   it('fires no change when the same option is chosen again', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     const change = vi.fn();
     el.addEventListener('change', change);
     await openList(el);
@@ -232,7 +232,7 @@ describe('bb-select events', () => {
   });
 
   it('fires bb-open and bb-close around the list', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     const opened = vi.fn();
     const closed = vi.fn();
     el.addEventListener('bb-open', opened);
@@ -246,7 +246,7 @@ describe('bb-select events', () => {
 
 describe('bb-select disabled', () => {
   it('disables the trigger and does not open', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir" disabled');
+    const { el } = await fixture('name="city" label="City" disabled');
     expect(trigger(el).disabled).toBe(true);
     trigger(el).click();
     await el.updateComplete;
@@ -256,7 +256,7 @@ describe('bb-select disabled', () => {
 
 describe('bb-select motion state', () => {
   it('carries data-animating while the list opens and closes, and clears it afterwards', async () => {
-    const { el } = await fixture('name="sehir" label="Şehir"');
+    const { el } = await fixture('name="city" label="City"');
     expect(el.hasAttribute('data-animating')).toBe(false);
     trigger(el).click();
     await el.updateComplete;

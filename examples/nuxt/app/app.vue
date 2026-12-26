@@ -20,7 +20,7 @@ import { toast } from 'bonbon-ui/toast';
 
 useHead({ title: 'bonbonUI on Nuxt' });
 
-const name = ref('Deniz');
+const name = ref('Robin');
 const language = ref('en');
 const newsletter = ref(true);
 const terms = ref(false);
@@ -54,7 +54,7 @@ function remove() {
             <BbInput v-model="name" label="Name" name="name" />
             <BbSelect v-model="language" label="Language">
               <BbOption value="en">English</BbOption>
-              <BbOption value="tr">Türkçe</BbOption>
+              <BbOption value="de">Deutsch</BbOption>
             </BbSelect>
             <BbProgress label="Profile complete" :value="saved > 0 ? 100 : 60" show-value />
           </div>

@@ -12,17 +12,17 @@ import { assertDsd, renderComponent } from './harness.ts';
 test('bb-badge renders Declarative Shadow DOM with its text', async (t) => {
   const result = await renderComponent('badge', {
     attrs: { variant: 'success' },
-    content: 'Hazır',
+    content: 'Ready',
   });
   assertDsd(result);
-  assert.match(result.html, />Hazır</);
+  assert.match(result.html, />Ready</);
   t.assert.snapshot(result.html);
 });
 
 test('bb-badge live renders role="status" and a decorative dot when dot is set', async () => {
   const result = await renderComponent('badge', {
     attrs: { live: true, dot: true, variant: 'warning' },
-    content: 'Bekliyor',
+    content: 'Waiting',
   });
   assertDsd(result);
   assert.match(result.html, /role="status"/);

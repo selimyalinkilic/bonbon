@@ -21,7 +21,7 @@ test.describe('@bonbon-ui/vue smoke', () => {
 
   test('named slot content is projected into bb-card', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('bb-card > span[slot="heading"]')).toHaveText('Başlık');
+    await expect(page.locator('bb-card > span[slot="heading"]')).toHaveText('Heading');
   });
 
   test('v-model on BbTabs follows the selected tab', async ({ page }) => {

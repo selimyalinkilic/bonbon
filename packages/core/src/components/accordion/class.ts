@@ -14,7 +14,6 @@ const LEVELS = new Set([2, 3, 4, 5, 6]);
 
 /**
  * A stack of accordion items; with `exclusive` only one item stays open at a time.
- * Başlığa basınca içeriği yaylanarak açan öğelerin kapsayıcısı.
  *
  * @tag bb-accordion
  * @summary Group of accordion items, optionally exclusive.
@@ -93,7 +92,6 @@ export class BbAccordion extends BonbonElement {
 
 /**
  * One collapsible section: a native `details` and `summary` inside a heading of the right level.
- * Tek bir açılır bölüm: başlık seviyesi doğru, yerel `details` üzerinde.
  *
  * @tag bb-accordion-item
  * @summary Collapsible section with a heading, indicator and spring-open content.

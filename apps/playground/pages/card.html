@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,41 +10,41 @@
     <main>
       <section data-testid="story-default">
         <bb-card data-testid="plain" accent="lilac">
-          <span slot="eyebrow">Rehber</span>
-          <h3 slot="heading">Kargo takibi</h3>
-          <p>Takip kodunuzu sipariş sayfasından bulabilirsiniz.</p>
+          <span slot="eyebrow">Guide</span>
+          <h3 slot="heading">Track a parcel</h3>
+          <p>Your tracking code is on the order page.</p>
         </bb-card>
         <bb-card data-testid="media" elevation="flat" accent="mint">
           <svg slot="media" viewBox="0 0 10 10" aria-hidden="true" data-testid="media-art">
             <rect width="10" height="10" />
           </svg>
-          <h3 slot="heading">Görselli kart</h3>
-          <p>Üstte bir görsel bulunur.</p>
+          <h3 slot="heading">Card with a picture</h3>
+          <p>There is a picture above.</p>
         </bb-card>
       </section>
 
       <section data-testid="story-link">
-        <button type="button" data-testid="before-link">Önceki</button>
-        <bb-card data-testid="link" href="/pages/card.html#detay">
-          <span slot="eyebrow">Yazı</span>
-          <h3 slot="heading">Detaylı okuma</h3>
-          <p>Tüm kart bağlantıdır.</p>
-          <button slot="footer" type="button" data-testid="footer-action">Beğen</button>
+        <button type="button" data-testid="before-link">Previous</button>
+        <bb-card data-testid="link" href="/pages/card.html#detail">
+          <span slot="eyebrow">Article</span>
+          <h3 slot="heading">Read in detail</h3>
+          <p>The whole card is a link.</p>
+          <button slot="footer" type="button" data-testid="footer-action">Like</button>
         </bb-card>
-        <button type="button" data-testid="after-link">Sonraki</button>
+        <button type="button" data-testid="after-link">Next</button>
       </section>
 
       <section data-testid="story-slotted-link">
         <bb-card data-testid="slotted-link">
-          <a slot="heading" href="/pages/card.html#detay" data-testid="slotted-anchor"
-            >Doğrudan bağlantı</a
+          <a slot="heading" href="/pages/card.html#detail" data-testid="slotted-anchor"
+            >Direct link</a
           >
-          <p>Bağlantı başlığın içindedir.</p>
+          <p>The link is in the heading.</p>
         </bb-card>
       </section>
 
-      <section id="detay" data-testid="target">
-        <p>Hedef bölüm.</p>
+      <section id="detail" data-testid="target">
+        <p>Target section.</p>
       </section>
     </main>
   </body>

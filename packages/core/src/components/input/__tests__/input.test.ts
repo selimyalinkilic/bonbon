@@ -52,7 +52,7 @@ afterEach(() => {
 
 describe('bb-input properties', () => {
   it('is a text input by default with an empty value and data-state valid', async () => {
-    const el = await fixture('<bb-input label="Ad soyad"></bb-input>');
+    const el = await fixture('<bb-input label="Full name"></bb-input>');
     expect(nativeInput(el).type).toBe('text');
     expect(el.value).toBe('');
     expect(el.getAttribute('data-state')).toBe('valid');
@@ -61,11 +61,11 @@ describe('bb-input properties', () => {
 
   it('passes type, placeholder, pattern and length limits to the native input', async () => {
     const el = await fixture(
-      '<bb-input type="tel" placeholder="Numara" pattern="[0-9]+" minlength="2" maxlength="9"></bb-input>',
+      '<bb-input type="tel" placeholder="Number" pattern="[0-9]+" minlength="2" maxlength="9"></bb-input>',
     );
     const input = nativeInput(el);
     expect(input.type).toBe('tel');
-    expect(input.placeholder).toBe('Numara');
+    expect(input.placeholder).toBe('Number');
     expect(input.getAttribute('pattern')).toBe('[0-9]+');
     expect(input.minLength).toBe(2);
     expect(input.maxLength).toBe(9);
@@ -78,9 +78,9 @@ describe('bb-input properties', () => {
 
   it('follows the value property into the native input', async () => {
     const el = await fixture('<bb-input></bb-input>');
-    el.value = 'Deniz';
+    el.value = 'Robin';
     await el.updateComplete;
-    expect(nativeInput(el).value).toBe('Deniz');
+    expect(nativeInput(el).value).toBe('Robin');
     expect(el.hasAttribute('data-empty')).toBe(false);
   });
 
@@ -92,55 +92,43 @@ describe('bb-input properties', () => {
   });
 
   it('renders the label and description slots with their test ids', async () => {
-    const el = await fixture(`<bb-input data-testid="named" label="Kullanıcı adı">
-      <span slot="description">Harf ve rakam kullan</span></bb-input>`);
+    const el = await fixture(`<bb-input data-testid="named" label="User name">
+      <span slot="description">Use letters and digits</span></bb-input>`);
     for (const name of ['label', 'control', 'input', 'description', 'error', 'field']) {
       expect(el.shadowRoot?.querySelector(`[data-testid="named__${name}"]`)).not.toBeNull();
     }
-    expect(part(el, 'label')?.textContent?.trim()).toBe('Kullanıcı adı');
+    expect(part(el, 'label')?.textContent?.trim()).toBe('User name');
   });
 });
 
 describe('bb-input validation', () => {
-  it('reports valueMissing with the Turkish message when required is empty', async () => {
+  it('reports valueMissing when required is empty', async () => {
     const el = await fixture('<bb-input required></bb-input>');
     expect(el.validity?.valueMissing).toBe(true);
-    expect(el.validationMessage).toBe('Bu alanı doldurman gerekiyor');
+    expect(el.validationMessage).toBe('Please fill in this field');
     expect(el.checkValidity()).toBe(false);
   });
 
-  it('reports the same required message in English under lang="en"', async () => {
-    const el = await fixture('<div lang="en"><bb-input required></bb-input></div>');
-    const input = el.closest('div')?.querySelector('bb-input') as BbInput;
-    expect(input.validationMessage).toBe('Please fill in this field');
-  });
-
-  it('reports typeMismatch for an email type with an invalid value in Turkish and English', async () => {
-    const tr = await fixture('<bb-input type="email" value="deniz"></bb-input>');
-    expect(tr.validity?.typeMismatch).toBe(true);
-    expect(tr.validationMessage).toBe('Bu alan için geçerli bir değer gir');
-
-    const en = await fixture(
-      '<div lang="en"><bb-input type="email" value="deniz"></bb-input></div>',
-    );
-    const enInput = en.closest('div')?.querySelector('bb-input') as BbInput;
-    expect(enInput.validationMessage).toBe('Enter a valid value for this field');
+  it('reports typeMismatch for an email type with an invalid value', async () => {
+    const el = await fixture('<bb-input type="email" value="robin"></bb-input>');
+    expect(el.validity?.typeMismatch).toBe(true);
+    expect(el.validationMessage).toBe('Enter a valid value for this field');
   });
 
   it('reports patternMismatch when the value does not match the pattern', async () => {
     const el = await fixture('<bb-input pattern="[0-9]{5}" value="12"></bb-input>');
     expect(el.validity?.patternMismatch).toBe(true);
-    expect(el.validationMessage).toBe('Değer istenen biçimde değil');
+    expect(el.validationMessage).toBe('The value does not match the requested format');
   });
 
   it('checks minlength and maxlength on a preset value', async () => {
     const short = await fixture('<bb-input minlength="3" value="ab"></bb-input>');
     expect(short.validity?.tooShort).toBe(true);
-    expect(short.validationMessage).toBe('Bu değer çok kısa');
+    expect(short.validationMessage).toBe('This value is too short');
 
     const long = await fixture('<bb-input maxlength="5" value="abcdefgh"></bb-input>');
     expect(long.validity?.tooLong).toBe(true);
-    expect(long.validationMessage).toBe('Bu değer çok uzun');
+    expect(long.validationMessage).toBe('This value is too long');
   });
 
   it('reports the length messages in English under lang="en"', async () => {
@@ -151,20 +139,20 @@ describe('bb-input validation', () => {
 
   it('is valid when the value satisfies every constraint', async () => {
     const el = await fixture(
-      '<bb-input required minlength="2" pattern="[a-z]+" value="deniz"></bb-input>',
+      '<bb-input required minlength="2" pattern="[a-z]+" value="robin"></bb-input>',
     );
     expect(el.validity?.valid).toBe(true);
     expect(el.getAttribute('data-state')).toBe('valid');
   });
 
   it('shows the message inline and marks the field invalid once the user has committed', async () => {
-    const el = await fixture('<bb-input label="Zorunlu" required></bb-input>');
+    const el = await fixture('<bb-input label="Required" required></bb-input>');
     expect(part(el, 'error')?.textContent?.trim()).toBe('');
     el.dispatchEvent(new Event('invalid'));
     await el.updateComplete;
     expect(el.getAttribute('data-state')).toBe('invalid');
     expect(nativeInput(el).getAttribute('aria-invalid')).toBe('true');
-    expect(part(el, 'error')?.textContent).toContain('Bu alanı doldurman gerekiyor');
+    expect(part(el, 'error')?.textContent).toContain('Please fill in this field');
   });
 
   it('announces the error in a polite live region linked from the input', async () => {
@@ -177,18 +165,18 @@ describe('bb-input validation', () => {
   });
 
   it('uses the error attribute as a custom error that is shown at once', async () => {
-    const el = await fixture('<bb-input error="Bu ad alınmış"></bb-input>');
+    const el = await fixture('<bb-input error="This name is taken"></bb-input>');
     expect(el.validity?.customError).toBe(true);
-    expect(el.validationMessage).toBe('Bu ad alınmış');
+    expect(el.validationMessage).toBe('This name is taken');
     expect(el.getAttribute('data-state')).toBe('invalid');
-    expect(part(el, 'error')?.textContent).toContain('Bu ad alınmış');
+    expect(part(el, 'error')?.textContent).toContain('This name is taken');
   });
 
   it('clears the inline message once the value is fixed', async () => {
     const el = await fixture('<bb-input required></bb-input>');
     el.dispatchEvent(new Event('invalid'));
     await el.updateComplete;
-    el.value = 'Deniz';
+    el.value = 'Robin';
     await el.updateComplete;
     expect(el.getAttribute('data-state')).toBe('valid');
     expect(part(el, 'error')?.textContent?.trim()).toBe('');
@@ -201,9 +189,9 @@ describe('bb-input editing and events', () => {
     const spy = vi.fn();
     el.addEventListener('input', spy);
     await userEvent.click(nativeInput(el));
-    await userEvent.keyboard('Deniz');
+    await userEvent.keyboard('Robin');
     await el.updateComplete;
-    expect(el.value).toBe('Deniz');
+    expect(el.value).toBe('Robin');
     expect(spy).toHaveBeenCalled();
   });
 
@@ -212,13 +200,13 @@ describe('bb-input editing and events', () => {
     const spy = vi.fn();
     el.addEventListener('change', spy);
     await userEvent.click(nativeInput(el));
-    await userEvent.keyboard('Deniz');
+    await userEvent.keyboard('Robin');
     await userEvent.tab();
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
   it('submits the enclosing form on Enter', async () => {
-    const { form, el } = await formFixture('<bb-input name="ad" value="Deniz"></bb-input>');
+    const { form, el } = await formFixture('<bb-input name="name" value="Robin"></bb-input>');
     const submit = vi.fn((event: Event) => event.preventDefault());
     form.addEventListener('submit', submit);
     nativeInput(el).focus();
@@ -234,7 +222,7 @@ describe('bb-input clear button', () => {
   });
 
   it('appears while the field has a value and disappears when it is cleared', async () => {
-    const el = await fixture('<bb-input clearable value="Deniz"></bb-input>');
+    const el = await fixture('<bb-input clearable value="Robin"></bb-input>');
     expect(part(el, 'clear')).not.toBeNull();
     (part(el, 'clear') as HTMLButtonElement).click();
     await el.updateComplete;
@@ -243,22 +231,19 @@ describe('bb-input clear button', () => {
   });
 
   it('is absent when the field is readonly or disabled even with a value', async () => {
-    const readonly = await fixture('<bb-input clearable readonly value="Salt okunur"></bb-input>');
+    const readonly = await fixture('<bb-input clearable readonly value="Read only"></bb-input>');
     expect(part(readonly, 'clear')).toBeNull();
-    const disabled = await fixture('<bb-input clearable disabled value="Devre dışı"></bb-input>');
+    const disabled = await fixture('<bb-input clearable disabled value="Disabled"></bb-input>');
     expect(part(disabled, 'clear')).toBeNull();
   });
 
-  it('is labelled in Turkish and English', async () => {
-    const tr = await fixture('<bb-input clearable value="Deniz"></bb-input>');
-    expect(part(tr, 'clear')?.getAttribute('aria-label')).toBe('Temizle');
-    const en = await fixture('<div lang="en"><bb-input clearable value="Deniz"></bb-input></div>');
-    const enInput = en.closest('div')?.querySelector('bb-input') as BbInput;
-    expect(part(enInput, 'clear')?.getAttribute('aria-label')).toBe('Clear');
+  it('is labelled', async () => {
+    const el = await fixture('<bb-input clearable value="Robin"></bb-input>');
+    expect(part(el, 'clear')?.getAttribute('aria-label')).toBe('Clear');
   });
 
   it('dispatches input, change and bb-clear in that order when pressed', async () => {
-    const el = await fixture('<bb-input clearable value="Deniz"></bb-input>');
+    const el = await fixture('<bb-input clearable value="Robin"></bb-input>');
     const order: string[] = [];
     el.addEventListener('input', () => order.push('input'));
     el.addEventListener('change', () => order.push('change'));
@@ -270,23 +255,23 @@ describe('bb-input clear button', () => {
 
 describe('bb-input password reveal', () => {
   it('shows no reveal button unless reveal is set on a password field', async () => {
-    const plain = await fixture('<bb-input type="password" value="gizli"></bb-input>');
+    const plain = await fixture('<bb-input type="password" value="secret"></bb-input>');
     expect(part(plain, 'reveal')).toBeNull();
-    const text = await fixture('<bb-input reveal value="gizli"></bb-input>');
+    const text = await fixture('<bb-input reveal value="secret"></bb-input>');
     expect(part(text, 'reveal')).toBeNull();
   });
 
   it('switches the native type between password and text and relabels the button', async () => {
-    const el = await fixture('<bb-input type="password" reveal value="gizli"></bb-input>');
+    const el = await fixture('<bb-input type="password" reveal value="secret"></bb-input>');
     expect(nativeInput(el).type).toBe('password');
     const button = part(el, 'reveal') as HTMLButtonElement;
-    expect(button.getAttribute('aria-label')).toBe('Parolayı göster');
+    expect(button.getAttribute('aria-label')).toBe('Show password');
 
     button.click();
     await el.updateComplete;
     expect(nativeInput(el).type).toBe('text');
     expect((part(el, 'reveal') as HTMLButtonElement).getAttribute('aria-label')).toBe(
-      'Parolayı gizle',
+      'Hide password',
     );
 
     (part(el, 'reveal') as HTMLButtonElement).click();
@@ -296,7 +281,7 @@ describe('bb-input password reveal', () => {
 
   it('labels the reveal button in English under lang="en"', async () => {
     const el = await fixture(
-      '<div lang="en"><bb-input type="password" reveal value="gizli"></bb-input></div>',
+      '<div lang="en"><bb-input type="password" reveal value="secret"></bb-input></div>',
     );
     const input = el.closest('div')?.querySelector('bb-input') as BbInput;
     expect(part(input, 'reveal')?.getAttribute('aria-label')).toBe('Show password');
@@ -305,42 +290,42 @@ describe('bb-input password reveal', () => {
 
 describe('bb-input disabled and readonly', () => {
   it('disables the native input and keeps the value', async () => {
-    const el = await fixture('<bb-input disabled value="Devre dışı"></bb-input>');
+    const el = await fixture('<bb-input disabled value="Disabled"></bb-input>');
     expect(nativeInput(el).disabled).toBe(true);
-    expect(el.value).toBe('Devre dışı');
+    expect(el.value).toBe('Disabled');
     expect(el.getAttribute('data-state')).toBe('valid');
   });
 
   it('keeps a readonly value that cannot be edited', async () => {
-    const el = await fixture('<bb-input readonly value="Salt okunur"></bb-input>');
+    const el = await fixture('<bb-input readonly value="Read only"></bb-input>');
     expect(nativeInput(el).readOnly).toBe(true);
     await userEvent.click(nativeInput(el));
     await userEvent.keyboard('x');
-    expect(el.value).toBe('Salt okunur');
+    expect(el.value).toBe('Read only');
   });
 });
 
 describe('bb-input form association', () => {
   it('submits the value under its name in FormData', async () => {
-    const { form, el } = await formFixture('<bb-input name="ad" value="Deniz"></bb-input>');
+    const { form, el } = await formFixture('<bb-input name="name" value="Robin"></bb-input>');
     expect(el.form).toBe(form);
-    expect(new FormData(form).get('ad')).toBe('Deniz');
+    expect(new FormData(form).get('name')).toBe('Robin');
   });
 
   it('restores the initial value on form reset', async () => {
-    const { form, el } = await formFixture('<bb-input name="not" value="Varsayılan"></bb-input>');
-    el.value = 'Değişti';
+    const { form, el } = await formFixture('<bb-input name="note" value="Default"></bb-input>');
+    el.value = 'Changed';
     await el.updateComplete;
     form.reset();
     await el.updateComplete;
-    expect(el.value).toBe('Varsayılan');
-    expect(nativeInput(el).value).toBe('Varsayılan');
+    expect(el.value).toBe('Default');
+    expect(nativeInput(el).value).toBe('Default');
   });
 
   it('clears a typed value on reset when the default is empty', async () => {
-    const { form, el } = await formFixture('<bb-input name="ad"></bb-input>');
+    const { form, el } = await formFixture('<bb-input name="name"></bb-input>');
     await userEvent.click(nativeInput(el));
-    await userEvent.keyboard('Deniz');
+    await userEvent.keyboard('Robin');
     form.reset();
     await el.updateComplete;
     expect(el.value).toBe('');

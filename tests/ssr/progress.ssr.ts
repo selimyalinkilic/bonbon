@@ -12,7 +12,7 @@ import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-progress renders its track, fill and percent text with Declarative Shadow DOM', async (t) => {
   const result = await renderComponent('progress', {
-    attrs: { label: 'Yükleme', value: '40', 'show-value': true },
+    attrs: { label: 'Upload', value: '40', 'show-value': true },
     content: '',
   });
   assertDsd(result);
@@ -24,7 +24,7 @@ test('bb-progress renders its track, fill and percent text with Declarative Shad
 
 test('bb-progress server output carries no ARIA role; the role is added in the browser', async () => {
   const result = await renderComponent('progress', {
-    attrs: { label: 'Yükleme', value: '40' },
+    attrs: { label: 'Upload', value: '40' },
     content: '',
   });
   assertDsd(result);
@@ -34,7 +34,7 @@ test('bb-progress server output carries no ARIA role; the role is added in the b
 
 test('bb-progress indeterminate renders the stripes without a value', async () => {
   const result = await renderComponent('progress', {
-    attrs: { label: 'Hazırlanıyor', indeterminate: true },
+    attrs: { label: 'Preparing', indeterminate: true },
     content: '',
   });
   assertDsd(result);

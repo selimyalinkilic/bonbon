@@ -11,7 +11,6 @@ import { search, type Command } from './search.js';
 
 /**
  * Every command of the app behind one shortcut: type a few letters and press Enter.
- * Uygulamanın bütün komutları tek kısayolda: birkaç harf yaz, Enter'a bas.
  *
  * @tag bb-command
  * @summary Command palette (Ctrl+K) over your own buttons and links, with search, groups and shortcuts.

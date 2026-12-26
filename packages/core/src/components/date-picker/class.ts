@@ -17,7 +17,6 @@ const BETWEEN = ' – ';
 
 /**
  * A date field: type the day the way it is written in the language, or choose it from a calendar.
- * Tarih alanı: günü yaz ya da takvimden seç.
  *
  * @tag bb-date-picker
  * @summary Date or date range input with a calendar; typed in the local order, sent as ISO 8601.

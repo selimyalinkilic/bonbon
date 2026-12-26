@@ -14,17 +14,17 @@ test.describe('bb-switch accessibility', () => {
 
   test('switches expose the switch role with their label as name', async ({ page }) => {
     await expect(page.getByTestId('plain')).toHaveAttribute('role', 'switch');
-    await expect(page.getByTestId('plain')).toHaveAccessibleName('Bildirimler');
-    await expect(page.getByRole('switch', { name: 'Açık' }).first()).toBeVisible();
+    await expect(page.getByTestId('plain')).toHaveAccessibleName('Notifications');
+    await expect(page.getByRole('switch', { name: 'On' }).first()).toBeVisible();
   });
 
   test('checked state is exposed through aria-checked', async ({ page }) => {
     await expect(page.getByTestId('plain')).toHaveAttribute('aria-checked', 'false');
-    await expect(page.getByRole('switch', { name: 'Açık', checked: true }).first()).toBeVisible();
+    await expect(page.getByRole('switch', { name: 'On', checked: true }).first()).toBeVisible();
   });
 
   test('a disabled switch is marked aria-disabled and is not a tab stop', async ({ page }) => {
-    const disabled = page.getByRole('switch', { name: 'Kapalı, devre dışı' });
+    const disabled = page.getByRole('switch', { name: 'Off, disabled' });
     await expect(disabled).toHaveAttribute('aria-disabled', 'true');
     await expect(disabled).not.toHaveAttribute('tabindex', /.*/);
   });

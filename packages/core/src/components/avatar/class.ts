@@ -26,7 +26,6 @@ const tint = (name: string): number =>
 
 /**
  * A person as a picture, or as initials on a color that belongs to the name.
- * Kişiyi fotoğrafıyla, yoksa adının baş harfleriyle gösterir; renk isimden gelir.
  *
  * @tag bb-avatar
  * @summary Round picture of a person with initials as the fallback and an optional status.
@@ -119,7 +118,6 @@ export class BbAvatar extends BonbonElement {
 
 /**
  * Avatars that overlap; the ones over `max` become a number.
- * Üst üste binen avatarlar; `max` üstü sayıyla gösterilir.
  *
  * @tag bb-avatar-group
  * @summary Row of overlapping avatars with a "+3" for the rest.

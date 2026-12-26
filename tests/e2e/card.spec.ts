@@ -20,7 +20,7 @@ test.describe('bb-card', () => {
     }) => {
       await page.getByTestId('before-link').focus();
       await page.keyboard.press('Tab');
-      await expect(page.getByRole('link', { name: 'Detaylı okuma' })).toBeFocused();
+      await expect(page.getByRole('link', { name: 'Read in detail' })).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(page.getByTestId('footer-action')).toBeFocused();
       await page.keyboard.press('Tab');
@@ -28,19 +28,19 @@ test.describe('bb-card', () => {
     });
 
     test('Enter on the focused link follows its href', async ({ page }) => {
-      await page.getByRole('link', { name: 'Detaylı okuma' }).focus();
+      await page.getByRole('link', { name: 'Read in detail' }).focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/\/pages\/card\.html#detay$/);
+      await expect(page).toHaveURL(/\/pages\/card\.html#detail$/);
     });
 
     test('a click on the card body follows the link', async ({ page }) => {
       await card(page, 'link').click();
-      await expect(page).toHaveURL(/#detay$/);
+      await expect(page).toHaveURL(/#detail$/);
     });
 
     test('a footer button stays clickable and does not follow the link', async ({ page }) => {
       await page.getByTestId('footer-action').click();
-      await expect(page).not.toHaveURL(/#detay$/);
+      await expect(page).not.toHaveURL(/#detail$/);
       await expect(page.getByTestId('footer-action')).toBeVisible();
     });
   });

@@ -1,10 +1,10 @@
 # bb-button
 
-Basınca gölgesine çöken, sert gölgeli düğme. Etiketi bir fiildir ("Kaydet", "Vazgeç").
+A button with a hard shadow that sinks into it when pressed. Its label is a verb ("Save", "Cancel").
 
-- `variant`: `solid` (varsayılan), `ghost`, `danger`; `size`: `sm`, `md`, `lg`.
-- `href` verilirse yerel bir bağlantı (`<a>`) çizilir; `type="submit"` formu gönderir.
-- `loading` düğmeyi odaklanabilir bırakır, tıklamayı engeller ve noktaları gösterir.
-- `pressed` ile açılıp kapanan (toggle) düğme olur.
+- `variant`: `solid` (default), `ghost`, `danger`; `size`: `sm`, `md`, `lg`.
+- With `href` it is a native link (`<a>`); `type="submit"` sends the form.
+- `loading` keeps the button focusable, blocks clicks and shows the dots.
+- `pressed` makes it a toggle button.
 
-Ayrıntılar için `bb-button.mdx` sayfasına bak.
+See `bb-button.mdx` for the details.

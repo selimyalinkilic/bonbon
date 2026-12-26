@@ -12,7 +12,6 @@ import { styles, groupStyles } from './radio.styles.js';
 
 /**
  * One option of a `bb-radio-group`; the group owns the selection, focus and form value.
- * Tek seçimlik listenin bir seçeneği.
  *
  * @tag bb-radio
  * @summary Radio option with a dot that pops in when selected.
@@ -84,7 +83,6 @@ export class BbRadio extends BonbonElement {
 
 /**
  * A group of radios with one selected value, roving focus and arrow-key selection.
- * Tek seçimlik radyo grubu: oklar odağı taşır ve seçer.
  *
  * @tag bb-radio-group
  * @summary Form-associated radio group (role radiogroup) with roving tabindex.
@@ -241,7 +239,8 @@ export class BbRadioGroup extends FormControlMixin(BonbonElement) {
   }
 
   #onLabelSlotChange(event: Event): void {
-    const label = (event.target as HTMLSlotElement).assignedElements()[0] as HTMLElement | undefined;
+    const label = (event.target as HTMLSlotElement).assignedElements()[0] as
+      HTMLElement | undefined;
     if (!label) {
       this.removeAttribute('aria-labelledby');
       return;

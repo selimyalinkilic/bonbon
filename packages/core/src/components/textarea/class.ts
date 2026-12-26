@@ -14,7 +14,6 @@ const ALERT = 'M12 8v5M12 17h.01M12 3l10 18H2L12 3z';
 
 /**
  * A text field for several lines that grows with its text.
- * Yazdıkça uzayan, çok satırlı metin alanı.
  *
  * @tag bb-textarea
  * @summary Form-associated multi-line text field with auto-grow, a character counter and inline errors.

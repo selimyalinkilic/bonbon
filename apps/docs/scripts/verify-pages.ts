@@ -57,7 +57,7 @@ export function pageProblems(elements: DocElement[], exists: (path: string) => b
   return problems;
 }
 
-/** The site is in English; the Turkish of the source comments and of Storybook must not leak in. */
+/** The site is in English; no other language may leak in. */
 export function turkishText(page: string): string[] {
   const text = page.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').split(/<[^>]+>/);
   return text.map((t) => t.trim()).filter((t) => /[ğışĞİŞ]/.test(t));

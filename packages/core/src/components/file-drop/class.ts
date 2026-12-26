@@ -50,7 +50,6 @@ function dropped(data: DataTransfer): File[] {
 
 /**
  * An area to drop files on or to choose them from, with a list of the chosen ones.
- * Dosyaların bırakıldığı ya da seçildiği alan; seçilenleri altında listeler.
  *
  * @tag bb-file-drop
  * @summary Form-associated file field: drop or choose files, check type, size and count, remove them again.

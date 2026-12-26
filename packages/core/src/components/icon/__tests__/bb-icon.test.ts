@@ -45,15 +45,15 @@ describe('bb-icon labelling', () => {
 
   it('with label: role="img" and aria-label, no aria-hidden', async () => {
     registerIcons({ check });
-    const el = await mount({ name: 'check', label: 'Tamam' });
+    const el = await mount({ name: 'check', label: 'Done' });
     expect(el.getAttribute('role')).toBe('img');
-    expect(el.getAttribute('aria-label')).toBe('Tamam');
+    expect(el.getAttribute('aria-label')).toBe('Done');
     expect(el.hasAttribute('aria-hidden')).toBe(false);
   });
 
   it('removing the label makes the icon decorative again', async () => {
     registerIcons({ check });
-    const el = await mount({ name: 'check', label: 'Tamam' });
+    const el = await mount({ name: 'check', label: 'Done' });
     el.label = '';
     await el.updateComplete;
     expect(el.getAttribute('aria-hidden')).toBe('true');
@@ -132,15 +132,15 @@ describe('bb-icon resolution modes', () => {
   });
 });
 
-describe('geçici takma ad (temporary aliases: success, warning, error)', () => {
-  it('geçici takma ad: registered alias renders the drawn icon it points to', async () => {
+describe('temporary alias (temporary aliases: success, warning, error)', () => {
+  it('temporary alias: registered alias renders the drawn icon it points to', async () => {
     registerIcons({ circleCheck: icons.iconCircleCheck });
     const el = await mount({ name: 'success' });
     expect(el.getAttribute('data-state')).toBe('ready');
     expect(svgOf(el).innerHTML).toContain(icons.iconCircleCheck.body.slice(0, 20));
   });
 
-  it('geçici takma ad: warning and error resolve to alert and circle-x', async () => {
+  it('temporary alias: warning and error resolve to alert and circle-x', async () => {
     registerIcons({ alert: icons.iconAlert, circleX: icons.iconCircleX });
     expect((await mount({ name: 'warning' })).getAttribute('data-state')).toBe('ready');
     expect((await mount({ name: 'error' })).getAttribute('data-state')).toBe('ready');

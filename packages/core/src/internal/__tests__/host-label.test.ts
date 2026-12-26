@@ -15,22 +15,22 @@ afterEach(() => document.body.replaceChildren());
 
 type Role = Parameters<typeof page.getByRole>[0];
 const cases: [name: string, markup: string, role: Role, accessibleName: string][] = [
-  ['bb-button', '<bb-button aria-label="Sil">x</bb-button>', 'button', 'Sil'],
-  ['bb-button as a link', '<bb-button href="#a" aria-label="Sil">x</bb-button>', 'link', 'Sil'],
-  ['bb-input', '<bb-input aria-label="Ara"></bb-input>', 'textbox', 'Ara'],
+  ['bb-button', '<bb-button aria-label="Delete">x</bb-button>', 'button', 'Delete'],
+  [
+    'bb-button as a link',
+    '<bb-button href="#a" aria-label="Delete">x</bb-button>',
+    'link',
+    'Delete',
+  ],
+  ['bb-input', '<bb-input aria-label="Search"></bb-input>', 'textbox', 'Search'],
   [
     'bb-select, with its value',
-    '<bb-select aria-label="Rol" value="a"><bb-option value="a">Editör</bb-option></bb-select>',
+    '<bb-select aria-label="Role" value="a"><bb-option value="a">Editor</bb-option></bb-select>',
     'combobox',
-    'Rol Editör',
+    'Role Editor',
   ],
-  ['bb-dialog', '<bb-dialog open aria-label="Ayarlar">x</bb-dialog>', 'dialog', 'Ayarlar'],
-  [
-    'bb-theme-toggle',
-    '<bb-theme-toggle aria-label="Görünüm"></bb-theme-toggle>',
-    'button',
-    'Görünüm',
-  ],
+  ['bb-dialog', '<bb-dialog open aria-label="Settings">x</bb-dialog>', 'dialog', 'Settings'],
+  ['bb-theme-toggle', '<bb-theme-toggle aria-label="View"></bb-theme-toggle>', 'button', 'View'],
 ];
 
 describe('aria-label on the host names the inner control', () => {
@@ -44,13 +44,13 @@ describe('aria-label on the host names the inner control', () => {
   }
 
   it('follows later changes and falls back to the content', async () => {
-    document.body.innerHTML = '<bb-button aria-label="Sil">Metin</bb-button>';
+    document.body.innerHTML = '<bb-button aria-label="Delete">Text</bb-button>';
     const button = document.querySelector('bb-button')!;
     const named = (name: string) =>
       expect.element(page.getByRole('button', { name, exact: true })).toBeInTheDocument();
-    button.setAttribute('aria-label', 'Kaldır');
-    await named('Kaldır');
+    button.setAttribute('aria-label', 'Remove');
+    await named('Remove');
     button.removeAttribute('aria-label');
-    await named('Metin');
+    await named('Text');
   });
 });

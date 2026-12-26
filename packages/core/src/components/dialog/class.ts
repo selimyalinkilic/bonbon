@@ -31,7 +31,6 @@ function deepActiveElement(): HTMLElement | null {
 
 /**
  * A modal dialog on a native dialog element: focus trap, Escape and focus return come from the platform.
- * Odağı tutan, Escape ile kapanan, yaylanarak açılan pencere.
  *
  * @tag bb-dialog
  * @summary Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.

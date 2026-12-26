@@ -14,7 +14,6 @@ export type { TableColumn, TableRow };
 
 /**
  * Rows and columns with a header that stays, sorting and selection.
- * Başlığı yerinde kalan, sıralanan ve satırları seçilen tablo.
  *
  * @tag bb-table
  * @summary Data table with a sticky header, sortable columns and row selection.

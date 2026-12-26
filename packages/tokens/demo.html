@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -111,14 +111,14 @@
   <body>
     <div class="wrap">
       <div class="eyebrow">@bonbon-ui/tokens</div>
-      <h1>Pastel, kalın çerçeve, sert gölge</h1>
+      <h1>Pastel, thick border, hard shadow</h1>
       <p class="lead">
-        Bu sayfa yalnızca <code>--bb-*</code> değişkenlerini kullanır. Sistem temasını izler;
-        aşağıdaki kutular <code>data-theme</code> ile kendi alt ağaçlarını çevirir.
+        This page uses only the <code>--bb-*</code> variables. It follows the system theme; the
+        boxes below switch their own subtree with <code>data-theme</code>.
       </p>
 
       <section class="panel">
-        <h2>Pastel palet</h2>
+        <h2>Pastel palette</h2>
         <div class="row">
           <div class="swatch" style="background: var(--bb-lilac)">lilac</div>
           <div class="swatch" style="background: var(--bb-mint)">mint</div>
@@ -130,40 +130,38 @@
       </section>
 
       <section class="panel">
-        <h2>Düğme ve vurgu</h2>
+        <h2>Button and accent</h2>
         <div class="row">
-          <button class="btn">Kaydet</button>
-          <button class="btn" data-accent="mint">Devam et</button>
-          <button class="btn" data-accent="peach">Vazgeç</button>
-          <button class="btn" data-accent="pink" data-depth="deep">Derin gölge</button>
-          <button class="btn" data-accent="sky" data-radius="round" data-motion="soft">
-            Yumuşak
-          </button>
+          <button class="btn">Save</button>
+          <button class="btn" data-accent="mint">Continue</button>
+          <button class="btn" data-accent="peach">Cancel</button>
+          <button class="btn" data-accent="pink" data-depth="deep">Deep shadow</button>
+          <button class="btn" data-accent="sky" data-radius="round" data-motion="soft">Soft</button>
         </div>
       </section>
 
       <section class="panel" id="nested">
-        <h2>İç içe tema</h2>
+        <h2>Nested theme</h2>
         <div class="row" style="align-items: stretch">
           <div class="tile" data-theme="light">
             <div class="eyebrow">data-theme="light"</div>
-            <div class="box">Açık alt ağaç</div>
+            <div class="box">Light subtree</div>
             <div class="tile" data-theme="dark" style="margin-top: 12px">
-              <div class="eyebrow">iç: dark</div>
-              <div class="box">Koyu iç kutu</div>
+              <div class="eyebrow">inner: dark</div>
+              <div class="box">Dark inner box</div>
             </div>
           </div>
           <div class="tile" data-theme="dark">
             <div class="eyebrow">data-theme="dark"</div>
-            <div class="box">Koyu alt ağaç</div>
+            <div class="box">Dark subtree</div>
             <div class="tile" data-theme="light" style="margin-top: 12px">
-              <div class="eyebrow">iç: light</div>
-              <div class="box">Açık iç kutu</div>
+              <div class="eyebrow">inner: light</div>
+              <div class="box">Light inner box</div>
             </div>
           </div>
           <div class="tile">
-            <div class="eyebrow">Sayfa (sistem)</div>
-            <div class="box">İşletim sistemini izler</div>
+            <div class="eyebrow">Page (system)</div>
+            <div class="box">Follows the operating system</div>
           </div>
         </div>
       </section>

@@ -3,8 +3,6 @@ import { repeat } from 'lit/directives/repeat.js';
 
 import icons from '@bonbon-ui/icons/icons.json' with { type: 'json' };
 
-import { closestLang } from '../../internal/i18n.js';
-
 import { setupIconDemo } from './icon-demo.js';
 
 setupIconDemo();
@@ -21,34 +19,19 @@ const entries: Entry[] = [...icons.icons, ...(icons.aliases as unknown as Entry[
 );
 
 const copy = {
-  tr: {
-    search: 'Simge ara (ad veya etiket)',
-    size: 'Boyut',
-    animation: 'Animasyon',
-    color: 'Renk',
-    none: 'yok',
-    ink: 'metin',
-    copied: 'Kopyalandı',
-    count: (n: number) => `${n} simge`,
-    empty: 'Eşleşen simge yok',
-    snippet: 'Kullanım',
-  },
-  en: {
-    search: 'Search icons (name or tag)',
-    size: 'Size',
-    animation: 'Animation',
-    color: 'Color',
-    none: 'none',
-    ink: 'text',
-    copied: 'Copied',
-    count: (n: number) => `${n} icons`,
-    empty: 'No matching icon',
-    snippet: 'Usage',
-  },
+  search: 'Search icons (name or tag)',
+  size: 'Size',
+  animation: 'Animation',
+  color: 'Color',
+  none: 'none',
+  ink: 'text',
+  copied: 'Copied',
+  count: (n: number) => `${n} icons`,
+  empty: 'No matching icon',
+  snippet: 'Usage',
 } as const;
 
-const fold = (s: string): string =>
-  s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 const camel = (name: string): string =>
   'icon' +
@@ -86,7 +69,7 @@ class IconGallery extends LitElement {
     return this;
   }
   get #t() {
-    return closestLang(this) === 'en' ? copy.en : copy.tr;
+    return copy;
   }
   #matches(): Entry[] {
     const terms = fold(this.query).split(/\s+/).filter(Boolean);

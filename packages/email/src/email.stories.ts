@@ -20,14 +20,13 @@ const NAMES = [
 
 interface Args {
   template: string;
-  locale: 'tr' | 'en';
   theme: 'light' | 'dark' | 'inverted';
   width: 600 | 375;
   showSource: boolean;
 }
 
 function source(args: Args): string | undefined {
-  return files[`../dist/templates/${args.template}.${args.locale}.html`];
+  return files[`../dist/templates/${args.template}.en.html`];
 }
 
 function render(args: Args): HTMLElement {
@@ -49,7 +48,7 @@ function render(args: Args): HTMLElement {
       : markup;
 
   const frame = document.createElement('iframe');
-  frame.title = `${args.template} (${args.locale}, ${args.theme}, ${args.width}px)`;
+  frame.title = `${args.template} (${args.theme}, ${args.width}px)`;
   frame.srcdoc = srcdoc;
   frame.width = String(args.width);
   frame.height = '900';
@@ -60,7 +59,7 @@ function render(args: Args): HTMLElement {
 
   const bytes = new Blob([markup]).size;
   const manifest = Object.values(manifests)[0]?.find(
-    (m) => m.htmlFile === `templates/${args.template}.${args.locale}.html`,
+    (m) => m.htmlFile === `templates/${args.template}.en.html`,
   );
   const info = document.createElement('p');
   info.textContent = `Size: ${bytes} B. Warnings: ${manifest?.warnings.length ?? 0}.`;
@@ -89,10 +88,9 @@ function render(args: Args): HTMLElement {
 export default {
   title: 'Email/Templates',
   parameters: { layout: 'padded' },
-  args: { template: 'welcome', locale: 'en', theme: 'light', width: 600, showSource: false },
+  args: { template: 'welcome', theme: 'light', width: 600, showSource: false },
   argTypes: {
     template: { control: 'select', options: NAMES },
-    locale: { control: 'inline-radio', options: ['tr', 'en'] },
     theme: { control: 'inline-radio', options: ['light', 'dark', 'inverted'] },
     width: { control: 'inline-radio', options: [600, 375] },
     showSource: { control: 'boolean' },

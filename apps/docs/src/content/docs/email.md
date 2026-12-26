@@ -17,7 +17,7 @@ import { renderEmail, welcome } from '@bonbon-ui/email';
 const { html, text, warnings } = renderEmail(
   welcome,
   {
-    name: 'Deniz',
+    name: 'Robin',
     ctaUrl: 'https://app.example.test/start',
     unsubscribeUrl: 'https://app.example.test/unsubscribe',
   },

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,12 +16,12 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Silme penceresini aç
+          Open the delete dialog
         </button>
-        <bb-dialog id="plain" data-testid="plain" label="Silme onayı" size="sm">
-          <p>Bu kayıt kalıcı olarak silinecek.</p>
+        <bb-dialog id="plain" data-testid="plain" label="Confirm deletion" size="sm">
+          <p>This entry will be deleted for good.</p>
           <button type="button" data-testid="plain-inner" style="min-width: 44px; min-height: 44px">
-            Ayrıntıları gör
+            See the details
           </button>
           <button
             type="button"
@@ -31,7 +31,7 @@
             command="--close"
             style="min-width: 44px; min-height: 44px"
           >
-            Vazgeç
+            Cancel
           </button>
           <button
             type="button"
@@ -39,7 +39,7 @@
             data-testid="plain-confirm"
             style="min-width: 44px; min-height: 44px"
           >
-            Sil
+            Delete
           </button>
         </bb-dialog>
       </section>
@@ -52,18 +52,18 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Başlıklı pencereyi aç
+          Open the dialog with a heading
         </button>
         <bb-dialog id="headed" data-testid="headed" size="md">
-          <h2 slot="heading">Adres bilgisi</h2>
-          <p>Teslimat adresini bu pencerede düzenleyebilirsiniz.</p>
+          <h2 slot="heading">Address</h2>
+          <p>You can edit the delivery address here.</p>
           <button
             type="button"
             slot="footer"
             data-testid="headed-save"
             style="min-width: 44px; min-height: 44px"
           >
-            Kaydet
+            Save
           </button>
         </bb-dialog>
       </section>
@@ -76,18 +76,18 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Yan paneli aç
+          Open the side panel
         </button>
         <button type="button" data-testid="page-action" style="min-width: 44px; min-height: 44px">
-          Sayfa düğmesi
+          Button of the page
         </button>
-        <bb-dialog id="modeless" data-testid="modeless" non-modal label="Yan panel">
-          <p>Sayfanın geri kalanı etkin kalır.</p>
+        <bb-dialog id="modeless" data-testid="modeless" non-modal label="Side panel">
+          <p>The rest of the page stays active.</p>
         </bb-dialog>
       </section>
 
       <section data-testid="story-guarded">
-        <label><input type="checkbox" data-testid="block-close" /> Kapatmayı engelle</label>
+        <label><input type="checkbox" data-testid="block-close" /> Prevent closing</label>
         <button
           type="button"
           data-testid="open-guarded"
@@ -95,17 +95,17 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Engelli pencereyi aç
+          Open the guarded dialog
         </button>
-        <bb-dialog id="guarded" data-testid="guarded" label="Kaydedilmemiş değişiklikler">
-          <p>Değişiklikleriniz henüz kaydedilmedi.</p>
+        <bb-dialog id="guarded" data-testid="guarded" label="Unsaved changes">
+          <p>Your changes are not saved yet.</p>
           <button
             type="button"
             slot="footer"
             data-testid="guarded-stay"
             style="min-width: 44px; min-height: 44px"
           >
-            Düzenlemeye dön
+            Back to editing
           </button>
         </bb-dialog>
         <output data-testid="close-log"></output>
@@ -119,17 +119,17 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Zorunlu pencereyi aç
+          Open the required dialog
         </button>
-        <bb-dialog id="sticky" data-testid="sticky" non-dismissible label="Zorunlu güncelleme">
-          <p>Devam etmek için uygulamayı güncelleyin.</p>
+        <bb-dialog id="sticky" data-testid="sticky" non-dismissible label="Required update">
+          <p>Update the app to go on.</p>
           <button
             type="button"
             slot="footer"
             data-testid="sticky-update"
             style="min-width: 44px; min-height: 44px"
           >
-            Güncelle
+            Update
           </button>
         </bb-dialog>
       </section>
@@ -142,17 +142,17 @@
           command="--show"
           style="min-width: 44px; min-height: 44px"
         >
-          Çıkış kaydını aç
+          Open the exit log
         </button>
-        <bb-dialog id="exit" data-testid="exit" label="Çıkış kaydı">
-          <p>Kapanış sırası kaydedilir.</p>
+        <bb-dialog id="exit" data-testid="exit" label="Exit log">
+          <p>The order of closing is logged.</p>
           <button
             type="button"
             slot="footer"
             data-testid="exit-close"
             style="min-width: 44px; min-height: 44px"
           >
-            Kapat
+            Close
           </button>
         </bb-dialog>
         <output data-testid="exit-log" data-events="[]"></output>

@@ -65,7 +65,7 @@ import { toast } from 'bonbon-ui/toast';
               <bb-input label="Name" name="name" [(ngModel)]="name" />
               <bb-select label="Language" [(ngModel)]="language">
                 <bb-option value="en">English</bb-option>
-                <bb-option value="tr">Türkçe</bb-option>
+                <bb-option value="de">Deutsch</bb-option>
               </bb-select>
               <bb-progress
                 label="Profile complete"
@@ -113,7 +113,7 @@ import { toast } from 'bonbon-ui/toast';
   `,
 })
 export class App {
-  protected name = 'Deniz';
+  protected name = 'Robin';
   protected language = 'en';
   protected newsletter = true;
   protected terms = false;

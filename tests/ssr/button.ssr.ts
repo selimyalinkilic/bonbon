@@ -13,15 +13,15 @@ import { assertDsd, renderComponent } from './harness.ts';
 test('bb-button renders Declarative Shadow DOM with its label', async (t) => {
   const result = await renderComponent('button', {
     attrs: { variant: 'ghost', size: 'lg' },
-    content: 'Vazgeç',
+    content: 'Cancel',
   });
   assertDsd(result);
-  assert.match(result.html, />Vazgeç</);
+  assert.match(result.html, />Cancel</);
   t.assert.snapshot(result.html);
 });
 
 test('bb-button loading renders aria-busy and the spinner', async () => {
-  const result = await renderComponent('button', { attrs: { loading: true }, content: 'Kaydet' });
+  const result = await renderComponent('button', { attrs: { loading: true }, content: 'Save' });
   assertDsd(result);
   assert.match(result.html, /aria-busy="true"/);
   assert.match(result.html, /part="spinner"/);

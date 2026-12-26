@@ -1,13 +1,4 @@
 export const strings = {
-  tr: {
-    label: 'Sıralanabilir liste',
-    handle: 'Taşı: {name}',
-    help: 'Boşlukla al, oklarla taşı, boşlukla bırak, Escape ile vazgeç.',
-    grabbed: '{name} alındı, sıra {n} / {total}',
-    moved: 'Sıra {n} / {total}',
-    dropped: '{name} bırakıldı, sıra {n} / {total}',
-    cancelled: 'Vazgeçildi, {name} yerinde',
-  },
   en: {
     label: 'Sortable list',
     handle: 'Move {name}',

@@ -69,12 +69,12 @@ export function elementsOf(cem: Cem): { tag: string; dir: string }[] {
 
 /** Sample markup per tag; elements without a sample get a text label. */
 const SAMPLES: Record<string, string> = {
-  'bb-icon': '<bb-icon name="check" label="Tamam"></bb-icon>',
-  'bb-loading-dots': '<bb-loading-dots label="Yükleniyor"></bb-loading-dots>',
+  'bb-icon': '<bb-icon name="check" label="Done"></bb-icon>',
+  'bb-loading-dots': '<bb-loading-dots label="Loading"></bb-loading-dots>',
 };
 
 function sampleFor(tag: string): string {
-  return SAMPLES[tag] ?? `<${tag} data-testid="${tag}">Kaydet</${tag}>`;
+  return SAMPLES[tag] ?? `<${tag} data-testid="${tag}">Save</${tag}>`;
 }
 
 function body(tags: string[]): string {
@@ -92,7 +92,7 @@ const PAGE_CSS = `body { margin: 0; padding: 16px; font-family: system-ui, sans-
 
 function clientPage(tags: string[]): string {
   return `<!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -142,7 +142,7 @@ async function ssrPage(
     ? themeInitScript.replace('bb-theme', 'bb-themf')
     : themeInitScript;
   const html = `<!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

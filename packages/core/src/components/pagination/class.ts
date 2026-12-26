@@ -12,7 +12,6 @@ import { styles } from './pagination.styles.js';
 
 /**
  * Steps through the pages of a list.
- * Uzun bir listenin sayfaları arasında gezinti.
  *
  * @tag bb-pagination
  * @summary Page navigation with previous and next, gaps for long lists, as buttons or real links.

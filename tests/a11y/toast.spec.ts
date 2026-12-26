@@ -14,7 +14,7 @@ test.describe('bb-toast accessibility', () => {
 
   test('the toast region is a named region landmark', async ({ page }) => {
     await page.getByTestId('api-info-btn').click();
-    await expect(page.getByRole('region', { name: 'Bildirimler' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Notifications' })).toBeVisible();
   });
 
   test('an error toast has role alert and other variants have role status by default', async ({
@@ -28,11 +28,11 @@ test.describe('bb-toast accessibility', () => {
 
   test('the close button of a toast has an accessible name', async ({ page }) => {
     await page.getByTestId('api-info-btn').click();
-    await expect(page.getByTestId('api-info__close')).toHaveAccessibleName('Kapat');
+    await expect(page.getByTestId('api-info__close')).toHaveAccessibleName('Close');
   });
 
   test('the action button is named by its label', async ({ page }) => {
     await page.getByTestId('api-sticky-btn').click();
-    await expect(page.getByRole('button', { name: 'Geri al' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
   });
 });

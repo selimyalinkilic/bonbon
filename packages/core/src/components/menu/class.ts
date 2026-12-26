@@ -17,7 +17,6 @@ const MENUS = 'bb-menu, bb-context-menu';
 
 /**
  * One action of a `bb-menu`; the menu owns focus and keyboard.
- * Menüdeki eylemlerden biri.
  *
  * @tag bb-menu-item
  * @summary Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
@@ -118,7 +117,6 @@ export class BbMenuItem extends BonbonElement {
 
 /**
  * A button that opens a list of actions.
- * Düğmeye basınca açılan eylem listesi.
  *
  * @tag bb-menu
  * @summary Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.

@@ -27,7 +27,7 @@ test.describe('bb-accordion', () => {
       await expect(item.host).toHaveBbState('open');
       await waitForMotionIdle(item.host);
       await expect(item.content).toBeVisible();
-      await expect(item.host).toContainText('iş günlerinde');
+      await expect(item.host).toContainText('on working days');
     });
 
     test('a second click closes the item again', async ({ page }) => {

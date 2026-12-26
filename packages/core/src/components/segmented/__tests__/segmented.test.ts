@@ -63,9 +63,9 @@ function expectedIndicator(container: HTMLElement, item: HTMLElement, rtl: boole
 
 /** Three plain segments used by most tests. */
 const THREE = `
-  <bb-segment data-testid="a" value="a">Birinci</bb-segment>
-  <bb-segment data-testid="b" value="b">İkinci</bb-segment>
-  <bb-segment data-testid="c" value="c">Üçüncü</bb-segment>`;
+  <bb-segment data-testid="a" value="a">First</bb-segment>
+  <bb-segment data-testid="b" value="b">Second</bb-segment>
+  <bb-segment data-testid="c" value="c">Third</bb-segment>`;
 
 afterEach(() => {
   document.body.innerHTML = '';
@@ -73,7 +73,7 @@ afterEach(() => {
 
 describe('bb-segmented properties', () => {
   it('is a radiogroup with no selection by default', async () => {
-    const host = await fixture(`<bb-segmented aria-label="Sıra">${THREE}</bb-segmented>`);
+    const host = await fixture(`<bb-segmented aria-label="Order">${THREE}</bb-segmented>`);
     const el = group(host);
     expect(el.getAttribute('role')).toBe('radiogroup');
     expect(el.value).toBe('');
@@ -106,8 +106,8 @@ describe('bb-segmented properties', () => {
 
   it('takes the initial selection from a segment written with checked', async () => {
     const host = await fixture(`<bb-segmented>
-      <bb-segment data-testid="a" value="x">Birinci</bb-segment>
-      <bb-segment data-testid="b" value="y" checked>İkinci</bb-segment>
+      <bb-segment data-testid="a" value="x">First</bb-segment>
+      <bb-segment data-testid="b" value="y" checked>Second</bb-segment>
     </bb-segmented>`);
     // The group adopts the preset on `slotchange`, after its first render.
     await vi.waitFor(() => expect(group(host).value).toBe('y'));
@@ -149,8 +149,8 @@ describe('bb-segmented selection', () => {
 
   it('a disabled segment ignores clicks', async () => {
     const host = await fixture(`<bb-segmented value="a">
-      <bb-segment data-testid="a" value="a">Birinci</bb-segment>
-      <bb-segment data-testid="b" value="b" disabled>İkinci</bb-segment>
+      <bb-segment data-testid="a" value="a">First</bb-segment>
+      <bb-segment data-testid="b" value="b" disabled>Second</bb-segment>
     </bb-segmented>`);
     const spy = vi.fn();
     group(host).addEventListener('change', spy);
@@ -191,9 +191,9 @@ describe('bb-segmented roving tabindex', () => {
 
   it('with no selection the first enabled segment is the tab stop', async () => {
     const host = await fixture(`<bb-segmented>
-      <bb-segment data-testid="a" value="a" disabled>Birinci</bb-segment>
-      <bb-segment data-testid="b" value="b">İkinci</bb-segment>
-      <bb-segment data-testid="c" value="c">Üçüncü</bb-segment>
+      <bb-segment data-testid="a" value="a" disabled>First</bb-segment>
+      <bb-segment data-testid="b" value="b">Second</bb-segment>
+      <bb-segment data-testid="c" value="c">Third</bb-segment>
     </bb-segmented>`);
     expect(seg(host, 'b').getAttribute('tabindex')).toBe('0');
     expect(seg(host, 'a').getAttribute('tabindex')).toBe('-1');
@@ -255,9 +255,9 @@ describe('bb-segmented keyboard', () => {
 
   it('arrow keys skip a disabled segment', async () => {
     const host = await fixture(`<bb-segmented value="a">
-      <bb-segment data-testid="a" value="a">Birinci</bb-segment>
-      <bb-segment data-testid="b" value="b" disabled>İkinci</bb-segment>
-      <bb-segment data-testid="c" value="c">Üçüncü</bb-segment>
+      <bb-segment data-testid="a" value="a">First</bb-segment>
+      <bb-segment data-testid="b" value="b" disabled>Second</bb-segment>
+      <bb-segment data-testid="c" value="c">Third</bb-segment>
     </bb-segmented>`);
     seg(host, 'a').focus();
     await userEvent.keyboard('{ArrowRight}');
@@ -298,11 +298,11 @@ describe('bb-segmented keyboard', () => {
 describe('bb-segmented indicator', () => {
   it('sits under the selected segment of five options', async () => {
     const host = await fixture(`<bb-segmented value="year">
-      <bb-segment data-testid="s1" value="day">Gün</bb-segment>
-      <bb-segment data-testid="s2" value="week">Hafta</bb-segment>
-      <bb-segment data-testid="s3" value="month">Ay</bb-segment>
-      <bb-segment data-testid="s4" value="year">Yıl</bb-segment>
-      <bb-segment data-testid="s5" value="all">Tümü</bb-segment>
+      <bb-segment data-testid="s1" value="day">Day</bb-segment>
+      <bb-segment data-testid="s2" value="week">Week</bb-segment>
+      <bb-segment data-testid="s3" value="month">Month</bb-segment>
+      <bb-segment data-testid="s4" value="year">Year</bb-segment>
+      <bb-segment data-testid="s5" value="all">All</bb-segment>
     </bb-segmented>`);
     const el = group(host);
     const target = seg(host, 's4');
@@ -346,7 +346,7 @@ describe('bb-segmented indicator', () => {
     const host = await fixture(`<bb-segmented value="b">${THREE}</bb-segmented>`);
     const el = group(host);
     const target = seg(host, 'b');
-    target.textContent = 'Çok daha uzun bir etiket';
+    target.textContent = 'A label that is much longer';
     await settle(host);
     await vi.waitFor(() => {
       const want = expectedIndicator(base(el), target, false);
@@ -359,8 +359,8 @@ describe('bb-segmented form', () => {
   it('submits the selected value under the group name', async () => {
     const form = document.createElement('form');
     form.innerHTML = `<bb-segmented name="plan" value="yearly">
-      <bb-segment value="monthly">Aylık</bb-segment>
-      <bb-segment value="yearly">Yıllık</bb-segment>
+      <bb-segment value="monthly">Monthly</bb-segment>
+      <bb-segment value="yearly">Yearly</bb-segment>
     </bb-segmented>`;
     document.body.append(form);
     await settle(form);
@@ -370,7 +370,7 @@ describe('bb-segmented form', () => {
   it('submits nothing when no segment is selected', async () => {
     const form = document.createElement('form');
     form.innerHTML = `<bb-segmented name="plan">
-      <bb-segment value="monthly">Aylık</bb-segment>
+      <bb-segment value="monthly">Monthly</bb-segment>
     </bb-segmented>`;
     document.body.append(form);
     await settle(form);
@@ -380,7 +380,7 @@ describe('bb-segmented form', () => {
   it('is invalid when required and empty, and valid once a value is selected', async () => {
     const form = document.createElement('form');
     form.innerHTML = `<bb-segmented name="plan" required>
-      <bb-segment value="monthly">Aylık</bb-segment>
+      <bb-segment value="monthly">Monthly</bb-segment>
     </bb-segmented>`;
     document.body.append(form);
     const el = group(form);
@@ -394,8 +394,8 @@ describe('bb-segmented form', () => {
   it('a form reset restores the initial value', async () => {
     const form = document.createElement('form');
     form.innerHTML = `<bb-segmented name="plan" value="monthly">
-      <bb-segment value="monthly">Aylık</bb-segment>
-      <bb-segment value="yearly">Yıllık</bb-segment>
+      <bb-segment value="monthly">Monthly</bb-segment>
+      <bb-segment value="yearly">Yearly</bb-segment>
     </bb-segmented>`;
     document.body.append(form);
     const el = group(form);

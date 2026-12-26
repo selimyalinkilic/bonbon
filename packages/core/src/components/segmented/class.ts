@@ -12,7 +12,6 @@ import { allStyles, segmentStyles } from './segmented.styles.js';
 
 /**
  * One option of a `bb-segmented`; the group owns the selection, focus and form value.
- * Segment seçicinin tek seçeneği.
  *
  * @tag bb-segment
  * @summary Option of a segmented control; the label inverts when it is selected.
@@ -85,7 +84,6 @@ export class BbSegment extends BonbonElement {
 
 /**
  * A single-choice segmented control whose ink indicator slides to the selection.
- * Tek seçim için segment seçici: koyu bir gösterge seçenekten seçeneğe yaylanarak kayar.
  *
  * @tag bb-segmented
  * @summary Form-associated radio group rendered as a segmented control with a sliding indicator.

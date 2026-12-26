@@ -7,8 +7,7 @@
    "name": "check",
    "category": "interface",
    "tags": [
-    "tik",
-    "onay",
+    "tick",
     "done",
     "ok"
    ],
@@ -18,9 +17,8 @@
    "name": "plus",
    "category": "interface",
    "tags": [
-    "ekle",
     "add",
-    "yeni"
+    "new"
    ],
    "tint": false
   },
@@ -28,9 +26,8 @@
    "name": "minus",
    "category": "interface",
    "tags": [
-    "çıkar",
     "remove",
-    "azalt"
+    "less"
    ],
    "tint": false
   },
@@ -38,9 +35,9 @@
    "name": "close",
    "category": "interface",
    "tags": [
-    "kapat",
     "x",
-    "iptal"
+    "cancel",
+    "dismiss"
    ],
    "tint": false
   },
@@ -48,8 +45,8 @@
    "name": "menu",
    "category": "interface",
    "tags": [
-    "menü",
-    "hamburger"
+    "hamburger",
+    "navigation"
    ],
    "tint": false
   },
@@ -57,10 +54,8 @@
    "name": "more",
    "category": "interface",
    "tags": [
-    "daha",
-    "fazla",
-    "üç",
-    "nokta"
+    "dots",
+    "ellipsis"
    ],
    "tint": false
   },
@@ -68,8 +63,8 @@
    "name": "search",
    "category": "interface",
    "tags": [
-    "ara",
-    "bul"
+    "find",
+    "magnifier"
    ],
    "tint": false
   },
@@ -77,7 +72,7 @@
    "name": "settings",
    "category": "interface",
    "tags": [
-    "ayarlar",
+    "preferences",
     "slider"
    ],
    "tint": false
@@ -86,8 +81,8 @@
    "name": "filter",
    "category": "interface",
    "tags": [
-    "filtre",
-    "süz"
+    "funnel",
+    "narrow"
    ],
    "tint": false
   },
@@ -95,8 +90,8 @@
    "name": "eye",
    "category": "interface",
    "tags": [
-    "göz",
-    "göster"
+    "show",
+    "visible"
    ],
    "tint": false
   },
@@ -104,8 +99,8 @@
    "name": "eye-off",
    "category": "interface",
    "tags": [
-    "göz",
-    "gizle"
+    "hide",
+    "hidden"
    ],
    "tint": false
   },
@@ -113,8 +108,8 @@
    "name": "lock",
    "category": "interface",
    "tags": [
-    "kilit",
-    "güvenlik"
+    "security",
+    "private"
    ],
    "tint": false
   },
@@ -122,8 +117,8 @@
    "name": "link",
    "category": "interface",
    "tags": [
-    "bağlantı",
-    "zincir"
+    "chain",
+    "url"
    ],
    "tint": false
   },
@@ -131,10 +126,9 @@
    "name": "external-link",
    "category": "interface",
    "tags": [
-    "dış",
-    "bağlantı",
-    "yeni",
-    "sekme"
+    "open",
+    "new",
+    "tab"
    ],
    "tint": false
   },
@@ -142,7 +136,7 @@
    "name": "loader",
    "category": "interface",
    "tags": [
-    "yükleniyor",
+    "loading",
     "spinner"
    ],
    "tint": false
@@ -151,8 +145,8 @@
    "name": "sparkle",
    "category": "interface",
    "tags": [
-    "parıltı",
-    "kutlama"
+    "shine",
+    "celebrate"
    ],
    "tint": false
   },
@@ -160,9 +154,8 @@
    "name": "sun",
    "category": "interface",
    "tags": [
-    "güneş",
-    "açık",
-    "tema"
+    "light",
+    "theme"
    ],
    "tint": false
   },
@@ -170,9 +163,9 @@
    "name": "moon",
    "category": "interface",
    "tags": [
-    "ay",
-    "koyu",
-    "tema"
+    "dark",
+    "theme",
+    "night"
    ],
    "tint": false
   },
@@ -180,8 +173,8 @@
    "name": "chevron-down",
    "category": "arrows",
    "tags": [
-    "aşağı",
-    "ok"
+    "arrow",
+    "expand"
    ],
    "tint": false
   },
@@ -189,8 +182,8 @@
    "name": "chevron-up",
    "category": "arrows",
    "tags": [
-    "yukarı",
-    "ok"
+    "arrow",
+    "collapse"
    ],
    "tint": false
   },
@@ -198,9 +191,8 @@
    "name": "chevron-left",
    "category": "arrows",
    "tags": [
-    "sol",
-    "ok",
-    "geri"
+    "arrow",
+    "back"
    ],
    "tint": false
   },
@@ -208,9 +200,8 @@
    "name": "chevron-right",
    "category": "arrows",
    "tags": [
-    "sağ",
-    "ok",
-    "ileri"
+    "arrow",
+    "forward"
    ],
    "tint": false
   },
@@ -218,7 +209,7 @@
    "name": "arrow-up",
    "category": "arrows",
    "tags": [
-    "yukarı"
+    "up"
    ],
    "tint": false
   },
@@ -226,7 +217,7 @@
    "name": "arrow-down",
    "category": "arrows",
    "tags": [
-    "aşağı"
+    "down"
    ],
    "tint": false
   },
@@ -234,7 +225,8 @@
    "name": "arrow-left",
    "category": "arrows",
    "tags": [
-    "sol"
+    "left",
+    "back"
    ],
    "tint": false
   },
@@ -242,7 +234,8 @@
    "name": "arrow-right",
    "category": "arrows",
    "tags": [
-    "sağ"
+    "right",
+    "forward"
    ],
    "tint": false
   },
@@ -250,7 +243,8 @@
    "name": "download",
    "category": "arrows",
    "tags": [
-    "indir"
+    "save",
+    "get"
    ],
    "tint": false
   },
@@ -258,7 +252,8 @@
    "name": "upload",
    "category": "arrows",
    "tags": [
-    "yükle"
+    "send",
+    "file"
    ],
    "tint": false
   },
@@ -266,7 +261,8 @@
    "name": "info",
    "category": "status",
    "tags": [
-    "bilgi"
+    "information",
+    "about"
    ],
    "tint": false
   },
@@ -274,8 +270,8 @@
    "name": "alert",
    "category": "status",
    "tags": [
-    "uyarı",
-    "dikkat"
+    "warning",
+    "caution"
    ],
    "tint": false
   },
@@ -283,8 +279,8 @@
    "name": "circle-check",
    "category": "status",
    "tags": [
-    "başarılı",
-    "tamam"
+    "success",
+    "complete"
    ],
    "tint": false
   },
@@ -292,8 +288,8 @@
    "name": "circle-x",
    "category": "status",
    "tags": [
-    "hata",
-    "başarısız"
+    "error",
+    "failed"
    ],
    "tint": false
   },
@@ -301,8 +297,8 @@
    "name": "clock",
    "category": "status",
    "tags": [
-    "saat",
-    "zaman"
+    "time",
+    "hour"
    ],
    "tint": false
   },
@@ -310,8 +306,8 @@
    "name": "bell",
    "category": "communication",
    "tags": [
-    "bildirim",
-    "zil"
+    "notification",
+    "ring"
    ],
    "tint": false
   },
@@ -319,8 +315,8 @@
    "name": "mail",
    "category": "communication",
    "tags": [
-    "e-posta",
-    "mektup"
+    "email",
+    "letter"
    ],
    "tint": false
   },
@@ -328,9 +324,8 @@
    "name": "send",
    "category": "communication",
    "tags": [
-    "gönder",
-    "kağıt",
-    "uçak"
+    "paper",
+    "plane"
    ],
    "tint": false
   },
@@ -338,8 +333,8 @@
    "name": "inbox",
    "category": "communication",
    "tags": [
-    "gelen",
-    "kutusu"
+    "incoming",
+    "tray"
    ],
    "tint": false
   },
@@ -347,9 +342,9 @@
    "name": "chat",
    "category": "communication",
    "tags": [
-    "mesaj",
-    "sohbet",
-    "yorum"
+    "message",
+    "comment",
+    "talk"
    ],
    "tint": false
   },
@@ -357,9 +352,9 @@
    "name": "user",
    "category": "objects",
    "tags": [
-    "kullanıcı",
-    "kişi",
-    "profil"
+    "person",
+    "profile",
+    "account"
    ],
    "tint": false
   },
@@ -367,9 +362,8 @@
    "name": "home",
    "category": "objects",
    "tags": [
-    "ana",
-    "sayfa",
-    "ev"
+    "house",
+    "start"
    ],
    "tint": false
   },
@@ -377,9 +371,8 @@
    "name": "heart",
    "category": "objects",
    "tags": [
-    "kalp",
-    "beğen",
-    "favori"
+    "like",
+    "favorite"
    ],
    "tint": false
   },
@@ -387,8 +380,8 @@
    "name": "star",
    "category": "objects",
    "tags": [
-    "yıldız",
-    "favori"
+    "favorite",
+    "rating"
    ],
    "tint": false
   },
@@ -396,11 +389,9 @@
    "name": "bookmark",
    "category": "objects",
    "tags": [
-    "yer",
-    "imi",
-    "kaydet",
-    "sonra",
-    "oku"
+    "save",
+    "read",
+    "later"
    ],
    "tint": false
   },
@@ -408,8 +399,8 @@
    "name": "trash",
    "category": "objects",
    "tags": [
-    "sil",
-    "çöp"
+    "delete",
+    "bin"
    ],
    "tint": false
   },
@@ -417,8 +408,8 @@
    "name": "edit",
    "category": "objects",
    "tags": [
-    "düzenle",
-    "kalem"
+    "pencil",
+    "write"
    ],
    "tint": false
   },
@@ -426,7 +417,8 @@
    "name": "copy",
    "category": "objects",
    "tags": [
-    "kopyala"
+    "duplicate",
+    "clipboard"
    ],
    "tint": false
   },
@@ -434,8 +426,8 @@
    "name": "calendar",
    "category": "objects",
    "tags": [
-    "takvim",
-    "tarih"
+    "date",
+    "day"
    ],
    "tint": false
   }

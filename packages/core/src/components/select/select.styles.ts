@@ -29,6 +29,8 @@ export const styles = css`
   }
   .root {
     display: grid;
+    /* Not auto: a long value would make the trigger wider than the host. */
+    grid-template-columns: minmax(0, 1fr);
   }
   .label {
     font: var(--bb-text-label);

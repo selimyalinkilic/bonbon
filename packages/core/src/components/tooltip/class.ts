@@ -18,7 +18,6 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
 
 /**
  * A short, non-interactive hint that shows on hover and keyboard focus of its trigger.
- * İpucu: üzerine gelince ya da odaklanınca kısa bir açıklama gösterir.
  *
  * @tag bb-tooltip
  * @summary Hover and focus tooltip (popover hint) placed with CSS anchor positioning, with a lazy Floating UI fallback.

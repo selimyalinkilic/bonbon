@@ -14,7 +14,6 @@ const FAST = 0.5;
 
 /**
  * A panel that slides in from an edge of the screen, on a native dialog element.
- * Ekranın kenarından kayarak açılan panel; mobilde sürüklenerek kapanır.
  *
  * @tag bb-drawer
  * @summary Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.

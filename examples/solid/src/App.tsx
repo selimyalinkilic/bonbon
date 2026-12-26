@@ -20,7 +20,7 @@ const valueOf = (event: Event) => (event.target as HTMLInputElement).value;
 const checkedOf = (event: Event) => (event.target as HTMLInputElement).checked;
 
 export function App() {
-  const [name, setName] = createSignal('Deniz');
+  const [name, setName] = createSignal('Robin');
   const [language, setLanguage] = createSignal('en');
   const [newsletter, setNewsletter] = createSignal(true);
   const [terms, setTerms] = createSignal(false);
@@ -61,7 +61,7 @@ export function App() {
                 onChange={(event) => setLanguage(valueOf(event))}
               >
                 <bb-option value="en">English</bb-option>
-                <bb-option value="tr">Türkçe</bb-option>
+                <bb-option value="de">Deutsch</bb-option>
               </bb-select>
               <bb-progress label="Profile complete" value={saved() > 0 ? 100 : 60} show-value />
             </div>

@@ -15,11 +15,11 @@ afterEach(() => document.body.replaceChildren());
 const EVENTS = ['bb-open', 'bb-after-open', 'bb-request-close', 'bb-close', 'bb-after-close'];
 
 it('events of nested elements do not reach the dialog around them', async () => {
-  document.body.innerHTML = `<bb-dialog id="outer" label="Dış">
-    <bb-select label="Rol"><bb-option value="a">A</bb-option></bb-select>
-    <bb-tooltip content="İpucu"><button type="button">?</button></bb-tooltip>
-    <bb-toast duration="0">Kaydedildi</bb-toast>
-    <bb-dialog id="inner" label="İç">x</bb-dialog>
+  document.body.innerHTML = `<bb-dialog id="outer" label="Outer">
+    <bb-select label="Role"><bb-option value="a">A</bb-option></bb-select>
+    <bb-tooltip content="Tip"><button type="button">?</button></bb-tooltip>
+    <bb-toast duration="0">Saved</bb-toast>
+    <bb-dialog id="inner" label="Inner">x</bb-dialog>
   </bb-dialog>`;
   const outer = document.querySelector<BbDialog>('#outer')!;
   const afterOpen = new Promise((resolve) =>

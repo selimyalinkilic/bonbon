@@ -9,20 +9,20 @@ createApp({
   },
   template: `
     <main>
-      <BbButton data-testid="btn" @click="clicks++">Gönder</BbButton>
+      <BbButton data-testid="btn" @click="clicks++">Send</BbButton>
       <p data-testid="clicks">{{ clicks }}</p>
-      <BbSwitch data-testid="sw" v-model="on">Bildirimler</BbSwitch>
+      <BbSwitch data-testid="sw" v-model="on">Notifications</BbSwitch>
       <p data-testid="state">{{ on ? 'on' : 'off' }}</p>
-      <button data-testid="force-on" @click="on = true">Aç</button>
+      <button data-testid="force-on" @click="on = true">Open</button>
       <BbTabs data-testid="tabs" v-model="tab">
         <BbTab value="a" data-testid="tab-a">A</BbTab>
         <BbTab value="b" data-testid="tab-b">B</BbTab>
-        <BbTabPanel value="a">Birinci</BbTabPanel>
-        <BbTabPanel value="b">İkinci</BbTabPanel>
+        <BbTabPanel value="a">First</BbTabPanel>
+        <BbTabPanel value="b">Second</BbTabPanel>
       </BbTabs>
       <BbCard data-testid="card">
-        <template #heading>Başlık</template>
-        Gövde
+        <template #heading>Heading</template>
+        Body
       </BbCard>
       <p data-testid="tab-value">{{ tab }}</p>
     </main>

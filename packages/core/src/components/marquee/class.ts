@@ -11,7 +11,6 @@ import { styles } from './marquee.styles.js';
 
 /**
  * A band of logos or words that goes by without an end.
- * Durmadan akan logo ya da söz bandı.
  *
  * @tag bb-marquee
  * @summary Endless band of your own elements without copies; stops under the pointer, with a button and off screen.

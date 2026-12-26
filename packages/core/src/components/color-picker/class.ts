@@ -15,7 +15,6 @@ type EyeDropperClass = new () => { open: () => Promise<{ sRGBHex: string }> };
 
 /**
  * A color: type its code, choose it from an area or take a ready one.
- * Renk seçici: kodunu yaz, alandan seç ya da hazır renklerden al.
  *
  * @tag bb-color-picker
  * @summary Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.

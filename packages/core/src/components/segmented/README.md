@@ -1,10 +1,10 @@
 # bb-segmented
 
-Tek seçim için segment seçici (`bb-segmented` ve `bb-segment`): koyu bir gösterge seçenekten seçeneğe yaylanarak kayar.
+One choice in a row (`bb-segmented` and `bb-segment`): a dark thumb slides from one to the next.
 
-- Seçenek sayısı sınırsızdır; çok uzun listeler için `bb-select` kullan.
-- Form ile çalışır: `name` verilirse `FormData` içine girer, `form.reset()` ilk değere döner.
-- Oklar odağı taşır ve seçer; `aria-label` ile bir ad ver.
-- Olaylar yerel adlarla gelir: `input`, `change`.
+- Any number of choices; use `bb-select` for a long list.
+- Works in forms: with a `name` it is part of `FormData`, and `form.reset()` brings the first value back.
+- The arrows move the focus and choose; name it with `aria-label`.
+- Events have the native names: `input`, `change`.
 
-Ayrıntılar için `bb-segmented.mdx` sayfasına bak.
+See `bb-segmented.mdx` for the details.

@@ -41,11 +41,11 @@ async function addTabs(page: Page, count: number): Promise<void> {
       const added = document.createElement('bb-tab');
       added.setAttribute('value', `extra-${i}`);
       added.setAttribute('data-testid', `tab-extra-${i}`);
-      added.textContent = `Ek bölüm ${i}`;
+      added.textContent = `Extra section ${i}`;
       const panel = document.createElement('bb-tab-panel');
       panel.setAttribute('value', `extra-${i}`);
       panel.setAttribute('data-testid', `panel-extra-${i}`);
-      panel.textContent = `Ek içerik ${i}`;
+      panel.textContent = `Extra content ${i}`;
       group.append(added, panel);
     }
   }, count);
@@ -75,20 +75,20 @@ test.describe('bb-tabs on a phone', () => {
   });
 
   test('one tap is enough with manual activation', async ({ page }) => {
-    await tab(page, 'tab-elle-3').host.tap();
-    await expect(page.getByTestId('tabs-manual')).toHaveAttribute('data-value', 'elle-3');
-    await expect(tabPanel(page, 'panel-elle-3').host).toBeVisible();
-    await expectPillUnder(page, 'tabs-manual', 'tab-elle-3');
+    await tab(page, 'tab-manual-3').host.tap();
+    await expect(page.getByTestId('tabs-manual')).toHaveAttribute('data-value', 'manual-3');
+    await expect(tabPanel(page, 'panel-manual-3').host).toBeVisible();
+    await expectPillUnder(page, 'tabs-manual', 'tab-manual-3');
   });
 
   test('a tap works in vertical and right-to-left groups', async ({ page }) => {
-    await tab(page, 'tab-dikey-b').host.tap();
-    await expect(tabPanel(page, 'panel-dikey-b').host).toBeVisible();
-    await expectPillUnder(page, 'tabs-vertical', 'tab-dikey-b');
+    await tab(page, 'tab-vertical-b').host.tap();
+    await expect(tabPanel(page, 'panel-vertical-b').host).toBeVisible();
+    await expectPillUnder(page, 'tabs-vertical', 'tab-vertical-b');
 
-    await tab(page, 'tab-ucuncu').host.tap();
-    await expect(tabPanel(page, 'panel-ucuncu').host).toBeVisible();
-    await expectPillUnder(page, 'tabs-rtl', 'tab-ucuncu');
+    await tab(page, 'tab-third').host.tap();
+    await expect(tabPanel(page, 'panel-third').host).toBeVisible();
+    await expectPillUnder(page, 'tabs-rtl', 'tab-third');
   });
 
   test('every tab is a large enough touch target', async ({ page }) => {

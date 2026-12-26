@@ -1,10 +1,10 @@
 # bb-checkbox
 
-Birden fazla seçime izin veren onay kutusu. Karışık (`indeterminate`) durumu ve `description` yuvası vardır.
+A checkbox for more than one choice, with an `indeterminate` state and a `description` slot.
 
-- Form ile çalışır: `name` verilirse `FormData` içine girer, `form.reset()` ilk değere döner.
-- `<label for>` ile bağlanır; `disabled` ve `required` desteklenir.
-- Olaylar yerel adlarla gelir: `input`, `change`.
-- Hareket tokenlardan gelir; azaltılmış harekette süreler kısalır.
+- Works in forms: with a `name` it is part of `FormData`, and `form.reset()` brings the first value back.
+- `<label for>` works; so do `disabled` and `required`.
+- Events have the native names: `input`, `change`.
+- Motion comes from the tokens; reduced motion shortens it.
 
-Ayrıntılar için `bb-checkbox.mdx` sayfasına bak.
+See `bb-checkbox.mdx` for the details.

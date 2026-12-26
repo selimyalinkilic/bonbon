@@ -168,8 +168,8 @@ test.describe('bb-select', () => {
       await select(page, 'sel-city').open();
       await option(page, 'opt-bursa').click();
       await page.getByTestId('sel-submit').click();
-      await expect(page.getByTestId('sel-result')).toHaveText(/"sehir":"bursa"/);
-      await expect(page.getByTestId('sel-result')).toHaveText(/"ders":"fizik"/);
+      await expect(page.getByTestId('sel-result')).toHaveText(/"city":"bursa"/);
+      await expect(page.getByTestId('sel-result')).toHaveText(/"course":"physics"/);
     });
 
     test('a required select blocks submit until a value is chosen', async ({ page }) => {
@@ -181,10 +181,10 @@ test.describe('bb-select', () => {
       await select(page, 'sel-city').open();
       await option(page, 'opt-denizli').click();
       await select(page, 'sel-preset').open();
-      await option(page, 'ders-kimya').click();
+      await option(page, 'course-chemistry').click();
       await page.getByTestId('sel-reset').click();
       await expect(select(page, 'sel-city').host).not.toHaveAttribute('data-value', /.+/);
-      await expect(select(page, 'sel-preset').host).toHaveAttribute('data-value', 'fizik');
+      await expect(select(page, 'sel-preset').host).toHaveAttribute('data-value', 'physics');
     });
   });
 

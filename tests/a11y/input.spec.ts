@@ -13,8 +13,8 @@ test.describe('bb-input accessibility', () => {
   });
 
   test('the native input takes its name from the label', async ({ page }) => {
-    await expect(page.getByTestId('plain__input')).toHaveAccessibleName('Ad soyad');
-    await expect(page.getByTestId('required__input')).toHaveAccessibleName('Zorunlu alan');
+    await expect(page.getByTestId('plain__input')).toHaveAccessibleName('Full name');
+    await expect(page.getByTestId('required__input')).toHaveAccessibleName('Required field');
   });
 
   test('the description is part of the input description', async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe('bb-input accessibility', () => {
     const field = input(page, 'custom-error');
     await expect(field.input).toHaveAttribute('aria-invalid', 'true');
     await expect(field.input).toHaveAttribute('aria-errormessage', /-error$/);
-    await expect(field.error).toContainText('Bu ad alınmış');
+    await expect(field.error).toContainText('This name is taken');
   });
 
   test('a valid input is marked aria-invalid false', async ({ page }) => {
@@ -45,19 +45,19 @@ test.describe('bb-input accessibility', () => {
     await page.getByTestId('validation-submit').click();
     await expect(page.getByTestId('required__input')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByTestId('required__error')).toHaveAttribute('aria-live', 'polite');
-    await expect(page.getByTestId('required__error')).toContainText('Bu alanı doldurman gerekiyor');
+    await expect(page.getByTestId('required__error')).toContainText('Please fill in this field');
   });
 
-  test('the clear button has a Turkish accessible name', async ({ page }) => {
-    await expect(page.getByTestId('clearable__clear')).toHaveAccessibleName('Temizle');
-    await expect(page.getByTestId('events__clear')).toHaveAccessibleName('Temizle');
+  test('the clear button has an accessible name', async ({ page }) => {
+    await expect(page.getByTestId('clearable__clear')).toHaveAccessibleName('Clear');
+    await expect(page.getByTestId('events__clear')).toHaveAccessibleName('Clear');
   });
 
   test('the reveal button names its action and flips with the state', async ({ page }) => {
     const reveal = page.getByTestId('password__reveal');
-    await expect(reveal).toHaveAccessibleName('Parolayı göster');
+    await expect(reveal).toHaveAccessibleName('Show password');
     await reveal.click();
-    await expect(reveal).toHaveAccessibleName('Parolayı gizle');
+    await expect(reveal).toHaveAccessibleName('Hide password');
   });
 
   test('the password reveal button is reachable with Tab from the input', async ({ page }) => {

@@ -1,18 +1,4 @@
 export const strings = {
-  tr: {
-    label: 'Takvim',
-    previous: 'Önceki ay',
-    next: 'Sonraki ay',
-    earlier: 'Önceki yıllar',
-    later: 'Sonraki yıllar',
-    previousYear: 'Önceki yıl',
-    nextYear: 'Sonraki yıl',
-    months: 'Ay seç',
-    years: 'Yıl seç',
-    today: 'bugün',
-    start: 'başlangıç',
-    end: 'bitiş',
-  },
   en: {
     label: 'Calendar',
     previous: 'Previous month',

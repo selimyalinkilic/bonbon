@@ -14,13 +14,10 @@ export interface NotificationProps {
 
 export const notification = defineTemplate<NotificationProps>({
   name: 'notification',
-  sample: (locale) => ({
-    badgeLabel: locale === 'tr' ? 'Yeni' : 'New',
-    title: locale === 'tr' ? 'Projene yeni bir yorum geldi' : 'Your project has a new comment',
-    body:
-      locale === 'tr'
-        ? 'Deniz, ilk taslağın hakkında bir yorum bıraktı.'
-        : 'Deniz left a comment on your first draft.',
+  sample: () => ({
+    badgeLabel: 'New',
+    title: 'Your project has a new comment',
+    body: 'Robin left a comment on your first draft.',
     ctaUrl: 'https://app.bonbon.test/notifications/1',
     unsubscribeUrl: 'https://app.bonbon.test/unsubscribe',
   }),

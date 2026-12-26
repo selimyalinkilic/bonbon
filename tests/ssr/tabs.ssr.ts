@@ -11,10 +11,10 @@ import { test } from 'node:test';
 import { assertDsd, renderComponent } from './harness.ts';
 
 const TABS = `
-  <bb-tab value="overview">Genel bakış</bb-tab>
-  <bb-tab value="specs">Teknik</bb-tab>
-  <bb-tab-panel value="overview"><p>Ürün her gün kargoya verilir.</p></bb-tab-panel>
-  <bb-tab-panel value="specs"><p>Ağırlık ve ölçüler.</p></bb-tab-panel>`;
+  <bb-tab value="overview">Overview</bb-tab>
+  <bb-tab value="specs">Specs</bb-tab>
+  <bb-tab-panel value="overview"><p>The product ships every day.</p></bb-tab-panel>
+  <bb-tab-panel value="specs"><p>Weight and size.</p></bb-tab-panel>`;
 
 test('bb-tabs renders Declarative Shadow DOM with its tablist and indicator', async (t) => {
   const result = await renderComponent('tabs', { attrs: { value: 'overview' }, content: TABS });

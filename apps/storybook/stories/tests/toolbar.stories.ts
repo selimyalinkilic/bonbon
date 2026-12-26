@@ -27,7 +27,6 @@ export const GlobalsReachRoot: Story = {
     motion: 'soft',
     radius: 'round',
     depth: 'deep',
-    locale: 'en',
   },
   play: async ({ canvasElement }) => {
     const root = rootOf(canvasElement);
@@ -36,15 +35,13 @@ export const GlobalsReachRoot: Story = {
     await expect(root).toHaveAttribute('data-motion', 'soft');
     await expect(root).toHaveAttribute('data-radius', 'round');
     await expect(root).toHaveAttribute('data-depth', 'deep');
-    await expect(root).toHaveAttribute('lang', 'en');
   },
 };
 
 export const SideBySide: Story = {
-  globals: { theme: 'side-by-side', locale: 'tr' },
+  globals: { theme: 'side-by-side' },
   play: async ({ canvasElement }) => {
     const root = rootOf(canvasElement);
-    await expect(root).toHaveAttribute('lang', 'tr');
     const panes = root.querySelectorAll('[data-testid^="story-pane-"]');
     await expect(panes).toHaveLength(2);
     await expect(panes[0]).toHaveAttribute('data-theme', 'light');

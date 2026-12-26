@@ -62,7 +62,7 @@ test.describe('bb-toast on a phone', () => {
         el.setAttribute('data-testid', 'long');
         el.setAttribute('duration', '0');
         el.setAttribute('dismissible', '');
-        el.setAttribute('heading', 'Teslimat adresi güncellendi ve kargo firmasına iletildi');
+        el.setAttribute('heading', 'The delivery address was changed and sent to the carrier');
         el.textContent = 'https://example.com/' + 'a'.repeat(120);
         document.querySelector('bb-toast-region')?.append(el);
       });
@@ -103,12 +103,12 @@ test.describe('bb-toast on a phone', () => {
 
     test('the action button is big enough for a finger', async ({ page }) => {
       await openSticky(page);
-      await expectTouchSize(page.getByRole('button', { name: 'Geri al' }));
+      await expectTouchSize(page.getByRole('button', { name: 'Undo' }));
     });
 
     test('a tap on the action runs it and removes the toast', async ({ page }) => {
       const { host } = await openSticky(page);
-      await page.getByRole('button', { name: 'Geri al' }).tap();
+      await page.getByRole('button', { name: 'Undo' }).tap();
       await expect(page.getByTestId('action-result')).toHaveText('undo');
       await expect(host).toHaveCount(0);
     });

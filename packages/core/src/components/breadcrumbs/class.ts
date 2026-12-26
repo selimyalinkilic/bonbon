@@ -8,7 +8,6 @@ import { styles } from './breadcrumbs.styles.js';
 
 /**
  * The way from the start page to this one.
- * Ana sayfadan bu sayfaya giden yol.
  *
  * @tag bb-breadcrumbs
  * @summary Breadcrumb navigation around your own links, with a button for the pages between when the way is long.

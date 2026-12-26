@@ -2,7 +2,6 @@ import { html } from 'lit';
 import type { TemplateResult } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
-import { setLocale } from './copy.js';
 import { resolveGlobals } from './globals.js';
 
 type StoryResult = unknown;
@@ -20,7 +19,6 @@ export function withBonbonGlobals(
   context: { globals: Record<string, unknown> },
 ): TemplateResult {
   const g = resolveGlobals(context.globals);
-  setLocale(g.locale);
   const sideBySide = g.theme === 'side-by-side';
   const pane = (theme: 'light' | 'dark'): TemplateResult => html`
     <div class="bb-story-pane" data-testid="story-pane-${theme}" data-theme=${theme}>
@@ -36,7 +34,7 @@ export function withBonbonGlobals(
       data-motion=${g.motion}
       data-radius=${g.radius}
       data-depth=${g.depth}
-      lang=${g.locale}
+      lang="en"
     >
       ${
         sideBySide

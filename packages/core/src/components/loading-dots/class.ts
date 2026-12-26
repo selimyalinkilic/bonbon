@@ -8,7 +8,6 @@ import { styles } from './loading-dots.styles.js';
 
 /**
  * Three pastel dots that hop in turn while something loads.
- * Üç pastel nokta sırayla zıplar; bir işlemin sürdüğünü sessizce söyler.
  *
  * @tag bb-loading-dots
  * @summary Loading indicator with a visually hidden status label.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,32 +9,27 @@
   <body>
     <main>
       <section data-testid="story-default">
-        <bb-input data-testid="plain" label="Ad soyad" placeholder="Adını yaz"></bb-input>
+        <bb-input data-testid="plain" label="Full name" placeholder="Write your name"></bb-input>
         <bb-input
           data-testid="described"
-          label="Kullanıcı adı"
-          description="Harf ve rakam kullan"
+          label="User name"
+          description="Use letters and digits"
         ></bb-input>
       </section>
 
       <section data-testid="story-validation">
         <form data-testid="validation-form">
-          <bb-input data-testid="required" label="Zorunlu alan" required></bb-input>
-          <bb-input data-testid="type-email" type="email" label="E-posta" value="deniz"></bb-input>
-          <bb-input
-            data-testid="pattern"
-            label="Posta kodu"
-            pattern="[0-9]{5}"
-            value="12"
-          ></bb-input>
-          <bb-input data-testid="short" label="Kısa değer" minlength="3" value="ab"></bb-input>
-          <bb-input data-testid="long" label="Uzun değer" maxlength="5" value="abcdefgh"></bb-input>
+          <bb-input data-testid="required" label="Required field" required></bb-input>
+          <bb-input data-testid="type-email" type="email" label="Email" value="robin"></bb-input>
+          <bb-input data-testid="pattern" label="Postcode" pattern="[0-9]{5}" value="12"></bb-input>
+          <bb-input data-testid="short" label="Short value" minlength="3" value="ab"></bb-input>
+          <bb-input data-testid="long" label="Long value" maxlength="5" value="abcdefgh"></bb-input>
           <bb-input
             data-testid="custom-error"
-            label="Kullanıcı adı"
-            error="Bu ad alınmış"
+            label="User name"
+            error="This name is taken"
           ></bb-input>
-          <button type="submit" data-testid="validation-submit">Gönder</button>
+          <button type="submit" data-testid="validation-submit">Send</button>
         </form>
       </section>
 
@@ -50,14 +45,14 @@
         <bb-input
           data-testid="password"
           type="password"
-          label="Parola"
+          label="Password"
           reveal
-          value="gizli"
+          value="secret"
         ></bb-input>
         <bb-input
           data-testid="password-plain"
           type="password"
-          label="Parola (gizleme yok)"
+          label="Password (no toggle)"
         ></bb-input>
       </section>
 
@@ -65,37 +60,37 @@
         <bb-input
           data-testid="clearable"
           type="search"
-          label="Ara"
+          label="Search"
           clearable
-          value="Deniz"
+          value="Robin"
         ></bb-input>
-        <bb-input data-testid="clearable-empty" label="Ara (boş)" clearable></bb-input>
+        <bb-input data-testid="clearable-empty" label="Search (empty)" clearable></bb-input>
         <bb-input
           data-testid="readonly"
-          label="Salt okunur"
+          label="Read only"
           readonly
           clearable
-          value="Salt okunur"
+          value="Read only"
         ></bb-input>
-        <bb-input data-testid="disabled" label="Devre dışı" disabled value="Devre dışı"></bb-input>
+        <bb-input data-testid="disabled" label="Disabled" disabled value="Disabled"></bb-input>
       </section>
 
       <section data-testid="story-events">
-        <bb-input data-testid="events" label="Olaylar" clearable value="Ayşe"></bb-input>
+        <bb-input data-testid="events" label="Events" clearable value="Ada"></bb-input>
         <output data-testid="event-log"></output>
       </section>
 
       <section data-testid="story-autocomplete">
-        <bb-input data-testid="autocomplete" label="Ad" autocomplete="given-name"></bb-input>
+        <bb-input data-testid="autocomplete" label="Name" autocomplete="given-name"></bb-input>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="profile-form">
-          <bb-input data-testid="form-name" name="ad" label="Ad soyad" required></bb-input>
-          <bb-input data-testid="form-phone" name="telefon" type="tel" label="Telefon"></bb-input>
-          <bb-input data-testid="form-note" name="not" label="Not" value="Varsayılan"></bb-input>
-          <button type="submit" data-testid="form-submit">Kaydet</button>
-          <button type="reset" data-testid="form-reset">Sıfırla</button>
+          <bb-input data-testid="form-name" name="name" label="Full name" required></bb-input>
+          <bb-input data-testid="form-phone" name="phone" type="tel" label="Phone"></bb-input>
+          <bb-input data-testid="form-note" name="note" label="Note" value="Default"></bb-input>
+          <button type="submit" data-testid="form-submit">Save</button>
+          <button type="reset" data-testid="form-reset">Reset</button>
         </form>
         <output data-testid="form-result"></output>
       </section>

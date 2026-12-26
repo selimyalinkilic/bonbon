@@ -63,14 +63,14 @@ function recordCloseRequests(el: BbDialog, cancel = false): string[] {
 }
 
 const withTrigger = (dialogMarkup: string): string =>
-  `<button type="button" id="trigger">Aç</button>${dialogMarkup}`;
+  `<button type="button" id="trigger">Open</button>${dialogMarkup}`;
 
 const plain = withTrigger(
-  `<bb-dialog id="d" data-testid="d" label="Silme onayı">
-     <p>Bu kayıt kalıcı olarak silinecek.</p>
-     <button type="button" data-testid="inner">Ayrıntıları gör</button>
-     <button type="button" slot="footer" data-testid="cancel" commandfor="d" command="--close">Vazgeç</button>
-     <button type="button" slot="footer" data-testid="confirm">Sil</button>
+  `<bb-dialog id="d" data-testid="d" label="Confirm deletion">
+     <p>This entry will be deleted for good.</p>
+     <button type="button" data-testid="inner">See the details</button>
+     <button type="button" slot="footer" data-testid="cancel" commandfor="d" command="--close">Cancel</button>
+     <button type="button" slot="footer" data-testid="confirm">Delete</button>
    </bb-dialog>`,
 );
 
@@ -81,8 +81,8 @@ afterEach(() => {
 describe('focus return', () => {
   it('does not pop up the tooltip of a mouse-clicked trigger when the dialog closes', async () => {
     const host = document.createElement('div');
-    host.innerHTML = `<bb-tooltip><button type="button" id="trigger">Aç</button><span slot="content">İpucu</span></bb-tooltip>
-      <bb-dialog id="d" data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>`;
+    host.innerHTML = `<bb-tooltip><button type="button" id="trigger">Open</button><span slot="content">Tip</span></bb-tooltip>
+      <bb-dialog id="d" data-testid="d" label="Window"><p>Content</p></bb-dialog>`;
     document.body.append(host);
     const el = host.querySelector<BbDialog>('bb-dialog');
     const tip = host.querySelector<HTMLElement & { open: boolean }>('bb-tooltip');
@@ -121,7 +121,9 @@ describe('bb-dialog open state', () => {
 
   it('opens without the modal layer when non-modal', async () => {
     const el = await fixture(
-      withTrigger('<bb-dialog data-testid="d" non-modal label="Yan panel"><p>Not</p></bb-dialog>'),
+      withTrigger(
+        '<bb-dialog data-testid="d" non-modal label="Side panel"><p>Note</p></bb-dialog>',
+      ),
     );
     el.show();
     await el.updateComplete;
@@ -239,7 +241,7 @@ describe('close requests', () => {
   it('non-dismissible hides the close button and ignores Escape and the backdrop', async () => {
     const el = await fixture(
       withTrigger(
-        '<bb-dialog data-testid="d" non-dismissible label="Zorunlu"><p>Güncelleyin</p></bb-dialog>',
+        '<bb-dialog data-testid="d" non-dismissible label="Required"><p>Please update</p></bb-dialog>',
       ),
     );
     const reasons = recordCloseRequests(el);
@@ -351,7 +353,7 @@ describe('commandfor and command', () => {
   it.skipIf(!supportsCommands)('a button with command --show opens the dialog', async () => {
     const el = await fixture(
       withTrigger(
-        '<button type="button" id="opener" commandfor="d" command="--show">Aç</button><bb-dialog id="d" data-testid="d" label="Pencere"><p>İçerik</p></bb-dialog>',
+        '<button type="button" id="opener" commandfor="d" command="--show">Open</button><bb-dialog id="d" data-testid="d" label="Window"><p>Content</p></bb-dialog>',
       ),
     );
     document.getElementById('opener')?.click();

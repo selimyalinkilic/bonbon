@@ -16,7 +16,6 @@ const CHEVRON = 'M6 9l6 6 6-6';
 
 /**
  * A phone number with its country: pick the flag, type the number, and it groups itself.
- * Ülke kodu seçilebilen telefon alanı: numara yazarken gruplanır.
  *
  * @tag bb-phone-input
  * @summary Phone number input with a searchable country picker; the value is international (E.164).

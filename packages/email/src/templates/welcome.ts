@@ -13,7 +13,7 @@ export interface WelcomeProps {
 export const welcome = defineTemplate<WelcomeProps>({
   name: 'welcome',
   sample: () => ({
-    name: 'Deniz',
+    name: 'Robin',
     ctaUrl: 'https://app.bonbon.test/dashboard',
     unsubscribeUrl: 'https://app.bonbon.test/unsubscribe',
   }),

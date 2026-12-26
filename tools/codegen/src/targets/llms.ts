@@ -54,7 +54,7 @@ export function loadExtras(cemPath: string): Map<string, ElementExtras> {
   return extras;
 }
 
-/** The first line of a description: the English sentence (a Turkish brand sentence may follow). */
+/** The first line of a description. */
 export function firstLine(text: string): string {
   return text.split('\n')[0]?.trim() ?? '';
 }

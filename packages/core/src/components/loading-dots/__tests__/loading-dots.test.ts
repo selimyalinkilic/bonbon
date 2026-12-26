@@ -82,9 +82,9 @@ describe('bb-loading-dots', () => {
   });
 
   it('announces a custom label instead of the built-in one', async () => {
-    const el = await fixture('<bb-loading-dots label="Veriler getiriliyor"></bb-loading-dots>');
+    const el = await fixture('<bb-loading-dots label="Fetching data"></bb-loading-dots>');
     expect(el.shadowRoot?.querySelector('[role="status"]')?.textContent?.trim()).toBe(
-      'Veriler getiriliyor',
+      'Fetching data',
     );
   });
 

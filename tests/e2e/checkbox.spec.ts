@@ -30,7 +30,7 @@ test.describe('bb-checkbox', () => {
     });
 
     test('a label for the checkbox toggles it when clicked', async ({ page }) => {
-      await page.getByText('Kampanya e-postaları', { exact: true }).click();
+      await page.getByText('Campaign emails', { exact: true }).click();
       await expect(page.getByTestId('label-checkbox')).toHaveBbState('checked');
     });
 
@@ -48,7 +48,7 @@ test.describe('bb-checkbox', () => {
     });
 
     test('the description slot is shown under the label', async ({ page }) => {
-      await expect(page.getByTestId('with-description')).toContainText('Ayda bir e-posta');
+      await expect(page.getByTestId('with-description')).toContainText('One email a month');
     });
   });
 
@@ -80,7 +80,7 @@ test.describe('bb-checkbox', () => {
 
       await checkbox(page, 'news').toggle();
       await page.getByTestId('form-submit').click();
-      await expect(result).toContainText('"news":"evet"');
+      await expect(result).toContainText('"news":"yes"');
     });
 
     test('a required checkbox that is unchecked blocks the submit', async ({ page }) => {

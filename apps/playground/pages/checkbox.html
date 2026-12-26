@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,46 +9,46 @@
   <body>
     <main>
       <section data-testid="story-default">
-        <bb-checkbox data-testid="plain">Haber bülteni</bb-checkbox>
+        <bb-checkbox data-testid="plain">Newsletter</bb-checkbox>
       </section>
 
       <section data-testid="story-states">
-        <bb-checkbox data-testid="checked" checked>Onaylandı</bb-checkbox>
-        <bb-checkbox data-testid="disabled" disabled>Devre dışı</bb-checkbox>
+        <bb-checkbox data-testid="checked" checked>Approved</bb-checkbox>
+        <bb-checkbox data-testid="disabled" disabled>Disabled</bb-checkbox>
         <bb-checkbox data-testid="checked-disabled" checked disabled
-          >Onaylı, devre dışı</bb-checkbox
+          >Approved, disabled</bb-checkbox
         >
-        <bb-checkbox data-testid="required" required>Kabul etmek zorunlu</bb-checkbox>
+        <bb-checkbox data-testid="required" required>You have to accept</bb-checkbox>
       </section>
 
       <section data-testid="story-indeterminate">
-        <bb-checkbox data-testid="all" indeterminate>Tümünü seç</bb-checkbox>
-        <bb-checkbox data-testid="item-1" checked>Ayşe</bb-checkbox>
-        <bb-checkbox data-testid="item-2">Deniz</bb-checkbox>
+        <bb-checkbox data-testid="all" indeterminate>Select all</bb-checkbox>
+        <bb-checkbox data-testid="item-1" checked>Ada</bb-checkbox>
+        <bb-checkbox data-testid="item-2">Robin</bb-checkbox>
       </section>
 
       <section data-testid="story-description">
         <bb-checkbox data-testid="with-description"
-          >Haber bülteni
-          <span slot="description">Ayda bir e-posta</span>
+          >Newsletter
+          <span slot="description">One email a month</span>
         </bb-checkbox>
       </section>
 
       <section data-testid="story-label">
-        <label for="label-checkbox">Kampanya e-postaları</label>
+        <label for="label-checkbox">Campaign emails</label>
         <bb-checkbox
           data-testid="label-checkbox"
           id="label-checkbox"
-          aria-label="Kampanya e-postaları"
+          aria-label="Campaign emails"
         ></bb-checkbox>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="prefs-form">
-          <bb-checkbox data-testid="news" name="news" value="evet">Haber bülteni</bb-checkbox>
-          <bb-checkbox data-testid="terms" name="terms" required>Kabul et</bb-checkbox>
-          <button type="submit" data-testid="form-submit">Kaydet</button>
-          <button type="reset" data-testid="form-reset">Sıfırla</button>
+          <bb-checkbox data-testid="news" name="news" value="yes">Newsletter</bb-checkbox>
+          <bb-checkbox data-testid="terms" name="terms" required>Accept</bb-checkbox>
+          <button type="submit" data-testid="form-submit">Save</button>
+          <button type="reset" data-testid="form-reset">Reset</button>
         </form>
         <output data-testid="form-result"></output>
       </section>

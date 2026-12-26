@@ -3,7 +3,7 @@
  * Run: `pnpm --filter @bonbon-ui/icons build && tsx --test test/*.test.ts` from `packages/icons`.
  *
  * Aliases (`success`, `warning`, `error`) are temporary names; they are covered in their own
- * `geçici takma ad` block and are excluded from every per-icon check below.
+ * `temporary alias` block and are excluded from every per-icon check below.
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -175,7 +175,7 @@ describe('icon set: mutation guard', () => {
   });
 });
 
-describe('geçici takma ad (temporary aliases)', () => {
+describe('temporary alias (temporary aliases)', () => {
   it('success, warning and error point to existing drawn icons', () => {
     const want = { success: 'circle-check', warning: 'alert', error: 'circle-x' };
     for (const [alias, target] of Object.entries(want)) {

@@ -24,7 +24,7 @@ async function makeLong(page: Page): Promise<void> {
     for (let i = 1; i <= 40; i++) {
       const extra = document.createElement('bb-option');
       extra.setAttribute('value', `extra-${i}`);
-      extra.textContent = `Seçenek ${i}`;
+      extra.textContent = `Option ${i}`;
       el.append(extra);
     }
   });
@@ -67,7 +67,7 @@ test.describe('bb-select on a phone', () => {
     const size = page.viewportSize()!;
     await page.touchscreen.tap(size.width - 8, size.height - 8);
     await expect(preset.host).toHaveBbState('closed');
-    await expect(preset.host).toHaveAttribute('data-value', 'fizik');
+    await expect(preset.host).toHaveAttribute('data-value', 'physics');
   });
 
   test('a tap on a disabled option picks nothing and keeps the list open', async ({ page }) => {
@@ -104,7 +104,7 @@ test.describe('bb-select on a phone', () => {
       el.style.marginInlineStart = `${el.parentElement!.clientWidth - 7 * 16}px`;
     });
     await page.getByTestId('opt-denizli').evaluate((el) => {
-      el.textContent = 'Uzunca bir seçenek adı burada';
+      el.textContent = 'A rather long option name here';
     });
     await tapOpen(page, 'sel-city');
     await expectOnScreen(page, page.getByTestId('sel-city__listbox'));

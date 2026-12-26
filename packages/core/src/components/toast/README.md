@@ -1,10 +1,10 @@
 # bb-toast
 
-Kısa süreli bildirim: `bb-toast-region` yığını tutar, `toast()` bildirim gösterir.
+Short messages: `bb-toast-region` holds the stack, `toast()` shows one.
 
-- Fare üzerinde ya da odakta sayaç durur; Escape odaktaki bildirimi kapatır.
-- `max` kadar bildirim görünür, fazlası sırada bekler.
+- The timer rests under the pointer and the focus; Escape closes the focused message.
+- `max` messages are visible, the others wait.
 - `variant`: `info`, `success`, `warning`, `error`, `neutral`.
-- Olaylar: `bb-open`, `bb-close` (`timeout`, `dismiss`, `api`).
+- Events: `bb-open`, `bb-close` (`timeout`, `dismiss`, `api`).
 
-Ayrıntılar için `bb-toast.mdx` sayfasına bak.
+See `bb-toast.mdx` for the details.

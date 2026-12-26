@@ -12,37 +12,30 @@ export interface WeeklyDigestProps {
 
 export const weeklyDigest = defineTemplate<WeeklyDigestProps>({
   name: 'weekly-digest',
-  sample: (locale) => {
-    const tr = locale === 'tr';
-    return {
-      week: '2026-12-07',
-      items: [
-        {
-          title: tr ? 'Yeni tema paleti' : 'A new theme palette',
-          meta: tr ? '3 dk okuma' : '3 min read',
-          text: tr
-            ? 'Pastel renklerin koyu temadaki davranışı.'
-            : 'How pastel colors behave in the dark theme.',
-          href: 'https://blog.bonbon.test/palette',
-        },
-        {
-          title: tr ? 'Erişilebilirlik notları' : 'Accessibility notes',
-          meta: tr ? '5 dk okuma' : '5 min read',
-          text: tr
-            ? 'Odak halkası ve kontrast üzerine kısa bir derleme.'
-            : 'A short roundup on focus rings and contrast.',
-          href: 'https://blog.bonbon.test/a11y',
-        },
-        {
-          title: tr ? 'Sürüm duyurusu' : 'Release announcement',
-          meta: tr ? '2 dk okuma' : '2 min read',
-          text: tr ? 'Bu haftaki bileşen güncellemeleri.' : 'This week\u2019s component updates.',
-          href: 'https://blog.bonbon.test/release',
-        },
-      ],
-      unsubscribeUrl: 'https://blog.bonbon.test/unsubscribe',
-    };
-  },
+  sample: () => ({
+    week: '2026-12-07',
+    items: [
+      {
+        title: 'A new theme palette',
+        meta: '3 min read',
+        text: 'How pastel colors behave in the dark theme.',
+        href: 'https://blog.bonbon.test/palette',
+      },
+      {
+        title: 'Accessibility notes',
+        meta: '5 min read',
+        text: 'A short roundup on focus rings and contrast.',
+        href: 'https://blog.bonbon.test/a11y',
+      },
+      {
+        title: 'Release announcement',
+        meta: '2 min read',
+        text: 'This week\u2019s component updates.',
+        href: 'https://blog.bonbon.test/release',
+      },
+    ],
+    unsubscribeUrl: 'https://blog.bonbon.test/unsubscribe',
+  }),
   render: (p, { locale }) => {
     const s = t(locale).weeklyDigest;
     return frame({

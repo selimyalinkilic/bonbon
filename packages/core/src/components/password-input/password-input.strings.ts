@@ -1,23 +1,6 @@
 import { strings as input } from '../input/input.strings.js';
 
 export const strings = {
-  tr: {
-    ...input.tr,
-    caps: 'Caps Lock açık',
-    strength: 'Parola gücü',
-    level1: 'Zayıf',
-    level2: 'Orta',
-    level3: 'İyi',
-    level4: 'Güçlü',
-    length: 'En az {n} karakter',
-    upper: 'Bir büyük harf',
-    lower: 'Bir küçük harf',
-    number: 'Bir rakam',
-    symbol: 'Bir işaret',
-    met: 'tamam',
-    open: 'eksik',
-    rules: 'Parola kuralların hepsine uymuyor',
-  },
   en: {
     ...input.en,
     caps: 'Caps Lock is on',

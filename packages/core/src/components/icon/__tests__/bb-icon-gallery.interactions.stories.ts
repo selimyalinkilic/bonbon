@@ -14,7 +14,7 @@ const defineGallery = (): Promise<unknown> => import('../icon-gallery.stories.js
 export default meta;
 type Story = StoryObj;
 
-const ALL_ICONS = 50; // 47 drawn icons plus 3 temporary aliases (geçici takma ad)
+const ALL_ICONS = 50; // 47 drawn icons plus 3 temporary aliases
 
 /** Search narrows the grid by name or tag, is accent and case insensitive, and clears back to all. */
 export const SearchFiltersGrid: Story = {
@@ -24,15 +24,15 @@ export const SearchFiltersGrid: Story = {
     const search = await canvas.findByTestId('gallery-search');
     await waitFor(() => expect(canvas.getAllByTestId(/^gallery-item-/)).toHaveLength(ALL_ICONS));
 
-    // "tamam" is a tag of circle-check and of its temporary alias success.
-    await userEvent.type(search, 'tamam');
+    // "complete" is a tag of circle-check and of its temporary alias success.
+    await userEvent.type(search, 'complete');
     await waitFor(() => expect(canvas.getAllByTestId(/^gallery-item-/)).toHaveLength(2));
     expect(canvas.getByTestId('gallery-item-success')).toBeInTheDocument();
     expect(canvas.getByTestId('gallery-item-circle-check')).toBeInTheDocument();
     expect(canvas.queryByTestId('gallery-empty')).toBeNull();
 
     await userEvent.clear(search);
-    await userEvent.type(search, 'BASARILI');
+    await userEvent.type(search, 'COMPLETE');
     await waitFor(() => expect(canvas.getAllByTestId(/^gallery-item-/)).toHaveLength(2));
     expect(canvas.getByTestId('gallery-item-success')).toBeInTheDocument();
 
@@ -47,7 +47,7 @@ export const SearchWithoutMatch: Story = {
     await defineGallery();
     const canvas = within(canvasElement);
     const search = await canvas.findByTestId('gallery-search');
-    await userEvent.type(search, 'zzqx-yok');
+    await userEvent.type(search, 'zzqx-none');
     await expect(await canvas.findByTestId('gallery-empty')).toBeInTheDocument();
     expect(canvas.queryAllByTestId(/^gallery-item-/)).toHaveLength(0);
   },

@@ -1,6 +1,7 @@
 import emailTokens from '@bonbon-ui/tokens/email.json' with { type: 'json' };
 
-export type Locale = 'tr' | 'en';
+/** Languages with their own copy. A new one needs its texts in `templates/strings.ts`. */
+export type Locale = 'en';
 export type Accent = 'lilac' | 'mint' | 'peach' | 'sky' | 'butter' | 'pink';
 export const ACCENTS: readonly Accent[] = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'];
 

@@ -15,8 +15,8 @@ test.describe('bb-progress accessibility', () => {
   test('a bar is a progressbar named by its label', async ({ page }) => {
     const bar = page.getByTestId('upload');
     await expect(bar).toHaveAttribute('role', 'progressbar');
-    await expect(bar).toHaveAccessibleName('Yükleme');
-    await expect(page.getByTestId('ring')).toHaveAccessibleName('Halka');
+    await expect(bar).toHaveAccessibleName('Upload');
+    await expect(page.getByTestId('ring')).toHaveAccessibleName('Ring');
   });
 
   test('the ARIA values follow the value and the max', async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe('bb-progress accessibility', () => {
     const busy = page.getByTestId('busy');
     await expect(busy).toHaveAttribute('role', 'progressbar');
     await expect(busy).not.toHaveAttribute('aria-valuenow', /.*/);
-    await expect(busy).toHaveAttribute('aria-valuetext', 'Yükleniyor');
+    await expect(busy).toHaveAttribute('aria-valuetext', 'Loading');
   });
 
   test('the visible percentage is hidden from assistive tech', async ({ page }) => {
@@ -43,11 +43,11 @@ test.describe('bb-progress accessibility', () => {
   test('completion is announced once through a polite live region', async ({ page }) => {
     const live = page.getByTestId('live').locator('[aria-live="polite"]');
     await page.getByTestId('advance').click();
-    await expect(live).toHaveText('Tamamlandı');
+    await expect(live).toHaveText('Complete');
     await expect(page.getByTestId('live').locator('[aria-live]')).toHaveCount(1);
   });
 
   test('a bar in a dark container keeps its name', async ({ page }) => {
-    await expect(page.getByTestId('dark')).toHaveAccessibleName('Koyu');
+    await expect(page.getByTestId('dark')).toHaveAccessibleName('Dark');
   });
 });

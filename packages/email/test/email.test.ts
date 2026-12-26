@@ -25,16 +25,16 @@ describe('html helper', () => {
 });
 
 describe('built templates', () => {
-  it('writes 6 templates x 2 locales as html and txt', () => {
-    assert.equal(entries.length, 12);
+  it('writes 6 templates as html and txt', () => {
+    assert.equal(entries.length, 6);
     for (const e of entries) {
       assert.ok(read(e.htmlFile).startsWith('<!DOCTYPE html>'));
       assert.ok(read(e.textFile).trim().length > 0);
     }
   });
 
-  it('has no Turkish letters left in the English versions', () => {
-    for (const e of entries.filter((entry) => entry.locale === 'en')) {
+  it('has no letters of another language', () => {
+    for (const e of entries) {
       assert.doesNotMatch(read(e.textFile), /[çğıöşüÇĞİÖŞÜ]/, e.textFile);
     }
   });

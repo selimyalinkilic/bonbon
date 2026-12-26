@@ -1,10 +1,10 @@
 # bb-tabs
 
-Sekmeler (`bb-tabs`, `bb-tab` ve `bb-tab-panel`): pastel gösterge sekmeler arasında kayar ve boyutlanır.
+Tabs (`bb-tabs`, `bb-tab` and `bb-tab-panel`): a pastel marker slides between them.
 
-- Sekme ile panel `value` ile eşleşir; `bb-tab`'a `slot="tab"` yaz (sunucu çıktısı için).
-- Oklar, Home ve End ile gezilir; `activation="manual"` iken Enter ya da Space seçer.
-- `orientation="vertical"` dikey sekmeler içindir.
-- Seçim değişince `bb-change` olayı gelir (`detail.value`).
+- A tab and its panel share a `value`; write `slot="tab"` on `bb-tab` for the server markup.
+- Arrows, Home and End move; with `activation="manual"` Enter or Space chooses.
+- `orientation="vertical"` puts them in a column.
+- The event `bb-change` tells the choice (`detail.value`).
 
-Ayrıntılar için `bb-tabs.mdx` sayfasına bak.
+See `bb-tabs.mdx` for the details.

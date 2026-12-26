@@ -1,10 +1,10 @@
 # bb-theme-toggle
 
-Temayı açık, koyu ve (isteğe bağlı) sistem arasında değiştiren düğme. Seçim `localStorage` ve çereze yazılır.
+A button that changes between light, dark and, if wanted, the system theme. The choice is kept in `localStorage` and a cookie.
 
-- `target` (varsayılan `:root`) üzerindeki `data-theme` değerini ayarlar; `system` özniteliği kaldırır.
-- Yeniden yüklemede yanıp sönmemesi için `bonbon-ui/theme-init` betiğini `<head>` içine koy.
-- `cycle="three"` sistem moduna da uğrar; `storage-key=""` kalıcılığı kapatır.
-- `transition`: `none`, `fade`, `reveal` (düğmeden açılan daire).
+- Sets `data-theme` on `target` (`:root` by default); `system` removes it.
+- Put the script `bonbon-ui/theme-init` into the `<head>` so that a reload does not flash.
+- `cycle="three"` includes the system theme; `storage-key=""` keeps nothing.
+- `transition`: `none`, `fade`, `reveal` (a circle that opens from the button).
 
-Ayrıntılar için `bb-theme-toggle.mdx` sayfasına bak.
+See `bb-theme-toggle.mdx` for the details.

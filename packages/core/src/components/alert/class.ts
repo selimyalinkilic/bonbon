@@ -18,7 +18,6 @@ const CLOSE = 'M6 6l12 12M18 6L6 18';
 
 /**
  * A message that stays in the page, next to what it is about.
- * Sayfanın içinde, ilgili yerin yanında duran mesaj.
  *
  * @tag bb-alert
  * @summary Inline message with an icon, a heading, actions and an optional close button.

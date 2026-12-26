@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,36 +9,36 @@
   <body>
     <main>
       <section data-testid="story-default">
-        <button type="button" data-testid="seg-before">Önceki</button>
-        <bb-segmented data-testid="seg-default" aria-label="Görünüm" value="week">
-          <bb-segment data-testid="seg-day" value="day">Gün</bb-segment>
-          <bb-segment data-testid="seg-week" value="week">Hafta</bb-segment>
-          <bb-segment data-testid="seg-month" value="month">Ay</bb-segment>
-          <bb-segment data-testid="seg-year" value="year">Yıl</bb-segment>
-          <bb-segment data-testid="seg-all" value="all">Tümü</bb-segment>
+        <button type="button" data-testid="seg-before">Previous</button>
+        <bb-segmented data-testid="seg-default" aria-label="View" value="week">
+          <bb-segment data-testid="seg-day" value="day">Day</bb-segment>
+          <bb-segment data-testid="seg-week" value="week">Week</bb-segment>
+          <bb-segment data-testid="seg-month" value="month">Month</bb-segment>
+          <bb-segment data-testid="seg-year" value="year">Year</bb-segment>
+          <bb-segment data-testid="seg-all" value="all">All</bb-segment>
         </bb-segmented>
-        <button type="button" data-testid="seg-after">Sonraki</button>
+        <button type="button" data-testid="seg-after">Next</button>
       </section>
 
       <section data-testid="story-rtl" dir="rtl">
-        <bb-segmented data-testid="seg-rtl" aria-label="Yön" value="b">
-          <bb-segment data-testid="seg-rtl-a" value="a">Bir</bb-segment>
-          <bb-segment data-testid="seg-rtl-b" value="b">İki</bb-segment>
-          <bb-segment data-testid="seg-rtl-c" value="c">Üç</bb-segment>
+        <bb-segmented data-testid="seg-rtl" aria-label="Direction" value="b">
+          <bb-segment data-testid="seg-rtl-a" value="a">One</bb-segment>
+          <bb-segment data-testid="seg-rtl-b" value="b">Two</bb-segment>
+          <bb-segment data-testid="seg-rtl-c" value="c">Three</bb-segment>
         </bb-segmented>
       </section>
 
       <section data-testid="story-disabled">
-        <bb-segmented data-testid="seg-partly" aria-label="Ödeme" value="card">
-          <bb-segment data-testid="seg-card" value="card">Kart</bb-segment>
+        <bb-segmented data-testid="seg-partly" aria-label="Payment" value="card">
+          <bb-segment data-testid="seg-card" value="card">Card</bb-segment>
           <bb-segment data-testid="seg-transfer" value="transfer" disabled
-            >Havale, devre dışı</bb-segment
+            >Transfer, disabled</bb-segment
           >
-          <bb-segment data-testid="seg-cash" value="cash">Kapıda</bb-segment>
+          <bb-segment data-testid="seg-cash" value="cash">At the door</bb-segment>
         </bb-segmented>
-        <bb-segmented data-testid="seg-group-disabled" aria-label="Teslimat" disabled value="cargo">
-          <bb-segment data-testid="seg-cargo" value="cargo">Kargo</bb-segment>
-          <bb-segment data-testid="seg-pickup" value="pickup">Mağaza</bb-segment>
+        <bb-segmented data-testid="seg-group-disabled" aria-label="Delivery" disabled value="cargo">
+          <bb-segment data-testid="seg-cargo" value="cargo">Shipping</bb-segment>
+          <bb-segment data-testid="seg-pickup" value="pickup">Store</bb-segment>
         </bb-segmented>
       </section>
 
@@ -47,25 +47,25 @@
           <bb-segmented
             data-testid="seg-form-field"
             name="plan"
-            aria-label="Ödeme sıklığı"
+            aria-label="Billing period"
             value="monthly"
             required
           >
-            <bb-segment data-testid="seg-form-monthly" value="monthly">Aylık</bb-segment>
-            <bb-segment data-testid="seg-form-yearly" value="yearly">Yıllık</bb-segment>
+            <bb-segment data-testid="seg-form-monthly" value="monthly">Monthly</bb-segment>
+            <bb-segment data-testid="seg-form-yearly" value="yearly">Yearly</bb-segment>
           </bb-segmented>
-          <button type="submit" data-testid="seg-submit">Kaydet</button>
-          <button type="reset" data-testid="seg-reset">Sıfırla</button>
+          <button type="submit" data-testid="seg-submit">Save</button>
+          <button type="reset" data-testid="seg-reset">Reset</button>
         </form>
         <output data-testid="seg-result"></output>
       </section>
 
       <section data-testid="story-resize">
-        <bb-segmented data-testid="seg-resize" aria-label="Boyut" value="a">
+        <bb-segmented data-testid="seg-resize" aria-label="Size" value="a">
           <bb-segment data-testid="seg-resize-a" value="a">A</bb-segment>
           <bb-segment data-testid="seg-resize-b" value="b">B</bb-segment>
         </bb-segmented>
-        <button type="button" data-testid="seg-grow">Etiketi uzat</button>
+        <button type="button" data-testid="seg-grow">Make the label longer</button>
       </section>
     </main>
 
@@ -80,7 +80,7 @@
       // Lengthens the second label so the indicator has to re-measure.
       document.querySelector('[data-testid="seg-grow"]').addEventListener('click', () => {
         document.querySelector('[data-testid="seg-resize-b"]').textContent =
-          'Çok daha uzun bir etiket';
+          'A label that is much longer';
       });
     </script>
   </body>

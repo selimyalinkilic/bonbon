@@ -9,7 +9,6 @@ import { styles } from './sticker.styles.js';
 
 /**
  * A pastel shape stuck on the page, with a word on it or alone.
- * Sayfaya yapıştırılmış renkli şekil: üstünde bir söz ya da tek başına.
  *
  * @tag bb-sticker
  * @summary Decorative shape with a hard shadow, a tilt and room for a short text.

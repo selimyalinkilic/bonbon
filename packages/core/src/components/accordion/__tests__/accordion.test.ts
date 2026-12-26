@@ -43,9 +43,9 @@ function part(el: BbAccordionItem, name: string): HTMLElement {
 
 /** Three items used by the group tests. */
 const THREE = `
-  <bb-accordion-item data-testid="a"><span slot="summary">Birinci</span><p>A içerik</p></bb-accordion-item>
-  <bb-accordion-item data-testid="b"><span slot="summary">İkinci</span><p>B içerik</p></bb-accordion-item>
-  <bb-accordion-item data-testid="c"><span slot="summary">Üçüncü</span><p>C içerik</p></bb-accordion-item>
+  <bb-accordion-item data-testid="a"><span slot="summary">First</span><p>A content</p></bb-accordion-item>
+  <bb-accordion-item data-testid="b"><span slot="summary">Second</span><p>B content</p></bb-accordion-item>
+  <bb-accordion-item data-testid="c"><span slot="summary">Third</span><p>C content</p></bb-accordion-item>
 `;
 
 afterEach(() => {
@@ -55,7 +55,7 @@ afterEach(() => {
 describe('bb-accordion-item properties', () => {
   it('starts closed, enabled, at heading level 3', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span></bb-accordion-item>',
     );
     const el = item(host, 'x');
     expect(el.open).toBe(false);
@@ -67,7 +67,7 @@ describe('bb-accordion-item properties', () => {
 
   it('reflects open and disabled to attributes', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span></bb-accordion-item>',
     );
     const el = item(host, 'x');
     el.open = true;
@@ -80,14 +80,14 @@ describe('bb-accordion-item properties', () => {
 
   it.each([2, 4, 6])('renders a native h%i for heading-level="%i"', async (level) => {
     const host = await fixture(
-      `<bb-accordion-item data-testid="x" heading-level="${level}"><span slot="summary">Soru</span></bb-accordion-item>`,
+      `<bb-accordion-item data-testid="x" heading-level="${level}"><span slot="summary">Question</span></bb-accordion-item>`,
     );
     expect(part(item(host, 'x'), 'heading').tagName).toBe(`H${level}`);
   });
 
   it('falls back to h3 for a heading level outside 2 to 6', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x" heading-level="7"><span slot="summary">Soru</span></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x" heading-level="7"><span slot="summary">Question</span></bb-accordion-item>',
     );
     expect(part(item(host, 'x'), 'heading').tagName).toBe('H3');
   });
@@ -96,7 +96,7 @@ describe('bb-accordion-item properties', () => {
 describe('bb-accordion-item toggling', () => {
   it('opens on a click of the summary and emits bb-toggle with open true', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     const spy = vi.fn();
@@ -114,7 +114,7 @@ describe('bb-accordion-item toggling', () => {
 
   it('closes on a second click and emits bb-toggle with open false', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x" open><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x" open><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     const spy = vi.fn();
@@ -129,7 +129,7 @@ describe('bb-accordion-item toggling', () => {
 
   it('shows the content once the item is open', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     const content = part(el, 'content');
@@ -141,7 +141,7 @@ describe('bb-accordion-item toggling', () => {
 
   it('keeps the item closed and the summary out of the tab order when disabled', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     const summary = part(el, 'summary');
@@ -158,7 +158,7 @@ describe('bb-accordion-item toggling', () => {
 
   it('removes the disabled markers when the item is enabled again', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Soru</span></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Question</span></bb-accordion-item>',
     );
     const el = item(host, 'x');
     el.disabled = false;
@@ -171,7 +171,7 @@ describe('bb-accordion-item toggling', () => {
 describe('bb-accordion-item keyboard', () => {
   it('toggles with Enter on the focused summary', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     part(el, 'summary').focus();
@@ -181,7 +181,7 @@ describe('bb-accordion-item keyboard', () => {
 
   it('toggles with Space on the focused summary', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x"><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x"><span slot="summary">Question</span><p>Answer</p></bb-accordion-item>',
     );
     const el = item(host, 'x');
     part(el, 'summary').focus();
@@ -191,7 +191,7 @@ describe('bb-accordion-item keyboard', () => {
 
   it('does not toggle with Enter when disabled', async () => {
     const host = await fixture(
-      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Soru</span></bb-accordion-item>',
+      '<bb-accordion-item data-testid="x" disabled><span slot="summary">Question</span></bb-accordion-item>',
     );
     const el = item(host, 'x');
     part(el, 'summary').focus();
@@ -250,8 +250,8 @@ describe('bb-accordion exclusive group', () => {
   it('keeps only the first of several items that start open', async () => {
     const host = await fixture(`
       <bb-accordion exclusive>
-        <bb-accordion-item data-testid="a" open><span slot="summary">Birinci</span></bb-accordion-item>
-        <bb-accordion-item data-testid="b" open><span slot="summary">İkinci</span></bb-accordion-item>
+        <bb-accordion-item data-testid="a" open><span slot="summary">First</span></bb-accordion-item>
+        <bb-accordion-item data-testid="b" open><span slot="summary">Second</span></bb-accordion-item>
       </bb-accordion>`);
     await vi.waitFor(() => expect(item(host, 'b').open).toBe(false));
     expect(item(host, 'a').open).toBe(true);

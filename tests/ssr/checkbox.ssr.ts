@@ -11,9 +11,9 @@ import { test } from 'node:test';
 import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-checkbox renders Declarative Shadow DOM with its label', async (t) => {
-  const result = await renderComponent('checkbox', { content: 'Haber bülteni' });
+  const result = await renderComponent('checkbox', { content: 'Newsletter' });
   assertDsd(result);
-  assert.match(result.html, />Haber bülteni</);
+  assert.match(result.html, />Newsletter</);
   assert.match(result.html, /part="box"/);
   t.assert.snapshot(result.html);
 });
@@ -21,7 +21,7 @@ test('bb-checkbox renders Declarative Shadow DOM with its label', async (t) => {
 test('bb-checkbox indeterminate renders the mixed-state attributes', async () => {
   const result = await renderComponent('checkbox', {
     attrs: { indeterminate: true },
-    content: 'Tümü',
+    content: 'All',
   });
   assertDsd(result);
   assert.match(result.html, /indeterminate/);

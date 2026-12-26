@@ -9,7 +9,7 @@ function App() {
   return (
     <main>
       <Button data-testid="btn" onClick={() => setClicks((n) => n + 1)}>
-        Gönder
+        Send
       </Button>
       <p data-testid="clicks">{clicks}</p>
       <Switch
@@ -17,11 +17,11 @@ function App() {
         checked={on}
         onChange={(event) => setOn((event.currentTarget as HTMLInputElement).checked)}
       >
-        Bildirimler
+        Notifications
       </Switch>
       <p data-testid="state">{on ? 'on' : 'off'}</p>
       <button data-testid="force-on" onClick={() => setOn(true)}>
-        Aç
+        Open
       </button>
     </main>
   );

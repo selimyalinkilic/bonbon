@@ -14,7 +14,7 @@ test.describe('bb-avatar', () => {
     await expect(ada.base).toHaveRole('img');
     await expect(ada.base).toHaveAccessibleName('Ada Lovelace, online');
     await expect(ada.base).toHaveText('AL');
-    await expect(avatar(page, 'large').base).toHaveText('İ');
+    await expect(avatar(page, 'large').base).toHaveText('I');
     await expect(avatar(page, 'nobody').base).toHaveAttribute('aria-hidden', 'true');
   });
 

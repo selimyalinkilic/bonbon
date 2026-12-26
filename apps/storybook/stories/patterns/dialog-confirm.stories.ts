@@ -7,52 +7,29 @@ import '../../../../packages/core/src/components/button/index.js';
 import '../../../../packages/core/src/components/input/index.js';
 import type { BbDialog } from '../../../../packages/core/src/components/dialog/index.js';
 
-import { card, deepActive, heading, inner, note, page, pick, row } from './shared.js';
+import { card, deepActive, heading, inner, note, page, row } from './shared.js';
 
 const copy = {
-  tr: {
-    title: 'Silme onayı',
-    intro: 'Silmeden önce sorulur. Escape ve Vazgeç pencereyi kapatır, odak düğmeye döner.',
-    itemName: 'Taslak notu',
-    delete: 'Sil',
-    restore: 'Geri yükle',
-    deleted: 'Not silindi.',
-    present: 'Not duruyor.',
-    confirmTitle: 'Notu sil',
-    confirmBody: 'Bu not silinecek. Geri yüklemek için silme sonrası düğmeyi kullanabilirsin.',
-    cancel: 'Vazgeç',
-    confirm: 'Notu sil',
-    editTitle: 'Taslağı düzenle',
-    editIntro: 'Kaydedilmemiş değişiklik varken kapatma isteği durdurulur.',
-    edit: 'Taslağı düzenle',
-    draft: 'Taslak metni',
-    save: 'Kaydet',
-    discard: 'Değişiklikleri at',
-    blocked: 'Kaydedilmemiş değişiklik var. Kaydet ya da değişiklikleri at.',
-    closedBy: 'Son kapatma isteği',
-  },
-  en: {
-    title: 'Delete confirmation',
-    intro:
-      'Asks before deleting. Escape and Cancel close the dialog and focus returns to the button.',
-    itemName: 'Draft note',
-    delete: 'Delete',
-    restore: 'Restore',
-    deleted: 'Note deleted.',
-    present: 'Note is kept.',
-    confirmTitle: 'Delete the note',
-    confirmBody: 'This note will be deleted. You can restore it with the button after deleting.',
-    cancel: 'Cancel',
-    confirm: 'Delete the note',
-    editTitle: 'Edit the draft',
-    editIntro: 'The close request is stopped while there are unsaved changes.',
-    edit: 'Edit the draft',
-    draft: 'Draft text',
-    save: 'Save',
-    discard: 'Discard changes',
-    blocked: 'There are unsaved changes. Save or discard them.',
-    closedBy: 'Last close request',
-  },
+  title: 'Delete confirmation',
+  intro:
+    'Asks before deleting. Escape and Cancel close the dialog and focus returns to the button.',
+  itemName: 'Draft note',
+  delete: 'Delete',
+  restore: 'Restore',
+  deleted: 'Note deleted.',
+  present: 'Note is kept.',
+  confirmTitle: 'Delete the note',
+  confirmBody: 'This note will be deleted. You can restore it with the button after deleting.',
+  cancel: 'Cancel',
+  confirm: 'Delete the note',
+  editTitle: 'Edit the draft',
+  editIntro: 'The close request is stopped while there are unsaved changes.',
+  edit: 'Edit the draft',
+  draft: 'Draft text',
+  save: 'Save',
+  discard: 'Discard changes',
+  blocked: 'There are unsaved changes. Save or discard them.',
+  closedBy: 'Last close request',
 };
 
 const meta: Meta = {
@@ -68,7 +45,7 @@ const find = <T extends Element>(from: Element, testid: string): T | null =>
   from.closest('section')?.querySelector<T>(`[data-testid="${testid}"]`) ?? null;
 
 function confirmDemo() {
-  const c = pick(copy);
+  const c = copy;
   const openConfirm = (e: Event): void => {
     find<BbDialog>(e.currentTarget as Element, 'confirm-dialog')?.show();
   };
@@ -141,7 +118,7 @@ function confirmDemo() {
 }
 
 function guardedDemo() {
-  const c = pick(copy);
+  const c = copy;
   let dirty = false;
   let force = false;
   const dialogOf = (from: Element): BbDialog | null => find<BbDialog>(from, 'draft-dialog');

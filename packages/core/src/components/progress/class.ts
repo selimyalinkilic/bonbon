@@ -10,7 +10,6 @@ import { styles } from './progress.styles.js';
 
 /**
  * A progress bar or ring with an indeterminate candy-stripe mode.
- * Bir işlemin ne kadarının bittiğini gösteren çubuk ya da halka: %100'de küçük bir pop oynar.
  *
  * @tag bb-progress
  * @summary Determinate or indeterminate progress bar and ring with a completion pop.
