@@ -68,6 +68,7 @@ Per framework:
 - `bb-segment` (`bonbon-ui/segmented`): Option of a segmented control; the label inverts when it is selected.
 - `bb-segmented` (`bonbon-ui/segmented`): Form-associated radio group rendered as a segmented control with a sliding indicator.
 - `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
+- `bb-slider` (`bonbon-ui/slider`): Form-associated slider for a number in a range, with a springy thumb.
 - `bb-switch` (`bonbon-ui/switch`): Form-associated on/off switch with a thumb that stretches while held.
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
 - `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
@@ -80,7 +81,7 @@ Per framework:
 
 <!-- /bonbon:generated:components -->
 
-Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
+Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-slider` and `bb-switch` are form-associated and use native `input` and `change` events. Other events are `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed. Slots carry rich content; most accept an icon in `start` or `end`.
 
 ## Test contract
 
@@ -112,6 +113,7 @@ Forms: `bb-input`, `bb-textarea`, `bb-checkbox`, `bb-radio-group`, `bb-segmented
 | `bb-segment`        | `active`, `inactive`                    |
 | `bb-segmented`      | none                                    |
 | `bb-select`         | `open`, `closed`                        |
+| `bb-slider`         | `idle`                                  |
 | `bb-switch`         | `on`, `off`                             |
 | `bb-tab`            | `active`, `inactive`                    |
 | `bb-tab-panel`      | `active`, `inactive`                    |

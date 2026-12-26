@@ -19,6 +19,19 @@ export const styles = css`
     margin-block-end: var(--bb-space-4);
     max-inline-size: 100%;
   }
+  /* More tabs than fit: the row scrolls, not the page. The padding keeps the focus ring and the
+     shadow, which a scrolling box would cut off. */
+  [part~='tablist'].scrolls {
+    --_room: 6px;
+    margin-block: calc(var(--_room) * -1) calc(var(--bb-space-4) - var(--_room));
+    padding: var(--_room);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .scrolls [part~='indicator'] {
+    inset-block: var(--_room);
+  }
   :host([orientation='vertical']) [part~='tablist'] {
     flex: none;
     flex-direction: column;

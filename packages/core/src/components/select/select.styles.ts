@@ -112,6 +112,7 @@ export const styles = css`
     inset: auto;
     margin: var(--_gap) 0;
     overflow: auto;
+    overscroll-behavior: contain;
     box-sizing: border-box;
     max-block-size: min(20rem, 50vh);
     padding: var(--bb-space-1);

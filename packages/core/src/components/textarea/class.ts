@@ -193,6 +193,10 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   }
 
   protected override updated(changed: PropertyValues<this>): void {
+    // Not a `style` attribute in the template: a strict Content Security Policy blocks those.
+    const { style } = this.#input ?? {};
+    style?.setProperty('--_rows', String(Math.max(1, this.rows)));
+    style?.setProperty('--_max', String(this.maxRows > 0 ? this.maxRows : 9999));
     if (changed.has('value') || changed.has('resize') || changed.has('size')) this.#grow();
   }
 
@@ -238,7 +242,6 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const ids = { desc: `${this.#id}-d`, count: `${this.#id}-c`, error: `${this.#id}-e` };
     const shown = this.#shownError;
-    const lines = `--_rows:${Math.max(1, this.rows)};--_max:${this.maxRows > 0 ? this.maxRows : 9999}`;
     return html`<div class="root">
       <label part="label" for=${this.#id} data-testid=${testid('label')}
         ><slot name="label">${this.label}</slot></label
@@ -247,7 +250,6 @@ export class BbTextarea extends FormControlMixin(HostLabelMixin(BonbonElement)) 
         <textarea
           part="input"
           id=${this.#id}
-          style=${lines}
           data-testid=${testid('input')}
           .value=${this.value}
           rows=${Math.max(1, this.rows)}

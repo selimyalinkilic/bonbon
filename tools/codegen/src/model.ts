@@ -119,7 +119,9 @@ function tidyType(text: string | undefined): string {
 export function sanitizeType(text: string | undefined): string {
   const t = tidyType(text);
   const stripped = t.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"/g, '');
-  const idents = stripped.match(/[A-Za-z_$][\w$]*/g) ?? [];
+  // A parameter name in a function type is not a type.
+  const types = stripped.includes('=>') ? stripped.replace(/[\w$]+\??\s*:/g, '') : stripped;
+  const idents = types.match(/[A-Za-z_$][\w$]*/g) ?? [];
   const external = idents.filter((i) => !PRIMITIVES.has(i) && i !== 'CustomEvent' && i !== 'Event');
   const objectKeys = /\{[^}]*:/.test(stripped);
   if (external.length > 0 && !objectKeys) return /\bstring\b/.test(t) ? 'string' : 'unknown';

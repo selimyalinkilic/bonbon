@@ -26,6 +26,7 @@ export const styles = css`
     margin: var(--_gap) 0;
     padding: var(--bb-space-1);
     overflow: auto;
+    overscroll-behavior: contain;
     border: var(--bb-line-width, 2px) solid var(--bb-line);
     border-radius: var(--bb-radius-md);
     background: var(--bb-surface);

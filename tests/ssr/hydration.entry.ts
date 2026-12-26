@@ -16,6 +16,7 @@ import '../../packages/core/dist/components/progress/index.js';
 import '../../packages/core/dist/components/radio/index.js';
 import '../../packages/core/dist/components/segmented/index.js';
 import '../../packages/core/dist/components/select/index.js';
+import '../../packages/core/dist/components/slider/index.js';
 import '../../packages/core/dist/components/switch/index.js';
 import '../../packages/core/dist/components/tabs/index.js';
 import '../../packages/core/dist/components/textarea/index.js';

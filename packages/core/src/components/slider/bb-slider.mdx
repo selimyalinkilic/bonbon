@@ -1,0 +1,66 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-slider.stories';
+
+<Meta of={Stories} />
+
+# Slider
+
+Picks a number from a range. The thumb springs to its place and the track fills up to it.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it when the rough position matters more than the exact number, like volume or distance.
+**Don't:** use it for a number people know by heart, like an age or a year; typing is faster.
+
+## Values and units
+
+`show-value` shows the number next to the label. `unit` takes a unit that `Intl.NumberFormat` knows (`percent`, `kilometer`, `minute`), so it is written the way the page language does. For anything else, set the `formatValue` property to a function that returns the text.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute              | Values                                                |
+| ---------------------- | ----------------------------------------------------- |
+| `value`                | number, 0; kept between `min` and `max` and on a step |
+| `min`, `max`           | number; 0 and 100                                     |
+| `step`                 | number; 1, and 0 allows any value                     |
+| `label`, `description` | text, or the slot of the same name                    |
+| `show-value`           | boolean, shows the value next to the label            |
+| `unit`                 | a unit of `Intl.NumberFormat`                         |
+| `size`                 | `sm`, `md`, `lg`                                      |
+| `name`, `disabled`     | as on a native input                                  |
+
+The `formatValue` property is a function `(value: number) => string`.
+
+Events: `input` while the thumb moves, `change` when it is let go or a key changed the value. CSS properties: `--bb-slider-track-size`, `--bb-slider-thumb-size`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__label`, `x__value`, `x__field`, `x__input`, `x__track`, `x__fill`, `x__thumb`, `x__description`. `data-state` is always `idle`.
+
+## Accessibility
+
+The control is a native range input, so arrow keys, Page Up, Page Down, Home and End work, also in right-to-left text. With a `unit` or `formatValue` the text is announced instead of the bare number. Give it a `label`, or an `aria-label` when the label is somewhere else.
+
+## Motion
+
+A click or a key springs the thumb and the fill to the new value. While dragging they follow the finger without the spring. The thumb lifts on hover and sinks while held.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

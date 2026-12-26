@@ -19,6 +19,7 @@ const pages = [
   'badge',
   'input',
   'textarea',
+  'slider',
   'segmented',
   'tabs',
   'tooltip',

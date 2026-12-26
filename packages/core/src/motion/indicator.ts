@@ -10,7 +10,8 @@ export function placeIndicator(
   const rtl = getComputedStyle(container).direction === 'rtl';
   const box = container.getBoundingClientRect();
   const item = active.getBoundingClientRect();
-  const x = rtl ? item.right - box.right : item.left - box.left;
+  // The pill lies in the content of a container that scrolls, not in its box.
+  const x = (rtl ? item.right - box.right : item.left - box.left) + container.scrollLeft;
   container.style.setProperty('--bb-indicator-x', `${Math.round(x)}px`);
   container.style.setProperty('--bb-indicator-w', `${Math.round(item.width)}px`);
 }

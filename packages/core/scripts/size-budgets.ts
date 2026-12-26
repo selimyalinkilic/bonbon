@@ -83,6 +83,7 @@ const COMPONENTS = [
   'radio',
   'segmented',
   'select',
+  'slider',
   'switch',
   'tabs',
   'textarea',

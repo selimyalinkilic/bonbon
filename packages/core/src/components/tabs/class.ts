@@ -247,7 +247,8 @@ export class BbTabs extends BonbonElement {
     const list = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     if (!list) return;
     // Fonts, new tabs and container resizes move the tabs; keep the indicator under them.
-    this.#observer = new ResizeObserver(() => this.#place());
+    // A frame later, because placing may change the padding of the row that is being observed.
+    this.#observer = new ResizeObserver(() => requestAnimationFrame(() => this.#place()));
     this.#observer.observe(list);
   }
 
@@ -315,11 +316,24 @@ export class BbTabs extends BonbonElement {
     }
   }
 
+  /** Scroll the row, and only the row, until the selected tab is in view. */
+  #reveal(list: HTMLElement, active: BbTab | undefined): void {
+    if (!active || !list.classList.contains('scrolls')) return;
+    const box = list.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    const room = 6; // the padding of the row
+    const before = item.left - box.left - room;
+    const after = item.right - box.right + room;
+    if (before < 0) list.scrollLeft += before;
+    else if (after > 0) list.scrollLeft += after;
+  }
+
   #place(): void {
     const list = this.shadowRoot?.querySelector<HTMLElement>('[part~="tablist"]');
     if (!list) return;
     const active = this.#tabs().find((t) => t.active);
     if (this.orientation === 'vertical') {
+      list.classList.remove('scrolls');
       if (!active) {
         list.style.setProperty('--bb-indicator-h', '0px');
       } else {
@@ -329,7 +343,9 @@ export class BbTabs extends BonbonElement {
         list.style.setProperty('--bb-indicator-h', `${Math.round(item.height)}px`);
       }
     } else {
+      list.classList.toggle('scrolls', list.scrollWidth > list.clientWidth);
       placeIndicator(list, active);
+      this.#reveal(list, active);
     }
     // Slide only after the first placement, so the pill does not travel in from the edge.
     if (active && !this.hasAttribute('data-ready')) {
@@ -339,7 +355,8 @@ export class BbTabs extends BonbonElement {
 
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
-    return html`${isServer ? firstPaint(this.value) : nothing}<div
+    return html`${isServer ? firstPaint(this.value) : nothing}
+      <div
         part="tablist"
         role="tablist"
         aria-orientation=${this.orientation}

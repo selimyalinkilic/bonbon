@@ -35,6 +35,9 @@ export const styles = css`
     /* Not under [open]: the exit keeps the dialog displayed (display is a discrete transition), and
        without the centring the panel would stretch to the whole grid cell as [open] goes. */
     place-items: center;
+    /* One cell of the size of the box: a row that grew with long content would push the panel off
+       the screen instead of letting the body scroll. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
   dialog[open] {
     display: grid;
@@ -131,6 +134,7 @@ export const styles = css`
     flex: 1;
     min-block-size: 0;
     overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--bb-space-2) var(--bb-space-4);
     font: var(--bb-text-body);
   }
