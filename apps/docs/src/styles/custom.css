@@ -411,6 +411,9 @@ header.header {
   color: var(--bb-on-pastel);
 }
 .lp-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-block: 1.5rem 0;
   font-weight: 700;
 }

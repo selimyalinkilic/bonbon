@@ -211,6 +211,35 @@ test('blocks: every small picture is in the middle of its card and has no scroll
   await expect.poll(measure).toEqual([]);
 });
 
+test('buttons that need a second row do not lie on each other', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/`);
+  for (const width of [320, 390, 600, 820, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const wrong = await page.locator('main a, main button, main bb-button').evaluateAll((all) => {
+      const seen = all
+        // Not the button inside of `bb-button`: it is the same one again.
+        .filter((one) => one.getRootNode() === document && one.checkVisibility())
+        .filter((one) => !one.closest('[aria-hidden="true"], pre'))
+        .map((one) => ({ one, boxes: [...one.getClientRects()] }));
+      return seen.flatMap(({ one, boxes }, i) =>
+        seen.slice(i + 1).flatMap((other) => {
+          if (one.contains(other.one)) return [];
+          const hit = boxes.some((a) =>
+            other.boxes.some(
+              (b) =>
+                Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2 &&
+                Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2,
+            ),
+          );
+          return hit ? `${one.textContent?.trim()} on ${other.one.textContent?.trim()}` : [];
+        }),
+      );
+    });
+    expect(wrong, `${width} px`).toEqual([]);
+  }
+});
+
 test('the old examples lead to the blocks', async ({ page }) => {
   await page.goto(`${base}/examples/`);
   await expect(page).toHaveURL(/\/blocks\/$/);

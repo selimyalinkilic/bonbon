@@ -140,7 +140,7 @@ export const styles = css`
   }
   .value,
   .goal,
-  .at {
+  .tick.at {
     fill: var(--bb-ink);
   }
   /* A number over a line or a bar keeps a rim of the page around it. */
