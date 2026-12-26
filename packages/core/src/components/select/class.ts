@@ -10,7 +10,6 @@ import { BonbonElement } from '../../internal/base.js';
 import { emitChange, emitLifecycle } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { Typeahead } from '../../internal/typeahead.js';
@@ -159,7 +158,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   declare _text: string;
   declare _hasLabelSlot: boolean;
 
-  readonly #typeahead = new Typeahead({ lang: () => (isServer ? 'tr' : closestLang(this)) });
+  readonly #typeahead = new Typeahead({ lang: () => this.language });
   #defaultValue: string | undefined;
   #active = -1;
   #wasOpen = false;
@@ -257,7 +256,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     if (changed.has('_open')) this.setState(this._open ? 'open' : 'closed');
     if (changed.has('value')) {
       // First: it may adopt the value of an option marked `selected`, which `data-value` must show.
-      if (!isServer) this.#syncOptions();
+      if (!this.served) this.#syncOptions();
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
     }

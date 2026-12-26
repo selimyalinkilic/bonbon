@@ -109,6 +109,8 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   drawer: 9 * KB,
   // Carries the bb-input styles.
   'file-drop': 9 * KB,
+  // 6.0 KB with the language handling of the base class, and the base of the other text fields.
+  input: 7 * KB,
   menu: 9 * KB,
   // Carries the bb-input styles, and reads and writes numbers per language on top.
   'number-field': 9 * KB,

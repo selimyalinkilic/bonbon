@@ -4,7 +4,6 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange } from '../../internal/events.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { Popup } from '../../internal/popup.js';
 import { RovingFocus } from '../../internal/roving-focus.js';
 import { Typeahead } from '../../internal/typeahead.js';
@@ -153,7 +152,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   declare label: string;
   declare _name: string;
 
-  readonly #typeahead = new Typeahead({ lang: () => (isServer ? 'tr' : closestLang(this)) });
+  readonly #typeahead = new Typeahead({ lang: () => this.language });
   readonly #roving = new RovingFocus({ orientation: 'vertical', items: () => this.#enabled() });
   /** What takes the focus when the menu opens. */
   #enter: 'first' | 'last' | 'menu' = 'first';
@@ -232,6 +231,9 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
   protected override firstUpdated(): void {
     if (isServer) return;
     this.#popup.connect();
+    // In server markup the slots are filled before anyone hears of it.
+    this.#syncTrigger();
+    this.#syncItems();
     // Client only: the SSR markup carries no role on its items either.
     this.#popup.surface?.setAttribute('role', 'menu');
   }

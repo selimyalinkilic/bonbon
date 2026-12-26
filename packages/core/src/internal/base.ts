@@ -1,6 +1,6 @@
 import { css, isServer, LitElement, type CSSResultGroup } from 'lit';
 
-import { closestLang, translate, type Strings } from './i18n.js';
+import { closestLang, serverLang, translate, type Strings } from './i18n.js';
 import { a11ySheets } from '../styles/a11y/index.js';
 
 /** Host styles shared by every component: box model, focus ring, `hidden`, safe motion defaults. */
@@ -36,6 +36,42 @@ export class BonbonElement extends LitElement {
   /** Per-component strings, `{ tr: {...}, en: {...} }`. Set by the component. */
   static strings: Strings = {};
 
+  /** The server rendered this element and the browser has not updated it yet. */
+  #served = !isServer && this.shadowRoot !== null;
+
+  constructor() {
+    super();
+    // The browser has to know which language is in the markup, see `performUpdate`.
+    if (isServer && serverLang() !== 'tr') this.setAttribute('data-ssr-lang', serverLang());
+  }
+
+  /** Language of the closest `lang`; on the server that of the element or the page. */
+  protected get language(): string {
+    if (isServer) return this.getAttribute('lang') ?? serverLang();
+    if (this.#served)
+      return this.getAttribute('lang') ?? this.getAttribute('data-ssr-lang') ?? 'tr';
+    return closestLang(this);
+  }
+
+  /**
+   * True on the server and in the first render over its markup. That render has to give what the
+   * server gave, which knew neither the page around the element nor its children.
+   */
+  protected get served(): boolean {
+    return isServer || this.#served;
+  }
+
+  /**
+   * Hydration trusts the markup: it takes the first render as already there and writes nothing. So
+   * that one repeats the server, and a second one brings in what only the browser knows.
+   */
+  protected override performUpdate(): void {
+    super.performUpdate();
+    if (!this.#served || !this.hasUpdated) return;
+    this.#served = false;
+    this.requestUpdate('language');
+  }
+
   /** Reflect a value from the fixed `data-state` vocabulary onto the host. */
   protected setState(value: string): void {
     if (this.getAttribute('data-state') !== value) this.setAttribute('data-state', value);
@@ -50,7 +86,7 @@ export class BonbonElement extends LitElement {
   /** Look up a built-in string in the language of the closest `lang`. */
   protected t(key: string): string {
     const ctor = this.constructor as typeof BonbonElement;
-    return translate(ctor.strings, isServer ? 'tr' : closestLang(this), key);
+    return translate(ctor.strings, this.language, key);
   }
 
   /**

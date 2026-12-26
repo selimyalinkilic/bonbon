@@ -7,7 +7,6 @@ import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange, emitLifecycle } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { localeLower } from '../../internal/intl.js';
 import { setPopoverOpen } from '../../internal/popover.js';
@@ -183,7 +182,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   }
 
   #fold(text: string): string {
-    return fold(text, closestLang(this));
+    return fold(text, this.language);
   }
 
   override focus(options?: FocusOptions): void {
@@ -266,7 +265,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     if (changed.has('value')) {
       this._typed = false;
       // First: it may adopt the value of an option marked `selected`, which `data-value` must show.
-      if (!isServer) this.#syncOptions();
+      if (!this.served) this.#syncOptions();
       if (this.value) this.setAttribute('data-value', this.value);
       else this.removeAttribute('data-value');
     }

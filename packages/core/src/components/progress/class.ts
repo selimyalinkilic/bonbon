@@ -2,7 +2,6 @@ import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { closestLang } from '../../internal/i18n.js';
 import { formatNumber } from '../../internal/intl.js';
 import { celebrate } from '../../motion/js/index.js';
 
@@ -125,7 +124,7 @@ export class BbProgress extends BonbonElement {
       this.setAttribute('aria-valuenow', String(this.#clamped));
       this.setAttribute(
         'aria-valuetext',
-        formatNumber(this.#clamped / this.#max, this.#lang, { style: 'percent' }),
+        formatNumber(this.#clamped / this.#max, this.language, { style: 'percent' }),
       );
     }
     const name = this.label || this._slotLabel;
@@ -165,16 +164,12 @@ export class BbProgress extends BonbonElement {
       .trim();
   };
 
-  get #lang(): string {
-    return isServer ? 'tr' : closestLang(this);
-  }
-
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const ring = this.variant === 'ring';
     const shown = this.indeterminate
       ? nothing
-      : formatNumber(this.#percent / 100, this.#lang, { style: 'percent' });
+      : formatNumber(this.#percent / 100, this.language, { style: 'percent' });
     const value = this.showValue
       ? html`<span part="value" aria-hidden="true" data-testid=${testid('value')}>${shown}</span>`
       : nothing;

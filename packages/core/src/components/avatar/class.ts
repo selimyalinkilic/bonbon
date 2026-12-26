@@ -2,7 +2,6 @@ import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
-import { closestLang } from '../../internal/i18n.js';
 
 import { groupStyles, styles } from './avatar.styles.js';
 import { strings } from './avatar.strings.js';
@@ -96,7 +95,7 @@ export class BbAvatar extends BonbonElement {
         data-testid=${testid('base')}
         >${
           this.name.trim()
-            ? html`<span>${initials(this.name, isServer ? 'tr' : closestLang(this))}</span>`
+            ? html`<span>${initials(this.name, this.language)}</span>`
             : html`<svg viewBox="0 0 24 24">${svg`<path d=${PERSON}></path>`}</svg>`
         }${
           this.src && this._state !== 'missing'

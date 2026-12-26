@@ -6,7 +6,6 @@ import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { formatNumber } from '../../internal/intl.js';
 import { styles as fieldStyles } from '../input/input.styles.js';
@@ -185,7 +184,7 @@ export class BbFileDrop extends FormControlMixin(HostLabelMixin(BonbonElement)) 
       value /= 1000;
       unit += 1;
     }
-    return formatNumber(value, isServer ? 'tr' : closestLang(this), {
+    return formatNumber(value, this.language, {
       style: 'unit',
       unit: units[unit]!,
       unitDisplay: 'short',
