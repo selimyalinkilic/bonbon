@@ -73,6 +73,7 @@ export default defineConfig({
           items: [
             { slug: 'lightbox' },
             { slug: 'video' },
+            { slug: 'charts' },
             { slug: 'editor' },
             { slug: 'icons' },
             { slug: 'email' },

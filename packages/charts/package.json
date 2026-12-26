@@ -1,0 +1,85 @@
+{
+  "name": "@bonbon-ui/charts",
+  "version": "0.0.0",
+  "description": "Bar, line, donut and spark charts that read well without color.",
+  "keywords": [
+    "bonbon",
+    "chart",
+    "graph",
+    "bar-chart",
+    "line-chart",
+    "donut",
+    "sparkline",
+    "web-components"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "directory": "packages/charts"
+  },
+  "homepage": "https://bonbon.sylab.dev/charts/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "customElements": "dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/bar-chart/index.d.ts",
+      "default": "./dist/bar-chart/index.js"
+    },
+    "./line-chart": {
+      "types": "./dist/line-chart/index.d.ts",
+      "default": "./dist/line-chart/index.js"
+    },
+    "./donut-chart": {
+      "types": "./dist/donut-chart/index.d.ts",
+      "default": "./dist/donut-chart/index.js"
+    },
+    "./sparkline": {
+      "types": "./dist/sparkline/index.d.ts",
+      "default": "./dist/sparkline/index.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./strings.json": "./dist/strings.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/bar-chart/index.js",
+    "./dist/line-chart/index.js",
+    "./dist/donut-chart/index.js",
+    "./dist/sparkline/index.js",
+    "./src/**/index.ts"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cem analyze --config ../../tools/cem/charts.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json && tsx ../../tools/scripts/gen-strings.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "size": "tsx scripts/size.ts"
+  },
+  "dependencies": {
+    "bonbon-ui": "workspace:*",
+    "lit": "catalog:"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "catalog:",
+    "@lit-labs/ssr": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

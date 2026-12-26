@@ -1,0 +1,138 @@
+---
+title: 'Charts'
+description: 'Bar, line, donut and spark charts that read a table and tell colors apart by patterns too.'
+---
+
+import ChartDemo from '../../components/ChartDemo.astro';
+import TryIt from '../../components/TryIt.astro';
+import { chartDemos } from '../../demos/charts.ts';
+
+`@bonbon-ui/charts` is a package of its own, so apps without charts do not load it. Turn the parts of a chart on and off, and point at a bar:
+
+<TryIt
+  tag="bb-bar-chart"
+  options={[
+    { text: 'Stacked', attribute: 'stacked' },
+    { text: 'Lying', attribute: 'horizontal' },
+    { text: 'Values', attribute: 'show-values', on: true },
+    { text: 'Target', attribute: 'target', value: '75' },
+    { text: 'Table button', attribute: 'with-table', on: true },
+    { text: 'No grid', attribute: 'no-grid' },
+    { text: 'No legend', attribute: 'no-legend' },
+    { text: 'No patterns', attribute: 'plain' },
+  ]}
+>
+  <div style="inline-size: 100%" set:html={chartDemos.grouped} />
+</TryIt>
+
+```sh
+npm install @bonbon-ui/charts bonbon-ui
+```
+
+```js
+import '@bonbon-ui/charts'; // all four
+import '@bonbon-ui/charts/sparkline'; // or one: bar-chart, line-chart, donut-chart, sparkline
+```
+
+## The numbers
+
+Write a table: the labels in the first column, a column for each series, their names in the header. The table is there before the script is, and screen readers read it. `data-value` on a cell gives the number when the text is not one, `data-color` on a header a color.
+
+<ChartDemo name="bar" />
+
+Or set the data from a script. `null` leaves a gap.
+
+```js
+chart.labels = ['Mon', 'Tue', 'Wed'];
+chart.series = [
+  { name: 'Coffee', values: [120, 148, 96] },
+  { name: 'Tea', values: [80, null, 74], color: 'mint' },
+];
+```
+
+## Bars
+
+Stacked bars show the sum and what it is made of.
+
+<ChartDemo name="stacked" />
+
+Long labels fit when the bars lie. `show-values` writes the numbers, so the axis can go with `no-grid`.
+
+<ChartDemo name="horizontal" />
+
+Bars below zero hang from the line.
+
+<ChartDemo name="negative" />
+
+## Lines
+
+<ChartDemo name="lines" />
+
+`smooth` rounds the line without going past the numbers, `area` fills the room under it.
+
+<ChartDemo name="area" />
+
+`target` draws a line to reach; bars have it too.
+
+<ChartDemo name="target" />
+
+## Donut
+
+One whole and its parts, best with five or fewer.
+
+<ChartDemo name="donut" />
+
+<ChartDemo name="pie" />
+
+## Sparkline
+
+A chart as small as a word. It has no axis, so it shows the way, not the numbers.
+
+<ChartDemo name="sparkline" />
+
+It fits under the number of a [stat](/components/stat/).
+
+<ChartDemo name="stat" />
+
+## Colors
+
+One series takes the accent of the page. Several take pastels in a fixed order, and because pastels lie close together, each has a dark rim, and from the third one on a pattern; lines have points of different shapes. So a chart also reads without color. `color` in the data takes `lilac`, `butter`, `sky`, `peach`, `mint`, `pink` or any CSS color.
+
+## Attributes
+
+| Attribute                | On            | What it does                                             |
+| ------------------------ | ------------- | -------------------------------------------------------- |
+| `label`                  | all           | the name for screen readers                              |
+| `labels`, `series`       | all but spark | the data as JSON, instead of a table                     |
+| `currency`               | all but spark | writes money, for example `USD`                          |
+| `unit`                   | all but spark | a unit of `Intl.NumberFormat`: `percent`, `celsius`      |
+| `compact`                | all but spark | 12K instead of 12,000                                    |
+| `with-table`             | all but spark | a button that shows the numbers as a table               |
+| `no-legend`, `plain`     | all but spark | no legend, no patterns                                   |
+| `show-values`, `no-grid` | bar, line     | numbers at the marks, no grid and no numbers on the axis |
+| `max`                    | bar, line     | where the axis ends                                      |
+| `target`, `target-label` | bar, line     | a dashed line to reach, and its name                     |
+| `stacked`, `horizontal`  | bar           | on top of each other, lying                              |
+| `smooth`, `area`, `min`  | line          | round line, filled, where the axis begins                |
+| `pie`, `center-label`    | donut         | without the hole; the word under the total               |
+| `values`, `type`, `area` | spark         | the numbers, `line` or `bars`, filled                    |
+
+`--bb-chart-height` and `--bb-sparkline-height` set the height; the width is that of the place. A click on a name in the legend hides the series, and `bb-toggle` tells `name` and `shown`.
+
+## Frameworks
+
+| Package              | Import                                                                    |
+| -------------------- | ------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { BarChart, Sparkline } from '@bonbon-ui/react/charts'`           |
+| `@bonbon-ui/vue`     | `import { BbBarChart } from '@bonbon-ui/vue/charts'`                      |
+| `@bonbon-ui/svelte`  | `import { BarChart } from '@bonbon-ui/svelte/charts'`                     |
+| `@bonbon-ui/angular` | `import { BONBON_CHARTS } from '@bonbon-ui/angular/charts'`               |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/charts'` for the types of the tags |
+
+## Keyboard
+
+| Key               | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| Tab               | to the names of the legend, then to the chart |
+| Arrows, Home, End | from label to label, read aloud               |
+| Escape            | closes the readout                            |
