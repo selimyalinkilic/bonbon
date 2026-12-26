@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { buildModel, type Cem } from '../../../tools/codegen/src/model.ts';
+import { EXTRAS } from '../../../tools/codegen/src/run.ts';
 import {
   SKILL_MARKERS,
   emitLlms,
@@ -70,13 +71,15 @@ async function main(): Promise<void> {
   const elements = loadElements(cem);
   const model = buildModel(JSON.parse(readFileSync(cem, 'utf8')) as Cem);
 
-  // The editor has a hand-written page; its API is for the llms files and the skill.
-  const editor = buildModel(
-    JSON.parse(
-      readFileSync(join(repoRoot, 'packages/editor/dist/custom-elements.json'), 'utf8'),
-    ) as Cem,
+  // These have hand-written pages; their API is for the llms files and the skill.
+  const extras = EXTRAS.flatMap((name) =>
+    buildModel(
+      JSON.parse(
+        readFileSync(join(repoRoot, 'packages', name, 'dist/custom-elements.json'), 'utf8'),
+      ) as Cem,
+    ),
   );
-  const everything = [...model, ...editor];
+  const everything = [...model, ...extras];
 
   const sections = skillSections(everything);
   const skill = readFileSync(skillFile, 'utf8');
@@ -120,7 +123,7 @@ async function main(): Promise<void> {
 
   for (const [name, content] of emitLlms(everything))
     await write(join(docsRoot, 'public', name), content);
-  const texts = ['core', 'editor'].map(
+  const texts = ['core', ...EXTRAS].map(
     (name) =>
       JSON.parse(
         readFileSync(join(repoRoot, 'packages', name, 'dist/strings.json'), 'utf8'),

@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",
     "bonbon-ui": "workspace:*"
   },

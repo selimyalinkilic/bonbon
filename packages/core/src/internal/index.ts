@@ -1,12 +1,15 @@
 export * from './anchor.js';
 export * from './base.js';
 export * from './define.js';
+export * from './dir.js';
 export * from './events.js';
 export * from './form-mixin.js';
 export * from './host-label.js';
 export * from './i18n.js';
 export * from './icon.js';
 export * from './id.js';
+export { toNumber } from './number.js';
 export * from './popover.js';
 export * from './roving-focus.js';
 export * from './typeahead.js';
+export { isReduced } from '../motion/js/env.js';

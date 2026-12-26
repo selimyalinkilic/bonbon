@@ -22,7 +22,8 @@
   "sideEffects": [
     "**/*.svelte",
     "./dist/index.js",
-    "./dist/editor/*"
+    "./dist/editor/*",
+    "./dist/lightbox/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -39,6 +40,14 @@
     },
     "./editor/elements": {
       "types": "./dist/editor/elements.d.ts"
+    },
+    "./lightbox": {
+      "types": "./dist/lightbox/index.d.ts",
+      "svelte": "./dist/lightbox/index.js",
+      "default": "./dist/lightbox/index.js"
+    },
+    "./lightbox/elements": {
+      "types": "./dist/lightbox/elements.d.ts"
     },
     "./elements": {
       "types": "./dist/generated/elements.d.ts"
@@ -63,11 +72,13 @@
   },
   "peerDependencies": {
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "bonbon-ui": "workspace:*",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
     "svelte": "catalog:",
@@ -76,6 +87,9 @@
   },
   "peerDependenciesMeta": {
     "@bonbon-ui/editor": {
+      "optional": true
+    },
+    "@bonbon-ui/lightbox": {
       "optional": true
     }
   }

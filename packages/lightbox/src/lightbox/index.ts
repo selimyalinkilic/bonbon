@@ -1,4 +1,4 @@
-import { define } from '../../internal/define.js';
+import { define } from 'bonbon-ui/internal';
 
 import { BbLightbox } from './class.js';
 

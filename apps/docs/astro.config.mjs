@@ -13,7 +13,11 @@ const mobileOnly = { attrs: { class: 'bb-mobile-only' } };
 export default defineConfig({
   site,
   // Pages that moved; old links still arrive.
-  redirects: { '/examples': '/blocks/', '/playground': '/themes/' },
+  redirects: {
+    '/examples': '/blocks/',
+    '/playground': '/themes/',
+    '/components/lightbox': '/lightbox/',
+  },
   integrations: [
     starlight({
       title: 'bonbonUI',
@@ -67,6 +71,7 @@ export default defineConfig({
         {
           label: 'Resources',
           items: [
+            { slug: 'lightbox' },
             { slug: 'editor' },
             { slug: 'icons' },
             { slug: 'email' },

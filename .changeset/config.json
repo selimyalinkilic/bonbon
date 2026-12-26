@@ -10,6 +10,7 @@
       "@bonbon-ui/testing",
       "@bonbon-ui/email",
       "@bonbon-ui/editor",
+      "@bonbon-ui/lightbox",
       "@bonbon-ui/react",
       "@bonbon-ui/vue",
       "@bonbon-ui/svelte",

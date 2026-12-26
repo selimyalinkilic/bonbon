@@ -161,13 +161,22 @@ export function cleanModelEvent(raw: string): string {
   );
 }
 
-/** `dist/components/switch/class.js` of the core, `dist/rich-text/class.js` of the editor. */
+/** Elements that are a package of their own: the folder of the class and what to import. */
+const PACKAGES: Record<string, string> = {
+  editor: '@bonbon-ui/editor',
+  'rich-text': '@bonbon-ui/editor/rich-text',
+  lightbox: '@bonbon-ui/lightbox',
+};
+
+/** `dist/components/switch/class.js` of the core, `dist/rich-text/class.js` of another package. */
 function moduleOf(path: string): string {
   const core = /components\/([^/]+)\//.exec(path)?.[1];
   if (core) return `bonbon-ui/${core}`;
-  const editor = /^dist\/([^/]+)\/class\.js$/.exec(path)?.[1];
-  if (!editor) return 'bonbon-ui';
-  return editor === 'editor' ? '@bonbon-ui/editor' : `@bonbon-ui/editor/${editor}`;
+  const own = /^dist\/([^/]+)\/class\.js$/.exec(path)?.[1];
+  if (!own) return 'bonbon-ui';
+  const name = PACKAGES[own];
+  if (!name) throw new Error(`${path}: add its package to PACKAGES in tools/codegen/src/model.ts`);
+  return name;
 }
 
 const isPublicName = (n: string): boolean =>

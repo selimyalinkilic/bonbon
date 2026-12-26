@@ -1,0 +1,20 @@
+export const strings = {
+  en: {
+    label: 'Pictures',
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+    count: '{n} of {total}',
+    failed: 'This picture could not be loaded.',
+    failedVideo: 'This video could not be loaded.',
+    video: 'Video',
+    play: 'Start the slideshow',
+    pause: 'Stop the slideshow',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Leave full screen',
+    download: 'Download',
+    thumbnails: 'Everything in this gallery',
+  },
+} as const;

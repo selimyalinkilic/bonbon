@@ -4,8 +4,8 @@
  *   tsx tools/codegen/src/run.ts <react|vue|svelte|angular|solid|ide|states|llms|all> [--out <dir>] [--cem <file>]
  *
  * Framework targets write `<out>/src/generated/` (plus `<out>/ide/` data files); `--out` defaults
- * to the current directory. The wrappers of `@bonbon-ui/editor` go to `<out>/src/editor/`, behind a
- * subpath of their own, so that nobody loads the editor by accident. The manifest defaults to packages/core/dist/custom-elements.json.
+ * to the current directory. The wrappers of a package in EXTRAS go to `<out>/src/<name>/`, behind a
+ * subpath of their own, so that nobody loads the editor or the lightbox by accident. The manifest defaults to packages/core/dist/custom-elements.json.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -27,16 +27,21 @@ export const TARGETS: Target[] = ['react', 'vue', 'svelte', 'angular', 'solid'];
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..', '..');
 
-export function emitTarget(target: Target, elements: ElementModel[], editor = false): Files {
+/** Packages beside the core, each with elements of its own. */
+export const EXTRAS = ['editor', 'lightbox'] as const;
+export type Extra = (typeof EXTRAS)[number];
+
+export function emitTarget(target: Target, elements: ElementModel[], extra?: Extra): Files {
+  const title = extra && `${extra[0]!.toUpperCase()}${extra.slice(1)}`;
   const files =
     target === 'react'
       ? emitReact(elements)
       : target === 'vue'
-        ? emitVue(elements, editor ? 'BonbonEditorVue' : undefined)
+        ? emitVue(elements, title && `Bonbon${title}Vue`)
         : target === 'svelte'
           ? emitSvelte(elements)
           : target === 'angular'
-            ? emitAngular(elements, editor ? 'BONBON_EDITOR' : undefined)
+            ? emitAngular(elements, extra && `BONBON_${extra.toUpperCase()}`)
             : emitSolid(elements);
   // Every framework package ships the data-state types for @bonbon-ui/testing users.
   files.set('states.ts', emitStates(elements));
@@ -110,11 +115,20 @@ async function main(argv: string[]): Promise<void> {
   const out = resolve(opt('--out') ?? process.cwd());
   const cem = resolve(opt('--cem') ?? join(repoRoot, 'packages/core/dist/custom-elements.json'));
   const elements = loadModel(cem);
-  const editor = loadModel(join(repoRoot, 'packages/editor/dist/custom-elements.json'));
-  const everything = [...elements, ...editor];
+  const extras = EXTRAS.map((name) => ({
+    name,
+    elements: loadModel(join(repoRoot, 'packages', name, 'dist/custom-elements.json')),
+  }));
+  const everything = [...elements, ...extras.flatMap((extra) => extra.elements)];
   const writeWrappers = async (dir: string, name: Target): Promise<void> => {
     await writeFiles(join(dir, 'src/generated'), emitTarget(name, elements), true, format);
-    await writeFiles(join(dir, 'src/editor'), emitTarget(name, editor, true), true, format);
+    for (const extra of extras)
+      await writeFiles(
+        join(dir, 'src', extra.name),
+        emitTarget(name, extra.elements, extra.name),
+        true,
+        format,
+      );
     await writeFiles(join(dir, 'ide'), ideFiles(everything, coreVersion()), true, format);
   };
   if (!target)

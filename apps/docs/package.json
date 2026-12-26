@@ -23,6 +23,7 @@
     "@astrojs/starlight": "catalog:",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/email": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",
     "astro": "catalog:",
     "bonbon-ui": "workspace:*"

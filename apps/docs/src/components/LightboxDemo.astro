@@ -1,0 +1,45 @@
+---
+/** One demo of the lightbox with its code. The script is only on this page. */
+import { Code } from '@astrojs/starlight/components';
+
+import { lightboxDemos } from '../demos/lightbox.ts';
+
+interface Props {
+  name: keyof typeof lightboxDemos;
+}
+
+const html = lightboxDemos[Astro.props.name];
+---
+
+<div class="bb-sample">
+  <div class="bb-demo lightbox-demo not-content" set:html={html} />
+  <Code code={html} lang="html" title="Markup" />
+</div>
+
+<style is:global>
+  .lightbox-demo bb-lightbox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bb-space-3);
+  }
+  .lightbox-demo a:not([hidden]) {
+    display: block;
+    color: var(--bb-ink);
+  }
+  .lightbox-demo a[hidden] {
+    display: none;
+  }
+  .lightbox-demo img {
+    display: block;
+    inline-size: 9.5rem;
+    block-size: 6.5rem;
+    object-fit: cover;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/lightbox';
+</script>

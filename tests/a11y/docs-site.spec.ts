@@ -89,7 +89,7 @@ for (const path of pages) {
   });
 }
 
-for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page))) {
+for (const path of pages.filter((page) => /^\/(components\/[^/]+|lightbox|editor)\/$/.test(page))) {
   test(`docs ${path}: nothing in the live demo collapsed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(base + path, { waitUntil: 'networkidle' });
@@ -98,6 +98,8 @@ for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page)))
         .flatMap((demo) => [...demo.querySelectorAll<HTMLElement>('*')])
         // Rendered without a size; what sits in a closed popup or dialog has no box at all.
         .filter((el) => el.localName.startsWith('bb-') && el.getClientRects().length > 0)
+        // A gallery behind a button shows none of its links.
+        .filter((el) => !el.matches('bb-lightbox:not(:has(a:not([hidden])))'))
         .filter((el) => el.offsetWidth < 2 || el.offsetHeight < 2)
         .map((el) => el.outerHTML.slice(0, 80)),
     );

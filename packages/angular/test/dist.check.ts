@@ -9,6 +9,7 @@ import { test } from 'node:test';
 for (const [folder, least] of [
   ['generated', 20],
   ['editor', 1],
+  ['lightbox', 0],
 ] as const) {
   const dir = new URL(`../dist/${folder}/`, import.meta.url);
   const files = readdirSync(dir).filter(

@@ -69,7 +69,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.
 - `bb-slider`: name, value with its unit and the limits are read; each arrow key reads the new value once.
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
-- `bb-lightbox`: the link opens "Photos, dialog"; an arrow says "2 of 3" and the text of the picture; closing goes to the link of that picture.
+- `bb-lightbox`: the link opens "Photos, dialog"; an arrow says "2 of 3" and the text of the picture; closing goes to the link of that picture. The slideshow does not read its slides.
 - `bb-drawer`: the same as `bb-dialog`; with `non-modal` the page behind stays reachable.
 - `bb-menu`: the trigger says it opens a menu and whether it is open; items are read with their position, a checkbox item with its state; Escape returns to the trigger.
 - `bb-popover`: opening moves focus to the named panel; tabbing past its content closes it and goes on in the page.
