@@ -1,0 +1,25 @@
+<section class="people">
+  <header>
+    <h1>Customers</h1>
+    <bb-button size="sm"><bb-icon slot="start" name="plus" size="sm"></bb-icon>Add one</bb-button>
+  </header>
+  <form role="search">
+    <bb-input name="search" type="search" label="Search" clearable></bb-input>
+    <bb-select name="plan" label="Plan" placeholder="Every plan" multiple>
+      <bb-option value="Taster">Taster</bb-option>
+      <bb-option value="Daily">Daily</bb-option>
+      <bb-option value="Office">Office</bb-option>
+    </bb-select>
+  </form>
+  <bb-table
+    label="People and their orders"
+    row-key="email"
+    selectable
+    empty="Nobody fits"
+  ></bb-table>
+  <footer>
+    <p role="status"></p>
+    <bb-button class="people-write" size="sm" variant="ghost" hidden>Write to them</bb-button>
+    <bb-pagination label="Pages" page="1" size="sm" compact></bb-pagination>
+  </footer>
+</section>

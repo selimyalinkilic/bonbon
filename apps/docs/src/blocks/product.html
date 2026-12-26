@@ -1,0 +1,51 @@
+<section class="product">
+  <bb-lightbox label="Pictures of Winter roast">
+    <a class="product-main" href="/demo/shop-winter.svg" data-caption="The bag, 500 g"
+      ><img src="/demo/shop-winter.svg" alt="A blue bag of Winter roast" width="640" height="440"
+    /></a>
+    <div class="product-more">
+      <a href="/demo/coffee.svg" data-caption="In the cup"
+        ><img src="/demo/coffee.svg" alt="A cup of coffee on a table" width="640" height="440"
+      /></a>
+      <a href="/demo/shop-grinder.svg" data-caption="Grind it medium"
+        ><img src="/demo/shop-grinder.svg" alt="A hand grinder" width="640" height="440"
+      /></a>
+      <a href="/demo/lake.svg" data-caption="Where the beans rest"
+        ><img src="/demo/lake.svg" alt="The lake behind the roastery" width="640" height="440"
+      /></a>
+    </div>
+  </bb-lightbox>
+  <div>
+    <bb-badge variant="success">Roasted on Tuesday</bb-badge>
+    <h1>Winter roast</h1>
+    <p class="product-price">$18</p>
+    <bb-rating value="4" readonly size="sm" label="212 ratings"></bb-rating>
+    <p>Dark and round, with cocoa and a little orange. Made for milk, good without.</p>
+    <form>
+      <bb-radio-group label="Size" name="size" value="500" orientation="horizontal">
+        <bb-radio value="250">250 g</bb-radio>
+        <bb-radio value="500">500 g</bb-radio>
+        <bb-radio value="1000">1 kg</bb-radio>
+      </bb-radio-group>
+      <bb-select label="Grind" name="grind" value="beans">
+        <bb-option value="beans">Whole beans</bb-option>
+        <bb-option value="filter">For a filter</bb-option>
+        <bb-option value="espresso">For espresso</bb-option>
+      </bb-select>
+      <div class="product-buy">
+        <bb-number-field name="count" label="Bags" value="1" min="1" max="9"></bb-number-field>
+        <bb-button type="submit">Add to basket</bb-button>
+      </div>
+    </form>
+    <bb-accordion>
+      <bb-accordion-item heading-level="2"
+        ><span slot="summary">Shipping</span>Free from $40. It leaves on
+        Wednesday.</bb-accordion-item
+      >
+      <bb-accordion-item heading-level="2"
+        ><span slot="summary">Where it comes from</span>Two farms in Huila,
+        Colombia.</bb-accordion-item
+      >
+    </bb-accordion>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-7);
+  align-items: center;
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.contact h2 {
+  margin: 0;
+  font: var(--bb-text-display);
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  line-height: 1.05;
+}
+.contact > div > p {
+  margin: var(--bb-space-4) 0 var(--bb-space-5);
+  color: var(--bb-ink-2);
+  font-size: 1.15rem;
+}
+.contact ul {
+  display: grid;
+  gap: var(--bb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+}
+.contact a {
+  color: var(--bb-ink);
+  font-weight: 600;
+}
+.contact form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+}
+.contact :is(bb-input, bb-select, bb-textarea) {
+  inline-size: 100%;
+}
+.contact bb-button {
+  display: grid;
+}
+.contact form p {
+  margin: 0;
+}
+.contact form p:empty {
+  display: none;
+}

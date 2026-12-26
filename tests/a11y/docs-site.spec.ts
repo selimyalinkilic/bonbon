@@ -391,3 +391,101 @@ test('the old playground leads to the themes', async ({ page }) => {
   await page.goto(`${base}/playground/`);
   await expect(page).toHaveURL(/\/themes\/$/);
 });
+
+test.describe('blocks that do something', () => {
+  test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
+  const open = (page: Page, name: string) =>
+    page.goto(`${base}/blocks/preview/${name}/`, { waitUntil: 'networkidle' });
+
+  test('chat: Enter sends, an empty message does not', async ({ page }) => {
+    await open(page, 'chat');
+    const field = page.getByRole('textbox', { name: 'Message to Maya Chen' });
+    await field.press('Enter');
+    await expect(page.locator('bb-chat-bubble')).toHaveCount(3);
+    await field.fill('Yes, please');
+    await field.press('Enter');
+    await expect(page.locator('bb-chat-bubble').last()).toContainText('Yes, please');
+    await expect(field).toHaveValue('');
+  });
+
+  test('notifications: reading them empties the filter', async ({ page }) => {
+    await open(page, 'notifications');
+    await page.getByText('New', { exact: true }).click();
+    await expect(page.locator('bb-list-item:visible')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Mark all as read' }).click();
+    await expect(page.getByRole('heading', { name: 'All read' })).toBeVisible();
+  });
+
+  test('table: search, plans, pages and the choice', async ({ page }) => {
+    await open(page, 'table');
+    const rows = page.getByRole('table').locator('tbody tr');
+    await expect(rows).toHaveCount(5);
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(rows).toHaveCount(3);
+    await page.getByRole('combobox', { name: 'Plan' }).click();
+    await page.getByRole('option', { name: 'Office' }).click();
+    await page.getByRole('option', { name: 'Taster' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('status').filter({ hasText: 'customers' })).toHaveText(
+      '5 customers',
+    );
+    await page.getByRole('searchbox').fill('ada');
+    await expect(rows).toHaveCount(1);
+    await rows.getByRole('checkbox').check();
+    await expect(page.getByRole('button', { name: 'Write to them' })).toBeVisible();
+  });
+
+  test('files: the menu deletes a file and the focus stays in the list', async ({ page }) => {
+    await open(page, 'files');
+    await page.getByRole('button', { name: 'More for Price list 2026' }).click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
+    await expect(page.locator('bb-list-item')).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'More for Farm photos' })).toBeFocused();
+  });
+
+  test('product: the price follows the size, pictures open large', async ({ page }) => {
+    await open(page, 'product');
+    await page.getByRole('radio', { name: '1 kg' }).click();
+    await expect(page.locator('.product-price')).toHaveText('$32');
+    await page.getByRole('link', { name: 'A hand grinder' }).click();
+    const viewer = page.getByRole('dialog', { name: 'Pictures of Winter roast' });
+    await expect(viewer.getByRole('img', { name: 'A hand grinder' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Add to basket' }).click();
+    await expect(page.getByText('Winter roast is in the basket: 1')).toBeVisible();
+  });
+
+  test('password and code: the way through and back', async ({ page }) => {
+    await open(page, 'password');
+    await page.getByRole('textbox', { name: 'Email' }).fill('maya@example.com');
+    await page.getByRole('button', { name: 'Send the link' }).click();
+    await expect(page.getByText('works for one hour')).toContainText('maya@example.com');
+    await page.getByRole('button', { name: 'Use another email' }).click();
+    await expect(page.getByRole('textbox', { name: 'Email' })).toBeFocused();
+
+    await page.clock.install();
+    await open(page, 'code');
+    const fresh = page.getByRole('button', { name: 'Send a new code' });
+    await expect(fresh).toBeDisabled();
+    await page.clock.runFor(31_000);
+    await expect(fresh).toBeEnabled();
+    const code = page.locator('bb-pin-input input').first();
+    await code.fill('111111');
+    await expect(page.getByText('This code is not right')).toBeVisible();
+    await code.fill('123456');
+    await expect(page.getByText('Thank you, you are in.')).toBeVisible();
+  });
+
+  test('contact and newsletter: thank you after sending', async ({ page }) => {
+    await open(page, 'contact');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Maya');
+    await page.getByRole('textbox', { name: 'Email' }).fill('maya@example.com');
+    await page.getByRole('textbox', { name: 'Message' }).fill('Hello');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.getByText('We answer within a day')).toBeVisible();
+    await open(page, 'newsletter');
+    await page.getByRole('textbox', { name: 'Email' }).fill('maya@example.com');
+    await page.getByRole('button', { name: 'Send it to me' }).click();
+    await expect(page.getByText('The next letter goes to maya@example.com.')).toBeVisible();
+  });
+});

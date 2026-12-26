@@ -1,0 +1,24 @@
+.verify {
+  display: grid;
+  place-items: center;
+  min-block-size: 34rem;
+  padding: var(--bb-space-5);
+}
+.verify bb-card {
+  inline-size: min(100%, 27rem);
+}
+.verify :is(h1, p) {
+  margin: 0;
+}
+.verify form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+  margin-block-start: var(--bb-space-2);
+}
+.verify bb-button {
+  display: grid;
+}
+.verify .verify-again {
+  margin-block: var(--bb-space-4) var(--bb-space-2);
+}
