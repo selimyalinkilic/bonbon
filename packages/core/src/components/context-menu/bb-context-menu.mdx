@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-context-menu.stories';
+
+<Meta of={Stories} />
+
+# Context menu
+
+A menu that opens where an area is right-clicked.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** offer every action in a visible place as well; many people never try a right click.
+**Don't:** use it for a button; `bb-menu` is for that.
+
+The area goes into the slot `area`, the entries are those of `bb-menu`. On a touch screen the menu opens when a finger rests on the area. With Shift the menu of the browser opens. Put something that takes the focus in the area, so the menu key works.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute   | Values                               |
+| ----------- | ------------------------------------ |
+| `label`     | name of the menu                     |
+| `placement` | `bottom-start` and the other corners |
+| `open`      | boolean                              |
+
+Events: `bb-choose` with the value, `bb-open`, `bb-close`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__area`, `x__menu`.
+
+## Accessibility
+
+Shift+F10 and the menu key open it at the focused element with the first entry focused. After it closes the focus is back where it was.
+
+## Motion
+
+The menu unfolds from the pointer. Under reduced motion it fades.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

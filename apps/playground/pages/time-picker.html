@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-time-picker</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Time picker</h1>
+      <form>
+        <bb-time-picker
+          data-testid="start"
+          name="start"
+          label="Start"
+          hours="24"
+          required
+          min="08:15"
+          max="18:00"
+        ></bb-time-picker>
+        <bb-time-picker
+          data-testid="alarm"
+          name="alarm"
+          label="Alarm"
+          hours="12"
+          value="21:30"
+        ></bb-time-picker>
+      </form>
+    </main>
+  </body>
+</html>

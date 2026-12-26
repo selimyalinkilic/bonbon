@@ -417,6 +417,71 @@ export const demos: Record<string, DemoDef> = {
 <bb-download-button href="/llms.txt" icon-only variant="ghost" size="sm"></bb-download-button>
 <bb-download-button href="/missing.pdf" variant="ghost">This one fails</bb-download-button>`,
   },
+  'bb-context-menu': {
+    stack: true,
+    html: `<bb-context-menu label="File">
+  <bb-card slot="area" tabindex="0">
+    <h3 slot="heading">holiday-plan.pdf</h3>
+    <p>Right-click this card. On a phone, rest your finger on it.</p>
+  </bb-card>
+  <bb-menu-item value="open">Open</bb-menu-item>
+  <bb-menu-item value="rename">Rename<bb-kbd slot="end" keys="F2"></bb-kbd></bb-menu-item>
+  <bb-menu-item value="star" type="checkbox" checked>Favorite</bb-menu-item>
+  <hr>
+  <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
+</bb-context-menu>`,
+  },
+  'bb-empty-state': {
+    stack: true,
+    html: `<bb-empty-state framed style="width: 100%" heading="No recipes yet">
+  Save the ones you like and find them here.
+  <bb-button slot="actions">Add a recipe</bb-button>
+  <bb-button slot="actions" variant="ghost">Look around</bb-button>
+</bb-empty-state>
+<bb-empty-state framed size="sm" heading="Nothing found" data-accent="peach">
+  <bb-sticker slot="picture" shape="burst">0</bb-sticker>
+  Try fewer words.
+</bb-empty-state>`,
+  },
+  'bb-field-group': {
+    stack: true,
+    html: `<bb-field-group framed columns="2" style="width: 100%" label="Delivery address" description="Where the parcel goes.">
+  <bb-input label="First name"></bb-input>
+  <bb-input label="Last name"></bb-input>
+  <bb-input label="City"></bb-input>
+  <bb-input label="Postcode"></bb-input>
+</bb-field-group>
+<bb-field-group label="How may we reach you?" error="Choose at least one way.">
+  <bb-checkbox>Email</bb-checkbox>
+  <bb-checkbox>Phone</bb-checkbox>
+</bb-field-group>`,
+  },
+  'bb-sidebar': {
+    stack: true,
+    html: `<bb-button size="sm" variant="ghost" data-demo-open="#demo-sidebar">On a phone, open it here</bb-button>
+<div style="display: flex; width: 100%; height: 26rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius-lg); overflow: clip; background: var(--bb-bg)">
+  <bb-sidebar id="demo-sidebar" label="Shop" collapsible>
+    <bb-sidebar-group label="Shop">
+      <bb-sidebar-item href="#demo-sidebar" current>
+        <bb-icon slot="icon" name="inbox"></bb-icon>Orders<bb-badge slot="end">3</bb-badge>
+      </bb-sidebar-item>
+      <bb-sidebar-item href="#demo-sidebar">
+        <bb-icon slot="icon" name="user"></bb-icon>Customers
+      </bb-sidebar-item>
+    </bb-sidebar-group>
+    <bb-sidebar-group label="Account">
+      <bb-sidebar-item href="#demo-sidebar">
+        <bb-icon slot="icon" name="settings"></bb-icon>Settings
+      </bb-sidebar-item>
+    </bb-sidebar-group>
+  </bb-sidebar>
+  <p style="padding: var(--bb-space-5)">Your page</p>
+</div>`,
+  },
+  'bb-time-picker': {
+    html: `<bb-time-picker label="Start" value="09:30" min="08:00" max="18:00" step="15"></bb-time-picker>
+<bb-time-picker label="Alarm" value="21:45" hours="12"></bb-time-picker>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },

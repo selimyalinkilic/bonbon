@@ -82,6 +82,7 @@ const COMPONENTS = [
   'color-picker',
   'combobox',
   'command',
+  'context-menu',
   'copy-button',
   'country-select',
   'date-picker',
@@ -89,6 +90,8 @@ const COMPONENTS = [
   'divider',
   'download-button',
   'drawer',
+  'empty-state',
+  'field-group',
   'file-drop',
   'icon',
   'input',
@@ -108,6 +111,7 @@ const COMPONENTS = [
   'rating',
   'segmented',
   'select',
+  'sidebar',
   'skeleton',
   'slider',
   'sortable',
@@ -119,6 +123,7 @@ const COMPONENTS = [
   'tag-input',
   'textarea',
   'theme-toggle',
+  'time-picker',
   'toast',
   'toolbar',
   'tooltip',
@@ -127,6 +132,12 @@ const COMPONENTS = [
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // bb-input is inside
+  'time-picker': 12 * KB,
+  // bb-drawer is inside
+  sidebar: 12 * KB,
+  // bb-menu is inside
+  'context-menu': 11 * KB,
   // pointer, keyboard and announcements
   sortable: 7 * KB,
   // sorting and selection

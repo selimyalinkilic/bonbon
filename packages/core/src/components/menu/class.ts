@@ -1,15 +1,19 @@
-import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
+import { html, isServer, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
 import { emit, emitChange } from '../../internal/events.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
+import type { Strings } from '../../internal/i18n.js';
 import { Popup } from '../../internal/popup.js';
 import { RovingFocus } from '../../internal/roving-focus.js';
 import { Typeahead } from '../../internal/typeahead.js';
 
 import { strings } from './menu.strings.js';
 import { itemStyles, styles } from './menu.styles.js';
+
+/** The elements that hold items. */
+const MENUS = 'bb-menu, bb-context-menu';
 
 /**
  * One action of a `bb-menu`; the menu owns focus and keyboard.
@@ -136,7 +140,7 @@ export class BbMenuItem extends BonbonElement {
  */
 export class BbMenu extends HostLabelMixin(BonbonElement) {
   static override styles = [BonbonElement.styles, styles];
-  static override strings = strings;
+  static override strings: Strings = strings;
   static override properties = {
     open: { type: Boolean, reflect: true },
     placement: { type: String, reflect: true },
@@ -160,9 +164,12 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
     surface: 'menu',
     haspopup: 'menu',
     // Without a pointer (detail 0) the first item takes the focus, as the arrow keys expect.
-    onTrigger: (event) => this.#show(event.detail === 0 ? 'first' : 'menu'),
+    onTrigger: (event) => this.showWith(event.detail === 0 ? 'first' : 'menu'),
     focusInside: () => this.#focusInside(),
+    returnTo: () => this.returnTo,
   });
+  /** What had the focus before, for a menu without a trigger. */
+  protected returnTo: HTMLElement | null = null;
 
   constructor() {
     super();
@@ -186,7 +193,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   /** Open the menu; the focus goes to the first item. */
   show(): void {
-    this.#show('first');
+    this.showWith('first');
   }
 
   /** Close the menu; the focus returns to the trigger if it was inside. */
@@ -196,7 +203,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   #items(): BbMenuItem[] {
     return Array.from(this.querySelectorAll<BbMenuItem>('bb-menu-item')).filter(
-      (item) => item.closest('bb-menu') === this,
+      (item) => item.closest(MENUS) === this,
     );
   }
 
@@ -206,10 +213,11 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
 
   #itemOf(event: Event): BbMenuItem | null {
     const item = (event.target as Element | null)?.closest?.<BbMenuItem>('bb-menu-item') ?? null;
-    return item?.closest('bb-menu') === this ? item : null;
+    return item?.closest(MENUS) === this ? item : null;
   }
 
-  #show(enter: 'first' | 'last' | 'menu'): void {
+  /** Opens the menu with the focus on an item, or on the menu itself after a pointer. */
+  protected showWith(enter: 'first' | 'last' | 'menu'): void {
     this.#enter = enter;
     this.open = true;
   }
@@ -291,7 +299,7 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
     if (this.#popup.trigger?.contains(event.target as Node)) {
       if (key !== 'ArrowDown' && key !== 'ArrowUp') return;
       event.preventDefault();
-      this.#show(key === 'ArrowUp' ? 'last' : 'first');
+      this.showWith(key === 'ArrowUp' ? 'last' : 'first');
       return;
     }
     if (!this.open) return;
@@ -321,12 +329,17 @@ export class BbMenu extends HostLabelMixin(BonbonElement) {
     }
   };
 
+  /** What the menu is placed against. */
+  protected renderAnchor(): TemplateResult {
+    return html`<span part="anchor" data-testid=${ifDefined(this.testIdFor('anchor'))}
+      ><slot name="trigger" @slotchange=${this.#syncTrigger}></slot
+    ></span>`;
+  }
+
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const name = this.label || this.ariaLabel || this._name || this.t('label');
-    return html`<span part="anchor" data-testid=${testid('anchor')}
-        ><slot name="trigger" @slotchange=${this.#syncTrigger}></slot
-      ></span>
+    return html`${this.renderAnchor()}
       <div
         part="menu"
         popover="auto"

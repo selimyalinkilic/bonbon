@@ -740,6 +740,97 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  'context-menu': {
+    html: around(
+      `<bb-context-menu id="m" label="File"><p id="t" slot="area" tabindex="0">plan.pdf</p><bb-menu-item id="a">Open</bb-menu-item><bb-menu-item id="b">Delete</bb-menu-item></bb-context-menu>`,
+    ),
+    start: 't',
+    keys: Object.fromEntries(
+      ['Shift+F10', 'ArrowDown', 'ArrowUp', 'Enter', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          // The key itself belongs to the system (macOS has none); this is the event it sends.
+          await page.locator('#t').dispatchEvent('contextmenu', { button: 0 });
+          await expectFocus(page, 'a');
+          if (key === 'Shift+F10') return;
+          await press(page, key);
+          if (key.startsWith('Arrow')) return expectFocus(page, 'b');
+          await expectProp(page, 'm', 'open', false);
+          return expectFocus(page, 't');
+        },
+      ]),
+    ),
+  },
+  'empty-state': {
+    html: '<bb-empty-state id="x" heading="No recipes yet">Save one.</bb-empty-state>',
+    start: 'x',
+    keys: {},
+  },
+  'field-group': {
+    html: '<bb-field-group id="x" label="Address"><bb-input label="City"></bb-input></bb-field-group>',
+    start: 'x',
+    keys: {},
+  },
+  sidebar: {
+    html: around(
+      `<bb-sidebar id="m" label="Shop" collapsible><bb-sidebar-item id="a" href="#a">Orders</bb-sidebar-item><bb-sidebar-item id="b" href="#b">Customers</bb-sidebar-item></bb-sidebar>`,
+    ),
+    start: 'a',
+    keys: Object.fromEntries(
+      ['Tab', 'Enter', 'Space', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          const side = page.locator('#m');
+          const fold = side.getByRole('button', { name: 'Toggle the sidebar' });
+          if (key === 'Tab') {
+            await press(page, key);
+            await expectFocus(page, 'b');
+            await press(page, key);
+            await expect(fold).toBeFocused();
+          } else if (key === 'Escape') {
+            await page.setViewportSize({ width: 390, height: 800 });
+            await expect(side).toHaveAttribute('data-narrow', '');
+            await side.evaluate((el: HTMLElement & { show(): void }) => el.show());
+            await expect(side.getByRole('dialog')).toBeVisible();
+            await press(page, key);
+            await expectProp(page, 'm', 'open', false);
+          } else {
+            await fold.focus();
+            await press(page, key);
+            await expectProp(page, 'm', 'collapsed', true);
+          }
+        },
+      ]),
+    ),
+  },
+  'time-picker': {
+    html: '<form id="f"><bb-time-picker id="x" label="Start" value="09:30" hours="24"></bb-time-picker></form>',
+    start: 'x',
+    keys: Object.fromEntries(
+      ['Tab', 'ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Enter', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          const x = page.locator('#x');
+          const open = x.getByRole('button');
+          const hours = x.getByRole('listbox', { name: 'Hours' });
+          const minutes = x.getByRole('listbox', { name: 'Minutes' });
+          if (key === 'Tab') {
+            await press(page, key);
+            return expect(open).toBeFocused();
+          }
+          await press(page, 'Alt+ArrowDown');
+          await expect(hours).toBeFocused();
+          if (key === 'ArrowLeft') await press(page, 'ArrowRight');
+          await press(page, key);
+          if (key === 'ArrowDown') return expectProp(page, 'x', 'value', '10:30');
+          if (key === 'ArrowUp') return expectProp(page, 'x', 'value', '08:30');
+          if (key === 'ArrowRight') return expect(minutes).toBeFocused();
+          if (key === 'ArrowLeft') return expect(hours).toBeFocused();
+          return expect(open).toBeFocused();
+        },
+      ]),
+    ),
+  },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',

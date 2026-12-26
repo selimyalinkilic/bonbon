@@ -49,6 +49,11 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-table`: the table has a name; sorted columns say their direction; each checkbox names its row.
 - `bb-copy-button`: "Copy, button"; after a press the status says "Copied".
 - `bb-download-button`: "Download, button"; the status says "Downloading", then "Downloaded".
+- `bb-context-menu`: the menu key opens "File, menu" with the first entry; after Escape the focus is on the area.
+- `bb-empty-state`: heading and text are read in order, then the buttons.
+- `bb-field-group`: entering the first field says "Delivery address, group" and the description.
+- `bb-sidebar`: "Shop, navigation", "Orders, current page, link"; folded, the names stay.
+- `bb-time-picker`: "Start, edit text, 09:30"; the button says "Choose a time"; every column says its name and the chosen entry.
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.

@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-field-group.stories';
+
+<Meta of={Stories} />
+
+# Field group
+
+Fields that belong together, under one label and with one message.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for an address, a name in two parts, or choices of which at least one is needed.
+**Don't:** repeat the label of the group in every field.
+
+The message in `error` is about the fields together; a field still shows its own. Fields stand next to each other where there is room. For a field over the whole width set `grid-column: 1 / -1` on it.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute              | Values                       |
+| ---------------------- | ---------------------------- |
+| `label`, `description` | text; slots of the same name |
+| `error`                | message for the group        |
+| `columns`              | 1 to 4                       |
+| `framed`               | boolean                      |
+
+No events. Your own check sets `error`; the group does not stop the form.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__label`, `x__description`, `x__fields`, `x__error`.
+
+## Accessibility
+
+A `group` with a name and a description. The message is a live region, so it is read when it appears.
+
+## Motion
+
+The message slides in; under reduced motion it fades.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

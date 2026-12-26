@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-empty-state.stories';
+
+<Meta of={Stories} />
+
+# Empty state
+
+What a list says while there is nothing in it.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** say why it is empty and give the one action that fills it.
+**Don't:** show it while the list is still loading; use `bb-skeleton` for that.
+
+The slot `picture` replaces the picture, for example with a `bb-sticker` or your own drawing. Put an `h2` or `h3` into the slot `heading` when it is the heading of a page.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                           |
+| --------- | -------------------------------- |
+| `heading` | the heading                      |
+| `size`    | `sm`, `md`, `lg`                 |
+| `framed`  | boolean; a dashed line around it |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__picture`, `x__heading`, `x__text`, `x__actions`.
+
+## Accessibility
+
+Plain text that is read in order; the picture is hidden. When a filter empties a list, say so in a live region of the page.
+
+## Motion
+
+None.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

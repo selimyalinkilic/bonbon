@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-sidebar</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Sidebar</h1>
+      <div style="height: 480px; display: flex">
+        <bb-sidebar data-testid="it" id="side" collapsible label="Shop"
+          ><bb-sidebar-group label="Shop"
+            ><bb-sidebar-item href="#orders" current
+              ><bb-icon slot="icon" name="inbox"></bb-icon>Orders<bb-badge slot="end"
+                >3</bb-badge
+              ></bb-sidebar-item
+            ><bb-sidebar-item href="#customers"
+              ><bb-icon slot="icon" name="user"></bb-icon>Customers</bb-sidebar-item
+            ></bb-sidebar-group
+          ><bb-sidebar-group label="Account"
+            ><bb-sidebar-item href="#settings"
+              ><bb-icon slot="icon" name="settings"></bb-icon>Settings</bb-sidebar-item
+            ><bb-sidebar-item disabled
+              ><bb-icon slot="icon" name="bell"></bb-icon>Reports</bb-sidebar-item
+            ></bb-sidebar-group
+          ></bb-sidebar
+        >
+      </div>
+      <bb-button data-testid="opener">Menu</bb-button>
+    </main>
+  </body>
+</html>

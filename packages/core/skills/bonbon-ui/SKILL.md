@@ -64,6 +64,7 @@ Per framework:
 - `bb-color-picker` (`bonbon-ui/color-picker`): Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-command` (`bonbon-ui/command`): Command palette (Ctrl+K) over your own buttons and links, with search, groups and shortcuts.
+- `bb-context-menu` (`bonbon-ui/context-menu`): Menu that opens where an area is right-clicked, long-pressed or asked with the menu key.
 - `bb-copy-button` (`bonbon-ui/copy-button`): Button that copies its value, or the text of another element, and answers with a check mark.
 - `bb-country-select` (`bonbon-ui/country-select`): Form-associated country picker: a searchable list with flags, named in the language of the page.
 - `bb-date-picker` (`bonbon-ui/date-picker`): Date or date range input with a calendar; typed in the local order, sent as ISO 8601.
@@ -71,6 +72,8 @@ Per framework:
 - `bb-divider` (`bonbon-ui/divider`): Horizontal or vertical separator with an optional label.
 - `bb-download-button` (`bonbon-ui/download-button`): Download button with progress, a check mark at the end and another try after an error.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
+- `bb-empty-state` (`bonbon-ui/empty-state`): Picture, heading, text and actions for a place that has nothing to show yet.
+- `bb-field-group` (`bonbon-ui/field-group`): Group of form fields with a label, a description, an error for all of them and columns.
 - `bb-file-drop` (`bonbon-ui/file-drop`): Form-associated file field: drop or choose files, check type, size and count, remove them again.
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
@@ -94,6 +97,9 @@ Per framework:
 - `bb-segment` (`bonbon-ui/segmented`): Option of a segmented control; the label inverts when it is selected.
 - `bb-segmented` (`bonbon-ui/segmented`): Form-associated radio group rendered as a segmented control with a sliding indicator.
 - `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
+- `bb-sidebar` (`bonbon-ui/sidebar`): App navigation that folds to a rail of icons and becomes a drawer on small screens.
+- `bb-sidebar-group` (`bonbon-ui/sidebar`): Heading with the entries that belong to it.
+- `bb-sidebar-item` (`bonbon-ui/sidebar`): Link or button of a sidebar with an icon, a label and room for a badge.
 - `bb-skeleton` (`bonbon-ui/skeleton`): Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.
 - `bb-slider` (`bonbon-ui/slider`): Form-associated slider for a number in a range, with a springy thumb.
 - `bb-sortable` (`bonbon-ui/sortable`): List with a drag handle on every entry; works with mouse, touch and keyboard.
@@ -108,6 +114,7 @@ Per framework:
 - `bb-tag-input` (`bonbon-ui/tag-input`): Text input that collects tags, email addresses or keywords as removable chips.
 - `bb-textarea` (`bonbon-ui/textarea`): Form-associated multi-line text field with auto-grow, a character counter and inline errors.
 - `bb-theme-toggle` (`bonbon-ui/theme-toggle`): Theme switch that sets data-theme on its target and persists to cookie and localStorage.
+- `bb-time-picker` (`bonbon-ui/time-picker`): Time input with columns for hours and minutes; 12 or 24 hours after the language, sent as HH:MM.
 - `bb-toast` (`bonbon-ui/toast`): Status message with variant icon, timer bar, swipe to dismiss and an optional action.
 - `bb-toast-region` (`bonbon-ui/toast`): Top-layer region that stacks toasts, queues the extras and re-flows with FLIP.
 - `bb-toggle-group` (`bonbon-ui/toolbar`): Group of toggle buttons with a value of its own; one at a time or several.
@@ -146,6 +153,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-color-picker`    | `valid`, `invalid`                          |
 | `bb-combobox`        | `open`, `closed`                            |
 | `bb-command`         | `open`, `closed`                            |
+| `bb-context-menu`    | `open`, `closed`                            |
 | `bb-copy-button`     | `idle`, `complete`, `invalid`               |
 | `bb-country-select`  | `valid`, `invalid`                          |
 | `bb-date-picker`     | `valid`, `invalid`                          |
@@ -153,6 +161,8 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-divider`         | `idle`                                      |
 | `bb-download-button` | `idle`, `loading`, `complete`, `invalid`    |
 | `bb-drawer`          | `open`, `closed`                            |
+| `bb-empty-state`     | `idle`                                      |
+| `bb-field-group`     | `valid`, `invalid`                          |
 | `bb-file-drop`       | `valid`, `invalid`                          |
 | `bb-icon`            | `ready`, `missing`                          |
 | `bb-input`           | `valid`, `invalid`                          |
@@ -176,6 +186,9 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-segment`         | `active`, `inactive`                        |
 | `bb-segmented`       | none                                        |
 | `bb-select`          | `open`, `closed`                            |
+| `bb-sidebar`         | `open`, `closed`                            |
+| `bb-sidebar-group`   | `idle`                                      |
+| `bb-sidebar-item`    | `idle`                                      |
 | `bb-skeleton`        | `loading`                                   |
 | `bb-slider`          | `idle`                                      |
 | `bb-sortable`        | `idle`, `active`                            |
@@ -190,6 +203,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-tag-input`       | `valid`, `invalid`                          |
 | `bb-textarea`        | `valid`, `invalid`                          |
 | `bb-theme-toggle`    | `light`, `dark`, `system`                   |
+| `bb-time-picker`     | `valid`, `invalid`                          |
 | `bb-toast`           | `open`, `closed`                            |
 | `bb-toast-region`    | `open`                                      |
 | `bb-toggle-group`    | `idle`                                      |
