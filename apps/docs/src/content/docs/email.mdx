@@ -3,6 +3,8 @@ title: 'Email'
 description: 'Email-safe components and templates in the bonbonUI style.'
 ---
 
+import EmailPreview from '../../components/EmailPreview.astro';
+
 `@bonbon-ui/email` renders email-safe HTML (tables, inline styles, no shadows or scripts) that keeps the pastel, hard-shadow look. Everything is a pure function that returns a string.
 
 ```bash
@@ -29,7 +31,9 @@ const { html, text, warnings } = renderEmail(
 
 ## Templates
 
-`welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weeklyDigest` and `notification`. Each renders in `tr` and `en`.
+`welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weeklyDigest` and `notification`. This is how a reader gets them:
+
+<EmailPreview />
 
 ## Build your own
 
@@ -54,4 +58,4 @@ bonbon-email build --out dist
 bonbon-email preview
 ```
 
-`build` writes each template as HTML and plain text in both locales; `preview` serves a page that lists them.
+`build` writes each template as HTML and plain text; `preview` serves a page that lists them.

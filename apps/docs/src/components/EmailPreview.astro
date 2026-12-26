@@ -1,0 +1,14 @@
+---
+/** The templates of @bonbon-ui/email as a reader sees them. */
+import html from '../email/preview.html?raw';
+---
+
+<div class="not-content" set:html={html} />
+
+<style is:global>
+  @import '../email/preview.css';
+</style>
+
+<script>
+  import '../email/preview.js';
+</script>
