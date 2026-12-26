@@ -4,7 +4,7 @@ Web Components with pastel fills, 2px dark borders, hard offset shadows that pre
 
 [Documentation](https://bonbon.sylab.dev) · [Playground](https://bonbon.sylab.dev/playground/)
 
-- 45 components: buttons, form controls, dialog, drawer, menu, popover, toast, select, tabs and more
+- 54 components: buttons, form controls, dialog, drawer, menu, popover, toast, select, tabs and more
 - Dark mode, six accents, three motion characters
 - Tested against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are covered by tests
 - Server rendering with Declarative Shadow DOM, and strict Content Security Policy support

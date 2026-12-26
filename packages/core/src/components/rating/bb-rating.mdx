@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-rating.stories';
+
+<Meta of={Stories} />
+
+# Rating
+
+Stars to give or to show a rating.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** show an average with `readonly`; halves are drawn only there.
+**Don't:** use it for a number that is no opinion; that is `bb-slider`.
+
+In a form it sends the number of stars, and nothing while none is chosen. With `readonly` it is an image with a name such as "3.5 out of 5".
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                          | Values                    |
+| ---------------------------------- | ------------------------- |
+| `value`                            | number, 0 for none        |
+| `max`                              | number of stars, up to 10 |
+| `readonly`, `required`, `disabled` | boolean                   |
+| `size`                             | `sm`, `md`, `lg`          |
+| `label`                            | text                      |
+
+Events: `input`, `change`. `data-state` is `idle` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__label`, `x__stars`, `x__error`.
+
+## Accessibility
+
+The stars are radio buttons with names such as "3 stars". Read-only they are one image.
+
+## Motion
+
+A star pops up when it is chosen and grows under the pointer.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

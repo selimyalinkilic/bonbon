@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-table</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Table</h1>
+      <bb-table
+        data-testid="drinks"
+        label="Drinks"
+        selectable
+        columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]'
+        rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12},{"id":"d","name":"Water","kind":"Cold"}]'
+      ></bb-table>
+      <bb-table
+        data-testid="low"
+        label="Low"
+        style="--bb-table-height: 9rem"
+        columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]'
+        rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12},{"id":"d","name":"Water","kind":"Cold"}]'
+      ></bb-table>
+    </main>
+  </body>
+</html>

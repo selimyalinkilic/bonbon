@@ -1,0 +1,71 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-table.stories';
+
+<Meta of={Stories} />
+
+# Table
+
+Rows and columns with a header that stays, sorting and selection.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give every row an `id`, so that the selection survives sorting and new data.
+**Don't:** use it to place things on a page; that is what CSS grid is for.
+
+Set `columns` and `rows` from script, or as JSON in HTML:
+
+```js
+table.columns = [
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'price', label: 'Price', sortable: true, render: (value) => `${value} €` },
+];
+table.rows = [{ id: 'a', name: 'Coffee', price: 4.5 }];
+```
+
+`render` gives the content of a cell: a text, a node or a Lit template. A header sorts up, then down, then not at all. To sort on a server call `preventDefault()` on `bb-sort` and set new `rows`. With `--bb-table-height` the rows scroll under the header.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                    | Values                                    |
+| ---------------------------- | ----------------------------------------- |
+| `columns`                    | `{ key, label, sortable, align, render }` |
+| `rows`                       | objects with the values                   |
+| `row-key`                    | `id` by default                           |
+| `selectable`, `dense`        | boolean                                   |
+| `selected`                   | ids of the chosen rows                    |
+| `sort-key`, `sort-direction` | column, `ascending` or `descending`       |
+| `label`, `empty`             | text                                      |
+
+Events: `bb-sort` with `{ key, direction }`, cancelable; `input` and `change` for the selection. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__table`.
+
+## Accessibility
+
+It is a native table with a caption. Sorting is announced. A box that scrolls has a tab stop.
+
+## Motion
+
+The arrow of the column turns, the tick pops.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

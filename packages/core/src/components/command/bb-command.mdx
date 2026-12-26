@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-command.stories';
+
+<Meta of={Stories} />
+
+# Command
+
+Every command of the app behind one shortcut: type a few letters and press Enter.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put the actions people use every day in it, with the names they know from the menus.
+**Don't:** make it the only way to an action.
+
+Your own buttons and links are the commands. They stay hidden, and choosing one clicks it, so your handlers and links work as they are. `data-group` puts them under a heading, `data-keywords` adds words to find them by, and `data-shortcut` shows a shortcut in the form of `bb-kbd`. A child with `data-icon` is the icon.
+
+Ctrl+K, or Command+K on a Mac, opens it. Another letter goes into `hotkey`, an empty one turns it off. From script call `show()` and `close()`.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute              | Values                   |
+| ---------------------- | ------------------------ |
+| `open`                 | boolean                  |
+| `hotkey`               | a letter, `k` by default |
+| `label`, `placeholder` | text                     |
+
+Events: `bb-choose` with `{ value, element }`, cancelable, before the click; `bb-open`, `bb-after-open`, `bb-request-close`, `bb-close`, `bb-after-close`. `data-state` is `open` or `closed`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__dialog`, `x__backdrop`, `x__panel`, `x__search`, `x__input`, `x__list`, `x__item`.
+
+## Accessibility
+
+It is a modal dialog with a combobox. The focus stays in the text field while the arrows mark a command, and the number of results is announced.
+
+## Motion
+
+That of `bb-dialog`.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

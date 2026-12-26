@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-marquee</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Marquee</h1>
+      <bb-marquee data-testid="band"
+        ><span>Coffee</span><span>Cocoa</span><span>Tea</span><span>Lemonade</span
+        ><span>Water</span></bb-marquee
+      >
+      <bb-marquee data-testid="back" reverse speed="200"
+        ><span>Coffee</span><span>Cocoa</span><span>Tea</span><span>Lemonade</span
+        ><span>Water</span></bb-marquee
+      >
+    </main>
+  </body>
+</html>

@@ -57,11 +57,13 @@ Per framework:
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
 - `bb-calendar` (`bonbon-ui/calendar`): Month grid for one day or a range, with quick month and year choice, limits and full keyboard use.
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
+- `bb-carousel` (`bonbon-ui/carousel`): Row of slides on native scrolling, with arrows and dots; it never moves by itself.
 - `bb-celebrate` (`bonbon-ui/celebrate`): Confetti around your content, on a click, when an attribute is set, or from script.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
 - `bb-color-picker` (`bonbon-ui/color-picker`): Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
+- `bb-command` (`bonbon-ui/command`): Command palette (Ctrl+K) over your own buttons and links, with search, groups and shortcuts.
 - `bb-country-select` (`bonbon-ui/country-select`): Form-associated country picker: a searchable list with flags, named in the language of the page.
 - `bb-date-picker` (`bonbon-ui/date-picker`): Date or date range input with a calendar; typed in the local order, sent as ISO 8601.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
@@ -72,6 +74,7 @@ Per framework:
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
 - `bb-kbd` (`bonbon-ui/kbd`): Keyboard shortcut as key caps; `Mod` is Command on a Mac and Control elsewhere.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
+- `bb-marquee` (`bonbon-ui/marquee`): Endless band of your own elements without copies; stops under the pointer, with a button and off screen.
 - `bb-masked-input` (`bonbon-ui/masked-input`): Text input for card numbers, expiry dates, security codes, IBANs and custom masks, with a check of the number.
 - `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
@@ -85,23 +88,31 @@ Per framework:
 - `bb-progress` (`bonbon-ui/progress`): Determinate or indeterminate progress bar and ring with a completion pop.
 - `bb-radio` (`bonbon-ui/radio`): Radio option with a dot that pops in when selected.
 - `bb-radio-group` (`bonbon-ui/radio`): Form-associated radio group (role radiogroup) with roving tabindex.
+- `bb-rating` (`bonbon-ui/rating`): Star rating as a form control, or read-only with halves for an average.
 - `bb-segment` (`bonbon-ui/segmented`): Option of a segmented control; the label inverts when it is selected.
 - `bb-segmented` (`bonbon-ui/segmented`): Form-associated radio group rendered as a segmented control with a sliding indicator.
 - `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
 - `bb-skeleton` (`bonbon-ui/skeleton`): Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.
 - `bb-slider` (`bonbon-ui/slider`): Form-associated slider for a number in a range, with a springy thumb.
+- `bb-sortable` (`bonbon-ui/sortable`): List with a drag handle on every entry; works with mouse, touch and keyboard.
 - `bb-step` (`bonbon-ui/stepper`): Numbered step with a heading, a description and a line to the next one.
 - `bb-stepper` (`bonbon-ui/stepper`): Progress through numbered steps, side by side or below each other; done ones can be opened again.
+- `bb-sticker` (`bonbon-ui/sticker`): Decorative shape with a hard shadow, a tilt and room for a short text.
 - `bb-switch` (`bonbon-ui/switch`): Form-associated on/off switch with a thumb that stretches while held.
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
 - `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
+- `bb-table` (`bonbon-ui/table`): Data table with a sticky header, sortable columns and row selection.
 - `bb-tabs` (`bonbon-ui/tabs`): WAI-ARIA tabs (tablist, tab, tabpanel) with a sliding indicator and auto or manual activation.
 - `bb-tag-input` (`bonbon-ui/tag-input`): Text input that collects tags, email addresses or keywords as removable chips.
 - `bb-textarea` (`bonbon-ui/textarea`): Form-associated multi-line text field with auto-grow, a character counter and inline errors.
 - `bb-theme-toggle` (`bonbon-ui/theme-toggle`): Theme switch that sets data-theme on its target and persists to cookie and localStorage.
 - `bb-toast` (`bonbon-ui/toast`): Status message with variant icon, timer bar, swipe to dismiss and an optional action.
 - `bb-toast-region` (`bonbon-ui/toast`): Top-layer region that stacks toasts, queues the extras and re-flows with FLIP.
+- `bb-toggle-group` (`bonbon-ui/toolbar`): Group of toggle buttons with a value of its own; one at a time or several.
+- `bb-toolbar` (`bonbon-ui/toolbar`): Toolbar around your own controls: Tab enters once, the arrows move inside.
 - `bb-tooltip` (`bonbon-ui/tooltip`): Hover and focus tooltip (popover hint) placed with CSS anchor positioning, with a lazy Floating UI fallback.
+- `bb-tree` (`bonbon-ui/tree`): Tree view with one chosen entry, full keyboard use and typing to find.
+- `bb-tree-item` (`bonbon-ui/tree`): Entry of a tree with a label, an icon and nested entries that fold.
 
 <!-- /bonbon:generated:components -->
 
@@ -126,11 +137,13 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-button`         | `idle`, `loading`                           |
 | `bb-calendar`       | `idle`, `active`                            |
 | `bb-card`           | `idle`                                      |
+| `bb-carousel`       | `idle`                                      |
 | `bb-celebrate`      | `idle`, `active`                            |
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate`     |
 | `bb-chip`           | `idle`                                      |
 | `bb-color-picker`   | `valid`, `invalid`                          |
 | `bb-combobox`       | `open`, `closed`                            |
+| `bb-command`        | `open`, `closed`                            |
 | `bb-country-select` | `valid`, `invalid`                          |
 | `bb-date-picker`    | `valid`, `invalid`                          |
 | `bb-dialog`         | `open`, `closed`                            |
@@ -141,6 +154,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-input`          | `valid`, `invalid`                          |
 | `bb-kbd`            | `idle`                                      |
 | `bb-loading-dots`   | `loading`                                   |
+| `bb-marquee`        | `on`, `off`                                 |
 | `bb-masked-input`   | `valid`, `invalid`                          |
 | `bb-menu`           | `open`, `closed`                            |
 | `bb-menu-item`      | `idle`, `checked`, `unchecked`              |
@@ -154,23 +168,31 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-progress`       | `loading`, `complete`, `indeterminate`      |
 | `bb-radio`          | `checked`, `unchecked`                      |
 | `bb-radio-group`    | none                                        |
+| `bb-rating`         | `idle`, `invalid`                           |
 | `bb-segment`        | `active`, `inactive`                        |
 | `bb-segmented`      | none                                        |
 | `bb-select`         | `open`, `closed`                            |
 | `bb-skeleton`       | `loading`                                   |
 | `bb-slider`         | `idle`                                      |
+| `bb-sortable`       | `idle`, `active`                            |
 | `bb-step`           | `active`, `inactive`, `complete`, `invalid` |
 | `bb-stepper`        | `idle`, `complete`                          |
+| `bb-sticker`        | `idle`                                      |
 | `bb-switch`         | `on`, `off`                                 |
 | `bb-tab`            | `active`, `inactive`                        |
 | `bb-tab-panel`      | `active`, `inactive`                        |
+| `bb-table`          | `idle`                                      |
 | `bb-tabs`           | none                                        |
 | `bb-tag-input`      | `valid`, `invalid`                          |
 | `bb-textarea`       | `valid`, `invalid`                          |
 | `bb-theme-toggle`   | `light`, `dark`, `system`                   |
 | `bb-toast`          | `open`, `closed`                            |
 | `bb-toast-region`   | `open`                                      |
+| `bb-toggle-group`   | `idle`                                      |
+| `bb-toolbar`        | `idle`                                      |
 | `bb-tooltip`        | `open`, `closed`                            |
+| `bb-tree`           | `idle`                                      |
+| `bb-tree-item`      | `selected`, `unselected`                    |
 
 <!-- /bonbon:generated:states -->
 

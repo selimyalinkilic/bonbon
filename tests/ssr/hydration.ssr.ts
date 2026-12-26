@@ -56,6 +56,15 @@ const SAMPLES: Record<string, string> = {
   'bb-calendar': `<bb-calendar data-testid="day" value="2026-12-17"></bb-calendar>`,
   'bb-date-picker': `<bb-date-picker data-testid="day" label="Delivery day" value="2026-12-17"></bb-date-picker>`,
   'bb-color-picker': `<bb-color-picker data-testid="color" label="Color" value="#cdb4ff"></bb-color-picker>`,
+  'bb-rating': `<bb-rating data-testid="stars" label="How was it?" value="3"></bb-rating>`,
+  'bb-sticker': `<bb-sticker data-testid="new">New</bb-sticker>`,
+  'bb-marquee': `<bb-marquee data-testid="band"><span>Coffee</span><span>Cocoa</span><span>Tea</span><span>Lemonade</span><span>Water</span></bb-marquee>`,
+  'bb-toolbar': `<bb-toolbar label="Text" data-testid="text"><bb-toggle-group label="Style" multiple value="bold"><bb-button variant="ghost" value="bold">Bold</bb-button><bb-button variant="ghost" value="italic">Italic</bb-button></bb-toggle-group><bb-divider orientation="vertical"></bb-divider><bb-toggle-group label="Side" value="left"><bb-button variant="ghost" value="left">Left</bb-button><bb-button variant="ghost" value="right">Right</bb-button></bb-toggle-group><bb-button>Save</bb-button></bb-toolbar>`,
+  'bb-carousel': `<bb-carousel data-testid="cards" label="Cards"><bb-card><h3>Slide 1</h3><p>Some words about number 1.</p></bb-card><bb-card><h3>Slide 2</h3><p>Some words about number 2.</p></bb-card><bb-card><h3>Slide 3</h3><p>Some words about number 3.</p></bb-card><bb-card><h3>Slide 4</h3><p>Some words about number 4.</p></bb-card></bb-carousel>`,
+  'bb-command': `<bb-command data-testid="commands"><button value="new" data-group="File" data-shortcut="Mod+N" data-keywords="create document">New file</button><button value="open" data-group="File">Open file</button><button value="theme" data-group="View" data-keywords="night dark">Change the theme</button><button value="off" data-group="View" disabled>Full screen</button><a href="#help" data-group="Help">Help pages</a></bb-command><p>Press Ctrl+K, or Command+K on a Mac.</p>`,
+  'bb-tree': `<bb-tree data-testid="files" label="Files" value="card.ts"><bb-tree-item label="src" expanded><bb-tree-item label="components" expanded><bb-tree-item label="button.ts"></bb-tree-item><bb-tree-item label="card.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="main.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="tests"><bb-tree-item label="main.test.ts"></bb-tree-item></bb-tree-item><bb-tree-item label="README.md"></bb-tree-item></bb-tree>`,
+  'bb-sortable': `<bb-sortable data-testid="tasks" label="Tasks"><div>Water the plants</div><div>Buy milk</div><div>Call home</div><div>Write a letter</div></bb-sortable>`,
+  'bb-table': `<bb-table data-testid="drinks" label="Drinks" columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]' rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12},{"id":"d","name":"Water","kind":"Cold"}]'></bb-table>`,
   'bb-file-drop': `<bb-file-drop label="Papers" multiple></bb-file-drop>`,
   'bb-number-field': `<bb-number-field label="Cups" value="2" min="0"></bb-number-field>`,
   'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,
@@ -79,6 +88,13 @@ const SAMPLES: Record<string, string> = {
  * entry has to be deleted the day the gap is fixed.
  */
 const KNOWN_GAPS: Record<string, string> = {};
+
+/** What only the browser can know comes with the upgrade; the boxes stay as they are. */
+const CLIENT_PARTS: Record<string, string> = {
+  'bb-marquee': 'the pause button, once it moves',
+  'bb-carousel': 'a dot for every slide',
+  'bb-sortable': 'a row with a handle for every entry',
+};
 
 /** Sample tags, known gaps last. */
 const TAGS = Object.keys(SAMPLES).sort((a, b) => Number(a in KNOWN_GAPS) - Number(b in KNOWN_GAPS));
@@ -222,7 +238,9 @@ describe('hydration of every element', () => {
   });
 
   it('keeps the structure of every shadow root unchanged by the upgrade (no second copy, no rebuild)', () => {
-    const changed = after_.filter((a, i) => a.shadow !== before_[i]?.shadow).map((a) => a.tag);
+    const changed = after_
+      .filter((a, i) => a.shadow !== before_[i]?.shadow && !(a.tag in CLIENT_PARTS))
+      .map((a) => a.tag);
     for (const t of changed)
       console.log(
         'STRUCT',

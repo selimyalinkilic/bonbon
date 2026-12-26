@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-toolbar</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Toolbar</h1>
+      <a href="#before">Before</a>
+      <bb-toolbar data-testid="text" label="Text"
+        ><bb-toggle-group label="Style" data-testid="style" multiple value="bold"
+          ><bb-button variant="ghost" value="bold">Bold</bb-button
+          ><bb-button variant="ghost" value="italic">Italic</bb-button></bb-toggle-group
+        ><bb-divider orientation="vertical"></bb-divider
+        ><bb-toggle-group data-testid="side" label="Side" value="left"
+          ><bb-button variant="ghost" value="left">Left</bb-button
+          ><bb-button variant="ghost" value="right">Right</bb-button></bb-toggle-group
+        ><bb-button>Save</bb-button></bb-toolbar
+      >
+      <a href="#after">After</a>
+    </main>
+  </body>
+</html>

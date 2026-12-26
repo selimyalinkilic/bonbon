@@ -75,11 +75,13 @@ const COMPONENTS = [
   'button',
   'calendar',
   'card',
+  'carousel',
   'celebrate',
   'checkbox',
   'chip',
   'color-picker',
   'combobox',
+  'command',
   'country-select',
   'date-picker',
   'dialog',
@@ -90,6 +92,7 @@ const COMPONENTS = [
   'input',
   'kbd',
   'loading-dots',
+  'marquee',
   'masked-input',
   'menu',
   'number-field',
@@ -100,22 +103,36 @@ const COMPONENTS = [
   'popover',
   'progress',
   'radio',
+  'rating',
   'segmented',
   'select',
   'skeleton',
   'slider',
+  'sortable',
   'stepper',
+  'sticker',
   'switch',
+  'table',
   'tabs',
   'tag-input',
   'textarea',
   'theme-toggle',
   'toast',
+  'toolbar',
   'tooltip',
+  'tree',
 ] as const;
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // pointer, keyboard and announcements
+  sortable: 7 * KB,
+  // sorting and selection
+  table: 8 * KB,
+  // bb-dialog and bb-kbd are inside
+  command: 13 * KB,
+  // scrolling, dots and arrows
+  carousel: 7 * KB,
   // bb-input is inside
   'color-picker': 12 * KB,
   // bb-input and bb-calendar are inside
