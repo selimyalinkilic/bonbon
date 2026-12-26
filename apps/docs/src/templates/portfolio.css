@@ -1,0 +1,227 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+/* The bar stays at the top: a heading that is jumped to stops below it. */
+html {
+  scroll-padding-block-start: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+/* The pile looks out of its part a little. */
+.folio {
+  overflow-x: clip;
+}
+.folio main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--bb-space-7) * 1.5);
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.folio-top {
+  display: contents;
+}
+.folio-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.folio h1,
+.folio h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.folio h1 {
+  margin-block: var(--bb-space-4);
+  font: var(--bb-text-display);
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+.folio h2 {
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.folio-hello {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--bb-space-7);
+  align-items: center;
+}
+.folio-hello p {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.folio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-3);
+  margin-block-start: var(--bb-space-5);
+}
+.folio-pile {
+  position: relative;
+  aspect-ratio: 1;
+  max-inline-size: 30rem;
+}
+.folio-pile img {
+  position: absolute;
+  inline-size: 52%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  box-shadow: var(--bb-shadow-rest);
+  transition: transform var(--bb-dur) var(--bb-ease);
+}
+.folio-pile img:nth-child(1) {
+  inset: 4% auto auto 4%;
+  transform: rotate(-7deg);
+}
+.folio-pile img:nth-child(2) {
+  inset: 0 2% auto auto;
+  transform: rotate(5deg);
+}
+.folio-pile img:nth-child(3) {
+  inset: auto auto 0 24%;
+  transform: rotate(-2deg);
+}
+@media (hover: hover) {
+  .folio-pile img:hover {
+    transform: rotate(0deg) scale(1.03);
+  }
+}
+.folio-pile bb-sticker {
+  position: absolute;
+  inset: auto 4% 6% auto;
+}
+.folio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-4);
+}
+.folio-found {
+  margin-block: var(--bb-space-3) var(--bb-space-4);
+  color: var(--bb-ink-2);
+}
+.folio-work {
+  columns: 16rem 3;
+  column-gap: var(--bb-space-5);
+}
+.folio-work a {
+  display: block;
+  break-inside: avoid;
+  margin-block-end: var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-surface);
+  color: var(--bb-ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color var(--bb-dur) var(--bb-ease-calm);
+}
+.folio-work a:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: 3px;
+}
+.folio-work img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.folio-work span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-3) var(--bb-space-4);
+  border-block-start: 2px solid var(--bb-line);
+  font: var(--bb-text-label);
+}
+.folio-work small {
+  color: inherit;
+  font: var(--bb-text-body);
+  font-size: 0.875rem;
+}
+@media (hover: hover) {
+  .folio-work a:hover {
+    background: var(--bb-accent);
+    color: var(--bb-on-accent);
+  }
+}
+.folio-way {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: var(--bb-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.folio-way li,
+.folio-way bb-card {
+  display: grid;
+}
+.folio-way h3,
+.folio-way p {
+  margin: 0;
+}
+.folio-about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-6);
+  align-items: start;
+}
+.folio-about p {
+  margin-block: var(--bb-space-4);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.folio-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-6);
+}
+.folio-contact {
+  padding: var(--bb-space-6) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-peach) 22%, var(--bb-surface));
+  box-shadow: var(--bb-shadow-rest);
+}
+.folio .folio-contact > * {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+.folio-contact > p {
+  margin-block: var(--bb-space-3) var(--bb-space-5);
+}
+.folio-contact form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--bb-space-5);
+  align-items: start;
+}
+.folio-contact form[hidden] {
+  display: none;
+}
+.folio-contact form > * {
+  inline-size: 100%;
+}
+.folio-contact bb-textarea {
+  grid-column: 1 / -1;
+}
+.folio-contact form > bb-button {
+  inline-size: auto;
+  justify-self: start;
+}
+.folio-sent:focus {
+  outline: none;
+}

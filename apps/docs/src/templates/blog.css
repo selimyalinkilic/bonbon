@@ -1,0 +1,262 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+/* The bar stays at the top: a heading that is jumped to stops below it. */
+html {
+  scroll-padding-block-start: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.blog main {
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5) var(--bb-space-7);
+}
+.blog main[hidden] {
+  display: none;
+}
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.blog-top {
+  display: contents;
+}
+.blog-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.blog-read {
+  position: fixed;
+  z-index: 20;
+  inset-block-start: 0;
+  inset-inline: 0;
+  --bb-progress-height: 6px;
+}
+.blog h1,
+.blog h2 {
+  margin: 0;
+  font: var(--bb-text-title);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.blog h1 {
+  font: var(--bb-text-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+}
+.blog h1:focus {
+  outline: none;
+}
+.blog h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.blog-first {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--bb-space-6);
+  align-items: center;
+  margin-block-end: var(--bb-space-7);
+}
+.blog-first p {
+  margin-block: var(--bb-space-4) var(--bb-space-5);
+  font-size: 1.15rem;
+}
+.blog-first h1 {
+  margin-block-start: var(--bb-space-4);
+}
+.blog-first img,
+.blog-picture {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-rest);
+}
+.blog-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-4);
+  margin-block-start: var(--bb-space-5);
+}
+.blog-tools bb-input {
+  flex: 0 1 18rem;
+}
+.blog-found {
+  margin-block: var(--bb-space-4);
+}
+.blog-found,
+.blog-when {
+  color: var(--bb-ink-2);
+}
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-list li,
+.blog-list bb-card {
+  display: grid;
+}
+.blog-list img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.blog-list h3,
+.blog-list p {
+  margin: 0;
+}
+.blog-list a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.blog-list a:not(:hover, :focus-visible) {
+  text-decoration-color: transparent;
+}
+.blog-about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-5);
+  align-items: center;
+  max-inline-size: 44rem;
+  margin: var(--bb-space-7) auto 0;
+}
+.blog-about > div {
+  flex: 1 1 18rem;
+}
+.blog-about p {
+  margin-block: var(--bb-space-3) 0;
+  line-height: 1.65;
+}
+
+.blog-letter {
+  margin-block-start: var(--bb-space-7);
+  padding: var(--bb-space-6) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-sky) 22%, var(--bb-surface));
+  box-shadow: var(--bb-shadow-rest);
+  text-align: center;
+}
+.blog-letter p {
+  margin-block: var(--bb-space-3) 0;
+}
+.blog-letter form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: var(--bb-space-3);
+  margin-block-start: var(--bb-space-5);
+}
+.blog-letter bb-input {
+  flex: 0 1 22rem;
+  text-align: start;
+}
+.blog-letter bb-button {
+  margin-block-end: var(--bb-space-1);
+}
+
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-2);
+  margin-block-end: var(--bb-space-5);
+  color: var(--bb-ink);
+  font: var(--bb-text-label);
+}
+.blog-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-7);
+}
+.blog-columns aside {
+  display: none;
+}
+.blog-columns aside h2 {
+  margin-block-end: var(--bb-space-3);
+  font-size: 1.1rem;
+}
+.blog-columns h1 {
+  margin-block: var(--bb-space-4);
+}
+.blog-lead {
+  margin: 0;
+  color: var(--bb-ink-2);
+  font-size: 1.2rem;
+}
+.blog-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-3);
+  margin-block: var(--bb-space-5);
+}
+.blog-like {
+  margin-inline-start: auto;
+}
+.blog-text {
+  max-inline-size: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.blog-text h2 {
+  margin-block: var(--bb-space-6) var(--bb-space-3);
+}
+.blog-text blockquote {
+  margin: var(--bb-space-6) 0;
+  padding: var(--bb-space-4) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-butter);
+  box-shadow: var(--bb-shadow-rest);
+  color: var(--bb-on-pastel);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+.blog-comments {
+  max-inline-size: 42rem;
+  margin-block: var(--bb-space-7);
+}
+.blog-said {
+  display: grid;
+  gap: var(--bb-space-4);
+  margin-block: var(--bb-space-5);
+}
+.blog-comments form {
+  display: grid;
+  gap: var(--bb-space-4);
+  justify-items: start;
+}
+.blog-comments form > :not(bb-button) {
+  inline-size: 100%;
+}
+.blog-next h2 {
+  margin-block-end: var(--bb-space-5);
+}
+@media (width >= 64rem) {
+  .blog-columns {
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  }
+  .blog-columns aside {
+    display: block;
+    position: sticky;
+    inset-block-start: 6rem;
+    align-self: start;
+  }
+}

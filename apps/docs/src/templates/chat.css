@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+.talk {
+  display: flex;
+  block-size: 100dvh;
+}
+.talk > bb-sidebar {
+  block-size: 100dvh;
+}
+.talk-brand {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.talk > main {
+  display: grid;
+  flex: 1;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-inline-size: 0;
+}
+.talk header {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-3) var(--bb-space-5);
+  border-block-end: 2px solid var(--bb-line);
+  background: var(--bb-surface);
+}
+.talk-title {
+  flex: 1;
+  min-inline-size: 0;
+}
+.talk h1,
+.talk-title p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talk h1 {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.talk h1:focus {
+  outline: none;
+}
+.talk-title p {
+  color: var(--bb-ink-2);
+  font-size: 0.875rem;
+}
+.talk-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bb-space-4);
+  padding: var(--bb-space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.talk-log:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: -3px;
+}
+/* Few messages stand at the bottom, next to the field. */
+.talk-log > :first-child {
+  margin-block-start: auto;
+}
+.talk-log bb-chat-bubble[joined] {
+  margin-block-start: calc(var(--bb-space-2) * -1);
+}
+.talk-same {
+  visibility: hidden;
+}
+.talk form {
+  display: flex;
+  align-items: end;
+  gap: var(--bb-space-3);
+  padding: var(--bb-space-4) var(--bb-space-5);
+  border-block-start: 2px solid var(--bb-line);
+  background: var(--bb-surface);
+}
+.talk form bb-textarea {
+  flex: 1;
+  min-inline-size: 0;
+}
+.talk form bb-button {
+  margin-block-end: var(--bb-space-1);
+}
+.talk-about h3 {
+  margin-block: var(--bb-space-5) var(--bb-space-2);
+  font: var(--bb-text-title);
+  font-size: 1.1rem;
+}
+.talk-about bb-switch {
+  margin-block-start: var(--bb-space-5);
+}
+.talk-about p,
+.talk-sure p {
+  margin: 0;
+}
+/* The sidebar is a drawer on small screens; this button opens it. */
+@media (width >= 48rem) {
+  .talk-menu {
+    display: none;
+  }
+}
+@media (width < 40rem) {
+  .talk header,
+  .talk form,
+  .talk-log {
+    padding-inline: var(--bb-space-4);
+  }
+}

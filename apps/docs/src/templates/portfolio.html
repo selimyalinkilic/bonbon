@@ -1,0 +1,153 @@
+<div class="folio">
+  <header class="folio-top">
+    <bb-navbar sticky label="Main">
+      <a slot="brand" class="folio-brand" href="#hello">Leo Novak</a>
+      <a href="#work">Work</a>
+      <a href="#way">How I work</a>
+      <a href="#about">About</a>
+      <bb-button slot="end" size="sm" href="#contact">Write to me</bb-button>
+    </bb-navbar>
+  </header>
+
+  <main>
+    <section class="folio-hello" id="hello">
+      <div>
+        <bb-badge variant="success" dot>Free from February</bb-badge>
+        <h1>I draw cats, cities and the sea for books and walls.</h1>
+        <p>Illustrator, with ink on my hands and a very patient printer.</p>
+        <div class="folio-actions">
+          <bb-button size="lg" href="#work">See the work</bb-button>
+          <bb-button size="lg" variant="ghost" href="#contact">Start a project</bb-button>
+        </div>
+      </div>
+      <div class="folio-pile" aria-hidden="true">
+        <img src="/demo/work-sun.svg" alt="" width="640" height="800" />
+        <img src="/demo/work-bird.svg" alt="" width="640" height="800" />
+        <img src="/demo/work-cat.svg" alt="" width="640" height="640" />
+        <bb-sticker shape="burst" size="lg">Hi!</bb-sticker>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="folio-work">
+      <div class="folio-head">
+        <h2 id="folio-work">Work</h2>
+        <bb-segmented value="all" aria-label="Kind of work">
+          <bb-segment value="all">All</bb-segment>
+          <bb-segment value="posters">Posters</bb-segment>
+          <bb-segment value="books">Books</bb-segment>
+          <bb-segment value="walls">Walls</bb-segment>
+        </bb-segmented>
+      </div>
+      <p class="folio-found" role="status"></p>
+      <bb-lightbox class="folio-work" label="Work" loop zoom thumbnails></bb-lightbox>
+    </section>
+
+    <section id="way" aria-labelledby="folio-way">
+      <h2 id="folio-way">How I work</h2>
+      <ol class="folio-way">
+        <li>
+          <bb-card data-accent="butter"
+            ><bb-badge slot="eyebrow">Step 1</bb-badge>
+            <h3 slot="heading">We talk</h3>
+            <p>Half an hour, one question: what should people feel?</p>
+          </bb-card>
+        </li>
+        <li>
+          <bb-card data-accent="sky"
+            ><bb-badge slot="eyebrow">Step 2</bb-badge>
+            <h3 slot="heading">I sketch</h3>
+            <p>Three ideas in pencil after a week. You pick one, or none.</p>
+          </bb-card>
+        </li>
+        <li>
+          <bb-card data-accent="mint"
+            ><bb-badge slot="eyebrow">Step 3</bb-badge>
+            <h3 slot="heading">It gets color</h3>
+            <p>Two rounds of changes are part of the price.</p>
+          </bb-card>
+        </li>
+      </ol>
+    </section>
+
+    <section class="folio-about" id="about" aria-labelledby="folio-about">
+      <div>
+        <h2 id="folio-about">About</h2>
+        <p>
+          I learned to print before I learned to draw, and you can still see it: few colors, clear
+          shapes, no line too many. I work in a shared studio above a bakery.
+        </p>
+        <div class="folio-stats">
+          <bb-stat label="Books" value="14"></bb-stat>
+          <bb-stat label="Walls" value="6"></bb-stat>
+          <bb-stat label="Years" value="9"></bb-stat>
+        </div>
+      </div>
+      <bb-accordion>
+        <bb-accordion-item heading-level="3" open>
+          <span slot="summary">Clients</span>
+          Lake Press, City Library, Bean &amp; Cup, Harbour Theatre
+        </bb-accordion-item>
+        <bb-accordion-item heading-level="3">
+          <span slot="summary">Awards</span>
+          Picture book of the year 2025, Poster prize 2023
+        </bb-accordion-item>
+        <bb-accordion-item heading-level="3">
+          <span slot="summary">Tools</span>
+          Pencil, ink, screen print and at the end a computer
+        </bb-accordion-item>
+      </bb-accordion>
+    </section>
+
+    <section class="folio-contact" id="contact" aria-labelledby="folio-contact">
+      <h2 id="folio-contact">Tell me about it</h2>
+      <p>I answer within two days, also when the answer is no.</p>
+      <form>
+        <bb-input name="name" label="Name" autocomplete="name" required></bb-input>
+        <bb-input name="email" type="email" label="Email" autocomplete="email" required></bb-input>
+        <bb-select name="kind" label="What is it for?" value="poster">
+          <bb-option value="poster">A poster</bb-option>
+          <bb-option value="book">A book</bb-option>
+          <bb-option value="wall">A wall</bb-option>
+          <bb-option value="other">Something else</bb-option>
+        </bb-select>
+        <bb-slider
+          name="budget"
+          label="Budget in dollars"
+          min="500"
+          max="10000"
+          step="500"
+          value="2500"
+          show-value
+        ></bb-slider>
+        <bb-textarea name="text" label="Your idea" rows="4" required></bb-textarea>
+        <bb-button type="submit"
+          ><bb-icon slot="start" name="send" size="sm"></bb-icon>Send it</bb-button
+        >
+      </form>
+      <bb-empty-state class="folio-sent" tabindex="-1" hidden>
+        <bb-celebrate slot="picture"
+          ><bb-sticker shape="burst" size="lg">Yes!</bb-sticker></bb-celebrate
+        >
+        <h3 slot="heading">Thank you</h3>
+        <span></span>
+        <bb-button slot="actions" variant="ghost">Write another one</bb-button>
+      </bb-empty-state>
+    </section>
+  </main>
+
+  <bb-footer>
+    <div slot="brand">
+      <strong class="folio-brand">Leo Novak</strong>
+      <p>Drawn above a bakery.</p>
+    </div>
+    <bb-footer-group label="Site">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+    </bb-footer-group>
+    <bb-footer-group label="Elsewhere">
+      <a href="#shop">Print shop</a>
+      <a href="mailto:leo@example.com">leo@example.com</a>
+    </bb-footer-group>
+    <span slot="legal">2026 Leo Novak</span>
+  </bb-footer>
+</div>

@@ -1,0 +1,148 @@
+<div class="blog">
+  <bb-progress class="blog-read" aria-label="How much you have read" value="0" hidden></bb-progress>
+  <header class="blog-top">
+    <bb-navbar sticky label="Main">
+      <a slot="brand" class="blog-brand" href="#stories">Slow Miles</a>
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+      <a href="#letter">Letter</a>
+      <bb-button slot="end" size="sm" href="#letter">Subscribe</bb-button>
+    </bb-navbar>
+  </header>
+
+  <main data-view="list">
+    <div class="blog-first">
+      <img src="/demo/blog-trail.svg" alt="" width="960" height="600" />
+      <div>
+        <bb-badge>Newest story</bb-badge>
+        <h1 tabindex="-1">Nine days on foot, and not one of them fast</h1>
+        <p>From the last train station to the lake, with too many socks and one good map.</p>
+        <bb-button data-story="trail">Read the story</bb-button>
+      </div>
+    </div>
+
+    <section id="stories" aria-labelledby="blog-stories">
+      <h2 id="blog-stories">Stories</h2>
+      <form class="blog-tools" role="search">
+        <bb-segmented name="topic" value="all" aria-label="Topic">
+          <bb-segment value="all">All</bb-segment>
+          <bb-segment value="walks">Walks</bb-segment>
+          <bb-segment value="trains">Trains</bb-segment>
+          <bb-segment value="food">Food</bb-segment>
+        </bb-segmented>
+        <bb-input
+          name="search"
+          type="search"
+          aria-label="Search the stories"
+          placeholder="Search"
+          clearable
+        ></bb-input>
+      </form>
+      <p class="blog-found" role="status"></p>
+      <ul class="blog-list"></ul>
+      <bb-empty-state class="blog-none" framed hidden>
+        <h3 slot="heading">No story about that yet</h3>
+        Try another word, or write to me and suggest it.
+        <bb-button slot="actions" variant="ghost">Show all stories</bb-button>
+      </bb-empty-state>
+    </section>
+
+    <section class="blog-about" id="about" aria-labelledby="blog-about">
+      <bb-avatar name="Omar Haddad" src="/demo/person-4.svg" size="lg"></bb-avatar>
+      <div>
+        <h2 id="blog-about">Hello, I am Omar</h2>
+        <p>
+          I walk, I take the slow train and I write down what I ate. No list of ten things, no place
+          you have to see. Just the way there.
+        </p>
+      </div>
+    </section>
+    <section class="blog-letter" id="letter" aria-labelledby="blog-letter">
+      <h2 id="blog-letter">One letter a month</h2>
+      <p>The newest story, one picture and what I had for lunch.</p>
+      <form>
+        <bb-input name="email" type="email" label="Email" autocomplete="email" required></bb-input>
+        <bb-button type="submit">Send it to me</bb-button>
+      </form>
+      <p role="status"></p>
+    </section>
+  </main>
+
+  <main data-view="story" hidden>
+    <a class="blog-back" href="#stories">
+      <bb-icon name="arrow-left" size="sm"></bb-icon>All stories
+    </a>
+    <div class="blog-columns">
+      <article>
+        <header>
+          <bb-badge class="blog-topic"></bb-badge>
+          <h1 tabindex="-1"></h1>
+          <p class="blog-lead"></p>
+          <div class="blog-by">
+            <bb-avatar name="Omar Haddad" src="/demo/person-4.svg" size="sm"></bb-avatar>
+            <span class="blog-when"></span>
+            <bb-button class="blog-like" size="sm" variant="ghost" pressed="false">
+              <bb-icon slot="start" name="heart" size="sm"></bb-icon><span></span>
+            </bb-button>
+          </div>
+        </header>
+        <img class="blog-picture" alt="" width="960" height="600" />
+        <div class="blog-text"></div>
+      </article>
+      <aside>
+        <h2>In this story</h2>
+        <bb-scrollspy label="In this story" offset="110"></bb-scrollspy>
+      </aside>
+    </div>
+
+    <section class="blog-comments" aria-labelledby="blog-comments">
+      <h2 id="blog-comments">Comments</h2>
+      <div class="blog-said" role="log" aria-label="Comments"></div>
+      <form>
+        <bb-input name="name" label="Your name" autocomplete="name" required></bb-input>
+        <bb-textarea
+          name="text"
+          label="Your comment"
+          rows="3"
+          maxlength="300"
+          counter
+          required
+        ></bb-textarea>
+        <bb-button type="submit">Send the comment</bb-button>
+      </form>
+    </section>
+
+    <section class="blog-next" aria-labelledby="blog-next">
+      <h2 id="blog-next">Read on</h2>
+      <ul class="blog-list"></ul>
+    </section>
+  </main>
+
+  <bb-footer>
+    <div slot="brand">
+      <strong class="blog-brand">Slow Miles</strong>
+      <p>Written on trains, mostly.</p>
+    </div>
+    <bb-footer-group label="Read">
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+    </bb-footer-group>
+    <bb-footer-group label="Follow">
+      <a href="#letter">Letter</a>
+      <a href="#feed">Feed</a>
+    </bb-footer-group>
+    <span slot="legal">2026 Slow Miles</span>
+  </bb-footer>
+
+  <template id="blog-card">
+    <li>
+      <bb-card>
+        <img slot="media" alt="" width="960" height="600" loading="lazy" />
+        <bb-badge slot="eyebrow" size="sm"></bb-badge>
+        <h3 slot="heading"><a></a></h3>
+        <p></p>
+        <span slot="footer" class="blog-when"></span>
+      </bb-card>
+    </li>
+  </template>
+</div>

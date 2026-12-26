@@ -272,7 +272,7 @@ const problems = async (page: Page): Promise<string[]> => {
 };
 
 test('templates: the code to copy is whole and one script', async ({ page }) => {
-  for (const name of ['landing', 'store', 'admin']) {
+  for (const name of ['landing', 'store', 'admin', 'blog', 'portfolio', 'chat']) {
     await page.goto(`${base}/templates/${name}/`);
     const code = (type: string) =>
       page
@@ -299,7 +299,7 @@ test('templates: the code to copy is whole and one script', async ({ page }) => 
 });
 
 test('templates: everything is inside a landmark', async ({ page }) => {
-  for (const name of ['landing', 'store', 'admin']) {
+  for (const name of ['landing', 'store', 'admin', 'blog', 'portfolio', 'chat']) {
     await page.goto(`${base}/templates/preview/${name}/`, { waitUntil: 'networkidle' });
     const { violations } = await new AxeBuilder({ page }).withRules(['region']).analyze();
     expect(
@@ -368,6 +368,103 @@ test('template store: from the search to the order', async ({ page }) => {
   await expect(names).toHaveCount(8);
   await page.getByRole('button', { name: 'Basket' }).click();
   await expect(page.getByRole('heading', { name: 'Still empty' })).toBeVisible();
+});
+
+test('template blog: search, read, like, comment and go back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/blog/`, { waitUntil: 'networkidle' });
+  const list = page.locator('[data-view="list"]');
+  const cards = list.locator('.blog-list li');
+  await expect(cards).toHaveCount(6);
+  await page.getByRole('radio', { name: 'Food' }).click();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole('searchbox').fill('nothing like it');
+  await expect(page.getByRole('heading', { name: 'No story about that yet' })).toBeVisible();
+  await page.getByRole('button', { name: 'Show all stories' }).click();
+  await expect(cards).toHaveCount(6);
+
+  await cards.getByRole('link', { name: 'The soup that saved a Tuesday' }).click();
+  const title = page.getByRole('heading', { level: 1, name: 'The soup that saved a Tuesday' });
+  await expect(title).toBeFocused();
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: '77 likes' }).click();
+  await expect(page.getByRole('button', { name: '78 likes' })).toBeVisible();
+  await page.locator('bb-scrollspy').getByRole('link', { name: 'With it' }).click();
+  await expect(page.getByRole('heading', { name: 'With it' })).toBeInViewport();
+  await expect
+    .poll(() => page.locator('.blog-read').evaluate((el) => (el as HTMLProgressElement).value))
+    .toBeGreaterThan(50);
+  await page.getByRole('textbox', { name: 'Your name' }).fill('Nora');
+  await page.getByRole('textbox', { name: 'Your comment' }).fill('I made it twice.');
+  await page.getByRole('button', { name: 'Send the comment' }).click();
+  await expect(page.locator('.blog-said')).toContainText('I made it twice.');
+  await page.locator('.blog-next').getByRole('link').first().click();
+  await expect(title).toHaveCount(0);
+  await page.getByRole('link', { name: 'All stories' }).click();
+  await expect(cards.first()).toBeInViewport();
+});
+
+test('template portfolio: filter, look at a picture, send a request', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/portfolio/`, { waitUntil: 'networkidle' });
+  const pictures = page.locator('.folio-work a');
+  await expect(pictures).toHaveCount(8);
+  await page.getByRole('radio', { name: 'Walls' }).click();
+  await expect(pictures).toHaveCount(2);
+  await pictures.nth(1).click();
+  const large = page.locator('.folio-work').getByRole('dialog');
+  await expect(large).toContainText('Harbour fish, 2024');
+  await page.keyboard.press('ArrowRight');
+  await expect(large).toContainText('Lights on, floor five, 2025');
+  await page.keyboard.press('Escape');
+  await expect(large).toBeHidden();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Maya');
+  await page.getByRole('textbox', { name: 'Email' }).fill('maya@example.com');
+  await page.getByRole('textbox', { name: 'Your idea' }).fill('A fish on our wall');
+  await page.getByRole('button', { name: 'Send it' }).click();
+  await expect(page.getByText('Maya, I will write to maya@example.com.')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Write another one' }).click();
+  await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('');
+});
+
+test('template chat: rooms, messages, an answer, search and emptying a room', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/templates/preview/chat/`, { waitUntil: 'networkidle' });
+  const bubbles = page.locator('.talk-log bb-chat-bubble');
+  await expect(bubbles).toHaveCount(5);
+  await expect(bubbles.last()).toBeInViewport();
+  await page.getByRole('link', { name: 'Design' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Design' })).toBeFocused();
+  // Read now.
+  await expect(
+    page.locator('bb-sidebar-item', { hasText: 'Design' }).locator('bb-badge'),
+  ).toHaveCount(0);
+  const field = page.getByRole('textbox', { name: 'Message to Design' });
+  await field.fill('Show me');
+  await field.press('Enter');
+  await expect(bubbles.nth(2)).toContainText('Show me');
+  // The dots go, the answer comes.
+  await expect(bubbles.last()).toHaveAttribute('side', 'start', { timeout: 5000 });
+  await expect(page.locator('.talk-log [typing]')).toHaveCount(0, { timeout: 5000 });
+  await expect(bubbles).toHaveCount(4);
+  // An answer for a room that was left waits there.
+  await field.fill('One more');
+  await field.press('Enter');
+  await page.keyboard.press('ControlOrMeta+k');
+  await page.getByRole('combobox').fill('lun');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'Lunch' })).toBeFocused();
+  await expect(
+    page.locator('bb-sidebar-item', { hasText: 'Design' }).locator('bb-badge'),
+  ).toHaveText('1');
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'About this room' }).click();
+  await expect(page.locator('.talk-about bb-list-item')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Delete the messages' }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Nothing here yet' })).toBeVisible();
+  await expect(page.locator('.talk-about')).toHaveAttribute('data-state', 'closed');
 });
 
 test('template admin: search, pages, sorting, packing and every part of the menu', async ({
