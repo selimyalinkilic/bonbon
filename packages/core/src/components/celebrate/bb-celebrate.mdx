@@ -32,12 +32,15 @@ With `on="click"` a click on the content starts it. From script call `celebrate(
 
 ## API
 
-| Attribute | Values                        |
-| --------- | ----------------------------- |
-| `on`      | `manual`, `click`             |
-| `active`  | boolean; set it to throw once |
-| `count`   | pieces, at most 24            |
-| `spread`  | distance in px                |
+| Attribute | Values                                                  |
+| --------- | ------------------------------------------------------- |
+| `on`      | `manual`, `click`                                       |
+| `active`  | boolean; set it to throw once                           |
+| `count`   | pieces, at most 24                                      |
+| `spread`  | distance in px                                          |
+| `colors`  | `mint pink` or `#e63946 #ffb703`; empty for all pastels |
+| `speed`   | 2 is twice as fast, 0.5 half as fast                    |
+| `size`    | `sm`, `md`, `lg`                                        |
 
 Method: `celebrate()`. Event: `bb-finish`; it does not bubble. `data-state` is `idle` or `active`.
 

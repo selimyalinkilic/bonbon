@@ -71,6 +71,11 @@ header.header {
   padding-inline: 0.9rem;
   font-weight: 500;
 }
+/* The names and tags of the overview stay in one piece. */
+.sl-markdown-content td:first-child a,
+.sl-markdown-content td:first-child:has(a) + td code {
+  white-space: nowrap;
+}
 .sidebar-content a:hover:not([aria-current='page']) {
   background: var(--sl-color-gray-6);
 }

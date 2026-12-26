@@ -1,6 +1,8 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
+import { sidebarGroups } from './src/component-groups.ts';
+
 // The public address is not decided yet: it comes from the environment, never from code.
 const site = process.env.DOCS_SITE_URL || 'http://localhost:4321';
 // The top navigation shows these on wide screens, so the sidebar has them only in the mobile menu.
@@ -26,13 +28,16 @@ export default defineConfig({
         '@bonbon-ui/tokens/undefined.css',
         './src/styles/custom.css',
       ],
+      routeMiddleware: './src/route-data.ts',
       sidebar: [
+        { label: 'Docs', link: '/getting-started/', ...mobileOnly },
+        { label: 'Components', link: '/components/', ...mobileOnly },
         { label: 'Examples', link: '/examples/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
         {
           label: 'Getting started',
           items: [
-            { slug: 'getting-started' },
+            { slug: 'getting-started', label: 'Overview' },
             { slug: 'getting-started/vanilla' },
             { slug: 'getting-started/react' },
             { slug: 'getting-started/vue' },
@@ -45,30 +50,33 @@ export default defineConfig({
         {
           label: 'Theming',
           items: [
-            { slug: 'theming' },
+            { slug: 'theming', label: 'Overview' },
             { slug: 'theming/dark-mode' },
             { slug: 'theming/accents' },
-            { slug: 'theming/motion-modes' },
             { slug: 'theming/shape' },
+            { slug: 'motion' },
+            { slug: 'theming/motion-modes' },
           ],
         },
-        { label: 'Motion', items: [{ slug: 'motion' }] },
+        {
+          label: 'Resources',
+          items: [{ slug: 'icons' }, { slug: 'email' }, { slug: 'cli' }, { slug: 'ai' }],
+        },
         {
           label: 'Testing',
-          items: [{ slug: 'testing' }, { slug: 'testing/test-contract' }],
+          items: [{ slug: 'testing', label: 'Overview' }, { slug: 'testing/test-contract' }],
         },
         {
           label: 'Accessibility',
-          items: [{ slug: 'accessibility' }, { slug: 'accessibility/conformance' }],
+          items: [
+            { slug: 'accessibility', label: 'Overview' },
+            { slug: 'accessibility/conformance' },
+          ],
         },
-        { label: 'Icons', items: [{ slug: 'icons' }] },
-        { label: 'Email', items: [{ slug: 'email' }] },
-        { label: 'CLI', items: [{ slug: 'cli' }] },
-        { label: 'AI tooling', items: [{ slug: 'ai' }] },
         {
           label: 'Components',
           collapsed: false,
-          items: [{ autogenerate: { directory: 'components' } }],
+          items: [{ slug: 'components', label: 'Overview' }, ...sidebarGroups],
         },
       ],
     }),

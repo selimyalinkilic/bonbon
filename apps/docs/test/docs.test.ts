@@ -5,8 +5,9 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { loadElements } from '../scripts/cem.ts';
-import { mdx, renderComponentPage, renderTestContractPage } from '../scripts/pages.ts';
+import { grouped, mdx, renderComponentPage, renderTestContractPage } from '../scripts/pages.ts';
 import { skillFrontMatter, skillProblems, turkishText } from '../scripts/verify-pages.ts';
+import { nameOf, parts } from '../src/component-groups.ts';
 import { demos } from '../src/demos/index.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -19,15 +20,31 @@ test('mdx escapes braces and angle brackets outside code spans only', () => {
   assert.equal(mdx('a {b} <c> `{d}`'), 'a &#123;b&#125; &#60;c&#62; `{d}`');
 });
 
-test('every element has a live demo and a generated page with its tag', () => {
+test('every element has a generated page with its tag, and a live demo or the way to it', () => {
   const elements = loadElements();
   assert.ok(elements.length >= 18);
   for (const el of elements) {
-    assert.ok(demos[el.tag], `demo for ${el.tag}`);
     const page = renderComponentPage(el, undefined);
-    assert.match(page, new RegExp(`title: "${el.tag}"`));
-    assert.match(page, /<Demo tag=/);
+    assert.match(page, new RegExp(`^title: "${nameOf(el.slug)}"$`, 'm'));
+    assert.ok(page.includes(`\`<${el.tag}>\``));
+    const part = parts[el.slug];
+    assert.equal(Boolean(demos[el.tag]), !part, `demo for ${el.tag}`);
+    assert.match(page, part ? new RegExp(`/components/${part.of}/#live-demo`) : /<Demo tag=/);
   }
+});
+
+test('no two pages show the same demo', () => {
+  const all = Object.values(demos).map((demo) => demo.html);
+  assert.equal(new Set(all).size, all.length);
+});
+
+test('every element is in one group of the menu, and a missing one is an error', () => {
+  const elements = loadElements();
+  assert.equal(
+    grouped(elements).flatMap((group) => group.elements).length + Object.keys(parts).length,
+    elements.length,
+  );
+  assert.throws(() => grouped([...elements, { ...elements[0]!, slug: 'new-one' }]), /new-one/);
 });
 
 test('the test contract page lists every element and state', () => {

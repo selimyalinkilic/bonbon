@@ -1,4 +1,6 @@
 /** Pure renderers for the generated documentation pages (MDX text). */
+import { groups, nameOf, parts } from '../src/component-groups.ts';
+
 import type { DocElement, Entry } from './cem.ts';
 
 export interface A11y {
@@ -53,14 +55,16 @@ const EVENT_NOTE =
 
 export function renderComponentPage(el: DocElement, a11y: A11y | undefined): string {
   const lead = firstLine(el.description);
-  const title = el.tag;
+  const title = nameOf(el.slug);
+  const part = parts[el.slug];
   const out: (string | null)[] = [
     '---',
     `title: ${quote(title)}`,
     `description: ${quote(el.summary || lead)}`,
     '---',
     '',
-    `import Demo from '../../../components/Demo.astro';`,
+    ...(part ? [] : [`import Demo from '../../../components/Demo.astro';`, '']),
+    `${code(`<${el.tag}>`)}${part ? `, a part of ${link(part.of)}. ${mdx(part.what)}` : ''}`,
     '',
     `${mdx(lead)}${el.summary ? ` ${mdx(el.summary)}` : ''}`,
     '',
@@ -72,11 +76,26 @@ export function renderComponentPage(el: DocElement, a11y: A11y | undefined): str
     `import 'bonbon-ui/${el.dir}'; // registers <${el.tag}>`,
     '```',
     '',
-    '## Live demo',
-    '',
-    `<Demo tag=${quote(el.tag)} />`,
-    '',
   );
+  if (part) {
+    out.push(`See the [live demo of ${nameOf(part.of)}](/components/${part.of}/#live-demo).`, '');
+  } else {
+    out.push('## Live demo', '', `<Demo tag=${quote(el.tag)} />`, '');
+    const own = partsOf(el.slug);
+    if (own.length)
+      out.push(
+        section(
+          'Parts',
+          table(
+            ['Tag', 'What it is', 'API'],
+            [
+              [code(el.tag), 'The component itself. It holds the parts below.', 'This page'],
+              ...own.map((slug) => [code(`bb-${slug}`), mdx(parts[slug]!.what), link(slug)]),
+            ],
+          ),
+        ),
+      );
+  }
   if (el.attributes.length)
     out.push(
       section(
@@ -188,12 +207,42 @@ function a11yBody(el: DocElement, a11y: A11y | undefined): string {
   return lines.join('\n');
 }
 
+const link = (slug: string): string => `[${nameOf(slug)}](/components/${slug}/)`;
+
+/** The parts of a component, in the order of `component-groups.ts`. */
+const partsOf = (slug: string): string[] =>
+  Object.keys(parts).filter((part) => parts[part]?.of === slug);
+
+/** The components of every group, in its order. Every element is in one group or a part of one. */
+export function grouped(elements: DocElement[]): { label: string; elements: DocElement[] }[] {
+  const rest = new Map(elements.map((el) => [el.slug, el]));
+  const take = (slug: string): DocElement => {
+    const el = rest.get(slug);
+    if (!el) throw new Error(`component-groups.ts: no element, or a second entry, for ${slug}`);
+    rest.delete(slug);
+    return el;
+  };
+  const out = groups.map(({ label, items }) => ({ label, elements: items.map(take) }));
+  const top = new Set(out.flatMap((group) => group.elements.map((el) => el.slug)));
+  for (const [slug, { of }] of Object.entries(parts)) {
+    take(slug);
+    if (!top.has(of)) throw new Error(`component-groups.ts: ${slug} is a part of unknown ${of}`);
+  }
+  if (rest.size)
+    throw new Error(`component-groups.ts has no group for: ${[...rest.keys()].join(', ')}`);
+  return out;
+}
+
 export function renderIndexPage(elements: DocElement[]): string {
-  const rows = elements.map((el) => [
-    `[${code(el.tag)}](/components/${el.slug}/)`,
-    mdx(el.summary || firstLine(el.description)),
-  ]);
-  return `---\ntitle: "Components"\ndescription: "Every bb-* element with its API, test contract and accessibility notes."\n---\n\nEach page below is generated from the Custom Elements Manifest, so the API tables always match the code.\n\n${table(['Element', 'Summary'], rows)}\n`;
+  const sections = grouped(elements).map(({ label, elements }) => {
+    const rows = elements.map((el) => [
+      link(el.slug),
+      code(el.tag),
+      mdx(el.summary || firstLine(el.description)),
+    ]);
+    return `## ${label}\n\n${table(['Component', 'Tag', 'Summary'], rows)}\n`;
+  });
+  return `---\ntitle: "Components"\ndescription: "Every bb-* element with its API, test contract and accessibility notes."\n---\n\nEach page below is generated from the Custom Elements Manifest, so the API tables always match the code.\n\n${sections.join('\n')}`;
 }
 
 export function renderTestContractPage(elements: DocElement[]): string {
