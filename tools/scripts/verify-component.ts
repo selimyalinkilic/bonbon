@@ -18,6 +18,9 @@ import { assertDsd, renderComponent } from '../../tests/ssr/harness.ts';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** Gzip budget in KB of the components that may be larger than 6 KB. */
 const BIG: Readonly<Record<string, number>> = {
+  'color-picker': 12,
+  'date-picker': 17,
+  calendar: 9,
   'tag-input': 12,
   'country-select': 16,
   'phone-input': 14,

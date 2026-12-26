@@ -1,11 +1,10 @@
 import { html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
 
-import { attachAnchor, supportsAnchorPositioning } from '../../internal/anchor.js';
 import { countries, flag, sortedCountries, splitDial } from '../../internal/countries.js';
-import { emitChange, emitLifecycle } from '../../internal/events.js';
+import { emitChange } from '../../internal/events.js';
+import { FieldPopover } from '../../internal/field-popover.js';
 import { fold } from '../../internal/intl.js';
 import { editMask } from '../../internal/mask.js';
-import { setPopoverOpen } from '../../internal/popover.js';
 import { BbInput } from '../input/class.js';
 import { listStyles } from '../select/list.styles.js';
 
@@ -74,8 +73,7 @@ export class BbPhoneInput extends BbInput {
   /** An international number that is still too short to tell the country. */
   declare _plus: string;
 
-  #wasOpen = false;
-  #cleanup: (() => void) | undefined;
+  readonly #popover = new FieldPopover(this, 'listbox');
 
   constructor() {
     super();
@@ -90,8 +88,7 @@ export class BbPhoneInput extends BbInput {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._open = false;
-    this.#wasOpen = false;
-    this.#detach();
+    this.#popover.disconnect();
   }
 
   get #code(): string {
@@ -177,6 +174,10 @@ export class BbPhoneInput extends BbInput {
     return value.slice(this.#dial.length + 1);
   }
 
+  protected override get filled(): boolean {
+    return this._plus !== '' || this.value !== '';
+  }
+
   protected override check(): string | undefined {
     return isComplete(this.#national, this.#code) ? undefined : this.t('incomplete');
   }
@@ -192,11 +193,6 @@ export class BbPhoneInput extends BbInput {
 
   #part(name: string): HTMLElement | null {
     return this.renderRoot.querySelector<HTMLElement>(`[part~="${name}"]`);
-  }
-
-  #detach(): void {
-    this.#cleanup?.();
-    this.#cleanup = undefined;
   }
 
   #show(): void {
@@ -227,43 +223,19 @@ export class BbPhoneInput extends BbInput {
   }
 
   protected override firstUpdated(): void {
-    if (!supportsAnchorPositioning()) this.setAttribute('data-anchor', 'js');
-    else this.#part('listbox')?.style.setProperty('position-try-fallbacks', 'flip-block');
+    this.#popover.setup();
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
-    const popover = this.#part('listbox');
-    const field = this.#part('field');
-    if (!popover || !field) return;
-    if (this._open) popover.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' });
-    if (this._open === this.#wasOpen) return;
-    this.#wasOpen = this._open;
-    if (this._open) {
-      this.removeAttribute('data-positioned');
-      setPopoverOpen(popover, true);
-      if (this.hasAttribute('data-anchor')) popover.style.minInlineSize = `${field.offsetWidth}px`;
-      popover.querySelector('[data-active]')?.scrollIntoView({ block: 'center' });
-      emitLifecycle(this, 'bb-open');
-      void attachAnchor(field, popover, { placement: 'bottom-start', offset: 6 }).then((stop) => {
-        if (!this._open) {
-          stop();
-          return;
-        }
-        this.#cleanup = stop;
-        requestAnimationFrame(() => {
-          const above = popover.getBoundingClientRect().top < field.getBoundingClientRect().top;
-          this.setAttribute('data-side', above ? 'top' : 'bottom');
-          this.setAttribute('data-positioned', '');
-          this.#part('search')?.focus({ preventScroll: true });
-        });
-      });
-    } else {
-      this.#detach();
-      setPopoverOpen(popover, false);
-      emitLifecycle(this, 'bb-close');
-    }
-    void this.trackMotion();
+    const turned = this.#popover.update(this._open, () =>
+      this.#part('search')?.focus({ preventScroll: true }),
+    );
+    if (this._open)
+      this.#part('listbox')
+        ?.querySelector('[data-active]')
+        ?.scrollIntoView({ block: turned ? 'center' : 'nearest' });
+    if (turned) void this.trackMotion();
   }
 
   readonly #onButtonKeydown = (event: KeyboardEvent): void => {

@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-color-picker.stories';
+
+<Meta of={Stories} />
+
+# Color picker
+
+A color: type its code, choose it from an area or take a ready one.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** offer the colors of your brand in `swatches`.
+**Don't:** use it for a choice between a few fixed colors; that is a radio group.
+
+The value is a hex code such as `#cdb4ff`. Three digits, a code without `#` and `rgb(205, 180, 255)` are understood too. Where the browser has an eyedropper, a button for it shows.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                       | Values                        |
+| ----------------------------------------------- | ----------------------------- |
+| `value`                                         | hex code                      |
+| `swatches`                                      | hex codes with spaces between |
+| `clearable`, `required`, `disabled`, `readonly` | boolean                       |
+| `label`, `description`, `error`, `placeholder`  | text                          |
+
+Events: `input` while something moves, `change` when it is let go, `bb-clear`, `bb-open`, `bb-close`. `data-state` is `valid` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__control`, `x__input`, `x__description`, `x__error`, `x__start`, `x__end`, `x__clear`, `x__open`, `x__popover`, `x__area`, `x__hue`, `x__pick`, `x__swatches`, `x__swatch`.
+
+## Accessibility
+
+The area is a slider for both directions and says "saturation 40%, brightness 80%"; Shift moves in steps of ten. The code can always be typed.
+
+## Motion
+
+The box unfolds from the field.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -27,7 +27,7 @@ Each import registers its tag, so import only what you render. `import 'bonbon-u
 
 ## Elements
 
-`bb-accordion`, `bb-alert`, `bb-avatar`, `bb-badge`, `bb-breadcrumbs`, `bb-button`, `bb-card`, `bb-celebrate`, `bb-checkbox`, `bb-chip`, `bb-combobox`, `bb-country-select`, `bb-dialog`, `bb-divider`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-kbd`, `bb-loading-dots`, `bb-masked-input`, `bb-menu`, `bb-number-field`, `bb-pagination`, `bb-password-input`, `bb-phone-input`, `bb-pin-input`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-skeleton`, `bb-slider`, `bb-stepper`, `bb-switch`, `bb-tabs`, `bb-tag-input`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-tooltip`
+`bb-accordion`, `bb-alert`, `bb-avatar`, `bb-badge`, `bb-breadcrumbs`, `bb-button`, `bb-calendar`, `bb-card`, `bb-celebrate`, `bb-checkbox`, `bb-chip`, `bb-color-picker`, `bb-combobox`, `bb-country-select`, `bb-date-picker`, `bb-dialog`, `bb-divider`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-kbd`, `bb-loading-dots`, `bb-masked-input`, `bb-menu`, `bb-number-field`, `bb-pagination`, `bb-password-input`, `bb-phone-input`, `bb-pin-input`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-skeleton`, `bb-slider`, `bb-stepper`, `bb-switch`, `bb-tabs`, `bb-tag-input`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-tooltip`
 
 ## Also in the package
 

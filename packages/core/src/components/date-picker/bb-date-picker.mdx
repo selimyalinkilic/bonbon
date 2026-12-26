@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-date-picker.stories';
+
+<Meta of={Stories} />
+
+# Date picker
+
+A date field: type the day the way it is written in the language, or choose it from a calendar.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** set `min` and `max`, so that only useful days can be chosen.
+**Don't:** ask for a birthday with the calendar only; the text field is faster, and it is always there.
+
+The points are written while you type digits. The form gets ISO 8601: `2026-12-17`, and with `range` two days, `2026-12-09/2026-12-18`. Everything of `bb-input` that suits a date works here too: sizes, description, error and `clearable`.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                       | Values                               |
+| ----------------------------------------------- | ------------------------------------ |
+| `value`                                         | ISO day, or two with a slash between |
+| `range`                                         | boolean                              |
+| `min`, `max`                                    | ISO day                              |
+| `week-start`                                    | 1 (Monday) to 7 (Sunday)             |
+| `clearable`, `required`, `disabled`, `readonly` | boolean                              |
+| `label`, `description`, `error`, `placeholder`  | text                                 |
+| `isDisabled`                                    | property: `(day) => boolean`         |
+
+Events: `input`, `change`, `bb-clear`, `bb-open`, `bb-close`. `data-state` is `valid` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__control`, `x__input`, `x__description`, `x__error`, `x__start`, `x__end`, `x__clear`, `x__open`, `x__popover`, `x__calendar`.
+
+## Accessibility
+
+The text field works without the calendar. The calendar is a dialog; Escape closes it and gives the focus back to its button.
+
+## Motion
+
+The calendar unfolds from the field.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

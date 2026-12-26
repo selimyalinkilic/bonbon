@@ -55,12 +55,15 @@ Per framework:
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
 - `bb-breadcrumbs` (`bonbon-ui/breadcrumbs`): Breadcrumb navigation around your own links, with a button for the pages between when the way is long.
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
+- `bb-calendar` (`bonbon-ui/calendar`): Month grid for one day or a range, with quick month and year choice, limits and full keyboard use.
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
 - `bb-celebrate` (`bonbon-ui/celebrate`): Confetti around your content, on a click, when an attribute is set, or from script.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
+- `bb-color-picker` (`bonbon-ui/color-picker`): Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-country-select` (`bonbon-ui/country-select`): Form-associated country picker: a searchable list with flags, named in the language of the page.
+- `bb-date-picker` (`bonbon-ui/date-picker`): Date or date range input with a calendar; typed in the local order, sent as ISO 8601.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
 - `bb-divider` (`bonbon-ui/divider`): Horizontal or vertical separator with an optional label.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
@@ -121,12 +124,15 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-badge`          | `idle`                                      |
 | `bb-breadcrumbs`    | `idle`                                      |
 | `bb-button`         | `idle`, `loading`                           |
+| `bb-calendar`       | `idle`, `active`                            |
 | `bb-card`           | `idle`                                      |
 | `bb-celebrate`      | `idle`, `active`                            |
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate`     |
 | `bb-chip`           | `idle`                                      |
+| `bb-color-picker`   | `valid`, `invalid`                          |
 | `bb-combobox`       | `open`, `closed`                            |
 | `bb-country-select` | `valid`, `invalid`                          |
+| `bb-date-picker`    | `valid`, `invalid`                          |
 | `bb-dialog`         | `open`, `closed`                            |
 | `bb-divider`        | `idle`                                      |
 | `bb-drawer`         | `open`, `closed`                            |

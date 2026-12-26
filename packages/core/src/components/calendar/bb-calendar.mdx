@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-calendar.stories';
+
+<Meta of={Stories} />
+
+# Calendar
+
+A month to choose a day or a range of days from.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it when the calendar should be on the page all the time.
+**Don't:** use it in a form; `bb-date-picker` has the label, the text field and the messages.
+
+Days are ISO text: `2026-12-17`, and with `range` two of them, `2026-12-09/2026-12-18`. Names, order and the first day of the week follow the language of the page. A press on the title shows the months, a second one the years. For days that cannot be chosen set the property `isDisabled`, a function that gets the day.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute    | Values                               |
+| ------------ | ------------------------------------ |
+| `value`      | ISO day, or two with a slash between |
+| `range`      | boolean                              |
+| `min`, `max` | ISO day                              |
+| `week-start` | 1 (Monday) to 7 (Sunday)             |
+| `plain`      | boolean; no card of its own          |
+| `label`      | accessible name                      |
+| `isDisabled` | property: `(day) => boolean`         |
+
+Events: `input` and `change`; in a range once both days are chosen. `data-state` is `active` while a range has only its first day, otherwise `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__header`, `x__title`, `x__previous`, `x__next`, `x__grid`, `x__day`.
+
+## Accessibility
+
+It is a grid with one tab stop. Arrows move by a day and a week, Home and End within the week, Page Up and Page Down by a month, with Shift by a year. Every day is read in full.
+
+## Motion
+
+The month slides in from the side it comes from; the chosen day lifts.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

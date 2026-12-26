@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-calendar</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Calendar</h1>
+      <bb-calendar data-testid="day" value="2026-12-17" min="2026-02-10"></bb-calendar>
+      <bb-calendar
+        data-testid="range"
+        range
+        value="2026-12-09/2026-12-18"
+        label="Range"
+      ></bb-calendar>
+    </main>
+  </body>
+</html>

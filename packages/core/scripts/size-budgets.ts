@@ -73,12 +73,15 @@ const COMPONENTS = [
   'badge',
   'breadcrumbs',
   'button',
+  'calendar',
   'card',
   'celebrate',
   'checkbox',
   'chip',
+  'color-picker',
   'combobox',
   'country-select',
+  'date-picker',
   'dialog',
   'divider',
   'drawer',
@@ -113,6 +116,12 @@ const COMPONENTS = [
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // bb-input is inside
+  'color-picker': 12 * KB,
+  // bb-input and bb-calendar are inside
+  'date-picker': 17 * KB,
+  // month grid, date arithmetic and three views
+  calendar: 9 * KB,
   // Built on bb-input and bb-chip.
   'tag-input': 12 * KB,
   // Contains bb-combobox and bb-select.
