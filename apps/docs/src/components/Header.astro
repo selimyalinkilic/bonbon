@@ -3,15 +3,16 @@ import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 
-const links = [
-  { label: 'Docs', href: '/getting-started/', match: '/getting-started' },
-  { label: 'Components', href: '/components/', match: '/components' },
-  { label: 'Examples', href: '/examples/', match: '/examples' },
-  { label: 'Playground', href: '/playground/' },
-];
-const path = Astro.url.pathname;
 // Pages with a sidebar get Starlight's own menu button; the others need one on small screens.
 const { hasSidebar } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+const onComponents = path.startsWith('/components');
+const links = [
+  { label: 'Docs', href: '/getting-started/', current: hasSidebar && !onComponents },
+  { label: 'Components', href: '/components/', current: onComponents },
+  { label: 'Examples', href: '/examples/', current: path.startsWith('/examples') },
+  { label: 'Playground', href: '/playground/', current: path.startsWith('/playground') },
+];
 ---
 
 <div class="bb-header">
@@ -21,7 +22,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
       links.map((link) => (
         <a
           href={link.href}
-          aria-current={link.match && path.startsWith(link.match) ? 'page' : undefined}
+          aria-current={link.current ? 'page' : undefined}
         >
           {link.label}
         </a>

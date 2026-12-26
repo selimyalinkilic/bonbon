@@ -79,7 +79,6 @@ const toastDemo: DemoDef = {
 
 export const demos: Record<string, DemoDef> = {
   'bb-accordion': accordion,
-  'bb-accordion-item': accordion,
   'bb-badge': {
     html: `<bb-badge>New</bb-badge>
 <bb-badge variant="success">Paid</bb-badge>
@@ -149,8 +148,6 @@ export const demos: Record<string, DemoDef> = {
 <bb-loading-dots size="lg" data-accent="mint"></bb-loading-dots>`,
   },
   'bb-menu': menu,
-  'bb-menu-item': menu,
-  'bb-option': select,
   'bb-popover': {
     html: `<bb-popover id="demo-popover">
   <bb-button slot="trigger">Calendar view</bb-button>
@@ -171,9 +168,7 @@ export const demos: Record<string, DemoDef> = {
 <bb-progress variant="ring" label="Ring" value="65" show-value></bb-progress>
 <bb-progress variant="ring" label="Working" indeterminate></bb-progress>`,
   },
-  'bb-radio': radio,
   'bb-radio-group': radio,
-  'bb-segment': segmented,
   'bb-segmented': segmented,
   'bb-select': select,
   'bb-combobox': {
@@ -183,7 +178,7 @@ export const demos: Record<string, DemoDef> = {
   <bb-option value="fr">France</bb-option>
   <bb-option value="jp">Japan</bb-option>
   <bb-option value="mx">México</bb-option>
-  <bb-option value="tr">Türkiye</bb-option>
+  <bb-option value="pt">Portugal</bb-option>
 </bb-combobox>`,
   },
   'bb-alert': {
@@ -258,12 +253,12 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-phone-input': {
     stack: true,
-    html: `<bb-phone-input label="Phone" value="+905321234567"></bb-phone-input>
+    html: `<bb-phone-input label="Phone" value="+12025550143"></bb-phone-input>
 <bb-phone-input label="Only a few countries" countries="NL DE BE"></bb-phone-input>`,
   },
   'bb-country-select': {
     stack: true,
-    html: `<bb-country-select label="Country" value="TR"></bb-country-select>`,
+    html: `<bb-country-select label="Country" value="JP"></bb-country-select>`,
   },
   'bb-tag-input': {
     stack: true,
@@ -294,18 +289,19 @@ export const demos: Record<string, DemoDef> = {
   <bb-step>Cart</bb-step>
   <bb-step description="Where to">Address</bb-step>
   <bb-step>Payment</bb-step>
-</bb-stepper>`,
-  },
-  'bb-step': {
-    stack: true,
-    html: `<bb-stepper step="3" orientation="vertical">
+</bb-stepper>
+<bb-stepper step="3" orientation="vertical">
   <bb-step>Cart</bb-step>
   <bb-step invalid description="The code is missing">Address</bb-step>
   <bb-step>Payment</bb-step>
 </bb-stepper>`,
   },
   'bb-celebrate': {
-    html: `<bb-celebrate on="click"><bb-button>Place order</bb-button></bb-celebrate>`,
+    html: `<bb-celebrate on="click"><bb-button>All pastels</bb-button></bb-celebrate>
+<bb-celebrate on="click" colors="#e63946 #ffb703 #2a9d8f"><bb-button>My colors</bb-button></bb-celebrate>
+<bb-celebrate on="click" size="lg" spread="160"><bb-button>Big</bb-button></bb-celebrate>
+<bb-celebrate on="click" speed="0.4"><bb-button variant="ghost">Slow</bb-button></bb-celebrate>
+<bb-celebrate on="click" speed="2.5"><bb-button variant="ghost">Fast</bb-button></bb-celebrate>`,
   },
   'bb-calendar': {
     html: `<bb-calendar value="2026-12-17"></bb-calendar>
@@ -393,20 +389,6 @@ export const demos: Record<string, DemoDef> = {
   <bb-tree-item label="README.md"></bb-tree-item>
 </bb-tree>`,
   },
-  'bb-tree-item': {
-    stack: true,
-    html: `<bb-tree label="Drinks" style="inline-size:min(100%,18rem)">
-  <bb-tree-item label="Warm" expanded>
-    <span slot="icon" aria-hidden="true">☕️</span>
-    <bb-tree-item label="Coffee"></bb-tree-item>
-    <bb-tree-item label="Tea" disabled></bb-tree-item>
-  </bb-tree-item>
-  <bb-tree-item label="Cold">
-    <span slot="icon" aria-hidden="true">🧃</span>
-    <bb-tree-item label="Lemonade"></bb-tree-item>
-  </bb-tree-item>
-</bb-tree>`,
-  },
   'bb-sortable': {
     stack: true,
     html: `<bb-sortable label="Tasks" style="inline-size:min(100%,22rem)">
@@ -438,8 +420,6 @@ export const demos: Record<string, DemoDef> = {
     html: `<bb-switch checked>Notifications</bb-switch>
 <bb-switch>Dark sidebar</bb-switch>`,
   },
-  'bb-tab': tabs,
-  'bb-tab-panel': tabs,
   'bb-tabs': tabs,
   'bb-textarea': {
     html: `<bb-textarea label="Note for the courier" description="It grows as you write." style="inline-size:min(100%,20rem)"></bb-textarea>
@@ -452,7 +432,6 @@ export const demos: Record<string, DemoDef> = {
 </div>`,
   },
   'bb-toast': toastDemo,
-  'bb-toast-region': toastDemo,
   'bb-tooltip': {
     html: `<bb-tooltip content="Save your changes">
   <bb-button variant="ghost">Hover or focus me</bb-button>
