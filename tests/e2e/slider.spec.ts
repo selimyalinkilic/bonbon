@@ -120,6 +120,10 @@ test.describe('bb-slider', () => {
   test('arrow keys follow the reading direction', async ({ page }) => {
     await slider(page, 'rtl').press('ArrowLeft');
     expect(await value(page, 'rtl')).toBe(26);
+    await slider(page, 'rtl').press('ArrowRight');
+    await slider(page, 'rtl').press('ArrowRight');
+    expect(await value(page, 'rtl')).toBe(24);
+    await expect(slider(page, 'rtl').input).toHaveValue('24');
   });
 
   test('a reset brings the first value back', async ({ page }) => {
@@ -138,9 +142,28 @@ test.describe('bb-slider', () => {
   });
 });
 
+test('bb-slider starts in its place, without a spring', async ({ page }) => {
+  await setMotion(page, 'soft');
+  await page.goto('/pages/slider.html');
+  const seen = await page.evaluate(async () => {
+    const slider = document.createElement('bb-slider');
+    slider.setAttribute('value', '80');
+    document.querySelector('main')!.prepend(slider);
+    const places: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      await new Promise(requestAnimationFrame);
+      const rail = slider.shadowRoot!.querySelector('.rail')!;
+      places.push(Math.round(rail.getBoundingClientRect().x));
+    }
+    return places;
+  });
+  expect(new Set(seen).size, seen.join(' ')).toBe(1);
+});
+
 test('bb-slider keeps up with a fast drag, with motion on', async ({ page }) => {
   await setMotion(page, 'soft');
   await page.goto('/pages/slider.html');
+  await expect(page.getByTestId('volume')).toHaveAttribute('data-ready');
   const thumb = await box(page, 'volume__thumb');
   const [x, y] = [thumb.x + 14, thumb.y + 14];
   await page.mouse.move(x, y);
@@ -159,6 +182,7 @@ test('bb-slider keeps up with a fast drag, with motion on', async ({ page }) => 
 test('bb-slider stays on its track when it springs to an end', async ({ page }) => {
   await setMotion(page, 'mechanical');
   await page.goto('/pages/slider.html');
+  await expect(page.getByTestId('volume')).toHaveAttribute('data-ready');
   const field = await box(page, 'volume__field');
   await page.getByTestId('volume__input').focus();
   await page.keyboard.press('End');
@@ -176,6 +200,7 @@ test('bb-slider stays on its track when it springs to an end', async ({ page }) 
 test('bb-slider springs to a clicked place, past it and back', async ({ page }) => {
   await setMotion(page, 'mechanical');
   await page.goto('/pages/slider.html');
+  await expect(page.getByTestId('volume')).toHaveAttribute('data-ready');
   const field = await box(page, 'volume__field');
   const samples = page.getByTestId('volume__thumb').evaluate(async (thumb) => {
     const rail = thumb.parentElement!;

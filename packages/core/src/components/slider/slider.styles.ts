@@ -138,7 +138,8 @@ const slider = css`
 
   /* Any transition would leave the thumb behind the finger. Between a few large steps it has to
      jump, and there a short one looks better. */
-  :host([data-dragging]) .moves {
+  :host([data-dragging]) .moves,
+  :host(:not([data-ready])) .moves {
     transition: none;
   }
   :host([data-dragging]) .coarse .moves {
