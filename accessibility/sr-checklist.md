@@ -33,6 +33,9 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-phone-input`: the button is read with country and dial code; the list reads each country with its dial code.
 - `bb-country-select`: countries are read by name in the language of the page, without the flag.
 - `bb-tag-input`: adding and removing a tag is announced; each remove button is read with its tag.
+- `bb-pagination`: pages are read as "Page 3"; the current one is said to be current.
+- `bb-breadcrumbs`: the landmark is announced with its name; the last entry is read as the current page.
+- `bb-stepper`: each step is read with its name and done, current or has an error.
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.

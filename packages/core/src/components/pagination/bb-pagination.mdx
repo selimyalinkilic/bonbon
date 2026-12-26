@@ -1,0 +1,63 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-pagination.stories';
+
+<Meta of={Stories} />
+
+# Pagination
+
+Steps through the pages of a long list.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** set `href` when every page has an address, so that links can be shared and opened in a tab.
+**Don't:** use it for the steps of a form; that is `bb-stepper`.
+
+The row keeps its length while the page changes, so the buttons stay under the pointer. `compact` shows "3 / 20" and suits phones.
+
+With `href="/news?page={page}"` the pages are real links. Without it they are buttons: load the page in `bb-page-change`. Call `preventDefault()` on the event to stay.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                                |
+| --------- | ------------------------------------- |
+| `page`    | current page, from 1                  |
+| `total`   | number of pages                       |
+| `around`  | pages on each side of the current one |
+| `href`    | address with `{page}` in it           |
+| `compact` | boolean                               |
+| `size`    | `sm`, `md`                            |
+| `label`   | accessible name                       |
+
+Event: `bb-page-change` with `{ page }`, cancelable. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__list`, `x__previous`, `x__next`.
+
+## Accessibility
+
+It is a navigation landmark. Each number is read as "Page 3" and the current one is marked. At the ends the arrows stay reachable, so the focus is not lost.
+
+## Motion
+
+The new current page hops into place.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

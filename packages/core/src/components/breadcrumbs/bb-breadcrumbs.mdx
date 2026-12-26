@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-breadcrumbs.stories';
+
+<Meta of={Stories} />
+
+# Breadcrumbs
+
+The way from the start page to this one.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put your own links inside, the current page last.
+**Don't:** use it as the only navigation of a site.
+
+The last entry is marked as the current page; it may be a link or a plain `<span>`. With `max` the entries after the first fold into a button when the way is longer.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute   | Values                        |
+| ----------- | ----------------------------- |
+| `separator` | `chevron`, `slash`, `dot`     |
+| `max`       | most entries shown, 0 for all |
+| `label`     | accessible name               |
+
+No events. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__more`.
+
+## Accessibility
+
+It is a navigation landmark with your own links. The signs between them are only drawn. After unfolding, the focus is on the first page that was hidden.
+
+## Motion
+
+The line under a link fades in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

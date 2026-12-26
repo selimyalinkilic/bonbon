@@ -53,8 +53,10 @@ Per framework:
 - `bb-avatar` (`bonbon-ui/avatar`): Round picture of a person with initials as the fallback and an optional status.
 - `bb-avatar-group` (`bonbon-ui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
+- `bb-breadcrumbs` (`bonbon-ui/breadcrumbs`): Breadcrumb navigation around your own links, with a button for the pages between when the way is long.
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
+- `bb-celebrate` (`bonbon-ui/celebrate`): Confetti around your content, on a click, when an attribute is set, or from script.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
@@ -72,6 +74,7 @@ Per framework:
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
 - `bb-number-field` (`bonbon-ui/number-field`): Form-associated number input with step buttons, limits and rolling digits.
 - `bb-option` (`bonbon-ui/select`): Option (role option) of a bb-select or bb-combobox list, with a check that draws on when selected.
+- `bb-pagination` (`bonbon-ui/pagination`): Page navigation with previous and next, gaps for long lists, as buttons or real links.
 - `bb-password-input` (`bonbon-ui/password-input`): Password input with show and hide, strength meter, rule checklist and a Caps Lock hint.
 - `bb-phone-input` (`bonbon-ui/phone-input`): Phone number input with a searchable country picker; the value is international (E.164).
 - `bb-pin-input` (`bonbon-ui/pin-input`): One-time code or PIN input drawn as boxes; pasting and codes from SMS fill all of them.
@@ -84,6 +87,8 @@ Per framework:
 - `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
 - `bb-skeleton` (`bonbon-ui/skeleton`): Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.
 - `bb-slider` (`bonbon-ui/slider`): Form-associated slider for a number in a range, with a springy thumb.
+- `bb-step` (`bonbon-ui/stepper`): Numbered step with a heading, a description and a line to the next one.
+- `bb-stepper` (`bonbon-ui/stepper`): Progress through numbered steps, side by side or below each other; done ones can be opened again.
 - `bb-switch` (`bonbon-ui/switch`): Form-associated on/off switch with a thumb that stretches while held.
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
 - `bb-tab-panel` (`bonbon-ui/tabs`): Tab panel (role tabpanel) that fades and slides in when its tab is selected.
@@ -106,55 +111,60 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 
 <!-- bonbon:generated:states -->
 
-| Element             | data-state values                       |
-| ------------------- | --------------------------------------- |
-| `bb-accordion`      | `idle`                                  |
-| `bb-accordion-item` | `open`, `closed`                        |
-| `bb-alert`          | `open`, `closed`                        |
-| `bb-avatar`         | `idle`, `loading`, `ready`, `missing`   |
-| `bb-avatar-group`   | `idle`                                  |
-| `bb-badge`          | `idle`                                  |
-| `bb-button`         | `idle`, `loading`                       |
-| `bb-card`           | `idle`                                  |
-| `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
-| `bb-chip`           | `idle`                                  |
-| `bb-combobox`       | `open`, `closed`                        |
-| `bb-country-select` | `valid`, `invalid`                      |
-| `bb-dialog`         | `open`, `closed`                        |
-| `bb-divider`        | `idle`                                  |
-| `bb-drawer`         | `open`, `closed`                        |
-| `bb-file-drop`      | `valid`, `invalid`                      |
-| `bb-icon`           | `ready`, `missing`                      |
-| `bb-input`          | `valid`, `invalid`                      |
-| `bb-kbd`            | `idle`                                  |
-| `bb-loading-dots`   | `loading`                               |
-| `bb-masked-input`   | `valid`, `invalid`                      |
-| `bb-menu`           | `open`, `closed`                        |
-| `bb-menu-item`      | `idle`, `checked`, `unchecked`          |
-| `bb-number-field`   | `valid`, `invalid`                      |
-| `bb-option`         | `selected`, `unselected`                |
-| `bb-password-input` | `valid`, `invalid`                      |
-| `bb-phone-input`    | `valid`, `invalid`                      |
-| `bb-pin-input`      | `valid`, `invalid`                      |
-| `bb-popover`        | `open`, `closed`                        |
-| `bb-progress`       | `loading`, `complete`, `indeterminate`  |
-| `bb-radio`          | `checked`, `unchecked`                  |
-| `bb-radio-group`    | none                                    |
-| `bb-segment`        | `active`, `inactive`                    |
-| `bb-segmented`      | none                                    |
-| `bb-select`         | `open`, `closed`                        |
-| `bb-skeleton`       | `loading`                               |
-| `bb-slider`         | `idle`                                  |
-| `bb-switch`         | `on`, `off`                             |
-| `bb-tab`            | `active`, `inactive`                    |
-| `bb-tab-panel`      | `active`, `inactive`                    |
-| `bb-tabs`           | none                                    |
-| `bb-tag-input`      | `valid`, `invalid`                      |
-| `bb-textarea`       | `valid`, `invalid`                      |
-| `bb-theme-toggle`   | `light`, `dark`, `system`               |
-| `bb-toast`          | `open`, `closed`                        |
-| `bb-toast-region`   | `open`                                  |
-| `bb-tooltip`        | `open`, `closed`                        |
+| Element             | data-state values                           |
+| ------------------- | ------------------------------------------- |
+| `bb-accordion`      | `idle`                                      |
+| `bb-accordion-item` | `open`, `closed`                            |
+| `bb-alert`          | `open`, `closed`                            |
+| `bb-avatar`         | `idle`, `loading`, `ready`, `missing`       |
+| `bb-avatar-group`   | `idle`                                      |
+| `bb-badge`          | `idle`                                      |
+| `bb-breadcrumbs`    | `idle`                                      |
+| `bb-button`         | `idle`, `loading`                           |
+| `bb-card`           | `idle`                                      |
+| `bb-celebrate`      | `idle`, `active`                            |
+| `bb-checkbox`       | `checked`, `unchecked`, `indeterminate`     |
+| `bb-chip`           | `idle`                                      |
+| `bb-combobox`       | `open`, `closed`                            |
+| `bb-country-select` | `valid`, `invalid`                          |
+| `bb-dialog`         | `open`, `closed`                            |
+| `bb-divider`        | `idle`                                      |
+| `bb-drawer`         | `open`, `closed`                            |
+| `bb-file-drop`      | `valid`, `invalid`                          |
+| `bb-icon`           | `ready`, `missing`                          |
+| `bb-input`          | `valid`, `invalid`                          |
+| `bb-kbd`            | `idle`                                      |
+| `bb-loading-dots`   | `loading`                                   |
+| `bb-masked-input`   | `valid`, `invalid`                          |
+| `bb-menu`           | `open`, `closed`                            |
+| `bb-menu-item`      | `idle`, `checked`, `unchecked`              |
+| `bb-number-field`   | `valid`, `invalid`                          |
+| `bb-option`         | `selected`, `unselected`                    |
+| `bb-pagination`     | `idle`                                      |
+| `bb-password-input` | `valid`, `invalid`                          |
+| `bb-phone-input`    | `valid`, `invalid`                          |
+| `bb-pin-input`      | `valid`, `invalid`                          |
+| `bb-popover`        | `open`, `closed`                            |
+| `bb-progress`       | `loading`, `complete`, `indeterminate`      |
+| `bb-radio`          | `checked`, `unchecked`                      |
+| `bb-radio-group`    | none                                        |
+| `bb-segment`        | `active`, `inactive`                        |
+| `bb-segmented`      | none                                        |
+| `bb-select`         | `open`, `closed`                            |
+| `bb-skeleton`       | `loading`                                   |
+| `bb-slider`         | `idle`                                      |
+| `bb-step`           | `active`, `inactive`, `complete`, `invalid` |
+| `bb-stepper`        | `idle`, `complete`                          |
+| `bb-switch`         | `on`, `off`                                 |
+| `bb-tab`            | `active`, `inactive`                        |
+| `bb-tab-panel`      | `active`, `inactive`                        |
+| `bb-tabs`           | none                                        |
+| `bb-tag-input`      | `valid`, `invalid`                          |
+| `bb-textarea`       | `valid`, `invalid`                          |
+| `bb-theme-toggle`   | `light`, `dark`, `system`                   |
+| `bb-toast`          | `open`, `closed`                            |
+| `bb-toast-region`   | `open`                                      |
+| `bb-tooltip`        | `open`, `closed`                            |
 
 <!-- /bonbon:generated:states -->
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-pagination</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Pagination</h1>
+      <bb-pagination data-testid="pages" page="5" total="20"></bb-pagination>
+      <bb-pagination
+        data-testid="links"
+        page="2"
+        total="4"
+        href="#page-{page}"
+        label="Linked pages"
+      ></bb-pagination>
+      <bb-pagination
+        data-testid="small"
+        page="3"
+        total="20"
+        compact
+        size="sm"
+        label="Compact pages"
+      ></bb-pagination>
+    </main>
+  </body>
+</html>

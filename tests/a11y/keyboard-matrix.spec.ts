@@ -336,6 +336,66 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  pagination: {
+    html: '<bb-pagination id="x" page="2" total="5"></bb-pagination>',
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'Previous page' }).focus();
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button', { name: 'Page 1' })).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'Page 4' }).focus();
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'page', 4);
+      },
+      Space: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'Next page' }).focus();
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'page', 3);
+      },
+    },
+  },
+  breadcrumbs: {
+    html: '<bb-breadcrumbs id="x" max="2"><a id="a" href="#a">A</a><a id="b" href="#b">B</a><a id="c" href="#c">C</a></bb-breadcrumbs>',
+    start: 'a',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button')).toBeFocused();
+        await press(page, 'Tab');
+        await expectFocus(page, 'c');
+      },
+      Enter: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Enter');
+        await expectFocus(page, 'b');
+      },
+    },
+  },
+  stepper: {
+    html: '<bb-stepper id="x" step="3" navigable="done"><bb-step>A</bb-step><bb-step>B</bb-step><bb-step>C</bb-step></bb-stepper>',
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'A' }).focus();
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button', { name: 'B' })).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'B' }).focus();
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'step', 2);
+      },
+      Space: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'A' }).focus();
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'step', 1);
+      },
+    },
+  },
+  celebrate: { html: '<bb-celebrate id="x">Hi</bb-celebrate>', start: '', keys: {} },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',
