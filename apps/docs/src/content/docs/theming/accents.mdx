@@ -23,6 +23,21 @@ Set the accent on any ancestor with `data-accent`, or on one element with the `a
 | `pink`   | Errors and attention        |
 | `peach`  | A warm alternative accent   |
 
+## Your own color
+
+Set both variables: the color, and the text that stands on it.
+
+```css
+:root {
+  --bb-accent: #ff9f80;
+  --bb-on-accent: var(--bb-on-pastel); /* white on a dark color */
+}
+```
+
+The [theme builder](/themes/) picks the text color for you.
+
+## Text on a color
+
 Text on a pastel is always `--bb-on-pastel` (dark ink), in light and dark themes. Never rely on the accent color alone to convey status; pair it with text or an icon.
 
 <Demo tag="bb-badge" />

@@ -1,0 +1,277 @@
+---
+/** The theme builder: the choices change a real page in the frame, and the code to copy. */
+const picks = [
+  { key: 'theme', label: 'Mode', values: ['system', 'light', 'dark'] },
+  { key: 'radius', label: 'Corners', values: ['square', 'soft', 'round'] },
+  { key: 'depth', label: 'Shadow', values: ['flat', 'low', 'base', 'deep'] },
+  { key: 'motion', label: 'Motion', values: ['mechanical', 'soft', 'calm'] },
+];
+const accents = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'];
+const views = [
+  { value: '/themes/preview/elements/', label: 'Elements' },
+  { value: '/templates/preview/landing/', label: 'Landing page' },
+  { value: '/templates/preview/store/', label: 'Store' },
+  { value: '/templates/preview/admin/', label: 'Admin panel' },
+];
+const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
+---
+
+<div class="pg not-content">
+  <header class="pg-head">
+    <h1>Themes</h1>
+    <p>Choose how bonbonUI looks on your site. The page beside the choices follows, and so does the code.</p>
+  </header>
+
+  <div class="pg-columns">
+    <div class="pg-side" role="region" aria-label="Choices">
+      <div class="pg-ctl" role="group" aria-labelledby="pg-accent">
+        <span class="pg-ctl__label" id="pg-accent">Accent</span>
+        <div class="pg-dots">
+          {
+            accents.map((name) => (
+              <button
+                type="button"
+                class="pg-dot"
+                data-accent-pick={name}
+                aria-label={word(name)}
+                title={word(name)}
+                aria-pressed="false"
+                style={`--dot: var(--bb-${name})`}
+              />
+            ))
+          }
+        </div>
+        <bb-color-picker id="pg-own" label="Your own color" clearable placeholder="#ff9f80"></bb-color-picker>
+        <p class="pg-warn" role="status"></p>
+      </div>
+      {
+        picks.map(({ key, label, values }) => (
+          <div class="pg-ctl">
+            <span class="pg-ctl__label">{label}</span>
+            <bb-segmented size="sm" aria-label={label} data-pick={key}>
+              {values.map((value) => (
+                <bb-segment value={value}>{word(value)}</bb-segment>
+              ))}
+            </bb-segmented>
+          </div>
+        ))
+      }
+      <bb-button variant="ghost" size="sm" id="pg-reset">Start again</bb-button>
+    </div>
+
+    <div class="pg-main">
+      <div class="pg-views">
+        <bb-select id="pg-view" label="Shown on" value={views[0]?.value}>
+          {views.map(({ value, label }) => <bb-option value={value}>{label}</bb-option>)}
+        </bb-select>
+        <div class="pg-copy">
+          <bb-copy-button size="sm" id="pg-copy">Copy the code</bb-copy-button>
+          <bb-copy-button size="sm" variant="ghost" id="pg-link">Copy a link</bb-copy-button>
+        </div>
+      </div>
+      <iframe class="pg-frame" src={views[0]?.value} title="Preview of the theme"></iframe>
+      <pre class="pg-code"><code id="pg-code"></code></pre>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .pg {
+    max-inline-size: 90rem;
+    margin-inline: auto;
+    padding-block: 2rem 4rem;
+  }
+  .main-pane:has(.pg) {
+    --sl-content-width: 90rem;
+  }
+  .pg-head h1 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font: var(--bb-text-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+  .pg-head p {
+    max-inline-size: 38rem;
+    margin: 0.75rem 0 2rem;
+    color: var(--sl-color-gray-2);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .pg-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .pg-side {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding: 1.25rem;
+    border: 2px solid var(--sl-color-gray-4);
+    border-radius: 18px;
+  }
+  .pg-ctl {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .pg-ctl bb-color-picker {
+    inline-size: 100%;
+  }
+  .pg-ctl__label {
+    color: var(--sl-color-gray-2);
+    font-weight: 600;
+    font-size: var(--sl-text-sm);
+  }
+  .pg-dots {
+    display: flex;
+    gap: 0.6rem;
+    margin-block-end: 0.5rem;
+  }
+  .pg-dot {
+    position: relative;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 2px solid var(--sl-color-gray-1);
+    border-radius: 50%;
+    background: var(--dot);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--sl-color-gray-1);
+  }
+  .pg-dot:focus-visible {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+  .pg-dot[aria-pressed='true'] {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .pg-warn {
+    max-inline-size: 15rem;
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .pg-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .pg-views {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .pg-views bb-select {
+    inline-size: min(100%, 16rem);
+  }
+  .pg-frame {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(30rem, 75vh, 56rem);
+    border: 2px solid var(--bb-line);
+    border-radius: 18px;
+    background: var(--bb-bg);
+  }
+  .pg-code {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font: var(--bb-text-code);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .pg-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (min-width: 64rem) {
+    .pg-columns {
+      grid-template-columns: 19rem minmax(0, 1fr);
+    }
+    .pg-side {
+      position: sticky;
+      top: calc(var(--sl-nav-height) + 1rem);
+    }
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+
+  import { codeOf, defaults, fromQuery, toQuery, inkOn, type Theme } from '../themes/theme.ts';
+
+  type Field = HTMLElement & { value: string };
+  const byId = <T extends HTMLElement = Field>(id: string) => document.getElementById(id) as T;
+  const frame = document.querySelector<HTMLIFrameElement>('.pg-frame')!;
+  const picks = [...document.querySelectorAll<Field>('[data-pick]')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.pg-dot')];
+  const own = byId('pg-own');
+  const view = byId('pg-view');
+  let theme: Theme = fromQuery(location.search);
+
+  /** The page in the frame gets what the reader would write on their own page. */
+  const dress = () => {
+    const root = frame.contentDocument?.documentElement;
+    if (!root) return;
+    for (const key of ['theme', 'accent', 'radius', 'depth', 'motion'] as const) {
+      if (key === 'accent' && theme.own) delete root.dataset[key];
+      else root.dataset[key] = theme[key];
+    }
+    if (theme.own) {
+      root.style.setProperty('--bb-accent', theme.own);
+      root.style.setProperty('--bb-on-accent', inkOn(theme.own).color);
+    } else {
+      root.style.removeProperty('--bb-accent');
+      root.style.removeProperty('--bb-on-accent');
+    }
+  };
+
+  const draw = () => {
+    for (const pick of picks) pick.value = theme[pick.dataset['pick'] as keyof Theme];
+    for (const dot of dots)
+      dot.setAttribute('aria-pressed', String(!theme.own && dot.dataset['accentPick'] === theme.accent));
+    if (own.value !== theme.own) own.value = theme.own;
+    document.querySelector('.pg-warn')!.textContent =
+      theme.own && inkOn(theme.own).contrast < 4.5
+        ? 'Text on this color is hard to read. Try a lighter or a darker one.'
+        : '';
+    const code = codeOf(theme);
+    byId('pg-code').textContent = code;
+    byId('pg-copy').value = code;
+    const address = `${location.pathname}${toQuery(theme)}`;
+    history.replaceState(null, '', address);
+    byId('pg-link').value = new URL(address, location.href).href;
+    dress();
+  };
+  const set = (change: Partial<Theme>) => {
+    theme = { ...theme, ...change };
+    draw();
+  };
+
+  for (const pick of picks)
+    pick.addEventListener('change', () => set({ [pick.dataset['pick']!]: pick.value }));
+  for (const dot of dots)
+    dot.addEventListener('click', () => set({ accent: dot.dataset['accentPick']!, own: '' }));
+  const takeOwn = () => {
+    if (own.value === '' || /^#[\da-f]{6}$/i.test(own.value)) set({ own: own.value.toLowerCase() });
+  };
+  own.addEventListener('input', takeOwn);
+  own.addEventListener('change', takeOwn);
+  own.addEventListener('bb-clear', takeOwn);
+  byId('pg-reset').addEventListener('click', () => set(defaults));
+  view.addEventListener('change', () => {
+    frame.src = view.value;
+  });
+  frame.addEventListener('load', dress);
+  draw();
+</script>
