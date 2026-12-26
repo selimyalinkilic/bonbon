@@ -221,7 +221,7 @@ test.describe('forced colors (Windows High Contrast)', () => {
           edge(el) || [...(el.shadowRoot?.querySelectorAll('*') ?? [])].some(edge);
         const controls = [
           ...document.querySelectorAll(
-            'bb-button, bb-input, bb-select, bb-switch, bb-checkbox, bb-radio, bb-segmented, bb-theme-toggle, button, input, select, textarea',
+            'bb-button, bb-input, bb-select, bb-switch, bb-checkbox, bb-radio, bb-segmented, bb-theme-toggle, bb-textarea, bb-number-field, bb-combobox, bb-masked-input, bb-password-input, bb-pin-input, bb-phone-input, bb-country-select, bb-tag-input, bb-date-picker, bb-color-picker, bb-file-drop, button, input, select, textarea',
           ),
         ].filter((el) => el.getBoundingClientRect().width > 0);
         const out = controls.filter((el) => !hasBoundary(el)).map((el) => el.localName);

@@ -176,7 +176,7 @@ test.describe('bb-dialog', () => {
   });
 
   test.describe('commandfor and command', () => {
-    test('a button with commandfor and command=show-modal opens the dialog and command=close closes it', async ({
+    test('a button with commandfor and command=--show opens the dialog and command=--close closes it', async ({
       page,
     }) => {
       // Skip only when the browser never dispatches `command` to a custom element; a dispatched
@@ -189,7 +189,7 @@ test.describe('bb-dialog', () => {
         });
         const button = document.createElement('button');
         button.type = 'button';
-        button.setAttribute('command', 'show-modal');
+        button.setAttribute('command', '--show');
         button.append('probe');
         document.body.append(probe, button);
         probe.id = 'command-probe';

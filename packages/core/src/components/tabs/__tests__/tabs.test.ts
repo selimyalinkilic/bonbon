@@ -199,6 +199,16 @@ describe('bb-tabs roving tabindex', () => {
     expect(panel(host, 'pb').hasAttribute('tabindex')).toBe(false);
     expect(panel(host, 'pa').hasAttribute('tabindex')).toBe(false);
   });
+
+  it('a panel with one of our own fields inside is no extra tab stop', async () => {
+    await import('../../textarea/index.js');
+    const host = await fixture(`<bb-tabs value="a">
+      <bb-tab value="a">Not</bb-tab>
+      <bb-tab-panel data-testid="pa" value="a"><bb-textarea label="Not"></bb-textarea></bb-tab-panel>
+    </bb-tabs>`);
+    await settle(host);
+    expect(panel(host, 'pa').hasAttribute('tabindex')).toBe(false);
+  });
 });
 
 describe('bb-tabs click activation', () => {

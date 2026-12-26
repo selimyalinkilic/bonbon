@@ -12,7 +12,12 @@ import { strings } from './tabs.strings.js';
 import { allStyles, panelStyles, tabStyles } from './tabs.styles.js';
 
 const FOCUSABLE =
-  'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), bb-button, bb-input, bb-select, bb-switch, bb-checkbox, bb-radio-group, bb-segmented';
+  'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), bb-switch, bb-checkbox, bb-radio-group, bb-segmented';
+
+/** A panel with something to focus needs no tab stop of its own. Our controls pass the focus on. */
+const hasFocusable = (panel: Element): boolean =>
+  panel.querySelector(FOCUSABLE) !== null ||
+  [...panel.querySelectorAll('*')].some((el) => el.shadowRoot?.delegatesFocus);
 
 /** A string safe inside a double-quoted CSS attribute selector (and inside a `<style>` element). */
 function cssString(value: string): string {
@@ -298,7 +303,7 @@ export class BbTabs extends BonbonElement {
     for (const panel of panels) {
       panel.active = panel.value === this.value;
       // The panel is a tab stop only when it holds nothing focusable itself.
-      if (panel.active && !panel.querySelector(FOCUSABLE)) panel.setAttribute('tabindex', '0');
+      if (panel.active && !hasFocusable(panel)) panel.setAttribute('tabindex', '0');
       else panel.removeAttribute('tabindex');
     }
     this.#place();
