@@ -500,6 +500,12 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:
+      '@bonbon-ui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@bonbon-ui/vue':
+        specifier: workspace:*
+        version: link:../../packages/vue
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2

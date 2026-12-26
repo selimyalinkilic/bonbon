@@ -26,6 +26,8 @@
     "bonbon-ui": "workspace:*"
   },
   "devDependencies": {
+    "@bonbon-ui/react": "workspace:*",
+    "@bonbon-ui/vue": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
