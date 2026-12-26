@@ -135,14 +135,23 @@ for (const path of pages.filter((page) =>
     await page.goto(base + path, { waitUntil: 'networkidle' });
     for (const width of [320, 390, 768, 1100]) {
       await page.setViewportSize({ width, height: 800 });
-      const { wide, collapsed } = await page.evaluate(() => ({
-        wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        collapsed: [...document.body.querySelectorAll<HTMLElement>('*')]
+      // Elements that measure themselves need a frame after the change of the width.
+      await expect
+        .configure({ soft: true })
+        .poll(
+          () =>
+            page.evaluate(
+              () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            ),
+          { message: `${width}: wider than the screen`, timeout: 2000 },
+        )
+        .toBe(0);
+      const collapsed = await page.evaluate(() =>
+        [...document.body.querySelectorAll<HTMLElement>('*')]
           .filter((el) => el.localName.startsWith('bb-') && el.getClientRects().length > 0)
           .filter((el) => el.offsetWidth < 2 || el.offsetHeight < 2)
           .map((el) => el.outerHTML.slice(0, 80)),
-      }));
-      expect.soft(wide, `${width}: wider than the screen`).toBe(0);
+      );
       expect.soft(collapsed, `${width}`).toEqual([]);
     }
     expect(errors).toEqual([]);

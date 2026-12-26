@@ -91,29 +91,40 @@ export const styles = css`
     fill: currentColor;
   }
 
+  /* A button like all the others: border, hard shadow, and it goes down when pressed. */
   [part~='start'] {
     inline-size: 4.5rem;
     block-size: 4.5rem;
-    border: var(--bb-line-width, 2px) solid var(--bb-on-pastel);
-    border-radius: var(--bb-radius-pill);
+    border: var(--bb-line-width, 2px) solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
     background: var(--bb-accent);
     color: var(--bb-on-accent);
+    box-shadow: var(--bb-shadow-rest);
     animation: bb-video-in var(--bb-dur) var(--bb-ease);
-    transition: scale var(--bb-dur) var(--bb-ease);
+    transition-duration: var(--bb-dur);
+    transition-property: translate, box-shadow;
+    transition-timing-function: var(--bb-ease);
   }
   [part~='start'] svg {
-    inline-size: 2rem;
-    block-size: 2rem;
-  }
-  [part~='start']:focus-visible {
-    outline-color: white;
-    outline-offset: 3px;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
   }
   @media (hover: hover) {
     [part~='start']:hover {
       background: var(--bb-accent);
-      scale: 1.08;
+      translate: -1px -1px;
+      box-shadow: var(--bb-shadow-hover);
     }
+  }
+  /* Any picture may be behind it: the light band keeps the ring visible. */
+  [part~='start']:focus-visible {
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--bb-surface);
+  }
+  [part~='start']:active {
+    translate: var(--bb-depth) var(--bb-depth);
+    box-shadow: var(--bb-shadow-pressed);
+    transition-duration: var(--bb-dur-press);
   }
   @keyframes bb-video-in {
     from {
