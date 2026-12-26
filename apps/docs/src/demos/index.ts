@@ -182,6 +182,7 @@ export const demos: Record<string, DemoDef> = {
 </bb-combobox>`,
   },
   'bb-alert': {
+    stack: true,
     html: `<bb-alert heading="New version" closable>Reload the page to get it.</bb-alert>
 <bb-alert variant="error" heading="Payment failed">Your card was declined.<bb-button slot="action" size="sm">Try again</bb-button></bb-alert>`,
   },
@@ -205,17 +206,34 @@ export const demos: Record<string, DemoDef> = {
 <bb-chip>Water</bb-chip>`,
   },
   'bb-divider': {
-    html: `<bb-divider></bb-divider>
-<bb-divider label="or"></bb-divider>
-<bb-divider variant="dashed"></bb-divider>`,
+    stack: true,
+    html: `<div style="inline-size:min(100%,24rem)">
+  <bb-button>Continue with email</bb-button>
+  <bb-divider label="or"></bb-divider>
+  <bb-button variant="ghost">Continue with a passkey</bb-button>
+  <bb-divider></bb-divider>
+  <span>Terms</span>
+  <bb-divider orientation="vertical"></bb-divider>
+  <span>Privacy</span>
+  <bb-divider orientation="vertical"></bb-divider>
+  <span>Help</span>
+  <bb-divider variant="dashed"></bb-divider>
+  <span>A dashed line is a softer break.</span>
+</div>`,
   },
   'bb-kbd': {
     html: `<span>Search with <bb-kbd keys="Mod+K"></bb-kbd></span>
 <span>New line with <bb-kbd keys="Shift+Enter"></bb-kbd></span>`,
   },
   'bb-skeleton': {
-    html: `<bb-skeleton shape="circle"></bb-skeleton>
-<bb-skeleton lines="3"></bb-skeleton>`,
+    stack: true,
+    html: `<div aria-busy="true" style="display:grid;gap:16px;inline-size:min(100%,24rem)">
+  <bb-skeleton shape="block"></bb-skeleton>
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center">
+    <bb-skeleton shape="circle"></bb-skeleton>
+    <bb-skeleton lines="3"></bb-skeleton>
+  </div>
+</div>`,
   },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,

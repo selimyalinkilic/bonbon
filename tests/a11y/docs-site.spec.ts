@@ -86,3 +86,19 @@ for (const path of pages) {
     }
   });
 }
+
+for (const path of pages.filter((page) => /^\/components\/[^/]+\/$/.test(page))) {
+  test(`docs ${path}: nothing in the live demo collapsed`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(base + path, { waitUntil: 'networkidle' });
+    const collapsed = await page.locator('.bb-demo').evaluateAll((demos) =>
+      demos
+        .flatMap((demo) => [...demo.querySelectorAll<HTMLElement>('*')])
+        // Rendered without a size; what sits in a closed popup or dialog has no box at all.
+        .filter((el) => el.localName.startsWith('bb-') && el.getClientRects().length > 0)
+        .filter((el) => el.offsetWidth < 2 || el.offsetHeight < 2)
+        .map((el) => el.outerHTML.slice(0, 80)),
+    );
+    expect(collapsed).toEqual([]);
+  });
+}
