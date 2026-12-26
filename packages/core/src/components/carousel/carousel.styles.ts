@@ -48,6 +48,8 @@ export const styles = css`
   button:focus-visible {
     outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
     outline-offset: 2px;
+    /* The ring stands in for the hard shadow: together they are one dark blot. */
+    --bb-shadow-small: none;
   }
   .arrow {
     display: grid;

@@ -19,6 +19,8 @@ export const styles = css`
   [part~='base']:focus-visible {
     outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
     outline-offset: 2px;
+    /* The ring stands in for the hard shadow: together they are one dark blot. */
+    box-shadow: none;
   }
   table {
     inline-size: 100%;

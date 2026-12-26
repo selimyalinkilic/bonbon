@@ -27,6 +27,9 @@ export const styles = css`
   [part~='button']:focus-visible {
     outline: 3px solid var(--bb-ink);
     outline-offset: 3px;
+    /* The ring stands in for the hard shadow: together they are one dark blot. */
+    --bb-shadow-rest: none;
+    --bb-shadow-hover: none;
   }
   @media (hover: hover) {
     [part~='button']:hover:not(:active) {

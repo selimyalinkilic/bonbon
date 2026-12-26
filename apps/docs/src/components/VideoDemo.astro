@@ -1,0 +1,29 @@
+---
+/** One demo of the video player with its code. The script is only on this page. */
+import { Code } from '@astrojs/starlight/components';
+
+import { videoDemos } from '../demos/video.ts';
+
+interface Props {
+  name: keyof typeof videoDemos;
+}
+
+const html = videoDemos[Astro.props.name];
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack video-demo not-content" set:html={html} />
+  <Code code={html} lang="html" title="Markup" />
+</div>
+
+<style is:global>
+  .video-demo bb-video {
+    inline-size: min(100%, 40rem);
+    margin-inline: auto;
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/video';
+</script>

@@ -166,6 +166,7 @@ const PACKAGES: Record<string, string> = {
   editor: '@bonbon-ui/editor',
   'rich-text': '@bonbon-ui/editor/rich-text',
   lightbox: '@bonbon-ui/lightbox',
+  video: '@bonbon-ui/video',
 };
 
 /** `dist/components/switch/class.js` of the core, `dist/rich-text/class.js` of another package. */

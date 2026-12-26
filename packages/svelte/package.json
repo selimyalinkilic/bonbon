@@ -23,7 +23,8 @@
     "**/*.svelte",
     "./dist/index.js",
     "./dist/editor/*",
-    "./dist/lightbox/*"
+    "./dist/lightbox/*",
+    "./dist/video/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,6 +50,14 @@
     "./lightbox/elements": {
       "types": "./dist/lightbox/elements.d.ts"
     },
+    "./video": {
+      "types": "./dist/video/index.d.ts",
+      "svelte": "./dist/video/index.js",
+      "default": "./dist/video/index.js"
+    },
+    "./video/elements": {
+      "types": "./dist/video/elements.d.ts"
+    },
     "./elements": {
       "types": "./dist/generated/elements.d.ts"
     },
@@ -73,12 +82,14 @@
   "peerDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "bonbon-ui": "workspace:*",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
     "svelte": "catalog:",
@@ -90,6 +101,9 @@
       "optional": true
     },
     "@bonbon-ui/lightbox": {
+      "optional": true
+    },
+    "@bonbon-ui/video": {
       "optional": true
     }
   }

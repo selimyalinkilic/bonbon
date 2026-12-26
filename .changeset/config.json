@@ -11,6 +11,7 @@
       "@bonbon-ui/email",
       "@bonbon-ui/editor",
       "@bonbon-ui/lightbox",
+      "@bonbon-ui/video",
       "@bonbon-ui/react",
       "@bonbon-ui/vue",
       "@bonbon-ui/svelte",

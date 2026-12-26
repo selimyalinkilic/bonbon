@@ -323,6 +323,66 @@ test.describe('bb-lightbox: what can be turned on', () => {
     await expect(all.host).toHaveBbState('closed');
   });
 
+  test('the mouse pulls the next slide in, and letting go does not close', async ({ page }) => {
+    const photos = lightbox(page, 'photos');
+    await photos.host.getByRole('link', { name: 'Cup' }).click();
+    await settled(photos.picture);
+    const room = (await photos.stage.boundingBox())!;
+    const [x, y] = [room.x + room.width / 2, room.y + room.height / 2];
+    const pull = async (by: number) => {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + by / 2, y);
+      await page.mouse.move(x + by, y);
+      await page.mouse.up();
+    };
+    await pull(-200);
+    await expect(photos.count).toHaveText('2 / 3');
+    await pull(200);
+    await expect(photos.count).toHaveText('1 / 3');
+    // Nothing comes before the first one, and a short way is none.
+    await pull(200);
+    await pull(-20);
+    await expect(photos.count).toHaveText('1 / 3');
+    await expect(photos.host).toHaveBbState('open');
+    for (const drag of ['touch', 'none']) {
+      await photos.host.evaluate((el, value) => el.setAttribute('drag', value), drag);
+      await pull(-200);
+      await expect(photos.count).toHaveText('1 / 3');
+    }
+    await expect(photos.host).toHaveBbState('open');
+  });
+
+  test('a finger does nothing with drag="none" and no-pull-close', async ({ page }) => {
+    const photos = lightbox(page, 'photos');
+    await photos.host.evaluate((el) => {
+      el.setAttribute('drag', 'none');
+      el.setAttribute('no-pull-close', '');
+    });
+    await photos.host.getByRole('link', { name: 'Cup' }).click();
+    await settled(photos.picture);
+    for (const [dx, dy] of [
+      [-200, 0],
+      [0, 200],
+    ] as const)
+      await photos.stage.evaluate(
+        (stage, [dx, dy]) => {
+          const at = { pointerId: 9, pointerType: 'touch', isPrimary: true, bubbles: true };
+          for (const [type, x, y] of [
+            ['pointerdown', 0, 0],
+            ['pointermove', dx, dy],
+            ['pointerup', dx, dy],
+          ] as const)
+            stage.dispatchEvent(
+              new PointerEvent(type, { ...at, clientX: 300 + x, clientY: 200 + y }),
+            );
+        },
+        [dx, dy] as const,
+      );
+    await expect(photos.count).toHaveText('1 / 3');
+    await expect(photos.host).toHaveBbState('open');
+  });
+
   test('thumbnails: show where one is and lead there', async ({ page }) => {
     const all = lightbox(page, 'all');
     await all.host.getByRole('link', { name: 'Plum' }).click();

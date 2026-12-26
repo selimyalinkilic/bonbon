@@ -1,0 +1,97 @@
+---
+title: 'Video'
+description: 'A video player around your own video element, with the same controls in every browser.'
+---
+
+import TryIt from '../../components/TryIt.astro';
+import VideoDemo from '../../components/VideoDemo.astro';
+import { videoDemos } from '../../demos/video.ts';
+
+`@bonbon-ui/video` is a package of its own, so apps without videos do not load it. Turn its parts on and off:
+
+<TryIt
+  tag="bb-video"
+  options={[
+    { text: 'Speed', attribute: 'speed', on: true },
+    { text: 'Skip 2 seconds', attribute: 'skip', value: '2', on: true },
+    { text: 'Small window', attribute: 'pip', on: true },
+    { text: 'Download', attribute: 'download', on: true },
+    { text: 'No volume', attribute: 'no-volume' },
+    { text: 'No full screen', attribute: 'no-fullscreen' },
+    { text: 'No keys', attribute: 'no-keys' },
+  ]}
+>
+  <div class="video-demo" style="inline-size: 100%" set:html={videoDemos.everything} />
+</TryIt>
+
+```sh
+npm install @bonbon-ui/video bonbon-ui
+```
+
+```js
+import '@bonbon-ui/video'; // <bb-video>
+```
+
+## Your video
+
+Put your own `video` element inside, with everything it can do: `source`, `track`, `poster`, `loop`, `preload`. Keep `controls` on it; they are there until the script is, and the player then takes their place.
+
+<VideoDemo name="plain" />
+
+One video with sound pauses the other; `mix` lets it play along.
+
+## Captions
+
+Add a `track`, and the button appears. With several of them there is a menu of languages, too. `default` shows them from the start.
+
+<VideoDemo name="captions" />
+
+## Speed and skipping
+
+<VideoDemo name="speed" />
+
+## Autoplay
+
+Browsers let a video begin by itself only when it is `muted`. `no-volume` leaves out the sound buttons, which such a video does not need. The pause button stays: people must be able to stop what moves by itself.
+
+<VideoDemo name="silent" />
+
+## Attributes
+
+| Attribute       | What it does                                                        |
+| --------------- | ------------------------------------------------------------------- |
+| `label`         | the name of the player for screen readers                           |
+| `skip`          | two buttons that go back and forward by this many seconds           |
+| `speed`         | a menu with speeds from 0.5 to 2                                    |
+| `pip`           | a button for the small window above other pages, where there is one |
+| `download`      | a link that saves the file                                          |
+| `mix`           | plays along with other videos                                       |
+| `no-volume`     | no sound buttons                                                    |
+| `no-fullscreen` | no full screen                                                      |
+| `no-keys`       | no keys of its own                                                  |
+
+Listen to the `video` for `play`, `pause`, `ended` and all its other events. `bb-speed` tells the new `rate`, and `toggle()` plays or pauses. `data-state` is `idle`, `active`, `complete` or `invalid`.
+
+For streams (HLS, DASH), give your `video` to a library such as hls.js; the player does not mind.
+
+## Frameworks
+
+| Package              | Import                                                                  |
+| -------------------- | ----------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Video } from '@bonbon-ui/react/video'`                        |
+| `@bonbon-ui/vue`     | `import { BbVideo } from '@bonbon-ui/vue/video'`                        |
+| `@bonbon-ui/svelte`  | `import { Video } from '@bonbon-ui/svelte/video'`                       |
+| `@bonbon-ui/angular` | `import { BONBON_VIDEO } from '@bonbon-ui/angular/video'`               |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/video'` for the types of the tag |
+
+## Keyboard
+
+The keys work while the focus is in the player.
+
+| Key           | What it does                 |
+| ------------- | ---------------------------- |
+| Space, `k`    | plays and pauses             |
+| Left, Right   | 5 seconds back or forward    |
+| Up, Down      | louder, quieter              |
+| Home, End     | to the beginning or the end  |
+| `m`, `c`, `f` | sound, captions, full screen |

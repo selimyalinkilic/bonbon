@@ -138,6 +138,7 @@ Per framework:
 - `bb-editor` (`@bonbon-ui/editor`): Form-associated rich text editor whose value is JSON of a fixed schema, never HTML.
 - `bb-rich-text` (`@bonbon-ui/editor/rich-text`): Viewer for the JSON of bb-editor that never writes foreign HTML.
 - `bb-lightbox` (`@bonbon-ui/lightbox`): Opens the pictures and videos behind its links in a modal viewer, with slideshow, zoom, thumbnails and full screen; without script the links still work.
+- `bb-video` (`@bonbon-ui/video`): Gives a native video the same controls in every browser: position, volume, captions, speed, full screen; without script the browser shows its own.
 
 <!-- /bonbon:generated:components -->
 
@@ -243,6 +244,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-editor`          | `valid`, `invalid`                          |
 | `bb-rich-text`       | `idle`, `invalid`                           |
 | `bb-lightbox`        | `open`, `closed`                            |
+| `bb-video`           | `idle`, `active`, `complete`, `invalid`     |
 
 <!-- /bonbon:generated:states -->
 

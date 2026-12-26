@@ -23,7 +23,8 @@
     "./dist/index.js",
     "./dist/generated/*.js",
     "./dist/editor/*",
-    "./dist/lightbox/*"
+    "./dist/lightbox/*",
+    "./dist/video/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -39,6 +40,10 @@
     "./lightbox": {
       "types": "./dist/lightbox/index.d.ts",
       "default": "./dist/lightbox/index.js"
+    },
+    "./video": {
+      "types": "./dist/video/index.d.ts",
+      "default": "./dist/video/index.js"
     },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
@@ -61,12 +66,14 @@
   "peerDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "bonbon-ui": "workspace:*",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
@@ -80,6 +87,9 @@
       "optional": true
     },
     "@bonbon-ui/lightbox": {
+      "optional": true
+    },
+    "@bonbon-ui/video": {
       "optional": true
     }
   }

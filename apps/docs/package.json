@@ -25,6 +25,7 @@
     "@bonbon-ui/email": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",
+    "@bonbon-ui/video": "workspace:*",
     "astro": "catalog:",
     "bonbon-ui": "workspace:*"
   },

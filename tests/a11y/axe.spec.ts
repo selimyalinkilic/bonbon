@@ -24,6 +24,7 @@ const pages = [
   'combobox',
   'file-drop',
   'editor',
+  'video',
   'time-picker',
   'sidebar',
   'field-group',

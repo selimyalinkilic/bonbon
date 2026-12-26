@@ -61,6 +61,12 @@ export const styles = css`
   .zoomable [part~='picture'] {
     cursor: zoom-in;
   }
+  .pulls [part~='picture'] {
+    cursor: grab;
+  }
+  .pulls [part~='picture'].held {
+    cursor: grabbing;
+  }
   [part~='stage'].zoomed {
     overflow: clip;
     cursor: grab;

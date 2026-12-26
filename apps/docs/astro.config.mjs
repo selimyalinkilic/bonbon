@@ -72,6 +72,7 @@ export default defineConfig({
           label: 'Resources',
           items: [
             { slug: 'lightbox' },
+            { slug: 'video' },
             { slug: 'editor' },
             { slug: 'icons' },
             { slug: 'email' },
