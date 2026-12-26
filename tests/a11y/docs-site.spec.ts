@@ -176,6 +176,24 @@ test('blocks: the frame follows the width that is chosen and the theme of the pa
   await expect(inner.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('blocks: every one has its code for React and Vue', async ({ page }) => {
+  await page.goto(`${base}/blocks/`);
+  const links = await page
+    .locator('.blk-list a')
+    .evaluateAll((all) => [...new Set(all.map((one) => one.getAttribute('href')!))]);
+  expect(links.length).toBeGreaterThan(25);
+  for (const link of links) {
+    await page.goto(`${base}${link}`, { waitUntil: 'commit' });
+    await expect(page.locator('pre[data-language="tsx"]')).toContainText('export function');
+    await expect(page.locator('pre[data-language="vue"]')).toContainText('<template>');
+  }
+  await page.getByRole('tab', { name: 'Vue' }).click();
+  await expect(page.locator('pre[data-language="vue"]')).toBeVisible();
+  // The choice stays for the next block.
+  await page.goto(`${base}/blocks/hero/`);
+  await expect(page.locator('pre[data-language="vue"]')).toBeVisible();
+});
+
 test('blocks: every small picture is in the middle of its card and has no scrollbar', async ({
   page,
 }) => {

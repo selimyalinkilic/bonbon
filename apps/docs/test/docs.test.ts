@@ -9,6 +9,7 @@ import { grouped, mdx, renderComponentPage, renderTestContractPage } from '../sc
 import { skillFrontMatter, skillProblems, turkishText } from '../scripts/verify-pages.ts';
 import { nameOf, parts } from '../src/component-groups.ts';
 import { demos } from '../src/demos/index.ts';
+import { unknownAttributes } from './attributes.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const skill = readFileSync(
@@ -65,4 +66,8 @@ test('the consumer skill has valid front matter and covers every tag and state',
 test('finds Turkish text on a page, but not in its scripts', () => {
   assert.deepEqual(turkishText('<p>Save</p><script>const a = "Aç, kapat, değiş";</script>'), []);
   assert.deepEqual(turkishText('<p>Save</p><p>Değişiklikler</p>'), ['Değişiklikler']);
+});
+
+test('the site uses only attributes that the elements have', () => {
+  assert.deepEqual(unknownAttributes(resolve(here, '../src')), []);
 });

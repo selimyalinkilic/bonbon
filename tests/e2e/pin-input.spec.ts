@@ -26,6 +26,20 @@ test('fills its boxes and tells when it is done', async ({ page }) => {
   await expect(host).toHaveAttribute('data-done', '123456');
 });
 
+test('tells of the last character before it says that it is done', async ({ page }) => {
+  const field = page.locator('bb-pin-input').first();
+  await field.evaluate((el) => {
+    const heard: string[] = [];
+    Object.assign(window, { heard });
+    for (const name of ['input', 'bb-complete']) el.addEventListener(name, () => heard.push(name));
+  });
+  await field.getByRole('textbox').click();
+  await page.keyboard.type('123456');
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { heard: string[] }).heard.slice(-2)))
+    .toEqual(['input', 'bb-complete']);
+});
+
 test('hides a secret, and twelve boxes fit', async ({ page }) => {
   await pinInput(page, 'secret').input.fill('1234');
   await expect(page.getByTestId('secret__control').locator('.dot')).toHaveCount(4);

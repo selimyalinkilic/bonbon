@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig, type Plugin } from 'vite';
 
+import { blocksPlugin } from './blocks-plugin.ts';
+
 const root = dirname(fileURLToPath(import.meta.url));
 const VIRTUAL = 'virtual:bb-pages';
 const RESOLVED = `\0${VIRTUAL}`;
@@ -55,7 +57,8 @@ function pagesPlugin(): Plugin {
 
 export default defineConfig({
   root,
-  plugins: [pagesPlugin()],
+  plugins: [pagesPlugin(), blocksPlugin(resolve(root, '../docs/src/blocks'))],
+  resolve: { dedupe: ['react', 'react-dom', 'vue'] },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

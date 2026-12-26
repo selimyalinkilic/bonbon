@@ -29,6 +29,8 @@ export const itemStyles = css`
     border-block-end: var(--bb-line-width, 2px) solid var(--bb-line);
   }
   [part~='base'] {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
   }
@@ -47,21 +49,31 @@ export const itemStyles = css`
     font: inherit;
     text-align: start;
     text-decoration: none;
-    transition: background-color var(--bb-dur-fade) var(--bb-ease-calm);
   }
   a[part~='row'],
   button[part~='row'] {
     cursor: pointer;
     touch-action: manipulation;
   }
+  /* Lies behind the whole row, so that it is one area to press, up to and below the end slot. */
+  :is(a, button)[part~='row']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    transition: background-color var(--bb-dur-fade) var(--bb-ease-calm);
+  }
   [part~='row']:focus-visible {
+    outline: none;
+  }
+  [part~='row']:focus-visible::before {
     /* Inside: the frame of the list cuts off what is outside. */
     outline: var(--bb-focus-width, 3px) solid var(--bb-ink);
     outline-offset: -5px;
     border-radius: var(--bb-radius-sm);
   }
   @media (hover: hover) {
-    :host(:not([current])) :is(a, button):not(:disabled):hover {
+    :host(:not([current])) :is(a, button):not(:disabled):hover::before {
       background: color-mix(in srgb, var(--bb-accent) 35%, transparent);
     }
   }
@@ -100,6 +112,10 @@ export const itemStyles = css`
     flex: none;
     /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
     margin-inline-end: var(--bb-space-4) !important;
+  }
+  /* These do nothing themselves: a press on them is one on the row. */
+  slot[name='end']::slotted(:is(bb-badge, bb-icon, bb-kbd, bb-avatar)) {
+    pointer-events: none;
   }
   @media (forced-colors: active) {
     :host([current]) [part~='base'] {

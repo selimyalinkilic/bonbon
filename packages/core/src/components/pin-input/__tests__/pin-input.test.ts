@@ -1,5 +1,5 @@
 /** Unit tests for bb-pin-input. */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { BbPinInput } from '../class.js';
 import '../index.js';
@@ -39,7 +39,7 @@ describe('bb-pin-input', () => {
     expect(input(el).value).toBe('1234');
     expect(sent()).toEqual(['1234']);
     expect(el.checkValidity()).toBe(true);
-    expect(done).toEqual(['1234']);
+    await vi.waitFor(() => expect(done).toEqual(['1234']));
   });
 
   it('takes letters when asked, and draws dots for a secret', async () => {
@@ -56,6 +56,8 @@ describe('bb-pin-input', () => {
     el.addEventListener('bb-complete', () => done++);
     el.value = '1234';
     await settled(el);
+    // The event has a task of its own.
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(done).toBe(0);
   });
 });
