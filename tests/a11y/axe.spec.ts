@@ -21,6 +21,7 @@ const pages = [
   'textarea',
   'slider',
   'number-field',
+  'combobox',
   'segmented',
   'tabs',
   'tooltip',

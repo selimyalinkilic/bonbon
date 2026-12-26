@@ -15,17 +15,18 @@ import { uniqueId } from '../../internal/id.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { Typeahead } from '../../internal/typeahead.js';
 
+import { listStyles } from './list.styles.js';
 import { optionStyles, styles } from './select.styles.js';
 import { strings } from './select.strings.js';
 
 const CHEVRON = 'M6 9l6 6 6-6';
 
 /**
- * One choice of a `bb-select`; the select owns selection, focus and the ARIA wiring.
+ * One choice of a `bb-select` or `bb-combobox`, which owns selection, focus and the ARIA wiring.
  * Seçeneklerden biri.
  *
  * @tag bb-option
- * @summary Option (role option) of a bb-select list, with a check that draws on when selected.
+ * @summary Option (role option) of a bb-select or bb-combobox list, with a check that draws on when selected.
  * @state selected | unselected
  * @testid-part option check
  * @motion check draws on, background fade
@@ -47,7 +48,7 @@ export class BbOption extends BonbonElement {
   /** The value submitted when this option is chosen. */
   declare value: string;
   declare disabled: boolean;
-  /** Set by `bb-select`; change the select's `value` instead. */
+  /** Set by the list it is in; change the `value` of that instead. */
   declare selected: boolean;
 
   constructor() {
@@ -127,7 +128,7 @@ export class BbOption extends BonbonElement {
  * @fires {CustomEvent<undefined>} bb-close - The list closed
  */
 export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
-  static override styles = [BonbonElement.styles, styles];
+  static override styles = [BonbonElement.styles, styles, listStyles];
   static override strings = strings;
   static override shadowRootOptions: ShadowRootInit = {
     mode: 'open',

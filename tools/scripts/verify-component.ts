@@ -16,7 +16,15 @@ import { bonbonRules } from '../cem/validate.ts';
 import { assertDsd, renderComponent } from '../../tests/ssr/harness.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const BIG = new Set(['dialog', 'drawer', 'menu', 'select', 'toast']);
+/** Gzip budget in KB of the components that may be larger than 6 KB. */
+const BIG: Readonly<Record<string, number>> = {
+  combobox: 12,
+  dialog: 9,
+  drawer: 9,
+  menu: 9,
+  select: 9,
+  toast: 9,
+};
 
 interface Check {
   name: string;
@@ -106,7 +114,7 @@ export async function verify(name: string): Promise<Check[]> {
     add('ssr smoke', false, error instanceof Error ? error.message : String(error));
   }
 
-  const budget = (BIG.has(name) ? 9 : 6) * 1024;
+  const budget = (BIG[name] ?? 6) * 1024;
   try {
     const size = await gzipBytes(join(dir, 'index.ts'));
     add('size', size <= budget, `${size} B gzip (budget ${budget} B)`);

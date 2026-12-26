@@ -1,0 +1,67 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-combobox.stories';
+
+<Meta of={Stories} />
+
+# Combobox
+
+A text field that filters a list of options while you type.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for long lists people know by name, like countries or cities.
+**Don't:** use it for a handful of options; `bb-select` or `bb-radio-group` shows them without typing. It does not accept values that are not in the list either; use `bb-input` for free text.
+
+## Filtering
+
+An option stays when its label contains the typed text. Case and accents do not matter: `mexico` finds México. The first match is active, so Enter picks it.
+
+Text that is only a search is not kept. Leaving the field picks the option with exactly that label, or brings the last choice back. An emptied field removes the choice.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                       | Values                                                  |
+| ------------------------------- | ------------------------------------------------------- |
+| `value`                         | value of the chosen `bb-option`; empty without a choice |
+| `label`, `description`, `error` | text, or the slot of the same name                      |
+| `placeholder`                   | text                                                    |
+| `clearable`                     | boolean; shows a clear button while an option is chosen |
+| `required`, `disabled`          | boolean                                                 |
+| `size`                          | `sm`, `md`, `lg`                                        |
+| `name`                          | as on a native input                                    |
+
+Slots: the options, `start` for an icon and `empty` for the message when nothing matches.
+
+Events: `input` and `change` when the choice changes, not while typing; `bb-open`, `bb-close` and `bb-clear`. `data-state` is `open` or `closed`; `data-value`, `data-empty`, `data-focused` and `data-invalid` are set on the host.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__control`, `x__input`, `x__clear`, `x__toggle`, `x__listbox`, `x__empty`, `x__start`, `x__description`, `x__error`.
+
+## Accessibility
+
+The input is a `combobox` that controls a `listbox`; the focus stays in the input while the arrow keys move through the options. A status region reads how many options are left. The arrow button is for pointers and touch, so it is not a tab stop.
+
+## Motion
+
+The list unfolds from the field and the options follow one after another.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

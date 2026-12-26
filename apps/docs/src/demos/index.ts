@@ -171,6 +171,16 @@ export const demos: Record<string, DemoDef> = {
   'bb-segment': segmented,
   'bb-segmented': segmented,
   'bb-select': select,
+  'bb-combobox': {
+    html: `<bb-combobox label="Country" placeholder="Type to search" clearable>
+  <bb-option value="br">Brazil</bb-option>
+  <bb-option value="ca">Canada</bb-option>
+  <bb-option value="fr">France</bb-option>
+  <bb-option value="jp">Japan</bb-option>
+  <bb-option value="mx">México</bb-option>
+  <bb-option value="tr">Türkiye</bb-option>
+</bb-combobox>`,
+  },
   'bb-number-field': {
     html: `<bb-number-field label="Cups" value="2" min="0" max="12"></bb-number-field>
 <bb-number-field label="Weight" value="1.5" min="0" step="0.5" description="Hold a button to go on."><span slot="end">kg</span></bb-number-field>`,

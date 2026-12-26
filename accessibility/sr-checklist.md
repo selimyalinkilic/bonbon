@@ -23,6 +23,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 
 - `bb-input`: description and error are read once; the error is read when it appears.
 - `bb-textarea`: the same, and the counter is read with the description.
+- `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.
 - `bb-slider`: name, value with its unit and the limits are read; each arrow key reads the new value once.
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.

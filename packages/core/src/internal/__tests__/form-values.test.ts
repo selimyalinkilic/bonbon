@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import '../../components/checkbox/index.js';
+import '../../components/combobox/index.js';
 import '../../components/input/index.js';
 import '../../components/radio/index.js';
 import '../../components/segmented/index.js';
@@ -52,6 +53,13 @@ const cases: {
     name: 'bb-select',
     markup: `<bb-select name="x" label="X" required>
       <bb-option value="a">A</bb-option><bb-option value="b">B</bb-option></bb-select>`,
+    act: click('[value="b"]'),
+    value: 'b',
+  },
+  {
+    name: 'bb-combobox',
+    markup: `<bb-combobox name="x" label="X" required>
+      <bb-option value="a">A</bb-option><bb-option value="b">B</bb-option></bb-combobox>`,
     act: click('[value="b"]'),
     value: 'b',
   },
