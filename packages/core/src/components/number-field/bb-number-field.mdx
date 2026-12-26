@@ -1,0 +1,68 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-number-field.stories';
+
+<Meta of={Stories} />
+
+# Number field
+
+A field for a number with buttons to step it up and down. The digits that change roll to the new value.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for an amount people adjust a little, like cups or nights.
+**Don't:** use it for a phone number, a postal code or a card number; those are text, use `bb-input`.
+
+Set `min="0"` when the number cannot be negative: phones then show the number pad, which has no minus key.
+
+## Units and decimals
+
+The `start` and `end` slots hold a currency sign or a unit. Numbers are read and written the way the page language does: `1.234,5` in Turkish, `1,234.5` in English.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+A typed number outside the limits is not changed for the user; the field says what is wrong.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                          | Values                                                     |
+| ---------------------------------- | ---------------------------------------------------------- |
+| `value`                            | number; `null` while the field is empty or holds no number |
+| `min`, `max`                       | number; no limit without them                              |
+| `step`                             | number; 1, and 0 allows any value                          |
+| `label`, `description`, `error`    | text, or the slot of the same name                         |
+| `placeholder`                      | text                                                       |
+| `required`, `readonly`, `disabled` | boolean                                                    |
+| `size`                             | `sm`, `md`, `lg`                                           |
+| `name`                             | as on a native input                                       |
+
+Events: `input` on every change, `change` when the user is done: after typing, after a press, or when a held button is let go. `data-state` is `valid` or `invalid`; `data-empty` and `data-focused` are set on the host.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__control`, `x__input`, `x__decrement`, `x__increment`, `x__start`, `x__end`, `x__description`, `x__error`.
+
+## Accessibility
+
+The input is a `spinbutton` with its value and limits. Arrow keys step by one, Page Up and Page Down by ten steps. The buttons are for pointers and touch, so they are not tab stops. Rolling digits are hidden from screen readers.
+
+## Motion
+
+On a step the changed digits roll up when the number grows and down when it shrinks. Typing does not animate.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

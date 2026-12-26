@@ -20,6 +20,7 @@ const pages = [
   'input',
   'textarea',
   'slider',
+  'number-field',
   'segmented',
   'tabs',
   'tooltip',

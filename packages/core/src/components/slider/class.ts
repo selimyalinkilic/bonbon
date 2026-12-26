@@ -10,22 +10,10 @@ import { HostLabelMixin } from '../../internal/host-label.js';
 import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { formatNumber } from '../../internal/intl.js';
+import { decimals, toNumber } from '../../internal/number.js';
 
 import { strings } from './slider.strings.js';
 import { styles } from './slider.styles.js';
-
-/** Frameworks may set a property to a string, as a native input allows. */
-const toNumber = (value: unknown, fallback: number): number => {
-  if (value === null || value === undefined || value === '') return fallback;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : fallback;
-};
-
-/** Digits after the point: 2 for 0.25, 7 for 1e-7. */
-const decimals = (value: number): number => {
-  const [, digits = '', exponent = '0'] = /(?:\.(\d+))?(?:e([+-]\d+))?$/.exec(String(value)) ?? [];
-  return Math.min(100, Math.max(0, digits.length - Number(exponent)));
-};
 
 /**
  * A slider that picks a number from a range, with a thumb that springs to its place.
