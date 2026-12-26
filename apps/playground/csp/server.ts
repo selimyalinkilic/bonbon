@@ -54,11 +54,14 @@ const load = async <T>(file: string): Promise<T> =>
   (await import(pathToFileURL(join(CORE_DIST, file)).href)) as T;
 
 /** Every element tag in the manifest with its module directory name. */
+/** `src/components/accordion/class.ts` holds `bb-accordion-item` too. */
+const folderOf = (path = ''): string => /components\/([^/]+)\//.exec(path)?.[1] ?? '';
+
 export function elementsOf(cem: Cem): { tag: string; dir: string }[] {
   const out: { tag: string; dir: string }[] = [];
   for (const mod of cem.modules ?? []) {
     for (const decl of mod.declarations ?? []) {
-      if (decl.tagName) out.push({ tag: decl.tagName, dir: decl.tagName.replace(/^bb-/, '') });
+      if (decl.tagName) out.push({ tag: decl.tagName, dir: folderOf(mod.path) });
     }
   }
   return out.sort((a, b) => a.tag.localeCompare(b.tag));

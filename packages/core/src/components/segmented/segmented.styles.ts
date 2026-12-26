@@ -79,7 +79,9 @@ export const segmentStyles = css`
   [part~='segment'] {
     display: block;
     padding: var(--_pad-block) var(--_pad-inline);
-    white-space: nowrap;
+    /* Breaks only where the row has no room for the whole label. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
     /* Label colors swap at a fraction of the slide. */
     transition: color calc(var(--bb-dur) * 0.3) var(--bb-ease-calm);
   }

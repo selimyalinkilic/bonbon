@@ -121,6 +121,26 @@ test.describe('simple components fit a phone', () => {
   }
 });
 
+test('long labels of a segmented control wrap instead of leaving their box', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, 'segmented');
+  await page.evaluate(() => {
+    document.body.innerHTML = `<bb-segmented value="a">
+      <bb-segment value="a">Notifications</bb-segment>
+      <bb-segment value="b">Integrations</bb-segment>
+      <bb-segment value="c">Appearance</bb-segment>
+    </bb-segmented>`;
+  });
+  const host = page.locator('bb-segmented');
+  await expect(host).toHaveAttribute('data-ready', '');
+  const [box, last] = await Promise.all([
+    host.boundingBox(),
+    page.locator('bb-segment').last().boundingBox(),
+  ]);
+  expect(last!.x + last!.width).toBeLessThanOrEqual(box!.x + box!.width);
+  await expectNoSidewaysScroll(page);
+});
+
 test.describe('bb-button on a phone', () => {
   test.beforeEach(async ({ page }) => {
     await open(page, 'button');
