@@ -7,7 +7,9 @@
     <script type="module" src="/src/setup.ts"></script>
   </head>
   <body>
-    <main style="display: grid; gap: 16px; justify-items: start">
+    <main
+      style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: start"
+    >
       <h1>Combobox</h1>
       <form data-testid="form" style="display: grid; gap: 16px">
         <bb-combobox
@@ -31,6 +33,22 @@
         <bb-option data-testid="apple" value="apple">Apple</bb-option>
         <bb-option data-testid="pear" value="pear">Pear</bb-option>
       </bb-combobox>
+      <form data-testid="many-form" style="max-inline-size: 100%">
+        <bb-combobox
+          data-testid="many"
+          name="many"
+          label="Teams"
+          placeholder="Add a team"
+          value="design"
+          multiple
+          clearable
+        >
+          <bb-option data-testid="design" value="design">Design</bb-option>
+          <bb-option data-testid="sales" value="sales">Sales</bb-option>
+          <bb-option data-testid="support" value="support">Support</bb-option>
+          <bb-option data-testid="finance" value="finance">Finance</bb-option>
+        </bb-combobox>
+      </form>
       <bb-combobox data-testid="wrong" label="Color" error="Pick another one" size="lg">
         <bb-option value="red">Red</bb-option>
       </bb-combobox>

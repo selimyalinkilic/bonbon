@@ -10,6 +10,33 @@ export const styles = css`
     padding-inline-end: var(--bb-space-2);
     cursor: text;
   }
+  .row,
+  [part~='tags'] {
+    display: contents;
+  }
+  /* Chips and text share the lines; the buttons stay at the end of the field. */
+  :host([multiple]) {
+    inline-size: 24rem;
+    max-inline-size: 100%;
+  }
+  :host([multiple]) .row {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-inline-size: 0;
+    padding-block: 5px;
+  }
+  :host([multiple]) [part~='control'] {
+    flex: 1 1 4rem;
+  }
+  :host([multiple]) [part~='input'] {
+    block-size: calc(var(--_h) - 2 * var(--bb-line-width, 2px) - 10px);
+  }
+  bb-chip {
+    animation: pop var(--bb-dur) var(--bb-ease);
+  }
   [part~='input'] {
     text-overflow: ellipsis;
   }

@@ -100,6 +100,7 @@ const COMPONENTS = [
   'indicator',
   'input',
   'kbd',
+  'lightbox',
   'list',
   'loading-dots',
   'marquee',
@@ -174,9 +175,11 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   'password-input': 10 * KB,
   // Built on bb-input, whose code it carries.
   'masked-input': 10 * KB,
-  // Shares the module of bb-select for bb-option, and the bb-input styles.
-  combobox: 12 * KB,
+  // Shares the module of bb-select for bb-option, the bb-input styles and bb-chip.
+  combobox: 15 * KB,
   dialog: 9 * KB,
+  // Built on bb-dialog, whose code it carries.
+  lightbox: 9 * KB,
   drawer: 9 * KB,
   // Carries the bb-input styles.
   'file-drop': 9 * KB,

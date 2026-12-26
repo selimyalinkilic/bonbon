@@ -6,7 +6,7 @@
  * - Disabled controls get `dispatchEvent('click')` so the click reaches the component unfiltered.
  * - No fixed waits: assertions retry, and the list is awaited through its `data-state`.
  */
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
 
 import { expect, option, select, setMotion } from '../../packages/testing/src/main.js';
 
@@ -252,4 +252,72 @@ test('the closed field shows the icon of the chosen option', async ({ page }) =>
   await expect(icon).toHaveText('M');
   await choose('None');
   await expect(icon).toHaveCount(0);
+});
+
+test.describe('bb-select multiple', () => {
+  test.beforeEach(async ({ page }) => {
+    await setMotion(page, 'reduced');
+    await page.goto('/pages/select.html');
+  });
+  const value = (page: Page) =>
+    page.getByTestId('many').evaluate((el) => (el as HTMLElement & { value: string }).value);
+
+  test('starts with every option marked selected and tells how many there are', async ({
+    page,
+  }) => {
+    expect(await value(page)).toBe('nuts,honey');
+    await expect(page.getByTestId('many__value')).toHaveText('Nuts, Honey');
+    await expect(page.getByTestId('many__count')).toHaveText('2');
+    await expect(page.getByTestId('many__trigger')).toHaveAccessibleName('Toppings Nuts, Honey');
+  });
+
+  test('a click adds or removes an option and the list stays open', async ({ page }) => {
+    let changes = 0;
+    await page.exposeFunction('changed', () => changes++);
+    await page
+      .getByTestId('many')
+      .evaluate((el) =>
+        el.addEventListener('change', () => (window as unknown as { changed(): void }).changed()),
+      );
+    await page.getByTestId('many__trigger').click();
+    await expect(page.getByTestId('many__listbox')).toHaveAttribute('aria-multiselectable', 'true');
+    await page.getByTestId('many-mint').click();
+    await page.getByTestId('many-nuts').click();
+    await page.getByTestId('many-off').click({ force: true });
+    await expect(page.getByTestId('many')).toHaveAttribute('data-state', 'open');
+    expect(await value(page)).toBe('honey,mint');
+    await expect(page.getByTestId('many-mint')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('many-nuts')).toHaveAttribute('aria-selected', 'false');
+    await expect.poll(() => changes).toBe(2);
+  });
+
+  test('Space chooses, Tab only leaves, a letter only opens', async ({ page }) => {
+    await page.getByTestId('many__trigger').focus();
+    await page.keyboard.press('m');
+    await expect(page.getByTestId('many')).toHaveAttribute('data-state', 'open');
+    expect(await value(page)).toBe('nuts,honey');
+    await expect(page.getByTestId('many-mint')).toHaveAttribute('data-active', '');
+    await page.keyboard.press('Space');
+    expect(await value(page)).toBe('nuts,honey,mint');
+    await page.keyboard.press('Tab');
+    await expect(page.getByTestId('many')).toHaveAttribute('data-state', 'closed');
+    expect(await value(page)).toBe('nuts,honey,mint');
+  });
+
+  test('a form gets one entry per value, and a reset brings the first ones back', async ({
+    page,
+  }) => {
+    const sent = () =>
+      page.getByTestId('many').evaluate((el) => {
+        const form = document.createElement('form');
+        el.replaceWith(form);
+        form.append(el);
+        const all = () => new FormData(form).getAll('many');
+        const before = all();
+        (el as HTMLElement & { value: string }).value = 'mint';
+        form.reset();
+        return { before, after: (el as HTMLElement & { value: string }).value };
+      });
+    expect(await sent()).toEqual({ before: ['nuts', 'honey'], after: 'nuts,honey' });
+  });
 });

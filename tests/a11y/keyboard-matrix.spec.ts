@@ -147,6 +147,12 @@ const closeButton = (key: string) => async (page: Page) => {
   await press(page, key);
   await expectProp(page, 'd', 'open', false);
 };
+const inLightbox = (key: string, index: number) => async (page: Page) => {
+  await press(page, 'Enter');
+  await expectProp(page, 'l', 'open', true);
+  await press(page, key);
+  await expectProp(page, 'l', 'index', index);
+};
 const toastAction = (key: string) => async (page: Page) => {
   await page.locator('#t').getByRole('button', { name: /close/i }).focus();
   await press(page, key);
@@ -1010,6 +1016,35 @@ const matrix: Record<string, Matrix> = {
       Space: closeButton('Space'),
     },
   },
+  lightbox: {
+    html: `<bb-lightbox id="l">${['a', 'b', 'c'].map((id) => `<a id="${id}" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='${id}'/%3E"><img alt="${id}" width="40" height="40"></a>`).join('')}</bb-lightbox>`,
+    start: 'b',
+    keys: {
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expectProp(page, 'l', 'open', true);
+        await expectProp(page, 'l', 'index', 1);
+      },
+      ArrowRight: inLightbox('ArrowRight', 2),
+      ArrowLeft: inLightbox('ArrowLeft', 0),
+      Home: inLightbox('Home', 0),
+      End: inLightbox('End', 2),
+      Escape: async (page) => {
+        await inLightbox('ArrowRight', 2)(page);
+        await press(page, 'Escape');
+        await expectProp(page, 'l', 'open', false);
+        await expectFocus(page, 'c');
+      },
+      Tab: async (page) => {
+        await press(page, 'Enter');
+        await expectProp(page, 'l', 'open', true);
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Tab');
+          expect(await focused(page)).not.toMatch(/^[abc]$/);
+        }
+      },
+    },
+  },
   drawer: {
     html: `<button id="opener">Open</button><bb-drawer id="d"><span slot="heading">Title</span><button id="in">In</button></bb-drawer>`,
     start: 'opener',
@@ -1242,7 +1277,7 @@ const matrix: Record<string, Matrix> = {
     },
   },
   combobox: {
-    html: `<form id="f">${around('<bb-combobox id="s" label="City"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option><bb-option value="denizli">Denizli</bb-option></bb-combobox>')}</form>`,
+    html: `<bb-combobox id="m" label="Cities" multiple value="ankara,bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-combobox><form id="f">${around('<bb-combobox id="s" label="City"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option><bb-option value="denizli">Denizli</bb-option></bb-combobox>')}</form>`,
     start: 's',
     keys: {
       'Printable characters': async (page) => {
@@ -1275,6 +1310,11 @@ const matrix: Record<string, Matrix> = {
         await press(page, 'PageUp');
         await press(page, 'Enter');
         await expectProp(page, 's', 'value', 'ankara');
+      },
+      Backspace: async (page) => {
+        await page.locator('#m input').focus();
+        await press(page, 'Backspace');
+        await expectProp(page, 'm', 'value', 'ankara');
       },
       Enter: async (page) => {
         await page.locator('#f').evaluate((form) =>

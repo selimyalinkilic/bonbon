@@ -14,6 +14,7 @@ import { startOf } from '../../internal/chosen.js';
 import { uniqueId } from '../../internal/id.js';
 import { setPopoverOpen } from '../../internal/popover.js';
 import { Typeahead } from '../../internal/typeahead.js';
+import { formValues, splitValues, toggleValue } from '../../internal/values.js';
 
 import { listStyles } from './list.styles.js';
 import { optionStyles, styles } from './select.styles.js';
@@ -105,7 +106,7 @@ export class BbOption extends BonbonElement {
  * @tag bb-select
  * @summary Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
  * @state open | closed
- * @testid-part trigger icon value chevron listbox
+ * @testid-part trigger icon value count chevron listbox
  * @motion list unfolds from the trigger (clip-path and scale-y), options stagger in, chevron flips, check draws on
  * @since 0.1.0
  * @model value (input, change)
@@ -118,6 +119,7 @@ export class BbOption extends BonbonElement {
  * @csspart trigger - The button that shows the value and opens the list
  * @csspart icon - A copy of the `start` content of the chosen option
  * @csspart value - The selected label or the placeholder
+ * @csspart count - How many options are chosen, with `multiple` and more than one
  * @csspart chevron - The arrow that flips while open
  * @csspart listbox - The popover with the options
  * @cssprop --bb-select-block-size - Height of the trigger
@@ -135,6 +137,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   };
   static override properties = {
     value: { type: String },
+    multiple: { type: Boolean, reflect: true },
     label: { type: String },
     placeholder: { type: String },
     size: { type: String, reflect: true },
@@ -145,8 +148,10 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     _hasLabelSlot: { state: true },
   };
 
-  /** Value of the chosen option; empty when nothing is chosen. */
+  /** Value of the chosen option, with `multiple` several with commas between; empty when nothing is chosen. */
   declare value: string;
+  /** Several options can be chosen; the list stays open while choosing. */
+  declare multiple: boolean;
   /** Visible label (use the `label` slot for rich content). */
   declare label: string;
   /** Shown while nothing is chosen. */
@@ -172,6 +177,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   constructor() {
     super();
     this.value = '';
+    this.multiple = false;
     this.label = '';
     this.placeholder = '';
     this.size = 'md';
@@ -198,6 +204,12 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     this.#cleanup = undefined;
     this.#wasOpen = false;
     this.#typeahead.reset();
+  }
+
+  /** The chosen values, one or several. */
+  get values(): string[] {
+    if (this.multiple) return splitValues(this.value);
+    return this.value === '' ? [] : [this.value];
   }
 
   get #trigger(): HTMLButtonElement | null {
@@ -230,25 +242,25 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     if (!this.#initialised && options.length > 0) {
       this.#initialised = true;
       // An option marked `selected` in markup sets the initial value.
-      const preset = options.find((o) => o.hasAttribute('selected') && !o.disabled);
-      if (preset && this.value === '') {
-        this.value = preset.value;
-        this.#defaultValue = preset.value;
+      const preset = options
+        .filter((o) => o.hasAttribute('selected') && !o.disabled)
+        .slice(0, this.multiple ? undefined : 1);
+      if (preset.length > 0 && this.value === '') {
+        this.value = preset.map((o) => o.value).join(',');
+        this.#defaultValue = this.value;
       }
     }
-    let text = '';
-    for (const option of options) {
-      const on = option.value === this.value && this.value !== '';
-      option.selected = on;
-      if (on) text = option.label;
-    }
-    this._text = text;
-    this._icon = startOf(options.find((o) => o.selected));
+    const { values } = this;
+    for (const option of options) option.selected = values.includes(option.value);
+    const chosen = options.filter((o) => o.selected);
+    this._text = chosen.map((o) => o.label).join(', ');
+    this._icon = chosen.length === 1 ? startOf(chosen[0]) : [];
     options.forEach((option, i) => option.style.setProperty('--bb-i', String(i)));
   }
 
   #syncForm(): void {
-    this.setFormValue(this.value, this.value);
+    const value = this.multiple ? formValues(this.name, this.values) : this.value;
+    this.setFormValue(value, this.value);
     if (this.required && this.value === '') {
       this.setValidity({ valueMissing: true }, this.t('required'), this.#trigger ?? undefined);
     } else {
@@ -258,7 +270,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('_open')) this.setState(this._open ? 'open' : 'closed');
-    if (changed.has('value')) {
+    if (changed.has('value') || changed.has('multiple')) {
       // First: it may adopt the value of an option marked `selected`, which `data-value` must show.
       if (!this.served) this.#syncOptions();
       if (this.value) this.setAttribute('data-value', this.value);
@@ -266,8 +278,8 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     }
     this.toggleAttribute('data-empty', this._text === '');
     this.setCustomState('open', this._open);
-    if (!isServer && (changed.has('value') || changed.has('required') || changed.has('disabled')))
-      this.#syncForm();
+    const formed = ['value', 'multiple', 'name', 'required', 'disabled'] as const;
+    if (!isServer && formed.some((key) => changed.has(key))) this.#syncForm();
     if (changed.has('disabled') && this.disabled) this._open = false;
   }
 
@@ -288,6 +300,9 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   }
 
   protected override updated(changed: PropertyValues<this>): void {
+    // Client only, like the role it belongs to.
+    if (this.multiple) this.#listbox?.setAttribute('aria-multiselectable', 'true');
+    else this.#listbox?.removeAttribute('aria-multiselectable');
     if (isServer || !changed.has('_open') || this._open === this.#wasOpen) return;
     this.#wasOpen = this._open;
     const listbox = this.#listbox;
@@ -355,13 +370,14 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     active?.scrollIntoView({ block: 'nearest' });
   }
 
-  #openList(target: 'selected' | 'first' | 'last' = 'selected'): void {
+  #openList(target: 'selected' | 'first' | 'last' | BbOption = 'selected'): void {
     if (this.disabled || this._open) return;
     this._open = true;
     const options = this.#options();
     let index = options.findIndex((o) => o.selected && !o.disabled);
     if (target === 'first' || index < 0) index = options.findIndex((o) => !o.disabled);
     if (target === 'last') index = options.findLastIndex((o) => !o.disabled);
+    if (typeof target === 'object') index = options.indexOf(target);
     // The popover is shown in `updated`; the active option is only a pointer until then.
     void this.updateComplete.then(() => this.#setActive(index));
   }
@@ -384,9 +400,10 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
 
   #commit(option: BbOption | undefined): void {
     if (!option || option.disabled) return;
-    const changed = option.value !== this.value;
-    this.value = option.value;
-    this._open = false;
+    const value = this.multiple ? toggleValue(this.value, option.value) : option.value;
+    const changed = value !== this.value;
+    this.value = value;
+    if (!this.multiple) this._open = false;
     if (changed) {
       this.#syncForm(); // handlers read the form, and the next render is too late
       emitChange(this);
@@ -460,7 +477,8 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
         const hit = this.#typeahead.match(key, labels, current);
         if (hit >= 0) {
           event.preventDefault();
-          this.#commit(options[hit]);
+          if (this.multiple) this.#openList(options[hit]);
+          else this.#commit(options[hit]);
         }
       }
       return;
@@ -473,8 +491,9 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
         return;
       case 'ArrowUp':
         event.preventDefault();
-        if (event.altKey) this.#commit(this.#options()[this.#active]);
-        else this.#move(-1);
+        if (!event.altKey) this.#move(-1);
+        else if (this.multiple) this.#closeList();
+        else this.#commit(this.#options()[this.#active]);
         return;
       case 'Home':
         event.preventDefault();
@@ -503,7 +522,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
         return;
       case 'Tab':
         // Choose the active option and let focus move on.
-        if (this.#active >= 0) this.#commit(this.#options()[this.#active]);
+        if (this.#active >= 0 && !this.multiple) this.#commit(this.#options()[this.#active]);
         else this.#closeList();
         return;
       default:
@@ -529,6 +548,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const labelled = Boolean(this.label) || this._hasLabelSlot;
     const name = this.ariaLabel || undefined;
+    const count = this.multiple ? this.values.length : 0;
     const shown = this._text || this.placeholder || this.t('placeholder');
     return html`<div class="root">
       <span class="label" id="label" ?hidden=${!labelled}
@@ -555,6 +575,7 @@ export class BbSelect extends FormControlMixin(HostLabelMixin(BonbonElement)) {
           >${this._icon.length > 0 ? html`<span part="icon" data-testid=${testid('icon')}>${this._icon}</span>` : nothing}</slot
         >
         <span part="value" id="value" data-testid=${testid('value')}>${shown}</span>
+        ${count > 1 ? html`<span part="count" aria-hidden="true" data-testid=${testid('count')}>${count}</span>` : nothing}
         <svg part="chevron" viewBox="0 0 24 24" aria-hidden="true" data-testid=${testid('chevron')}>
           ${svg`<path d=${CHEVRON}></path>`}
         </svg>

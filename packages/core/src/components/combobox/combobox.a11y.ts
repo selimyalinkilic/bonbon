@@ -9,17 +9,24 @@ export const a11y = {
     { key: 'PageUp', expect: 'when open, moves ten options up' },
     {
       key: 'Enter',
-      expect: 'when open, selects the active option and closes; when closed, submits the form',
+      expect:
+        'when open, selects the active option and closes (with multiple it adds or removes the option and stays open); when closed, submits the form',
     },
     { key: 'Escape', expect: 'closes the list and brings the chosen label back' },
-    { key: 'Tab', expect: 'selects the active option, closes the list and moves on' },
+    {
+      key: 'Tab',
+      expect:
+        'selects the active option, closes the list and moves on; with multiple it only closes',
+    },
+    { key: 'Backspace', expect: 'with multiple and no text, removes the last chosen option' },
   ],
-  roles: ['combobox', 'listbox', 'option'],
+  roles: ['combobox', 'listbox', 'option', 'group'],
   aria: [
     'aria-expanded, aria-controls and aria-autocomplete on the input',
     'aria-activedescendant on the input points to the active option',
     'aria-selected on each option',
     'a status region reads how many options are left',
+    'aria-multiselectable on the listbox with multiple; adding and removing are announced',
     'aria-invalid and aria-errormessage while an error is shown',
   ],
 } as const;

@@ -108,6 +108,11 @@ export const listStyles = css`
     }
   }
 
+  /* Chosen options that follow each other stay apart. */
+  :host([multiple]) ::slotted(bb-option:not(:first-child)) {
+    margin-block-start: 2px;
+  }
+
   @media (forced-colors: active) {
     [part~='listbox'] {
       border-color: CanvasText;

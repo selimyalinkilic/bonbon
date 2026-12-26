@@ -2,6 +2,7 @@ import { html, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { emitChange } from '../../internal/events.js';
+import { formValues } from '../../internal/values.js';
 import '../chip/index.js';
 import { BbInput } from '../input/class.js';
 
@@ -86,9 +87,7 @@ export class BbTagInput extends BbInput {
 
   /** One entry per tag under the same name, like a multiple select. */
   protected override formValue(): string | FormData {
-    const data = new FormData();
-    if (this.name) for (const tag of this.tags) data.append(this.name, tag);
-    return data;
+    return formValues(this.name, this.tags);
   }
 
   #set(tags: string[], said: string): void {

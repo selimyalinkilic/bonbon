@@ -96,6 +96,19 @@ export const styles = css`
   :host([data-empty]) [part~='value'] {
     color: var(--bb-ink-2);
   }
+  /* The text is cut when it is long; the number is not. */
+  [part~='count'] {
+    flex: none;
+    min-inline-size: 1.5rem;
+    box-sizing: border-box;
+    padding-inline: var(--bb-space-1);
+    border-radius: var(--bb-radius-pill);
+    background: var(--bb-accent);
+    color: var(--bb-on-accent);
+    font: var(--bb-text-label);
+    line-height: 1.5rem;
+    text-align: center;
+  }
   [part~='chevron'] {
     flex: none;
     inline-size: 1.25em;

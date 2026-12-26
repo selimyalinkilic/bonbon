@@ -39,12 +39,15 @@ Text that is only a search is not kept. Leaving the field picks the option with 
 | Attribute                       | Values                                                  |
 | ------------------------------- | ------------------------------------------------------- |
 | `value`                         | value of the chosen `bb-option`; empty without a choice |
+| `multiple`                      | boolean; every chosen option becomes a chip             |
 | `label`, `description`, `error` | text, or the slot of the same name                      |
 | `placeholder`                   | text                                                    |
 | `clearable`                     | boolean; shows a clear button while an option is chosen |
 | `required`, `disabled`          | boolean                                                 |
 | `size`                          | `sm`, `md`, `lg`                                        |
 | `name`                          | as on a native input                                    |
+
+With `multiple` the list stays open while choosing, `value` holds the values with commas between (so a value cannot contain a comma), the property `values` gives a list and a form sends one entry per value. Backspace in the empty field removes the last one.
 
 Slots: the options, `start` for an icon and `empty` for the message when nothing matches.
 

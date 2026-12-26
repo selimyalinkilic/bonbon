@@ -66,6 +66,15 @@ const select: DemoDef = {
 </bb-select>`,
   more: [
     {
+      title: 'Several choices',
+      html: `<bb-select label="Toppings" placeholder="Pick some" value="nuts,honey" multiple>
+  <bb-option value="nuts">Nuts</bb-option>
+  <bb-option value="honey">Honey</bb-option>
+  <bb-option value="mint">Mint</bb-option>
+  <bb-option value="berries">Berries</bb-option>
+</bb-select>`,
+    },
+    {
       title: 'With pictures',
       html: `<bb-select label="Drink" value="coffee">
   <bb-option value="coffee"><span slot="start" aria-hidden="true">☕️</span>Coffee</bb-option>
@@ -254,6 +263,17 @@ export const demos: Record<string, DemoDef> = {
   <bb-option value="mx">México</bb-option>
   <bb-option value="pt">Portugal</bb-option>
 </bb-combobox>`,
+    more: [
+      {
+        title: 'Several choices',
+        html: `<bb-combobox label="Teams" placeholder="Add a team" value="design,sales" multiple clearable>
+  <bb-option value="design">Design</bb-option>
+  <bb-option value="sales">Sales</bb-option>
+  <bb-option value="support">Support</bb-option>
+  <bb-option value="finance">Finance</bb-option>
+</bb-combobox>`,
+      },
+    ],
   },
   'bb-alert': {
     stack: true,
@@ -775,6 +795,15 @@ export const demos: Record<string, DemoDef> = {
 </div>`,
       },
     ],
+  },
+  'bb-lightbox': {
+    html: `<bb-lightbox label="From the shop">
+  <div style="display:flex;flex-wrap:wrap;gap:1rem">
+    <a href="/demo/lake.svg" data-caption="The lake behind the roastery"><img src="/demo/lake.svg" alt="A lake between hills" width="160" /></a>
+    <a href="/demo/shop-kettle.svg"><img src="/demo/shop-kettle.svg" alt="A kettle with a long neck" width="160" /></a>
+    <a href="/demo/shop-mug.svg" data-caption="Our tall mug, 350 ml"><img src="/demo/shop-mug.svg" alt="A tall mug" width="160" /></a>
+  </div>
+</bb-lightbox>`,
   },
   'bb-compare': {
     stack: true,
