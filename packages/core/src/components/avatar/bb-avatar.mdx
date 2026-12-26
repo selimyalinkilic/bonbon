@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-avatar.stories';
+
+<Meta of={Stories} />
+
+# Avatar
+
+A person as a picture, or as initials on a color that belongs to the name.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** show who wrote or owns something, next to the name or with the name as its label.
+**Don't:** use it as a button without a name; wrap it in a `bb-button` with an `aria-label`.
+
+The same name always gets the same pastel. Set `data-accent` to choose one yourself. When the picture is missing or fails, the initials stay.
+
+`bb-avatar-group` overlaps avatars; the ones over `max` become a number. It sets the `size` of its avatars.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute      | Values                                                     |
+| -------------- | ---------------------------------------------------------- |
+| `name`         | text; gives initials, color and accessible name            |
+| `src`          | address of the picture                                     |
+| `size`         | `sm`, `md`, `lg` (also on the group)                       |
+| `status`       | `online`, `away`, `busy`                                   |
+| `label`, `max` | on `bb-avatar-group`: its name, and the most avatars shown |
+
+No events. `data-state` is `idle` without a picture, else `loading`, `ready` or `missing`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__image`, `x__status`; on the group `x__base`, `x__more`.
+
+## Accessibility
+
+The avatar is an image named by `name` and the status. Without both it is hidden from assistive technology. The status differs in shape too, not only in color.
+
+## Motion
+
+The picture fades in over the initials. In a group the avatar under the pointer rises.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

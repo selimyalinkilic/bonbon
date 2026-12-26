@@ -181,6 +181,42 @@ export const demos: Record<string, DemoDef> = {
   <bb-option value="tr">Türkiye</bb-option>
 </bb-combobox>`,
   },
+  'bb-alert': {
+    html: `<bb-alert heading="New version" closable>Reload the page to get it.</bb-alert>
+<bb-alert variant="error" heading="Payment failed">Your card was declined.<bb-button slot="action" size="sm">Try again</bb-button></bb-alert>`,
+  },
+  'bb-avatar': {
+    html: `<bb-avatar name="Ada Lovelace" status="online"></bb-avatar>
+<bb-avatar name="Grace Hopper" status="away"></bb-avatar>
+<bb-avatar name="Alan Turing" status="busy"></bb-avatar>`,
+  },
+  'bb-avatar-group': {
+    html: `<bb-avatar-group label="Team" max="3">
+  <bb-avatar name="Ada Lovelace"></bb-avatar>
+  <bb-avatar name="Grace Hopper"></bb-avatar>
+  <bb-avatar name="Alan Turing"></bb-avatar>
+  <bb-avatar name="Katherine Johnson"></bb-avatar>
+  <bb-avatar name="Edsger Dijkstra"></bb-avatar>
+</bb-avatar-group>`,
+  },
+  'bb-chip': {
+    html: `<bb-chip removable>Coffee</bb-chip>
+<bb-chip removable variant="neutral">Tea</bb-chip>
+<bb-chip>Water</bb-chip>`,
+  },
+  'bb-divider': {
+    html: `<bb-divider></bb-divider>
+<bb-divider label="or"></bb-divider>
+<bb-divider variant="dashed"></bb-divider>`,
+  },
+  'bb-kbd': {
+    html: `<span>Search with <bb-kbd keys="Mod+K"></bb-kbd></span>
+<span>New line with <bb-kbd keys="Shift+Enter"></bb-kbd></span>`,
+  },
+  'bb-skeleton': {
+    html: `<bb-skeleton shape="circle"></bb-skeleton>
+<bb-skeleton lines="3"></bb-skeleton>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },

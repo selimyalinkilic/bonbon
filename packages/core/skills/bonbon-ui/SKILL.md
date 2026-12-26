@@ -49,16 +49,22 @@ Per framework:
 
 - `bb-accordion` (`bonbon-ui/accordion`): Group of accordion items, optionally exclusive.
 - `bb-accordion-item` (`bonbon-ui/accordion`): Collapsible section with a heading, indicator and spring-open content.
+- `bb-alert` (`bonbon-ui/alert`): Inline message with an icon, a heading, actions and an optional close button.
+- `bb-avatar` (`bonbon-ui/avatar`): Round picture of a person with initials as the fallback and an optional status.
+- `bb-avatar-group` (`bonbon-ui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
 - `bb-card` (`bonbon-ui/card`): Article card with media, header, body and footer; optionally one block link.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
+- `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-dialog` (`bonbon-ui/dialog`): Native dialog with a cancelable close request, spring entrance and a finished exit before after-close.
+- `bb-divider` (`bonbon-ui/divider`): Horizontal or vertical separator with an optional label.
 - `bb-drawer` (`bonbon-ui/drawer`): Side panel or bottom sheet with a focus trap, a cancelable close request and swipe to close on touch.
 - `bb-file-drop` (`bonbon-ui/file-drop`): Form-associated file field: drop or choose files, check type, size and count, remove them again.
 - `bb-icon` (`bonbon-ui/icon`): Line icon with optional draw, flip, shake, spin, pop and press animations.
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
+- `bb-kbd` (`bonbon-ui/kbd`): Keyboard shortcut as key caps; `Mod` is Command on a Mac and Control elsewhere.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
 - `bb-menu` (`bonbon-ui/menu`): Menu button (APG): a trigger and a popover of actions with arrow keys, typeahead and focus return.
 - `bb-menu-item` (`bonbon-ui/menu`): Action (role menuitem) of a bb-menu, or a setting that turns on and off with type checkbox.
@@ -71,6 +77,7 @@ Per framework:
 - `bb-segment` (`bonbon-ui/segmented`): Option of a segmented control; the label inverts when it is selected.
 - `bb-segmented` (`bonbon-ui/segmented`): Form-associated radio group rendered as a segmented control with a sliding indicator.
 - `bb-select` (`bonbon-ui/select`): Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.
+- `bb-skeleton` (`bonbon-ui/skeleton`): Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.
 - `bb-slider` (`bonbon-ui/slider`): Form-associated slider for a number in a range, with a springy thumb.
 - `bb-switch` (`bonbon-ui/switch`): Form-associated on/off switch with a thumb that stretches while held.
 - `bb-tab` (`bonbon-ui/tabs`): Tab button (role tab) that selects the panel with the same value.
@@ -97,16 +104,22 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | ------------------- | --------------------------------------- |
 | `bb-accordion`      | `idle`                                  |
 | `bb-accordion-item` | `open`, `closed`                        |
+| `bb-alert`          | `open`, `closed`                        |
+| `bb-avatar`         | `idle`, `loading`, `ready`, `missing`   |
+| `bb-avatar-group`   | `idle`                                  |
 | `bb-badge`          | `idle`                                  |
 | `bb-button`         | `idle`, `loading`                       |
 | `bb-card`           | `idle`                                  |
 | `bb-checkbox`       | `checked`, `unchecked`, `indeterminate` |
+| `bb-chip`           | `idle`                                  |
 | `bb-combobox`       | `open`, `closed`                        |
 | `bb-dialog`         | `open`, `closed`                        |
+| `bb-divider`        | `idle`                                  |
 | `bb-drawer`         | `open`, `closed`                        |
 | `bb-file-drop`      | `valid`, `invalid`                      |
 | `bb-icon`           | `ready`, `missing`                      |
 | `bb-input`          | `valid`, `invalid`                      |
+| `bb-kbd`            | `idle`                                  |
 | `bb-loading-dots`   | `loading`                               |
 | `bb-menu`           | `open`, `closed`                        |
 | `bb-menu-item`      | `idle`, `checked`, `unchecked`          |
@@ -119,6 +132,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-segment`        | `active`, `inactive`                    |
 | `bb-segmented`      | none                                    |
 | `bb-select`         | `open`, `closed`                        |
+| `bb-skeleton`       | `loading`                               |
 | `bb-slider`         | `idle`                                  |
 | `bb-switch`         | `on`, `off`                             |
 | `bb-tab`            | `active`, `inactive`                    |

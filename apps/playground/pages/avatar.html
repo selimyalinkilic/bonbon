@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-avatar</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px">
+      <h1>Avatar</h1>
+      <div>
+        <bb-avatar data-testid="ada" name="Ada Lovelace" status="online"></bb-avatar>
+        <bb-avatar
+          data-testid="photo"
+          name="Grace Hopper"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='teal'/%3E%3C/svg%3E"
+          status="away"
+        ></bb-avatar>
+        <bb-avatar
+          data-testid="broken"
+          name="Alan Turing"
+          src="data:image/png,broken"
+          status="busy"
+        ></bb-avatar>
+        <bb-avatar data-testid="nobody"></bb-avatar
+        ><bb-avatar data-testid="large" name="İpek" size="lg"></bb-avatar>
+      </div>
+      <bb-avatar-group data-testid="team" label="Team" max="3" size="sm"
+        ><bb-avatar name="Ada Lovelace"></bb-avatar><bb-avatar name="Grace Hopper"></bb-avatar
+        ><bb-avatar name="Alan Turing"></bb-avatar><bb-avatar name="Katherine Johnson"></bb-avatar
+        ><bb-avatar name="Edsger Dijkstra"></bb-avatar
+      ></bb-avatar-group>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-alert.stories';
+
+<Meta of={Stories} />
+
+# Alert
+
+A message that stays in the page, next to what it is about.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put it above the form or section it speaks of.
+**Don't:** use it for a short confirmation; `bb-toast` does that and goes away.
+
+Set `live` on a message that you add while the page is open, so that screen readers read it. A message that is there from the start does not need it.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute  | Values                                                        |
+| ---------- | ------------------------------------------------------------- |
+| `variant`  | `info`, `success`, `warning`, `error`                         |
+| `heading`  | text, or the slot of the same name                            |
+| `closable` | boolean; shows a close button                                 |
+| `live`     | boolean; announces the message, an error at once              |
+| `hidden`   | as on every element; remove it to show a closed message again |
+
+Event: `bb-close` after the message closed; it is `hidden` then. It does not bubble. Slots: the message, `heading` and `action`. `data-state` is `open` or `closed`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__icon`, `x__heading`, `x__close`.
+
+## Accessibility
+
+The icon has a name for each kind of message, so the kind is not told by color alone. After closing, move the focus yourself when the message held it.
+
+## Motion
+
+A closed message folds, and what follows moves up.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -1,0 +1,55 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-kbd.stories';
+
+<Meta of={Stories} />
+
+# Kbd
+
+Keys to press, drawn as key caps.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** write shortcuts with it in help texts and menus.
+**Don't:** use it for code; that is `<code>`.
+
+`Mod` is ⌘ on a Mac and Ctrl elsewhere, `Alt` is ⌥ or Alt. The server renders the second; the browser corrects it after the first paint.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| `keys`    | keys joined by `+`: letters, `Mod`, `Ctrl`, `Shift`, `Alt`, `Enter`, `Esc`, `Space`, `Up`, `Down`, `Left`, `Right` |
+
+No events. The default slot takes one key instead of `keys`. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+Symbols are read as the names of their keys.
+
+## Motion
+
+It does not move.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

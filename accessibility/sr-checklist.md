@@ -23,6 +23,10 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 
 - `bb-input`: description and error are read once; the error is read when it appears.
 - `bb-textarea`: the same, and the counter is read with the description.
+- `bb-alert`: the kind and the text are read; a live one is read when it appears.
+- `bb-avatar`: name and status are read once; a group reads its name and how many more there are.
+- `bb-chip`: the remove button is read with the text of its chip; the focus lands on the next one.
+- `bb-kbd`: symbols are read as key names.
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.
