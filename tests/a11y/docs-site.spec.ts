@@ -145,3 +145,43 @@ test('blocks: the frame follows the width that is chosen and the theme of the pa
   await page.evaluate(() => (document.documentElement.dataset['theme'] = 'dark'));
   await expect(inner.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
+
+test('blocks: every small picture is in the middle of its card and has no scrollbar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/blocks/`);
+  const cards = page.locator('.blk-thumb');
+  for (const card of await cards.all()) {
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('iframe')).toHaveAttribute('data-placed', '');
+  }
+  const measure = () =>
+    cards.evaluateAll((all) =>
+      all.flatMap((card) => {
+        const frame = card.querySelector('iframe')!;
+        const inner = frame.contentDocument!;
+        const block = inner.body.firstElementChild!;
+        const outer = card.getBoundingClientRect();
+        const at = frame.getBoundingClientRect();
+        const scale = at.width / frame.offsetWidth;
+        const boxes = [...block.children].map((child) => child.getBoundingClientRect());
+        const top = at.top + Math.min(...boxes.map((b) => b.top)) * scale - outer.top;
+        const bottom = outer.bottom - at.top - Math.max(...boxes.map((b) => b.bottom)) * scale;
+        const problems = [];
+        // A block that is taller than its card is cut off below on purpose.
+        if (bottom > 0 && top > 0 && Math.abs(top - bottom) > 6)
+          problems.push(`${frame.title}: ${Math.round(top)} above, ${Math.round(bottom)} below`);
+        if (inner.documentElement.scrollHeight > frame.offsetHeight + 1)
+          problems.push(`${frame.title}: scrolls`);
+        return problems;
+      }),
+    );
+  await expect.poll(measure).toEqual([]);
+});
+
+test('the old examples lead to the blocks', async ({ page }) => {
+  await page.goto(`${base}/examples/`);
+  await expect(page).toHaveURL(/\/blocks\/$/);
+});

@@ -253,7 +253,7 @@ Use `bb-icon` with a `name`. Register the icons you need (`registerIcons({ iconC
 
 ## Email
 
-`@bonbon-ui/email` exports pure functions that return email-safe HTML: `renderEmail(template, props, { locale })` returns `{ html, text, warnings }`. Templates: welcome, verify-email, password-reset, receipt, weekly-digest, notification, each in `tr` and `en`. Layout is table based, shadows become borders, dark mode uses `prefers-color-scheme` rules.
+`@bonbon-ui/email` exports pure functions that return email-safe HTML: `renderEmail(template, props, { locale })` returns `{ html, text, warnings }`. Templates: welcome, verify-email, password-reset, receipt, weekly-digest, notification. Layout is table based, shadows become borders, dark mode uses `prefers-color-scheme` rules.
 
 ## Do and don't
 

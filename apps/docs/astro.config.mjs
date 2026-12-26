@@ -11,6 +11,8 @@ const mobileOnly = { attrs: { class: 'bb-mobile-only' } };
 
 export default defineConfig({
   site,
+  // The examples became blocks; old links still arrive.
+  redirects: { '/examples': '/blocks/' },
   integrations: [
     starlight({
       title: 'bonbonUI',
@@ -34,7 +36,6 @@ export default defineConfig({
         { label: 'Docs', link: '/getting-started/', ...mobileOnly },
         { label: 'Components', link: '/components/', ...mobileOnly },
         { label: 'Blocks', link: '/blocks/', ...mobileOnly },
-        { label: 'Examples', link: '/examples/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
         {
           label: 'Getting started',

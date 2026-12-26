@@ -64,9 +64,9 @@ import { blockGroups } from '../blocks/index.ts';
     font-size: var(--sl-text-sm);
   }
   .blk-thumb {
-    container-type: inline-size;
+    position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border: 2px solid var(--bb-line);
     border-radius: var(--bb-radius-md);
     background: var(--bb-bg);
@@ -78,14 +78,20 @@ import { blockGroups } from '../blocks/index.ts';
     translate: -2px -2px;
     box-shadow: var(--bb-shadow-rest);
   }
-  /* A page 1100 pixels wide, made as small as the card. */
+  /* A page 940 pixels wide. `frames.ts` makes it as small as the card and puts it in the middle. */
   .blk-thumb iframe {
-    inline-size: 1100px;
-    block-size: 690px;
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: 940px;
+    block-size: 530px;
     border: 0;
     transform-origin: 0 0;
-    scale: calc(100cqi / 1100px);
+    opacity: 0;
     pointer-events: none;
+    transition: opacity var(--bb-dur-fade) var(--bb-ease-calm);
+  }
+  .blk-thumb iframe[data-placed] {
+    opacity: 1;
   }
 </style>
 
