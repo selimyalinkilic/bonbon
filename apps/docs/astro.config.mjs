@@ -29,7 +29,6 @@ export default defineConfig({
       sidebar: [
         { label: 'Examples', link: '/examples/', ...mobileOnly },
         { label: 'Playground', link: '/playground/', ...mobileOnly },
-        { label: 'Storybook', link: '/storybook/', ...mobileOnly },
         {
           label: 'Getting started',
           items: [

@@ -1,7 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 
-// Same-site paths: the docs, Storybook and the playground are served side by side (`pnpm site`).
+// Same-site paths: the footer works on any host the docs are served from.
 const columns = [
   {
     title: 'Learn',
@@ -24,7 +24,6 @@ const columns = [
   {
     title: 'Try',
     links: [
-      ['Storybook', '/storybook/'],
       ['Examples', '/examples/'],
       ['Playground', '/playground/'],
       ['Testing', '/testing/'],

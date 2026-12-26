@@ -2,7 +2,7 @@
 
 Web Components with pastel fills, 2px dark borders, hard offset shadows that press down and spring motion. One set of elements for plain HTML, React, Vue, Svelte, Angular and Solid.
 
-[Documentation](https://bonbon.sylab.dev) · [Playground](https://bonbon.sylab.dev/playground/) · [Storybook](https://bonbon.sylab.dev/storybook/)
+[Documentation](https://bonbon.sylab.dev) · [Playground](https://bonbon.sylab.dev/playground/)
 
 - 26 components: buttons, form controls, dialog, drawer, menu, popover, toast, select, tabs and more
 - Dark mode, six accents, three motion characters
