@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-pin-input</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Pin input</h1>
+      <bb-pin-input data-testid="code" label="Code"></bb-pin-input>
+      <bb-pin-input data-testid="secret" label="PIN" length="4" masked></bb-pin-input>
+      <bb-pin-input data-testid="long" label="Long" length="12" letters></bb-pin-input>
+    </main>
+  </body>
+</html>

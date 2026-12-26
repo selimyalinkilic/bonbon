@@ -80,6 +80,10 @@ export const styles = css`
   :host([data-invalid]) [part~='trigger'] {
     border-color: var(--bb-pink);
   }
+  [part~='icon'] {
+    display: inline-flex;
+    flex: none;
+  }
   [part~='value'] {
     flex: 1;
     min-inline-size: 0;

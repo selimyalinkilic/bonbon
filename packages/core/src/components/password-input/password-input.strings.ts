@@ -1,0 +1,38 @@
+import { strings as input } from '../input/input.strings.js';
+
+export const strings = {
+  tr: {
+    ...input.tr,
+    caps: 'Caps Lock açık',
+    strength: 'Parola gücü',
+    level1: 'Zayıf',
+    level2: 'Orta',
+    level3: 'İyi',
+    level4: 'Güçlü',
+    length: 'En az {n} karakter',
+    upper: 'Bir büyük harf',
+    lower: 'Bir küçük harf',
+    number: 'Bir rakam',
+    symbol: 'Bir işaret',
+    met: 'tamam',
+    open: 'eksik',
+    rules: 'Parola kuralların hepsine uymuyor',
+  },
+  en: {
+    ...input.en,
+    caps: 'Caps Lock is on',
+    strength: 'Password strength',
+    level1: 'Weak',
+    level2: 'Fair',
+    level3: 'Good',
+    level4: 'Strong',
+    length: 'At least {n} characters',
+    upper: 'One capital letter',
+    lower: 'One small letter',
+    number: 'One digit',
+    symbol: 'One symbol',
+    met: 'done',
+    open: 'missing',
+    rules: 'The password does not follow all the rules',
+  },
+} as const;

@@ -45,3 +45,12 @@ export function resolveLang(el: Element, fallback = 'tr'): string {
   }
   return fallback;
 }
+
+/** Without case and accents, so that `mugla` finds `Muğla` and `istanbul` finds `İstanbul`. */
+export const fold = (text: string, lang: string): string =>
+  localeLower(text, lang)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/ı/g, 'i')
+    .replace(/\s+/g, ' ')
+    .trim();

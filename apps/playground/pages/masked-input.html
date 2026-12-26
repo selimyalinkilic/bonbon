@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-masked-input</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Masked input</h1>
+      <bb-masked-input data-testid="card" label="Card number"></bb-masked-input>
+      <bb-masked-input
+        data-testid="expiry"
+        format="expiry"
+        label="Valid until"
+        placeholder="MM / YY"
+      ></bb-masked-input>
+      <bb-masked-input data-testid="cvc" format="cvc" label="Security code"></bb-masked-input>
+      <bb-masked-input data-testid="iban" format="iban" label="IBAN"></bb-masked-input>
+      <bb-masked-input data-testid="own" mask="(###) ##-##" label="Own mask"></bb-masked-input>
+    </main>
+  </body>
+</html>

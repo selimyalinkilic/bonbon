@@ -1,0 +1,62 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-masked-input.stories';
+
+<Meta of={Stories} />
+
+# Masked input
+
+A text field that writes its value in a format while you type.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for card numbers, expiry dates, security codes, IBANs and codes with a fixed form.
+**Don't:** use it for phone numbers; `bb-phone-input` knows the countries.
+
+The value is what you store: digits without spaces for a card, `MM/YY` for an expiry date, an IBAN without spaces, and the characters without the signs for a mask of your own. In a mask `#` is a digit, `A` a letter and `*` either.
+
+Card numbers and IBANs are checked for typing errors (Luhn and mod 97). That does not say that the card exists: the payment provider does.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                               |
+| ---------------------------------------------- | ------------------------------------ |
+| `format`                                       | `card`, `expiry`, `cvc`, `iban`      |
+| `mask`                                         | own format, for example `##.##.####` |
+| `value`                                        | the plain value                      |
+| `label`, `description`, `error`, `placeholder` | text, as in `bb-input`               |
+| `size`                                         | `sm`, `md`, `lg`                     |
+| `name`, `required`, `disabled`, `readonly`     | form attributes, as in `bb-input`    |
+
+Events: `input`, `change`, `bb-clear`. Slots: `label`, `description`, `error`, `start`, `end`. `data-state` is `valid` or `invalid`. The property `brand` holds the card network.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__input`, `x__error`, `x__brand`.
+
+## Accessibility
+
+It is a native text input with the right keyboard on phones and `autocomplete` for saved cards. The network is written as text.
+
+## Motion
+
+The field lifts on focus and shakes with an error. The card network pops in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

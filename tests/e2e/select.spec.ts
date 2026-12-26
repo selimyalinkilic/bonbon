@@ -228,3 +228,28 @@ test.describe('bb-select', () => {
     });
   });
 });
+
+test('the closed field shows the icon of the chosen option', async ({ page }) => {
+  await page.goto('/pages/select.html');
+  await page.evaluate(() => {
+    const el = document.createElement('bb-select');
+    el.dataset['testid'] = 'icons';
+    el.setAttribute('label', 'Drink');
+    el.innerHTML =
+      '<bb-option value="tea"><i slot="start" id="t">T</i>Tea</bb-option><bb-option value="milk"><i slot="start">M</i>Milk</bb-option><bb-option value="none">None</bb-option>';
+    document.querySelector('main')!.append(el);
+  });
+  const icon = page.getByTestId('icons__icon');
+  await expect(icon).toHaveCount(0);
+  const choose = async (name: string) => {
+    await page.getByTestId('icons__trigger').click();
+    await page.getByTestId('icons').getByRole('option', { name }).click();
+  };
+  await choose('Tea');
+  await expect(icon).toHaveText('T');
+  await expect(page.locator('#t')).toHaveCount(1);
+  await choose('Milk');
+  await expect(icon).toHaveText('M');
+  await choose('None');
+  await expect(icon).toHaveCount(0);
+});

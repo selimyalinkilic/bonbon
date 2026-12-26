@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-tag-input</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Tag input</h1>
+      <bb-tag-input data-testid="tags" label="Keywords" value="tea,coffee"></bb-tag-input>
+      <bb-tag-input data-testid="few" label="At most two" max="2"></bb-tag-input>
+    </main>
+  </body>
+</html>

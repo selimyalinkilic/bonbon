@@ -12,4 +12,4 @@
 '@bonbon-ui/cli': minor
 ---
 
-First public release: 32 components as Web Components, design tokens with dark mode and six accents, an icon set, typed packages for React, Vue, Svelte, Angular and Solid, email templates, Playwright helpers and the `bonbon` command line.
+First public release: 38 components as Web Components, design tokens with dark mode and six accents, an icon set, typed packages for React, Vue, Svelte, Angular and Solid, email templates, Playwright helpers and the `bonbon` command line.

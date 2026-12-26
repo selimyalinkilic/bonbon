@@ -54,7 +54,9 @@ test('without a value the first tab and panel are the ones shown', async () => {
 test('a hostile value cannot leave the first-paint stylesheet', async () => {
   const value = '"]{}</style><script>alert(1)</script>&';
   const result = await renderComponent('tabs', { attrs: { value }, content: TABS });
-  const styles = [...result.html.matchAll(/<style>(:host\(:not\(\[data-ready\]\)\)[^<]*)<\/style>/g)];
+  const styles = [
+    ...result.html.matchAll(/<style>(:host\(:not\(\[data-ready\]\)\)[^<]*)<\/style>/g),
+  ];
   assert.equal(styles.length, 1, 'one first-paint <style>, closed where it was opened');
   assert.doesNotMatch(result.html, /<script>alert/);
   assert.doesNotMatch(styles[0]![1]!, /[<>&]/);

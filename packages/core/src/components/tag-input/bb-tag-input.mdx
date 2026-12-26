@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-tag-input.stories';
+
+<Meta of={Stories} />
+
+# Tag input
+
+A field for several short texts; each one becomes a chip.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for keywords, email addresses or names that people make up.
+**Don't:** use it to choose from a fixed list.
+
+Enter or a comma ends a tag, and so does leaving the field. Pasted lists are split at commas and lines. The value holds the tags with commas between; a form sends one entry per tag under the same name.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                                         |
+| ---------------------------------------------- | ---------------------------------------------- |
+| `value`                                        | `tea,coffee`; the property `tags` gives a list |
+| `max`                                          | most tags, 0 for no limit                      |
+| `clearable`                                    | boolean; shows a clear button                  |
+| `label`, `description`, `error`, `placeholder` | text, as in `bb-input`                         |
+| `size`                                         | `sm`, `md`, `lg`                               |
+| `name`, `required`, `disabled`, `readonly`     | form attributes, as in `bb-input`              |
+
+Events: `input`, `change`, `bb-clear`. Slots: `label`, `description`, `error`, `start`, `end`. `data-state` is `valid` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__tags`, `x__input`, `x__clear`, `x__error`.
+
+## Accessibility
+
+Every tag has a remove button named with its text. Backspace in the empty field removes the last one. Adding and removing are announced.
+
+## Motion
+
+The field lifts on focus and shakes with an error. A new tag pops in, a removed one shrinks away.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

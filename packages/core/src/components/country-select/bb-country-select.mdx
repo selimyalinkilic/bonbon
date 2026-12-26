@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-country-select.stories';
+
+<Meta of={Stories} />
+
+# Country select
+
+A list of the countries of the world with their flags; type to find one.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** store the value: it is the ISO code, for example `TR`.
+**Don't:** use it for languages; a flag is not a language.
+
+Names come from the browser in the language of the page. The list is only built when somebody uses the field. Flags are emoji; Windows shows the two letters of the country instead.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                                      | Values                                |
+| ---------------------------------------------- | ------------------------------------- |
+| `value`                                        | ISO 3166-1 alpha-2 code               |
+| `countries`                                    | only these, in this order: `NL BE LU` |
+| `clearable`                                    | boolean; shows a clear button         |
+| `label`, `description`, `error`, `placeholder` | text, as in `bb-input`                |
+| `size`                                         | `sm`, `md`, `lg`                      |
+| `name`, `required`, `disabled`                 | form attributes                       |
+
+Events: `input`, `change`. `data-state` is `valid` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__combobox`.
+
+## Accessibility
+
+It is a `bb-combobox` inside, with the same keys. Flags are hidden from assistive technology.
+
+## Motion
+
+The list unfolds from the field.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

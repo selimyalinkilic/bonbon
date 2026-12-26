@@ -19,7 +19,12 @@ button and a show/hide button for passwords. It takes part in forms (name, value
 ## API
 
 Attributes: `type`, `value`, `label`, `description`, `error`, `placeholder`, `required`, `disabled`,
-`readonly`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `name`, `size`, `clearable`, `reveal`.
+`readonly`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `name`, `size`, `clearable`, `reveal`,
+`inputmode`.
+
+`type="search"` shows a magnifier and a clear button; Escape clears the field. Fields for one kind of
+text have an element of their own: `bb-masked-input`, `bb-password-input`, `bb-pin-input`,
+`bb-phone-input`, `bb-country-select` and `bb-tag-input`.
 Events: `input`, `change`, `bb-clear`. Slots: `label`, `description`, `error`, `start`, `end`.
 `data-state` is `valid` or `invalid`; `data-empty` and `data-focused` are set on the host.
 

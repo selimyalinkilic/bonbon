@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-country-select</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Country select</h1>
+      <bb-country-select data-testid="country" label="Country" value="DE"></bb-country-select>
+      <bb-country-select
+        data-testid="few"
+        label="Benelux"
+        countries="NL BE LU"
+        required
+      ></bb-country-select>
+    </main>
+  </body>
+</html>
