@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-stepper.stories';
+
+<Meta of={Stories} />
+
+# Stepper
+
+Shows how far somebody is in a task with several steps.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for three to five steps with short names.
+**Don't:** use it for a percentage; that is `bb-progress`.
+
+`step` counts from 1; one more than there are steps means everything is done. With `navigable="done"` the finished steps are buttons, with `all` every step is. On a phone only the current step keeps its name when they stand side by side.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                | Values                   |
+| ------------------------ | ------------------------ |
+| `step`                   | current step, from 1     |
+| `orientation`            | `horizontal`, `vertical` |
+| `navigable`              | `none`, `done`, `all`    |
+| `label`                  | accessible name          |
+| `invalid`, `description` | on `bb-step`             |
+
+Event: `bb-step-change` with `{ step }`, cancelable. `data-state` of the stepper is `idle` or `complete`; of a step `inactive`, `active`, `complete` or `invalid`. A step has the slots `description` and `icon`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+It is a list. Done, current and faulty steps are read as words, and the current one has `aria-current="step"`.
+
+## Motion
+
+The line fills, the tick draws on and the current marker lifts.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

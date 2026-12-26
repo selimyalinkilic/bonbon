@@ -269,6 +269,44 @@ export const demos: Record<string, DemoDef> = {
     stack: true,
     html: `<bb-tag-input label="Keywords" value="tea,coffee,cocoa" placeholder="Add one"></bb-tag-input>`,
   },
+  'bb-pagination': {
+    stack: true,
+    html: `<bb-pagination page="5" total="20"></bb-pagination>
+<bb-pagination page="3" total="20" compact size="sm" label="Compact"></bb-pagination>`,
+  },
+  'bb-breadcrumbs': {
+    stack: true,
+    html: `<bb-breadcrumbs>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <span>Coffee</span>
+</bb-breadcrumbs>
+<bb-breadcrumbs max="2" label="Folded">
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#drinks">Drinks</a>
+  <span>Coffee</span>
+</bb-breadcrumbs>`,
+  },
+  'bb-stepper': {
+    stack: true,
+    html: `<bb-stepper step="2" navigable="done" style="inline-size:100%">
+  <bb-step>Cart</bb-step>
+  <bb-step description="Where to">Address</bb-step>
+  <bb-step>Payment</bb-step>
+</bb-stepper>`,
+  },
+  'bb-step': {
+    stack: true,
+    html: `<bb-stepper step="3" orientation="vertical">
+  <bb-step>Cart</bb-step>
+  <bb-step invalid description="The code is missing">Address</bb-step>
+  <bb-step>Payment</bb-step>
+</bb-stepper>`,
+  },
+  'bb-celebrate': {
+    html: `<bb-celebrate on="click"><bb-button>Place order</bb-button></bb-celebrate>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },

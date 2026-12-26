@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-stepper</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Stepper</h1>
+      <bb-stepper data-testid="order" step="2" navigable="done"
+        ><bb-step>Cart</bb-step><bb-step description="Where to">Address</bb-step
+        ><bb-step>Payment</bb-step><bb-step>Done</bb-step></bb-stepper
+      >
+      <bb-stepper data-testid="tall" step="2" orientation="vertical" label="Tall"
+        ><bb-step>Cart</bb-step><bb-step invalid description="The code is missing">Address</bb-step
+        ><bb-step>Payment</bb-step></bb-stepper
+      >
+    </main>
+  </body>
+</html>

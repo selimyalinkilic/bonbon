@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-celebrate.stories';
+
+<Meta of={Stories} />
+
+# Celebrate
+
+Throws confetti from what it holds.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** keep it for moments people worked for: an order, a goal, a finished course.
+**Don't:** let it be the only sign that something worked; say it in words too.
+
+With `on="click"` a click on the content starts it. From script call `celebrate()`, or set `active`: it is taken away again when the last piece is gone.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                        |
+| --------- | ----------------------------- |
+| `on`      | `manual`, `click`             |
+| `active`  | boolean; set it to throw once |
+| `count`   | pieces, at most 24            |
+| `spread`  | distance in px                |
+
+Method: `celebrate()`. Event: `bb-finish`; it does not bubble. `data-state` is `idle` or `active`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+The pieces are hidden from assistive technology and cannot be clicked.
+
+## Motion
+
+Under reduced motion the content blinks softly once instead.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
