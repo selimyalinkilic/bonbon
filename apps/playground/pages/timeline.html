@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-timeline</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Timeline</h1>
+      <bb-timeline data-testid="it" label="Order">
+        <bb-timeline-item time="Monday, 09:12" heading="Order placed"
+          >Two cups and a bag of beans.</bb-timeline-item
+        >
+        <bb-timeline-item time="Tuesday, 16:40" heading="On its way" status="current"
+          >The courier has your parcel.</bb-timeline-item
+        >
+        <bb-timeline-item time="Thursday" heading="Delivered" status="upcoming"></bb-timeline-item>
+      </bb-timeline>
+      <bb-timeline data-testid="both" align="alternate" label="Story"
+        ><bb-timeline-item heading="One">First</bb-timeline-item
+        ><bb-timeline-item heading="Two">Second</bb-timeline-item></bb-timeline
+      >
+    </main>
+  </body>
+</html>

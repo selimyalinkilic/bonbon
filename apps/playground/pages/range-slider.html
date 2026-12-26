@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-range-slider</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Range slider</h1>
+      <bb-range-slider data-testid="it" label="Price" value="20/80" show-value></bb-range-slider>
+      <bb-range-slider
+        data-testid="steps"
+        label="Rating"
+        min="1"
+        max="5"
+        value="2/4"
+      ></bb-range-slider
+      ><bb-range-slider data-testid="same" label="Same" value="50/50"></bb-range-slider>
+      <div dir="rtl">
+        <bb-range-slider data-testid="rtl" label="Right to left" value="25/75"></bb-range-slider>
+      </div>
+      <form data-testid="form">
+        <bb-range-slider
+          data-testid="tip"
+          name="tip"
+          label="Tip"
+          value="5/10"
+          max="20"
+        ></bb-range-slider
+        ><button type="reset" data-testid="reset" style="min-height: 44px">Reset</button>
+      </form>
+    </main>
+  </body>
+</html>

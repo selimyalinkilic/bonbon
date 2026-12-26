@@ -44,9 +44,14 @@ export function emitSolid(elements: ElementModel[]): Files {
     const modelHandler = modelEvent.includes('-')
       ? `a \`ref\` listener for ${q(modelEvent)}`
       : `an ${handlerName(modelEvent)} handler`;
-    return `${jsdoc([el.summary || el.description, mp ? `Two-way: pass ${q(`prop:${mp.name}`)} and ${modelHandler}.` : undefined])}export interface Bb${P}Attributes extends BonbonBaseAttributes {
-${[attrs, propNs, evNs].filter(Boolean).join('\n')}
-}`;
+    const doc = jsdoc([
+      el.summary || el.description,
+      mp ? `Two-way: pass ${q(`prop:${mp.name}`)} and ${modelHandler}.` : undefined,
+    ]);
+    const body = [attrs, propNs, evNs].filter(Boolean).join('\n');
+    return body
+      ? `${doc}export interface Bb${P}Attributes extends BonbonBaseAttributes {\n${body}\n}`
+      : `${doc}export type Bb${P}Attributes = BonbonBaseAttributes;`;
   });
   const map = elements.map((el) => `  ${q(el.tag)}: Bb${el.pascal}Attributes;`).join('\n');
   files.set(

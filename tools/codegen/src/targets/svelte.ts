@@ -159,7 +159,10 @@ ${elements
           `    ${q(handlerKey(e.name))}?: (event: ${e.detail ? `CustomEvent<${e.detail}>` : 'Event'}) => void;`,
       )
       .join('\n');
-    return `interface Bb${el.pascal}Attributes extends HTMLAttributes<HTMLElement> {\n${[attrs, evs].filter(Boolean).join('\n')}\n}`;
+    const body = [attrs, evs].filter(Boolean).join('\n');
+    return body
+      ? `interface Bb${el.pascal}Attributes extends HTMLAttributes<HTMLElement> {\n${body}\n}`
+      : `type Bb${el.pascal}Attributes = HTMLAttributes<HTMLElement>;`;
   })
   .join('\n\n')}
 

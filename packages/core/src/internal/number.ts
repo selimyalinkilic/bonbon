@@ -29,3 +29,14 @@ export function parseNumber(text: string, lang: string): number | null {
   t = t.replace(/[.,]/, '.');
   return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : Number.NaN;
 }
+
+/** The nearest value a native range input accepts, so both always agree. A step of 0 allows any. */
+export function fitStep(value: number, min: number, max: number, step: number): number {
+  const inside = Math.min(max, Math.max(min, toNumber(value, min)));
+  if (step === 0) return inside;
+  // The small addition takes back what a division like 0.3 / 0.1 loses.
+  const last = Math.floor((max - min) / step + 1e-9);
+  const steps = Math.min(last, Math.round((inside - min) / step + 1e-9));
+  // Rounding takes back what the sum loses; adding 0 turns -0 into 0.
+  return Number((min + steps * step).toFixed(Math.max(decimals(min), decimals(step)))) + 0;
+}

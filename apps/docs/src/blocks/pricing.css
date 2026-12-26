@@ -1,0 +1,46 @@
+.pricing {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+  text-align: center;
+}
+.pricing h2 {
+  margin: 0 0 var(--bb-space-5);
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.pricing-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--bb-space-5);
+  margin-block-start: var(--bb-space-6);
+  text-align: start;
+}
+.pricing-plans bb-card {
+  display: grid;
+}
+.pricing-best::part(base) {
+  background: color-mix(in srgb, var(--bb-lilac) 14%, var(--bb-surface));
+}
+.pricing-plans :is(h3, p, ul) {
+  margin: 0;
+}
+.pricing-price {
+  padding-block: var(--bb-space-4);
+}
+.pricing-price strong {
+  color: var(--bb-ink);
+  font: var(--bb-text-display);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+.pricing-plans ul {
+  padding-inline-start: 1.2em;
+}
+.pricing-plans li {
+  padding-block: var(--bb-space-1);
+}
+.pricing-plans li::marker {
+  color: var(--bb-ink);
+}

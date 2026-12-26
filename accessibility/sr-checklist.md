@@ -50,6 +50,16 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-copy-button`: "Copy, button"; after a press the status says "Copied".
 - `bb-download-button`: "Download, button"; the status says "Downloading", then "Downloaded".
 - `bb-context-menu`: the menu key opens "File, menu" with the first entry; after Escape the focus is on the area.
+- `bb-timeline`: "Order, list, 3 items"; the second heading says "On its way, now".
+- `bb-stat`: "Orders, 1,284, Up 12%".
+- `bb-chat-bubble`: "Maya, The parcel is here!, 09:41"; with `typing` "Writing".
+- `bb-compare`: "Room before and after, slider, 50%".
+- `bb-indicator`: "Inbox, button", then "3 unread messages".
+- `bb-list`: "Settings, list, 3 items"; "Profile, Name, picture and address, current, link".
+- `bb-navbar`: "Shop, navigation", "Coffee, current page, link"; narrow: "Menu, collapsed, button".
+- `bb-footer`: "Content information", then "Shop, group" and its links.
+- `bb-scrollspy`: "On this page, navigation", "Beans, current location, link".
+- `bb-range-slider`: "Price, group", "Lowest, slider, 20", "Highest, slider, 80".
 - `bb-empty-state`: heading and text are read in order, then the buttons.
 - `bb-field-group`: entering the first field says "Delivery address, group" and the description.
 - `bb-sidebar`: "Shop, navigation", "Orders, current page, link"; folded, the names stay.

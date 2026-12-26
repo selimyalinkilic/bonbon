@@ -1,0 +1,19 @@
+.questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-6);
+  align-items: start;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.questions h2 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.questions p {
+  margin: var(--bb-space-3) 0 var(--bb-space-4);
+  color: var(--bb-ink-2);
+}

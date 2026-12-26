@@ -8,8 +8,8 @@ import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
 import { uniqueId } from '../../internal/id.js';
-import { formatNumber } from '../../internal/intl.js';
-import { decimals, toNumber } from '../../internal/number.js';
+import { formatMeasure } from '../../internal/intl.js';
+import { fitStep, toNumber } from '../../internal/number.js';
 
 import { strings } from './slider.strings.js';
 import { styles } from './slider.styles.js';
@@ -131,16 +131,9 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     return { min, max, step: step < 0 ? 1 : step };
   }
 
-  /** The nearest value the native input accepts, so both always agree. */
   #fit(value: number): number {
     const { min, max, step } = this.#range;
-    const inside = Math.min(max, Math.max(min, toNumber(value, min)));
-    if (step === 0) return inside;
-    // The small addition takes back what a division like 0.3 / 0.1 loses.
-    const last = Math.floor((max - min) / step + 1e-9);
-    const steps = Math.min(last, Math.round((inside - min) / step + 1e-9));
-    // Rounding takes back what the sum loses; adding 0 turns -0 into 0.
-    return Number((min + steps * step).toFixed(Math.max(decimals(min), decimals(step)))) + 0;
+    return fitStep(value, min, max, step);
   }
 
   #syncForm(): void {
@@ -181,16 +174,7 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
 
   get #text(): string {
     if (this.formatValue) return this.formatValue(this.value);
-    const lang = this.language;
-    const digits = { maximumFractionDigits: 10 };
-    if (this.unit) {
-      try {
-        return formatNumber(this.value, lang, { ...digits, style: 'unit', unit: this.unit });
-      } catch {
-        // Not a unit Intl knows: the number alone is still right.
-      }
-    }
-    return formatNumber(this.value, lang, digits);
+    return formatMeasure(this.value, this.language, this.unit);
   }
 
   readonly #onInput = (event: Event): void => {

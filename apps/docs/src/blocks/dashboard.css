@@ -1,0 +1,52 @@
+.dash {
+  display: flex;
+  min-block-size: 44rem;
+}
+.dash bb-sidebar {
+  block-size: auto;
+}
+.dash main {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--bb-space-5);
+}
+.dash header {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+}
+.dash h1 {
+  flex: 1;
+  margin: 0;
+  font: var(--bb-text-title);
+}
+.dash-brand {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.dash h2 {
+  margin: 0 0 var(--bb-space-3);
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+}
+.dash-stats,
+.dash-columns {
+  display: grid;
+  gap: var(--bb-space-5);
+  margin-block-start: var(--bb-space-5);
+}
+.dash-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.dash-columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.dash-columns > * {
+  min-inline-size: 0;
+}
+/* The sidebar is a drawer on small screens; this button opens it. */
+@media (width >= 48rem) {
+  .dash-menu {
+    display: none;
+  }
+}

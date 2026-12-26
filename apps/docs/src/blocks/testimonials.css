@@ -1,0 +1,35 @@
+.quotes {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.quotes h2 {
+  margin: 0 0 var(--bb-space-5);
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.quotes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quotes li,
+.quotes bb-card {
+  display: grid;
+}
+.quotes blockquote {
+  margin: var(--bb-space-3) 0 var(--bb-space-5);
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.quotes-who {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+}

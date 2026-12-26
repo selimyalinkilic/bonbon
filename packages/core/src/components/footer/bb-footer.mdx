@@ -1,0 +1,51 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-footer.stories';
+
+<Meta of={Stories} />
+
+# Footer
+
+The end of a site: who made it, where to go next and the small print.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** group the links under short headings.
+**Don't:** hide something there that people need to finish a task.
+
+Every part may be left out except the last line. The links are your own `<a>` elements.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute | Values             |
+| --------- | ------------------ |
+| `label`   | group: the heading |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__brand`, `x__groups`, `x__legal`. Groups have `base` and `label`.
+
+## Accessibility
+
+A `footer` element: at the end of the page it is the landmark "content information".
+
+## Motion
+
+None.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-scrollspy</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Scrollspy</h1>
+      <div style="display: grid; grid-template-columns: 9rem 1fr; gap: var(--bb-space-5)">
+        <bb-scrollspy data-testid="it" label="On this page" offset="40"
+          ><a href="#beans">Beans</a><a href="#water">Water</a
+          ><a href="#time" data-level="2">Time</a></bb-scrollspy
+        >
+        <div
+          tabindex="0"
+          role="group"
+          aria-label="Guide"
+          data-testid="box"
+          style="block-size: 14rem; overflow: auto"
+        >
+          <h3 id="beans">Beans</h3>
+          <p style="min-block-size: 12rem">Grind them fresh.</p>
+          <h3 id="water">Water</h3>
+          <p style="min-block-size: 12rem">Just off the boil.</p>
+          <h3 id="time">Time</h3>
+          <p>Four minutes.</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

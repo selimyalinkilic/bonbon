@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-list</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>List</h1>
+      <bb-list data-testid="it" label="Settings">
+        <bb-list-item href="#profile" description="Name, picture and address" current
+          >Profile<bb-badge slot="end" size="sm">New</bb-badge></bb-list-item
+        >
+        <bb-list-item interactive description="How we reach you">Notifications</bb-list-item>
+        <bb-list-item description="Shown in the app only"
+          >Language<bb-switch slot="end" aria-label="Follow the system"></bb-switch
+        ></bb-list-item>
+      </bb-list>
+      <bb-list label="Plain" plain
+        ><bb-list-item interactive disabled>Closed</bb-list-item></bb-list
+      >
+    </main>
+  </body>
+</html>

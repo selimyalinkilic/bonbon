@@ -1,0 +1,54 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-navbar.stories';
+
+<Meta of={Stories} />
+
+# Navbar
+
+The bar at the top of a site: logo, links and what stands at the end.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** mark the open page with `aria-current="page"`.
+**Don't:** use it for the many pages of an app; that is `bb-sidebar`.
+
+The links are your own `<a>` elements, so every router works with them. Where the bar is narrower than 36rem they fold into a button; the slot `end` stays. `sticky` keeps the bar at the top.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute  | Values                               |
+| ---------- | ------------------------------------ |
+| `label`    | name of the navigation               |
+| `open`     | boolean; the folded links are shown  |
+| `sticky`   | boolean; stays at the top            |
+| `floating` | boolean; a rounded bar with a shadow |
+
+`bb-open` and `bb-close` for the folded links.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__brand`, `x__toggle`, `x__links`, `x__end`.
+
+## Accessibility
+
+A `nav` landmark. Put the bar into a `<header>` of the page.
+
+## Motion
+
+The lines of the button turn into a cross, the links fade in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

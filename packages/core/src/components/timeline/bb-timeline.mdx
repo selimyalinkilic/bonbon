@@ -1,0 +1,54 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-timeline.stories';
+
+<Meta of={Stories} />
+
+# Timeline
+
+What happened, in order, along a line.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give every event a heading that says what happened.
+**Don't:** use it for steps somebody still has to take; that is `bb-stepper`.
+
+Use the slot `icon` for a `bb-icon` in the marker, and the slot `time` for a real `<time>` element. With `align="alternate"` the events stand on both sides of the line when there is room, and on one side on a phone.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute         | Values                              |
+| ----------------- | ----------------------------------- |
+| `align`           | `start`, `alternate`                |
+| `label`           | name of the list                    |
+| `heading`, `time` | texts of an item                    |
+| `status`          | item: `done`, `current`, `upcoming` |
+
+No events.
+
+## Test contract
+
+Host `data-testid="x"`; list `x__base`. Items have `base`, `marker`, `line`, `time`, `heading`, `text`.
+
+## Accessibility
+
+A list whose items are read in order. "Now" and "not yet" are added to the headings.
+
+## Motion
+
+None.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

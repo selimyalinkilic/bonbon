@@ -1,0 +1,56 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-list.stories';
+
+<Meta of={Stories} />
+
+# List
+
+Rows below each other with a line between them.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** make the whole row a link with `href`, or a button with `interactive`.
+**Don't:** put a control into a row that is itself a link; use the slot `end`, it is outside of the link.
+
+A row has a title, a `description`, something in the slot `start` and something in the slot `end`. `plain` leaves out the frame, for a list inside a card.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute             | Values                             |
+| --------------------- | ---------------------------------- |
+| `label`               | name of the list                   |
+| `plain`               | boolean; no frame                  |
+| `href`                | item: address                      |
+| `interactive`         | item: boolean; the row is a button |
+| `description`         | item: second line                  |
+| `current`, `disabled` | item: boolean                      |
+
+The native `click` of the row.
+
+## Test contract
+
+Host `data-testid="x"`; list `x__base`. Items have `base`, `row`, `description`.
+
+## Accessibility
+
+A list of native links and buttons. The control in `end` needs its own name.
+
+## Motion
+
+The background of a row fades in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

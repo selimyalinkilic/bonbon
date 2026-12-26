@@ -1,0 +1,48 @@
+<section class="cart">
+  <h1>Your basket</h1>
+  <div class="cart-columns">
+    <bb-list label="Basket">
+      <bb-list-item data-price="18" description="Whole beans, 500 g">
+        <img slot="start" src="/demo/coffee.svg" alt="" width="64" height="64" />Winter roast
+        <bb-number-field
+          slot="end"
+          aria-label="Bags of Winter roast"
+          value="2"
+          min="0"
+          max="9"
+          size="sm"
+        ></bb-number-field>
+      </bb-list-item>
+      <bb-list-item data-price="24" description="Stoneware, blue">
+        <img slot="start" src="/demo/lake.svg" alt="" width="64" height="64" />Lake cup
+        <bb-number-field
+          slot="end"
+          aria-label="Lake cups"
+          value="1"
+          min="0"
+          max="9"
+          size="sm"
+        ></bb-number-field>
+      </bb-list-item>
+    </bb-list>
+    <bb-card>
+      <h2 slot="heading">Total</h2>
+      <dl>
+        <div>
+          <dt>Goods</dt>
+          <dd data-goods>$60</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd data-shipping>Free</dd>
+        </div>
+        <div class="cart-total">
+          <dt>To pay</dt>
+          <dd data-total aria-live="polite">$60</dd>
+        </div>
+      </dl>
+      <p>Shipping is free from $40.</p>
+      <bb-button slot="footer" href="#checkout">Go to checkout</bb-button>
+    </bb-card>
+  </div>
+</section>
