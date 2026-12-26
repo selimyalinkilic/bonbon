@@ -3,12 +3,10 @@ import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 
-// The docs are served with Storybook and the playground beside them (see `pnpm site`).
 const links = [
   { label: 'Docs', href: '/getting-started/', match: '/getting-started' },
   { label: 'Components', href: '/components/', match: '/components' },
   { label: 'Examples', href: '/examples/', match: '/examples' },
-  { label: 'Storybook', href: '/storybook/' },
   { label: 'Playground', href: '/playground/' },
 ];
 const path = Astro.url.pathname;

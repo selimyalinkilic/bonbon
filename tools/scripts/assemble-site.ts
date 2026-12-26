@@ -1,9 +1,8 @@
 /**
- * Puts the built docs, Storybook and playground into one static folder (`_site`), the way
+ * Puts the built docs and playground into one static folder (`_site`), the way
  * bonbon.sylab.dev serves them:
  *
  *   /             docs (Astro)
- *   /storybook/   Storybook
  *   /playground/  the interactive playground (a docs page)
  *   /fixtures/    the plain test pages of apps/playground
  *
@@ -30,7 +29,6 @@ const siteUrl = (process.env.SITE_URL ?? 'https://bonbon.sylab.dev').replace(/\/
 
 const parts = [
   { from: 'apps/docs/dist', to: '' },
-  { from: 'apps/storybook/storybook-static', to: 'storybook' },
   { from: 'apps/playground/dist', to: 'fixtures' },
 ] as const;
 
@@ -76,13 +74,6 @@ const fixtures = rewrite(
   join(out, 'fixtures'),
   (text) => text.replace(/(["'(=])\/(assets|pages|src)\//g, '$1/fixtures/$2/'),
   ['.html', '.js', '.css'],
-);
-
-// Storybook titles its page after the app package ("@bonbon-ui/storybook - Storybook").
-const manager = join(out, 'storybook', 'index.html');
-writeFileSync(
-  manager,
-  readFileSync(manager, 'utf8').replace(/<title>[^<]*/, '<title>Storybook | bonbonUI'),
 );
 
 console.log(
