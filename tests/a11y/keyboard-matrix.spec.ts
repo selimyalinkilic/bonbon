@@ -396,6 +396,102 @@ const matrix: Record<string, Matrix> = {
     },
   },
   celebrate: { html: '<bb-celebrate id="x">Hi</bb-celebrate>', start: '', keys: {} },
+  calendar: {
+    html: '<bb-calendar id="x" value="2026-12-17" week-start="1"></bb-calendar>',
+    start: '',
+    keys: Object.fromEntries(
+      Object.entries({
+        ArrowRight: '2026-12-18',
+        ArrowLeft: '2026-12-16',
+        ArrowDown: '2026-12-24',
+        ArrowUp: '2026-12-10',
+        Home: '2026-12-14',
+        End: '2026-12-20',
+        PageDown: '2027-01-17',
+        PageUp: '2026-11-17',
+        Tab: '2026-12-17',
+        Enter: '2026-12-17',
+        Space: '2026-12-17',
+      }).map(([key, day]) => [
+        key,
+        async (page: Page) => {
+          const at = (iso: string) => page.locator(`#x [data-day="${iso}"]`);
+          if (key === 'Tab') {
+            await page.locator('#x').getByRole('button', { name: 'Next month' }).focus();
+            await press(page, 'Tab');
+          } else if (key === 'Enter' || key === 'Space') {
+            await at('2026-12-17').focus();
+            await press(page, 'ArrowRight');
+            await press(page, key);
+            await expectProp(page, 'x', 'value', '2026-12-18');
+            return;
+          } else {
+            await at('2026-12-17').focus();
+            await press(page, key);
+          }
+          await expect(at(day)).toBeFocused();
+        },
+      ]),
+    ),
+  },
+  'date-picker': {
+    html: '<form id="f"><bb-date-picker id="x" label="Day" value="2026-12-17"></bb-date-picker></form>',
+    start: 'x',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button')).toBeFocused();
+      },
+      ArrowDown: async (page) => {
+        await press(page, 'Alt+ArrowDown');
+        await expect(page.locator('#x [data-day="2026-12-17"]')).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button').focus();
+        await press(page, 'Enter');
+        await expect(page.locator('#x').getByRole('dialog')).toBeVisible();
+      },
+      Escape: async (page) => {
+        await press(page, 'Alt+ArrowDown');
+        await expect(page.locator('#x [data-day="2026-12-17"]')).toBeFocused();
+        await press(page, 'Escape');
+        await expect(page.locator('#x').getByRole('dialog')).toBeHidden();
+        await expect(page.locator('#x').getByRole('button')).toBeFocused();
+      },
+    },
+  },
+  'color-picker': {
+    html: '<form id="f"><bb-color-picker id="x" label="Color" value="#ff0000"></bb-color-picker></form>',
+    start: 'x',
+    keys: Object.fromEntries(
+      ['Tab', 'ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          const x = page.locator('#x');
+          const open = x.getByRole('button', { name: 'Choose a color' });
+          const area = x.getByRole('slider').first();
+          await open.focus();
+          await press(page, 'Enter');
+          await expect(area).toBeFocused();
+          if (key === 'Escape') {
+            await press(page, key);
+            await expect(open).toBeFocused();
+          } else if (key === 'Tab') {
+            await press(page, key);
+            await expect(x.getByRole('slider').last()).toBeFocused();
+          } else if (key.startsWith('Arrow')) {
+            // From a corner only two ways lead on.
+            if (key === 'ArrowRight') await press(page, 'ArrowLeft');
+            if (key === 'ArrowUp') await press(page, 'ArrowDown');
+            await press(page, key);
+            const back = key === 'ArrowRight' || key === 'ArrowUp';
+            const value = { ArrowLeft: '#ff0303', ArrowDown: '#fc0000' }[key] ?? '#ff0000';
+            await expectProp(page, 'x', 'value', back ? '#ff0000' : value);
+          }
+        },
+      ]),
+    ),
+  },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',

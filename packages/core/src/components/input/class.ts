@@ -217,7 +217,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       else if (flags.patternMismatch) message = this.t('pattern');
       else if (flags.tooShort) message = this.t('short');
       else if (flags.tooLong) message = this.t('long');
-      else if (value !== '') {
+      else if (this.filled) {
         const problem = this.check();
         if (problem) {
           flags = { patternMismatch: true };
@@ -249,9 +249,19 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
     return input.value;
   }
 
+  /** There is something in the field to check, also when it makes no value. */
+  protected get filled(): boolean {
+    return this.value !== '';
+  }
+
   /** The message for a value that the native constraints cannot judge. */
   protected check(): string | undefined {
     return undefined;
+  }
+
+  /** Placeholder of the native input. */
+  protected get hint(): string {
+    return this.placeholder;
   }
 
   /** What the form sends. */
@@ -352,7 +362,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
       role=${ifDefined(search ? 'searchbox' : undefined)}
       enterkeyhint=${ifDefined(search ? 'search' : undefined)}
       .value=${this.shown}
-      placeholder=${ifDefined(this.placeholder || undefined)}
+      placeholder=${ifDefined(this.hint || undefined)}
       autocomplete=${ifDefined(this.autocomplete || hints.autocomplete)}
       inputmode=${ifDefined(this.inputMode || hints.inputmode)}
       minlength=${ifDefined(this.minlength > 0 ? this.minlength : undefined)}
@@ -382,6 +392,11 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
   /** Between the text and the buttons. */
   protected renderEnd(): TemplateResult {
     return html`<span part="end" data-testid=${this.testid('end')}><slot name="end"></slot></span>`;
+  }
+
+  /** The last buttons of the field. */
+  protected renderButtons(): TemplateResult | typeof nothing {
+    return nothing;
   }
 
   protected renderField(): TemplateResult {
@@ -426,6 +441,7 @@ export class BbInput extends FormControlMixin(HostLabelMixin(BonbonElement)) {
             </button>`
           : null
       }
+      ${this.renderButtons()}
     </div>`;
   }
 

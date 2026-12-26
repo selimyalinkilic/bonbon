@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-date-picker</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Date picker</h1>
+      <form>
+        <bb-date-picker
+          data-testid="day"
+          name="day"
+          label="Delivery day"
+          required
+          min="2026-12-10"
+          max="2027-03-31"
+        ></bb-date-picker>
+        <bb-date-picker
+          data-testid="trip"
+          name="trip"
+          range
+          label="Trip"
+          value="2026-12-09/2026-12-18"
+        ></bb-date-picker>
+      </form>
+    </main>
+  </body>
+</html>

@@ -307,6 +307,17 @@ export const demos: Record<string, DemoDef> = {
   'bb-celebrate': {
     html: `<bb-celebrate on="click"><bb-button>Place order</bb-button></bb-celebrate>`,
   },
+  'bb-calendar': {
+    html: `<bb-calendar value="2026-12-17"></bb-calendar>
+<bb-calendar range value="2026-12-09/2026-12-18" label="Trip"></bb-calendar>`,
+  },
+  'bb-date-picker': {
+    html: `<bb-date-picker label="Delivery day" value="2026-12-17"></bb-date-picker>
+<bb-date-picker range label="Trip" value="2026-12-09/2026-12-18"></bb-date-picker>`,
+  },
+  'bb-color-picker': {
+    html: `<bb-color-picker label="Color" value="#cdb4ff"></bb-color-picker>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },
