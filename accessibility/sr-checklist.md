@@ -23,6 +23,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 
 - `bb-input`: description and error are read once; the error is read when it appears.
 - `bb-textarea`: the same, and the counter is read with the description.
+- `bb-slider`: name, value with its unit and the limits are read; each arrow key reads the new value once.
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
 - `bb-drawer`: the same as `bb-dialog`; with `non-modal` the page behind stays reachable.
 - `bb-menu`: the trigger says it opens a menu and whether it is open; items are read with their position, a checkbox item with its state; Escape returns to the trigger.

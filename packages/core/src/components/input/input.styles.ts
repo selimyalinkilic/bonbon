@@ -1,5 +1,6 @@
 import { css } from 'lit';
 
+/** 16px on touch: iOS zooms the page into a focused field with smaller text. */
 export const styles = css`
   :host {
     /* Heights and the icon-button box sit between --bb-space-* steps; override with
@@ -102,6 +103,11 @@ export const styles = css`
     background: transparent;
     color: inherit;
     font: inherit;
+  }
+  @media (pointer: coarse) {
+    [part~='input'] {
+      font-size: max(16px, 1em);
+    }
   }
   [part~='input']::placeholder {
     color: var(--bb-ink-2);

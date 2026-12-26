@@ -3,6 +3,9 @@ import { css } from 'lit';
 /** On top of the bb-input styles, which draw the box, the focus ring and the error. */
 export const styles = css`
   :host {
+    /* The defaults of rows and max-rows, until the script sets them. */
+    --_rows: 3;
+    --_max: 9999;
     --_pad: var(--bb-space-2);
   }
   :host([size='sm']) {

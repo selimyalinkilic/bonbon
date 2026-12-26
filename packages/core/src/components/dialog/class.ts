@@ -11,6 +11,7 @@ import { BonbonElement } from '../../internal/base.js';
 import { emitLifecycle } from '../../internal/events.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
 import { trackExit } from '../../internal/popover.js';
+import { lockScroll, unlockScroll } from '../../internal/scroll-lock.js';
 import { isReduced, readMotion } from '../../motion/js/env.js';
 
 import { strings } from './dialog.strings.js';
@@ -100,6 +101,11 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
     if (!isServer) this.addEventListener('command', this.#onCommand as EventListener);
   }
 
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    unlockScroll(this);
+  }
+
   /** Convenience for `!nonModal`. */
   get modal(): boolean {
     return !this.nonModal;
@@ -182,7 +188,10 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
       if (!dialog.open) {
         trackExit(dialog);
         if (this.nonModal) dialog.show();
-        else dialog.showModal();
+        else {
+          dialog.showModal();
+          lockScroll(this);
+        }
       }
       this.#shown = true;
       emitLifecycle(this, 'bb-open');
@@ -190,6 +199,7 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
       if (ok) emitLifecycle(this, 'bb-after-open');
     } else {
       if (dialog.open) dialog.close();
+      unlockScroll(this);
       this.#shown = false;
       emitLifecycle(this, 'bb-close');
       const ok = await this.markAnimating(this.#settle(dialog, run));

@@ -53,6 +53,11 @@ export const styles = css`
     --_fg: var(--bb-ink);
     --_depth: 0;
   }
+  /* The margin leaves room for the shadow. */
+  :host(bb-toast[data-clip]) {
+    overflow-x: clip;
+    overflow-clip-margin: var(--bb-depth);
+  }
   :host(bb-toast[data-depth='1']) {
     --_depth: 1;
   }

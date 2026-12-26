@@ -38,7 +38,7 @@ const around = (html: string) =>
   `<button id="before">Before</button>${html}<button id="after">After</button>`;
 
 /** Arrow keys of a one-of-many widget: focus and value move together. */
-const moves = (id: string, key: string, value: string) => async (page: Page) => {
+const moves = (id: string, key: string, value: string | number) => async (page: Page) => {
   await press(page, key);
   await expectProp(page, id, 'value', value);
 };
@@ -424,6 +424,28 @@ const matrix: Record<string, Matrix> = {
         await press(page, 'Enter');
         await expectProp(page, 's', 'value', 'denizli');
       },
+    },
+  },
+  slider: {
+    html: around('<bb-slider id="g" label="Volume" value="40"></bb-slider>'),
+    start: 'g',
+    keys: {
+      ArrowRight: moves('g', 'ArrowRight', 41),
+      ArrowLeft: moves('g', 'ArrowLeft', 39),
+      ArrowUp: moves('g', 'ArrowUp', 41),
+      ArrowDown: moves('g', 'ArrowDown', 39),
+      // The size of the large step is up to the browser.
+      PageUp: async (page) => {
+        await press(page, 'PageUp');
+        await expect.poll(async () => Number(await prop(page, 'g', 'value'))).toBeGreaterThan(41);
+      },
+      PageDown: async (page) => {
+        await press(page, 'PageDown');
+        await expect.poll(async () => Number(await prop(page, 'g', 'value'))).toBeLessThan(39);
+      },
+      Home: moves('g', 'Home', 0),
+      End: moves('g', 'End', 100),
+      Tab: oneStop('g'),
     },
   },
   switch: {

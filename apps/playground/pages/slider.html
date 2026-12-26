@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-slider</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px; justify-items: start">
+      <h1>Slider</h1>
+      <bb-slider
+        data-testid="volume"
+        label="Volume"
+        description="For this device"
+        value="40"
+        show-value
+        unit="percent"
+      ></bb-slider>
+      <bb-slider
+        data-testid="steps"
+        label="Rating"
+        min="1"
+        max="5"
+        value="3"
+        show-value
+      ></bb-slider>
+      <bb-slider data-testid="small" size="sm" label="Small" value="50"></bb-slider>
+      <bb-slider data-testid="large" size="lg" label="Large" value="50"></bb-slider>
+      <bb-slider data-testid="off" label="Disabled" value="60" disabled></bb-slider>
+      <div dir="rtl">
+        <bb-slider data-testid="rtl" label="Right to left" value="25"></bb-slider>
+      </div>
+      <form data-testid="form">
+        <bb-slider data-testid="tip" name="tip" label="Tip" value="10" max="20"></bb-slider>
+        <button type="reset" data-testid="reset" style="min-height: 44px">Reset</button>
+      </form>
+    </main>
+  </body>
+</html>

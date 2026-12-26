@@ -41,6 +41,7 @@ const SAMPLES: Record<string, string> = {
   'bb-radio-group': `<bb-radio-group label="İletişim" value="mail"><bb-radio value="mail">E-posta</bb-radio><bb-radio value="sms">SMS</bb-radio></bb-radio-group>`,
   'bb-segmented': `<bb-segmented value="week"><bb-segment value="day">Gün</bb-segment><bb-segment value="week">Hafta</bb-segment></bb-segmented>`,
   'bb-select': `<bb-select label="Şehir" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-select>`,
+  'bb-slider': `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>`,
   'bb-switch': `<bb-switch checked>Bildirimler</bb-switch>`,
   'bb-tabs': `<bb-tabs value="overview"><bb-tab value="overview">Genel</bb-tab><bb-tab value="specs">Teknik</bb-tab><bb-tab-panel value="overview"><p>Her gün kargoda.</p></bb-tab-panel><bb-tab-panel value="specs"><p>Ölçüler.</p></bb-tab-panel></bb-tabs>`,
   'bb-textarea': `<bb-textarea label="Note" value="Two\nlines" counter></bb-textarea>`,

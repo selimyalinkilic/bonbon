@@ -194,7 +194,7 @@ export class BbToast extends BonbonElement {
   #timer: ReturnType<typeof setTimeout> | undefined;
   #hover = false;
   #focus = false;
-  #swipe: { x: number; t: number; id: number } | undefined;
+  #swipe: { x: number; y: number; t: number; id: number } | undefined;
 
   constructor() {
     super();
@@ -215,6 +215,7 @@ export class BbToast extends BonbonElement {
       this.addEventListener('pointermove', this.#onPointerMove);
       this.addEventListener('pointerup', this.#onPointerUp);
       this.addEventListener('pointercancel', this.#onPointerCancel);
+      this.addEventListener('touchmove', this.#onTouchMove, { passive: false });
     }
   }
 
@@ -339,7 +340,9 @@ export class BbToast extends BonbonElement {
 
   readonly #onPointerDown = (event: PointerEvent): void => {
     if (this.#closing || !this.#released || event.button !== 0 || this.#isControl(event)) return;
-    this.#swipe = { x: event.clientX, t: event.timeStamp, id: event.pointerId };
+    this.#swipe = { x: event.clientX, y: event.clientY, t: event.timeStamp, id: event.pointerId };
+    // In the page the card would widen it on its way out; a region floats above the page.
+    this.toggleAttribute('data-clip', !this.closest('bb-toast-region'));
     this.setPointerCapture?.(event.pointerId);
   };
 
@@ -360,14 +363,29 @@ export class BbToast extends BonbonElement {
       this.style.setProperty('--_exit-x', dx < 0 ? '-110%' : '110%');
       this.dismiss('dismiss');
     } else {
-      this.style.removeProperty('--_swipe');
+      this.#springBack();
     }
   };
 
   readonly #onPointerCancel = (): void => {
     this.#swipe = undefined;
     this.removeAttribute('data-swiping');
+    this.#springBack();
+  };
+
+  #springBack(): void {
     this.style.removeProperty('--_swipe');
+    void this.trackMotion().then(() => {
+      if (!this.#swipe) this.removeAttribute('data-clip');
+    });
+  }
+
+  /** Chromium does not apply `touch-action` to text slotted here: it would scroll and cancel the swipe. */
+  readonly #onTouchMove = (event: TouchEvent): void => {
+    const touch = event.touches[0];
+    if (!this.#swipe || !touch || !event.cancelable) return;
+    const { x, y } = this.#swipe;
+    if (Math.abs(touch.clientX - x) > Math.abs(touch.clientY - y)) event.preventDefault();
   };
 
   protected override willUpdate(changed: PropertyValues<this>): void {

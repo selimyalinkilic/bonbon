@@ -45,6 +45,15 @@ export default defineConfig({
         testMatch: ['e2e/**/*.spec.ts', 'a11y/**/*.spec.ts'],
         use: { ...browsers[name] },
       })),
+    // Phones: touch, a coarse pointer and a narrow screen. The iPhone runs on WebKit.
+    ...(
+      [
+        ['mobile-chrome', 'chromium', devices['Pixel 7']],
+        ['mobile-safari', 'webkit', devices['iPhone 15']],
+      ] as const
+    )
+      .filter(([, engine]) => requested.includes(engine))
+      .map(([name, , use]) => ({ name, testMatch: ['mobile/**/*.spec.ts'], use })),
     {
       name: 'visual',
       testMatch: ['visual/**/*.spec.ts'],

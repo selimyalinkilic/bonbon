@@ -42,6 +42,9 @@ test('model: types that name unknown identifiers are widened', () => {
   assert.equal(sanitizeType('Foo'), 'unknown');
   assert.equal(sanitizeType("| 'a'\n | 'b'"), "'a' | 'b'");
   assert.equal(sanitizeType('{ a: Foo }'), '{ a: Foo }');
+  const format = '((value: number) => string) | undefined';
+  assert.equal(sanitizeType(format), format);
+  assert.equal(sanitizeType('(item: Foo) => void'), 'unknown');
   assert.equal(cleanModelEvent('(input,'), 'input');
   assert.equal(cleanModelEvent('(bb-change)'), 'bb-change');
 });
