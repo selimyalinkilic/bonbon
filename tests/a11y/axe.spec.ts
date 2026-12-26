@@ -76,6 +76,7 @@ const pages = [
   'progress',
   'theme-toggle',
   'dialog',
+  'lightbox',
   'drawer',
   'menu',
   'popover',

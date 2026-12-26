@@ -30,6 +30,8 @@ export interface ComboboxHandle {
   readonly error: LocatorLike;
   readonly toggle: LocatorLike;
   readonly listbox: LocatorLike;
+  /** The chips; only there with `multiple` and a choice. */
+  readonly tags: LocatorLike;
   /** Shown in the list when nothing matches. */
   readonly empty: LocatorLike;
   /** Only there with `clearable` and a choice. */
@@ -60,6 +62,7 @@ export function combobox(page: PageLike, testId: string): ComboboxHandle {
     error: part('error'),
     toggle: part('toggle'),
     listbox: part('listbox'),
+    tags: part('tags'),
     empty: part('empty'),
     clear: part('clear'),
     state: async () => (await host.getAttribute('data-state')) as ComboboxState | null,

@@ -72,6 +72,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-timeline', display: 'block', minBlock: '8rem' },
   { tag: 'bb-stat', display: 'block', minBlock: '6rem' },
   { tag: 'bb-chat-bubble', display: 'block', minBlock: '4.5rem' },
+  { tag: 'bb-lightbox', display: 'block' },
   { tag: 'bb-compare', display: 'block', minBlock: '12rem' },
   { tag: 'bb-indicator', display: 'inline-block', minInline: '2.5rem', minBlock: '2.5rem' },
   { tag: 'bb-list', display: 'block', minBlock: '9rem' },

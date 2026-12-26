@@ -31,6 +31,7 @@ const SAMPLES: Record<string, string> = {
   'bb-card': `<bb-card elevation="flat"><h3 slot="heading">Track a parcel</h3><p>Tracking code</p></bb-card>`,
   'bb-checkbox': `<bb-checkbox checked>Newsletter</bb-checkbox>`,
   'bb-dialog': `<bb-dialog label="Confirm deletion">This entry will be deleted.</bb-dialog>`,
+  'bb-lightbox': `<bb-lightbox data-testid="it" label="Photos"><a href="/lake.svg"><img src="/lake.svg" alt="The lake"></a></bb-lightbox>`,
   'bb-drawer': `<bb-drawer label="Filters" placement="start">Pick a color.</bb-drawer>`,
   'bb-icon': `<bb-icon name="check"></bb-icon>`,
   'bb-input': `<bb-input label="Full name" value="Robin"></bb-input>`,

@@ -96,6 +96,7 @@ test.describe('simple components fit a phone', () => {
     'footer',
     'scrollspy',
     'range-slider',
+    'lightbox',
     'context-menu',
     'download-button',
     'copy-button',

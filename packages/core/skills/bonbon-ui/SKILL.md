@@ -83,6 +83,7 @@ Per framework:
 - `bb-indicator` (`bonbon-ui/indicator`): Count, dot or small badge on the corner of a button, a picture or a card.
 - `bb-input` (`bonbon-ui/input`): Form-associated text input whose validity mirrors the native constraints.
 - `bb-kbd` (`bonbon-ui/kbd`): Keyboard shortcut as key caps; `Mod` is Command on a Mac and Control elsewhere.
+- `bb-lightbox` (`bonbon-ui/lightbox`): Opens the pictures behind its links in a modal viewer with arrows, keys and swiping; without script the links still work.
 - `bb-list` (`bonbon-ui/list`): Framed or plain list of rows that can be text, links or buttons.
 - `bb-list-item` (`bonbon-ui/list`): Row with an icon or picture, a title, a description and room for a control at the end.
 - `bb-loading-dots` (`bonbon-ui/loading-dots`): Loading indicator with a visually hidden status label.
@@ -187,6 +188,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-indicator`       | `idle`                                      |
 | `bb-input`           | `valid`, `invalid`                          |
 | `bb-kbd`             | `idle`                                      |
+| `bb-lightbox`        | `open`, `closed`                            |
 | `bb-list`            | `idle`                                      |
 | `bb-list-item`       | `idle`                                      |
 | `bb-loading-dots`    | `loading`                                   |

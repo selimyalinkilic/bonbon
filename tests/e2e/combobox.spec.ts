@@ -168,3 +168,83 @@ for (const markup of [
     expect(over).toBeLessThan(0.5);
   });
 }
+
+test.describe('bb-combobox multiple', () => {
+  test.beforeEach(async ({ page }) => {
+    await setMotion(page, 'reduced');
+    await page.goto('/pages/combobox.html');
+  });
+  const sent = (page: Page) =>
+    page
+      .getByTestId('many-form')
+      .evaluate((form) => new FormData(form as HTMLFormElement).getAll('many'));
+
+  test('every pick becomes a chip, the search starts over and the list stays', async ({ page }) => {
+    const many = combobox(page, 'many');
+    await expect(many.tags).toHaveText('Design');
+    await many.input.click();
+    await page.keyboard.type('su');
+    await page.keyboard.press('Enter');
+    await expect(many.input).toHaveValue('');
+    await expect(many.host).toHaveBbState('open');
+    await expect(page.locator('[data-testid="many"] bb-option:visible')).toHaveCount(4);
+    await expect(many.host.getByRole('status')).toHaveText('Support added');
+    await page.getByTestId('finance').click();
+    expect(await sent(page)).toEqual(['design', 'support', 'finance']);
+    // A second time takes it out.
+    await page.getByTestId('design').click();
+    expect(await sent(page)).toEqual(['support', 'finance']);
+    await page.keyboard.press('Escape');
+    await expect(many.host).toHaveBbState('closed');
+  });
+
+  test('chips go with their button, with Backspace and with clear', async ({ page }) => {
+    const many = combobox(page, 'many');
+    await many.input.click();
+    await page.getByTestId('sales').click();
+    await page.getByTestId('support').click();
+    await many.input.press('Backspace');
+    expect(await sent(page)).toEqual(['design', 'sales']);
+    await many.host.getByRole('button', { name: 'Remove Design' }).click();
+    await expect.poll(() => sent(page)).toEqual(['sales']);
+    await many.host.getByRole('button', { name: 'Remove Sales' }).press('Enter');
+    await expect.poll(() => sent(page)).toEqual([]);
+    await expect(many.input).toBeFocused();
+    await expect(many.input).toHaveAttribute('placeholder', 'Add a team');
+    await many.input.click();
+    await page.getByTestId('sales').click();
+    await many.clear.click();
+    expect(await sent(page)).toEqual([]);
+  });
+
+  test('text that is no option is dropped, and Tab does not choose', async ({ page }) => {
+    const many = combobox(page, 'many');
+    await many.input.click();
+    await page.keyboard.type('fin');
+    await page.keyboard.press('Tab');
+    await expect(many.input).toHaveValue('');
+    await expect(many.host).toHaveBbState('closed');
+    expect(await sent(page)).toEqual(['design']);
+  });
+
+  test('many chips stay inside the field on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    const many = combobox(page, 'many');
+    await many.host.evaluate((el) => {
+      (el as HTMLElement & { value: string }).value = 'design,sales,support,finance';
+    });
+    await expect(many.tags.locator('bb-chip')).toHaveCount(4);
+    expect(
+      await many.field.evaluate((field) => {
+        const box = field.getBoundingClientRect();
+        const inner = [...field.querySelectorAll('bb-chip, input, button')].map((el) =>
+          el.getBoundingClientRect(),
+        );
+        return (
+          box.right <= innerWidth &&
+          inner.every((r) => r.left >= box.left && r.right <= box.right && r.bottom <= box.bottom)
+        );
+      }),
+    ).toBe(true);
+  });
+});

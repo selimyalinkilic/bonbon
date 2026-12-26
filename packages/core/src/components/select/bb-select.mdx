@@ -30,10 +30,12 @@ Put an icon or a flag into the `start` slot of an option: the closed field shows
 
 ## API
 
-| Element     | Attributes                                                                           |
-| ----------- | ------------------------------------------------------------------------------------ |
-| `bb-select` | `value`, `label`, `placeholder`, `required`, `disabled`, `name`, `size`, `placement` |
-| `bb-option` | `value`, `disabled`, `selected` (managed by the select)                              |
+| Element     | Attributes                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| `bb-select` | `value`, `multiple`, `label`, `placeholder`, `required`, `disabled`, `name`, `size`, `placement` |
+| `bb-option` | `value`, `disabled`, `selected` (managed by the select)                                          |
+
+With `multiple` the list stays open while choosing, `value` holds the values with commas between (so a value cannot contain a comma), the property `values` gives a list and a form sends one entry per value.
 
 Events (`bb-select`): `input`, `change`, `bb-open`, `bb-close`. Slots: default (options), `label`, `start`. CSS: `--bb-select-block-size`.
 

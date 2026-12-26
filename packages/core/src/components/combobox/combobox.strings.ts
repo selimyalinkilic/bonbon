@@ -5,5 +5,8 @@ export const strings = {
     count: 'Options: {n}',
     toggle: 'Show options',
     clear: 'Clear',
+    chosen: 'Chosen',
+    added: '{tag} added',
+    removed: '{tag} removed',
   },
 } as const;

@@ -1,6 +1,7 @@
 import { html, isServer, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
+import { repeat } from 'lit/directives/repeat.js';
 
 import { attachAnchor, supportsAnchorPositioning } from '../../internal/anchor.js';
 import { BonbonElement } from '../../internal/base.js';
@@ -11,6 +12,8 @@ import { startOf } from '../../internal/chosen.js';
 import { uniqueId } from '../../internal/id.js';
 import { fold } from '../../internal/intl.js';
 import { setPopoverOpen } from '../../internal/popover.js';
+import { formValues, splitValues, toggleValue } from '../../internal/values.js';
+import '../chip/index.js';
 import { styles as fieldStyles } from '../input/input.styles.js';
 import type { BbOption } from '../select/class.js';
 import { listStyles } from '../select/list.styles.js';
@@ -31,7 +34,7 @@ const icon = (path: string) =>
  * @tag bb-combobox
  * @summary Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
  * @state open | closed
- * @testid-part field label control input clear toggle listbox empty start description error
+ * @testid-part field label control tags input clear toggle listbox empty start description error
  * @motion list unfolds from the field, options stagger in, chevron flips, error shake, clear pop
  * @since 0.1.0
  * @model value (input, change)
@@ -47,6 +50,7 @@ const icon = (path: string) =>
  * @csspart field - The bordered box around the control
  * @csspart label - The label
  * @csspart control - The wrapper of the native input
+ * @csspart tags - The chips of the chosen options, with `multiple`
  * @csspart input - The native input
  * @csspart clear - The clear button
  * @csspart toggle - The button with the arrow that opens the list
@@ -70,6 +74,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   };
   static override properties = {
     value: { type: String },
+    multiple: { type: Boolean, reflect: true },
     label: { type: String, reflect: true },
     description: { type: String, reflect: true },
     error: { type: String, reflect: true },
@@ -79,14 +84,18 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     _open: { state: true },
     _text: { state: true },
     _icon: { state: true },
+    _chosen: { state: true },
+    _said: { state: true },
     _count: { state: true },
     _typed: { state: true },
     _touched: { state: true },
     _focused: { state: true },
   };
 
-  /** Value of the chosen option; empty when nothing is chosen. */
+  /** Value of the chosen option, with `multiple` several with commas between; empty when nothing is chosen. */
   declare value: string;
+  /** Several options can be chosen; each becomes a chip in the field. */
+  declare multiple: boolean;
   /** Visible label (use the `label` slot for rich content). */
   declare label: string;
   /** Helper text under the field. */
@@ -102,6 +111,10 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   declare _open: boolean;
   declare _text: string;
   declare _icon: Node[];
+  /** The chips. */
+  declare _chosen: { value: string; label: string }[];
+  /** The last chip that came or went, for the status region. */
+  declare _said: string;
   /** Options that match the typed text. */
   declare _count: number;
   /** The text is a search and not the label of the chosen option. */
@@ -121,6 +134,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   constructor() {
     super();
     this.value = '';
+    this.multiple = false;
     this.label = '';
     this.description = '';
     this.error = '';
@@ -130,6 +144,8 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     this._open = false;
     this._text = '';
     this._icon = [];
+    this._chosen = [];
+    this._said = '';
     this._count = 0;
     this._typed = false;
     this._touched = false;
@@ -156,6 +172,12 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     this.#detach();
     this.#wasOpen = false;
     this._open = false;
+  }
+
+  /** The chosen values, one or several. */
+  get values(): string[] {
+    if (this.multiple) return splitValues(this.value);
+    return this.value === '' ? [] : [this.value];
   }
 
   get #input(): HTMLInputElement | null {
@@ -199,22 +221,32 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     if (!this.#initialised && options.length > 0) {
       this.#initialised = true;
       // An option marked `selected` in markup sets the initial value.
-      const preset = options.find((o) => o.hasAttribute('selected') && !o.disabled);
-      if (preset && this.value === '') {
-        this.value = preset.value;
-        this.#defaultValue = preset.value;
+      const preset = options
+        .filter((o) => o.hasAttribute('selected') && !o.disabled)
+        .slice(0, this.multiple ? undefined : 1);
+      if (preset.length > 0 && this.value === '') {
+        this.value = preset.map((o) => o.value).join(',');
+        this.#defaultValue = this.value;
       }
     }
-    for (const option of options)
-      option.selected = this.value !== '' && option.value === this.value;
+    const { values } = this;
+    for (const option of options) option.selected = values.includes(option.value);
+    this._chosen = this.multiple
+      ? values.map((value) => ({
+          value,
+          label: options.find((o) => o.value === value)?.label || value,
+        }))
+      : [];
     if (!this._typed) this.#showChosen();
   }
 
-  /** Put the label of the chosen option back into the field. */
+  /** Put the label of the chosen option back into the field; chips leave it empty. */
   #showChosen(): void {
     this._typed = false;
     const chosen =
-      this.value === '' ? undefined : this.#options().find((o) => o.value === this.value);
+      this.multiple || this.value === ''
+        ? undefined
+        : this.#options().find((o) => o.value === this.value);
     this._text = chosen?.label ?? '';
     this._icon = startOf(chosen);
   }
@@ -248,7 +280,8 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
   /** Before `input` and `change`: their handlers read the form, and the next render is too late. */
   #syncForm(): void {
     this.#validate();
-    this.setFormValue(this.value, this.value);
+    const value = this.multiple ? formValues(this.name, this.values) : this.value;
+    this.setFormValue(value, this.value);
   }
 
   get #shownError(): string {
@@ -257,7 +290,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('disabled') && this.disabled) this._open = false;
-    if (changed.has('value')) {
+    if (changed.has('value') || changed.has('multiple')) {
       this._typed = false;
       // First: it may adopt the value of an option marked `selected`, which `data-value` must show.
       if (!this.served) this.#syncOptions();
@@ -270,7 +303,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     const invalid = Boolean(this.#shownError);
     this.setCustomState('invalid', invalid);
     this.toggleAttribute('data-invalid', invalid);
-    this.toggleAttribute('data-empty', this._text === '');
+    this.toggleAttribute('data-empty', this._text === '' && !(this.multiple && this.value));
     this.toggleAttribute('data-focused', this._focused);
   }
 
@@ -286,6 +319,9 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
 
   protected override updated(): void {
     const listbox = this.#part('listbox');
+    // Client only, like the role it belongs to.
+    if (this.multiple) listbox?.setAttribute('aria-multiselectable', 'true');
+    else listbox?.removeAttribute('aria-multiselectable');
     const field = this.#part('field');
     if (this._open === this.#wasOpen || !listbox || !field) return;
     this.#wasOpen = this._open;
@@ -377,10 +413,30 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     emitChange(this);
   }
 
+  /** Add an option to the choice, or take it out again; the list stays as it is. */
+  #toggle(value: string): void {
+    const label = this.#options().find((o) => o.value === value)?.label || value;
+    this.value = toggleValue(this.value, value);
+    this._said = this.t(this.values.includes(value) ? 'added' : 'removed').replace('{tag}', label);
+    // The search is over: every option shows again, with the same one active.
+    this.#showChosen();
+    if (this._open) this.#filter();
+    this.#active?.scrollIntoView({ block: 'nearest' });
+    this.#syncForm();
+    emitChange(this);
+  }
+
+  /** What Enter, Tab or a click does with an option. */
+  #pick(option: BbOption): void {
+    if (this.multiple) this.#toggle(option.value);
+    else this.#commit(option.value);
+  }
+
   /** The user is done: an emptied field removes the choice, a full label picks its option. */
   #settle(): void {
     const text = this.#fold(this._text);
-    if (this._typed) {
+    if (this.multiple) this.#showChosen();
+    else if (this._typed) {
       const exact = this.#options().find((o) => !o.disabled && this.#fold(o.label) === text);
       this.#commit(text === '' ? '' : (exact?.value ?? this.value));
     }
@@ -392,6 +448,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     event.stopPropagation();
     this._text = (event.target as HTMLInputElement).value;
     this._typed = true;
+    this._said = '';
     this._open = true;
     this.#filter();
     // The first match is ready for Enter; an emptied field has none, it removes the choice.
@@ -403,6 +460,11 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     if (event.target !== this.#input) return;
     if (event.isComposing || event.ctrlKey || event.metaKey) return;
     const { key, altKey } = event;
+    if (key === 'Backspace' && this.multiple && this._text === '') {
+      const last = this.values.at(-1);
+      if (last && !event.repeat) this.#toggle(last);
+      return;
+    }
     if (key === 'ArrowDown' || key === 'ArrowUp') {
       event.preventDefault();
       const down = key === 'ArrowDown';
@@ -425,7 +487,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
         return;
       case 'Enter':
         event.preventDefault();
-        if (this.#active) this.#commit(this.#active.value);
+        if (this.#active) this.#pick(this.#active);
         else if (this._count > 0) this.#settle();
         return;
       case 'Escape':
@@ -435,7 +497,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
         return;
       case 'Tab':
         // Choose the active option and let the focus move on.
-        if (this.#active) this.#commit(this.#active.value);
+        if (this.#active && !this.multiple) this.#commit(this.#active.value);
         return;
       default:
     }
@@ -469,6 +531,13 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     this.focus();
   };
 
+  readonly #onRemove = (event: Event): void => {
+    event.stopPropagation();
+    // The last one takes the focus with it.
+    if (this.values.length === 1) this.focus();
+    this.#toggle((event.currentTarget as HTMLElement).dataset['value']!);
+  };
+
   readonly #onBlur = (): void => {
     this._focused = false;
     this._touched = true;
@@ -487,7 +556,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
 
   readonly #onListClick = (event: MouseEvent): void => {
     const option = this.#optionOf(event);
-    if (option) this.#commit(option.value);
+    if (option) this.#pick(option);
   };
 
   readonly #onListPointerOver = (event: PointerEvent): void => {
@@ -508,6 +577,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
     const keepFocus = (event: Event) => event.preventDefault();
     const none = this._count === 0;
     const status = this._open && this._typed;
+    const said = none ? this.t('empty') : this.t('count').replace('{n}', String(this._count));
     return html`<div class="root">
       <label part="label" id=${ids.label} for=${this.#id} data-testid=${testid('label')}
         ><slot name="label">${this.label}</slot></label
@@ -521,32 +591,54 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
         <span part="start" data-testid=${testid('start')}
           ><slot name="start">${this._typed ? null : this._icon}</slot></span
         >
-        <span part="control" data-testid=${testid('control')}
-          ><input
-            part="input"
-            id=${this.#id}
-            data-testid=${testid('input')}
-            type="text"
-            role="combobox"
-            autocomplete="off"
-            autocapitalize="none"
-            spellcheck="false"
-            .value=${live(this._text)}
-            placeholder=${ifDefined(this.placeholder || undefined)}
-            ?required=${this.required}
-            ?disabled=${this.disabled}
-            aria-autocomplete="list"
-            aria-expanded=${this._open ? 'true' : 'false'}
-            aria-controls="listbox"
-            aria-label=${ifDefined(name)}
-            aria-invalid=${shown ? 'true' : 'false'}
-            aria-describedby="${ids.desc} ${ids.error}"
-            aria-errormessage=${ifDefined(shown ? ids.error : undefined)}
-            @input=${this.#onInput}
-            @click=${this.#onInputClick}
-            @focus=${() => (this._focused = true)}
-            @blur=${this.#onBlur}
-        /></span>
+        <span class="row"
+          >${
+            this._chosen.length > 0
+              ? html`<span
+                  part="tags"
+                  role="group"
+                  aria-label=${this.t('chosen')}
+                  data-testid=${testid('tags')}
+                  >${repeat(
+                    this._chosen,
+                    ({ value }) => value,
+                    ({ value, label }) =>
+                      html`<bb-chip
+                        size="sm"
+                        data-value=${value}
+                        ?removable=${!this.disabled}
+                        @bb-remove=${this.#onRemove}
+                        >${label}</bb-chip
+                      >`,
+                  )}</span
+                >`
+              : null
+          }<span part="control" data-testid=${testid('control')}
+            ><input
+              part="input"
+              id=${this.#id}
+              data-testid=${testid('input')}
+              type="text"
+              role="combobox"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              .value=${live(this._text)}
+              placeholder=${ifDefined((this._chosen.length === 0 && this.placeholder) || undefined)}
+              ?required=${this.required}
+              ?disabled=${this.disabled}
+              aria-autocomplete="list"
+              aria-expanded=${this._open ? 'true' : 'false'}
+              aria-controls="listbox"
+              aria-label=${ifDefined(name)}
+              aria-invalid=${shown ? 'true' : 'false'}
+              aria-describedby="${ids.desc} ${ids.error}"
+              aria-errormessage=${ifDefined(shown ? ids.error : undefined)}
+              @input=${this.#onInput}
+              @click=${this.#onInputClick}
+              @focus=${() => (this._focused = true)}
+              @blur=${this.#onBlur} /></span
+        ></span>
         ${
           this.clearable && this.value !== '' && !this.disabled
             ? html`<button
@@ -589,9 +681,7 @@ export class BbCombobox extends FormControlMixin(HostLabelMixin(BonbonElement)) 
           <slot name="empty">${this.t('empty')}</slot>
         </div>
       </div>
-      <div class="status" role="status">
-        ${status ? (none ? this.t('empty') : this.t('count').replace('{n}', String(this._count))) : null}
-      </div>
+      <div class="status" role="status">${status ? said : this._said}</div>
       <div part="description" id=${ids.desc} data-testid=${testid('description')}>
         <slot name="description">${this.description}</slot>
       </div>

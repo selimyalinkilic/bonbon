@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-lightbox</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px; justify-items: start">
+      <h1>Lightbox</h1>
+      <bb-lightbox data-testid="photos" label="Photos">
+        <a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+          data-caption="A cup on a table"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Cup"
+            width="80"
+            height="60"
+        /></a>
+        <a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='1400'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='1400'%3E%3Crect width='100%25' height='100%25' fill='khaki'/%3E%3C/svg%3E"
+            alt="Kettle"
+            width="80"
+            height="60"
+        /></a>
+        <a href="data:image/png,none"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Lake"
+            width="80"
+            height="60"
+        /></a>
+      </bb-lightbox>
+      <bb-lightbox data-testid="one" label="One photo">
+        <a
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+          ><img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='100%25' height='100%25' fill='plum'/%3E%3C/svg%3E"
+            alt="Alone"
+            width="80"
+            height="60"
+        /></a>
+      </bb-lightbox>
+      <div style="block-size: 1200px"></div>
+    </main>
+  </body>
+</html>
