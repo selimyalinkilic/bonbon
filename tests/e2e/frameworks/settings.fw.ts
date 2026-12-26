@@ -40,10 +40,10 @@ test('typing in the input reaches the framework state (toast names the typed val
 }) => {
   await open(page);
   const input = page.locator('bb-input input');
-  await expect(input).toHaveValue('Deniz');
-  await input.fill('Ayşe');
+  await expect(input).toHaveValue('Robin');
+  await input.fill('Ada');
   await page.getByTestId('save').click();
-  await expect(page.getByTestId('saved-toast')).toContainText('Saved settings for Ayşe');
+  await expect(page.getByTestId('saved-toast')).toContainText('Saved settings for Ada');
   await expect(page.locator('bb-badge')).toContainText('1 saved');
 });
 
@@ -51,8 +51,8 @@ test('picking an option in the select sets its value', async ({ page }) => {
   await open(page);
   await expect.poll(() => property<string>(page, 'bb-select', 'value')).toBe('en');
   await page.getByRole('combobox').click();
-  await page.locator('bb-option[value="tr"]').click();
-  await expect.poll(() => property<string>(page, 'bb-select', 'value')).toBe('tr');
+  await page.locator('bb-option[value="de"]').click();
+  await expect.poll(() => property<string>(page, 'bb-select', 'value')).toBe('de');
 });
 
 test('the switch and the checkbox toggle on the other tab', async ({ page }) => {

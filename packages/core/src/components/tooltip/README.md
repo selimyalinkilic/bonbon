@@ -1,10 +1,10 @@
 # bb-tooltip
 
-İpucu (`bb-tooltip`): tetikleyicinin üzerine gelince ya da odaklanınca kısa bir açıklama gösterir.
+A tooltip (`bb-tooltip`): a short hint on hover and focus.
 
-- Varsayılan yuvaya tetikleyiciyi koy; metin için `content` özniteliği ya da `content` yuvası.
-- `placement`: `top`, `right`, `bottom`, `left` ve `-start` / `-end`; kenarda ters yüze döner.
-- Escape kapatır, odak hiçbir zaman tuzağa düşmez; içine etkileşimli öğe koyma.
-- Olaylar: `bb-open`, `bb-close`.
+- The trigger goes into the default slot; the text into `content`, as an attribute or a slot.
+- `placement`: `top`, `right`, `bottom`, `left`, with `-start` and `-end`; it flips at an edge.
+- Escape closes it and the focus is never trapped; put nothing interactive inside.
+- Events: `bb-open`, `bb-close`.
 
-Ayrıntılar için `bb-tooltip.mdx` sayfasına bak.
+See `bb-tooltip.mdx` for the details.

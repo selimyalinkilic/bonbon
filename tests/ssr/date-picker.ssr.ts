@@ -10,6 +10,6 @@ test('bb-date-picker renders Declarative Shadow DOM', async (t) => {
     content: '',
   });
   assertDsd(result);
-  assert.match(result.html, /17\.12\.2026/);
+  assert.match(result.html, /12\/17\/2026/);
   t.assert.snapshot(result.html);
 });

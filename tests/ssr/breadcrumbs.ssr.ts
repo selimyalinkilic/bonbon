@@ -10,6 +10,6 @@ test('bb-breadcrumbs renders Declarative Shadow DOM', async (t) => {
     content: '<a href="#a">Home</a>',
   });
   assertDsd(result);
-  assert.match(result.html, /aria-label="Neredesin"/);
+  assert.match(result.html, /aria-label="Breadcrumbs"/);
   t.assert.snapshot(result.html);
 });

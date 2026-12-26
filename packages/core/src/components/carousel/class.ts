@@ -12,7 +12,6 @@ import { strings } from './carousel.strings.js';
 
 /**
  * Slides in a row, moved with a finger, the arrows or the dots.
- * Parmakla, oklarla ya da noktalarla kaydırılan slaytlar.
  *
  * @tag bb-carousel
  * @summary Row of slides on native scrolling, with arrows and dots; it never moves by itself.

@@ -1,10 +1,10 @@
 # bb-select
 
-Seçim kutusu (`bb-select` ve `bb-option`): düğmeye basınca seçenek listesi açılır, form ile birlikte gönderilir.
+A select (`bb-select` and `bb-option`): a button opens the list, and the form sends the value.
 
-- Seçenekleri `bb-option value="..."` olarak içine koy; `label` ve `placeholder` metin verir.
-- Klavye: oklar, Home, End, Enter, Space, Escape ve yazarak arama (typeahead).
-- Liste tetikleyiciye bağlanır, kenarda ters yüze döner; `placement` ile hizayı seç.
-- Olaylar: `input`, `change`, `bb-open`, `bb-close`.
+- Put the options inside as `bb-option value="..."`; `label` and `placeholder` are texts.
+- Keyboard: arrows, Home, End, Enter, Space, Escape and typing to search.
+- The list hangs on its button and flips at an edge; `placement` aligns it.
+- Events: `input`, `change`, `bb-open`, `bb-close`.
 
-Ayrıntılar için `bb-select.mdx` sayfasına bak.
+See `bb-select.mdx` for the details.

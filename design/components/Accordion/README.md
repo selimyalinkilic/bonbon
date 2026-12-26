@@ -1,8 +1,8 @@
-Başlığa basınca içeriği yaylanarak açan, yalnızca CSS ile çalışan accordion.
+An accordion that opens its content with a small spring when the heading is pressed, in CSS only.
 
-Yerel `<details class="bb-acc">` ve `<summary>` kullan; içerik bir `<p>` ya da başka bir blok olur. Yükseklik animasyonu `::details-content` ve `interpolate-size` ile yapılır; bu özellikleri desteklemeyen tarayıcıda içerik animasyonsuz açılır ve kullanılabilir kalır. Durum yerel `open` özniteliğinden okunur.
+Use the native `<details class="bb-acc">` and `<summary>`; the content is a `<p>` or another block. The height is animated with `::details-content` and `interpolate-size`; a browser without them opens the content without an animation and it stays usable. The state is the native `open` attribute.
 
-- Başlık soru ya da kısa bir isimdir; eylem çağrısı değil.
-- Aynı grupta birden çok accordion üst üste dizilir; aralarında `space-3` boşluk bırakılır.
-- Gösterge "+" işareti açılınca 135° dönerek "×" olur.
-- Hareket karakteri `data-motion` ile değişir; "Sakin" karakterde aşım yapmaz.
+- The heading is a question or a short name, not a call to action.
+- Several accordions of a group are stacked with `space-3` between them.
+- The "+" sign turns by 135° into a "×" when it opens.
+- `data-motion` changes the motion character; "Calm" does not overshoot.

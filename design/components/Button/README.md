@@ -1,9 +1,9 @@
-Basınca gölgesine çöken, sert gölgeli düğme: bir eylemi tek kelimeyle söyler.
+A button with a hard shadow that sinks into it when pressed: it says one action in one word.
 
-Yerel bir `<button class="bb-btn">` kullan; etiket fiildir ("Kaydet", "Vazgeç"). İkincil eylem için `bb-btn--ghost` ekle. Vurgu rengi kapsayıcıdaki `data-accent` değerinden gelir.
+Use a native `<button class="bb-btn">`; the label is a verb ("Save", "Cancel"). Add `bb-btn--ghost` for a secondary action. The accent color comes from `data-accent` on a container.
 
-- Bir ekranda tek birincil (vurgulu) düğme olsun; diğerleri `bb-btn--ghost` olsun.
-- Devre dışı düğme `disabled` alır; gölge sabit kalır, hareket etmez.
-- Üzerine gelince 1px kalkar, basınca 4px çöker. Hareket karakteri `data-motion` ile değişir.
-- Test için kararlı bir `data-testid` ver; sınıf adına ya da etikete bağlanma.
-- Yapma: düğmeye emoji koyma, etiketi "Tamam" veya "Evet" yapma.
+- One primary (accent) button per screen; the others are `bb-btn--ghost`.
+- A disabled button has `disabled`; its shadow stays and it does not move.
+- It lifts by 1px on hover and sinks by 4px when pressed. `data-motion` changes the motion character.
+- Give it a stable `data-testid` for tests; do not rely on the class or the label.
+- Do not put an emoji in a button or label it "OK" or "Yes".

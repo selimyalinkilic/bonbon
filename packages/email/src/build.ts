@@ -6,7 +6,7 @@ import { templates } from './templates/index.js';
 import type { Template } from './template.js';
 import type { Locale } from './tokens.js';
 
-export const LOCALES: readonly Locale[] = ['tr', 'en'];
+export const LOCALES: readonly Locale[] = ['en'];
 
 export interface BuildEntry {
   name: string;

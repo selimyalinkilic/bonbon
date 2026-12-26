@@ -66,9 +66,7 @@ async function measure(story: string, motion: string, act: string): Promise<Meas
   const context = await browser.newContext({ viewport: { width: 900, height: 1000 } });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
-  await page.goto(
-    `${base}/iframe.html?id=${story}&viewMode=story&globals=motion:${motion};locale:tr`,
-  );
+  await page.goto(`${base}/iframe.html?id=${story}&viewMode=story&globals=motion:${motion}`);
   await page.waitForSelector('#storybook-root > *');
   await page.evaluate(async () => {
     await document.fonts.ready;

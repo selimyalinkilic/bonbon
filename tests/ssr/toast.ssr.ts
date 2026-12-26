@@ -12,21 +12,21 @@ import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-toast renders Declarative Shadow DOM with its heading and message', async (t) => {
   const result = await renderComponent('toast', {
-    attrs: { variant: 'success', heading: 'Kaydedildi' },
-    content: 'Değişiklikler kaydedildi.',
+    attrs: { variant: 'success', heading: 'Saved' },
+    content: 'Changes saved.',
   });
   assertDsd(result);
   assert.match(result.html, /part="toast"/);
   assert.match(result.html, /part="timer"/);
-  assert.match(result.html, />Kaydedildi</);
-  assert.match(result.html, />Değişiklikler kaydedildi\.</);
+  assert.match(result.html, />Saved</);
+  assert.match(result.html, />Changes saved\.</);
   t.assert.snapshot(result.html);
 });
 
 test('bb-toast error variant is announced with role alert', async () => {
   const result = await renderComponent('toast', {
     attrs: { variant: 'error', dismissible: true },
-    content: 'Bağlantı kurulamadı.',
+    content: 'No connection.',
   });
   assertDsd(result);
   assert.match(result.html, /role="alert"/);
@@ -34,7 +34,7 @@ test('bb-toast error variant is announced with role alert', async () => {
 });
 
 test('bb-toast non-error variant renders as an output element', async () => {
-  const result = await renderComponent('toast', { attrs: { variant: 'info' }, content: 'Not.' });
+  const result = await renderComponent('toast', { attrs: { variant: 'info' }, content: 'Note.' });
   assertDsd(result);
   assert.match(result.html, /<output[^>]*part="toast"/);
   assert.doesNotMatch(result.html, /role="alert"/);

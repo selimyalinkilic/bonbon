@@ -11,7 +11,6 @@ const CARET = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'
 
 /**
  * Boxes for a short code: from an SMS, an app, or the PIN of a card.
- * Kısa kodlar için kutucuklar: SMS kodu, uygulama kodu ya da PIN.
  *
  * @tag bb-pin-input
  * @summary One-time code or PIN input drawn as boxes; pasting and codes from SMS fill all of them.

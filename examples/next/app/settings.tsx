@@ -21,7 +21,7 @@ import { toast } from 'bonbon-ui/toast';
 import { useState } from 'react';
 
 export function Settings() {
-  const [name, setName] = useState('Deniz');
+  const [name, setName] = useState('Robin');
   const [newsletter, setNewsletter] = useState(true);
   const [terms, setTerms] = useState(false);
   const [language, setLanguage] = useState('en');
@@ -63,7 +63,7 @@ export function Settings() {
                 onChange={(event) => setLanguage((event.target as HTMLSelectElement).value)}
               >
                 <Option value="en">English</Option>
-                <Option value="tr">Türkçe</Option>
+                <Option value="de">Deutsch</Option>
               </Select>
               <Progress label="Profile complete" value={saved > 0 ? 100 : 60} showValue />
             </div>

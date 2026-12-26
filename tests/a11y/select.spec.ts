@@ -18,7 +18,7 @@ test.describe('bb-select accessibility', () => {
     await expect(trigger).toHaveAttribute('role', 'combobox');
     await expect(trigger).toHaveAttribute('aria-haspopup', 'listbox');
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await expect(trigger).toHaveAccessibleName(/Şehir/);
+    await expect(trigger).toHaveAccessibleName(/City/);
   });
 
   test('the trigger name carries the chosen value', async ({ page }) => {
@@ -33,14 +33,14 @@ test.describe('bb-select accessibility', () => {
     await select(page, 'sel-city').open();
     await expect(page.getByTestId('sel-city__trigger')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByTestId('sel-city__listbox')).toHaveAttribute('role', 'listbox');
-    await expect(page.getByTestId('sel-city__listbox')).toHaveAccessibleName(/Şehir/);
+    await expect(page.getByTestId('sel-city__listbox')).toHaveAccessibleName(/City/);
   });
 
   test('each option is an option and the chosen one is aria-selected', async ({ page }) => {
     await select(page, 'sel-preset').open();
-    await expect(option(page, 'ders-fizik').host).toHaveAttribute('role', 'option');
-    await expect(option(page, 'ders-fizik').host).toHaveAttribute('aria-selected', 'true');
-    await expect(option(page, 'ders-kimya').host).toHaveAttribute('aria-selected', 'false');
+    await expect(option(page, 'course-physics').host).toHaveAttribute('role', 'option');
+    await expect(option(page, 'course-physics').host).toHaveAttribute('aria-selected', 'true');
+    await expect(option(page, 'course-chemistry').host).toHaveAttribute('aria-selected', 'false');
   });
 
   test('a disabled option is marked aria-disabled', async ({ page }) => {
@@ -54,6 +54,6 @@ test.describe('bb-select accessibility', () => {
     const trigger = page.getByTestId('sel-disabled__trigger');
     await expect(trigger).toBeDisabled();
     await expect(trigger).not.toBeFocused();
-    await expect(trigger).toHaveAccessibleName(/Kapalı seçim/);
+    await expect(trigger).toHaveAccessibleName(/Disabled choice/);
   });
 });

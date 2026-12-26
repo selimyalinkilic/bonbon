@@ -64,7 +64,7 @@ async function openPattern(
   pattern: string,
   globals: { theme: string; accent?: string; depth?: string },
 ): Promise<void> {
-  const g = `theme:${globals.theme};accent:${globals.accent ?? 'lilac'};depth:${globals.depth ?? 'base'};motion:reduced;locale:tr`;
+  const g = `theme:${globals.theme};accent:${globals.accent ?? 'lilac'};depth:${globals.depth ?? 'base'};motion:reduced`;
   await page.goto(
     `${base}/iframe.html?id=patterns-${pattern}--default&viewMode=story&globals=${g}`,
   );

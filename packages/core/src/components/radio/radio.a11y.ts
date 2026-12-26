@@ -5,7 +5,10 @@ export const a11y = {
     { key: 'ArrowDown', expect: 'moves to and selects the next radio (wraps)' },
     { key: 'ArrowRight', expect: 'moves to and selects the next radio (wraps; reversed in RTL)' },
     { key: 'ArrowUp', expect: 'moves to and selects the previous radio (wraps)' },
-    { key: 'ArrowLeft', expect: 'moves to and selects the previous radio (wraps; reversed in RTL)' },
+    {
+      key: 'ArrowLeft',
+      expect: 'moves to and selects the previous radio (wraps; reversed in RTL)',
+    },
     { key: 'Home', expect: 'moves to and selects the first radio' },
     { key: 'End', expect: 'moves to and selects the last radio' },
     { key: 'Space', expect: 'selects the focused radio' },

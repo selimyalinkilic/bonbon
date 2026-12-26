@@ -34,7 +34,7 @@ export function localeLower(text: string, lang: string): string {
 }
 
 /** Closest `lang` of an element, crossing shadow roots; `fallback` when none is set. */
-export function resolveLang(el: Element, fallback = 'tr'): string {
+export function resolveLang(el: Element, fallback = 'en'): string {
   let node: Node | null = el;
   while (node) {
     if (node instanceof Element) {

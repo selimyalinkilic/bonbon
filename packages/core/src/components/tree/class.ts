@@ -11,7 +11,6 @@ import { itemStyles, styles } from './tree.styles.js';
 
 /**
  * One entry of a `bb-tree`; put more of them inside for its children.
- * Ağacın bir dalı ya da yaprağı.
  *
  * @tag bb-tree-item
  * @summary Entry of a tree with a label, an icon and nested entries that fold.
@@ -117,7 +116,6 @@ export class BbTreeItem extends BonbonElement {
 
 /**
  * Nested entries that fold, such as folders with files.
- * Açılıp kapanan iç içe dallar: klasörler ve dosyalar gibi.
  *
  * @tag bb-tree
  * @summary Tree view with one chosen entry, full keyboard use and typing to find.

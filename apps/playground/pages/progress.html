@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,36 +9,36 @@
   <body>
     <main>
       <section data-testid="story-bar">
-        <bb-progress data-testid="upload" label="Yükleme" value="40" show-value></bb-progress>
-        <bb-progress data-testid="empty" label="Boş" value="0"></bb-progress>
-        <bb-progress data-testid="done" label="Kurulum" value="100"></bb-progress>
-        <bb-progress data-testid="live" label="İndirme" value="60"></bb-progress>
+        <bb-progress data-testid="upload" label="Upload" value="40" show-value></bb-progress>
+        <bb-progress data-testid="empty" label="Empty" value="0"></bb-progress>
+        <bb-progress data-testid="done" label="Setup" value="100"></bb-progress>
+        <bb-progress data-testid="live" label="Download" value="60"></bb-progress>
         <button
           type="button"
           data-testid="advance"
           style="min-block-size: 44px; min-inline-size: 44px"
         >
-          Tamamla
+          Finish
         </button>
       </section>
       <section data-testid="story-indeterminate">
-        <bb-progress data-testid="busy" label="Hazırlanıyor" indeterminate></bb-progress>
+        <bb-progress data-testid="busy" label="Preparing" indeterminate></bb-progress>
       </section>
       <section data-testid="story-ring">
         <bb-progress
           data-testid="ring"
           variant="ring"
-          label="Halka"
+          label="Ring"
           value="65"
           show-value
         ></bb-progress>
       </section>
       <section data-testid="story-max">
-        <bb-progress data-testid="max" label="Adım" value="2" max="8"></bb-progress>
+        <bb-progress data-testid="max" label="Step" value="2" max="8"></bb-progress>
       </section>
       <section data-testid="story-dark">
         <div data-theme="dark" style="padding: 1rem">
-          <bb-progress data-testid="dark" label="Koyu" value="30"></bb-progress>
+          <bb-progress data-testid="dark" label="Dark" value="30"></bb-progress>
         </div>
       </section>
     </main>

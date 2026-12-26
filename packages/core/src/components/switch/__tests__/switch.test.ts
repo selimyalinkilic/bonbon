@@ -40,7 +40,7 @@ afterEach(() => {
 
 describe('bb-switch properties', () => {
   it('is off by default with role switch and aria-checked false', async () => {
-    const el = await fixture('<bb-switch>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch>Notifications</bb-switch>');
     expect(el.checked).toBe(false);
     expect(el.getAttribute('data-state')).toBe('off');
     expect(el.getAttribute('role')).toBe('switch');
@@ -48,14 +48,14 @@ describe('bb-switch properties', () => {
   });
 
   it('is on when the checked attribute is present', async () => {
-    const el = await fixture('<bb-switch checked>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch checked>Notifications</bb-switch>');
     expect(el.getAttribute('data-state')).toBe('on');
     expect(el.getAttribute('aria-checked')).toBe('true');
     expect(el.hasAttribute('data-checked')).toBe(false);
   });
 
   it('follows the checked property and keeps the state attributes in sync', async () => {
-    const el = await fixture('<bb-switch>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch>Notifications</bb-switch>');
     el.checked = true;
     await el.updateComplete;
     expect(el.getAttribute('data-state')).toBe('on');
@@ -67,12 +67,12 @@ describe('bb-switch properties', () => {
   });
 
   it('keeps an author-given role', async () => {
-    const el = await fixture('<bb-switch role="menuitemcheckbox">Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch role="menuitemcheckbox">Notifications</bb-switch>');
     expect(el.getAttribute('role')).toBe('menuitemcheckbox');
   });
 
   it('marks a disabled switch with aria-disabled and removes it from the tab order', async () => {
-    const el = await fixture('<bb-switch disabled>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch disabled>Notifications</bb-switch>');
     expect(el.getAttribute('aria-disabled')).toBe('true');
     expect(el.hasAttribute('tabindex')).toBe(false);
   });
@@ -80,7 +80,7 @@ describe('bb-switch properties', () => {
 
 describe('bb-switch activation', () => {
   it('toggles on click and dispatches input then change', async () => {
-    const el = await fixture('<bb-switch>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch>Notifications</bb-switch>');
     const order: string[] = [];
     el.addEventListener('input', () => order.push('input'));
     el.addEventListener('change', () => order.push('change'));
@@ -92,14 +92,14 @@ describe('bb-switch activation', () => {
   });
 
   it('turns back off on a second click', async () => {
-    const el = await fixture('<bb-switch checked>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch checked>Notifications</bb-switch>');
     el.click();
     await el.updateComplete;
     expect(el.getAttribute('data-state')).toBe('off');
   });
 
   it('does not toggle or dispatch events when disabled', async () => {
-    const el = await fixture('<bb-switch disabled>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch disabled>Notifications</bb-switch>');
     const spy = vi.fn();
     el.addEventListener('change', spy);
     el.click();
@@ -110,8 +110,8 @@ describe('bb-switch activation', () => {
 
   it('toggles when a label for it is clicked', async () => {
     const host = document.createElement('div');
-    host.innerHTML = `<label for="notify">Bildirimler</label>
-      <bb-switch id="notify">Bildirimler</bb-switch>`;
+    host.innerHTML = `<label for="notify">Notifications</label>
+      <bb-switch id="notify">Notifications</bb-switch>`;
     document.body.append(host);
     const el = host.querySelector<BbSwitch>('bb-switch');
     if (!el) throw new Error('fixture: no bb-switch');
@@ -124,7 +124,7 @@ describe('bb-switch activation', () => {
 
 describe('bb-switch keyboard', () => {
   it('toggles with Space', async () => {
-    const el = await fixture('<bb-switch>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch>Notifications</bb-switch>');
     el.focus();
     await userEvent.keyboard(' ');
     await el.updateComplete;
@@ -132,7 +132,7 @@ describe('bb-switch keyboard', () => {
   });
 
   it('toggles with Enter', async () => {
-    const el = await fixture('<bb-switch>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch>Notifications</bb-switch>');
     el.focus();
     await userEvent.keyboard('{Enter}');
     await el.updateComplete;
@@ -141,7 +141,7 @@ describe('bb-switch keyboard', () => {
 
   it('ignores Space and Enter while disabled', async () => {
     // A disabled switch has no tab stop, so the keys are sent to the host directly.
-    const el = await fixture('<bb-switch disabled>Bildirimler</bb-switch>');
+    const el = await fixture('<bb-switch disabled>Notifications</bb-switch>');
     el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     el.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
     el.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true }));
@@ -153,7 +153,7 @@ describe('bb-switch keyboard', () => {
 describe('bb-switch in a form', () => {
   it('submits the value under its name while on', async () => {
     const { form, el } = await formFixture(
-      '<bb-switch name="notify" value="yes">Bildirimler</bb-switch>',
+      '<bb-switch name="notify" value="yes">Notifications</bb-switch>',
     );
     expect(new FormData(form).has('notify')).toBe(false);
     el.click();
@@ -162,13 +162,15 @@ describe('bb-switch in a form', () => {
   });
 
   it('submits the default value "on" when no value is given', async () => {
-    const { form } = await formFixture('<bb-switch name="notify" checked>Bildirimler</bb-switch>');
+    const { form } = await formFixture(
+      '<bb-switch name="notify" checked>Notifications</bb-switch>',
+    );
     expect(new FormData(form).get('notify')).toBe('on');
   });
 
   it('restores its initial state on form reset', async () => {
     const { form, el } = await formFixture(
-      '<bb-switch name="notify" checked>Bildirimler</bb-switch>',
+      '<bb-switch name="notify" checked>Notifications</bb-switch>',
     );
     el.click();
     await el.updateComplete;
@@ -180,7 +182,7 @@ describe('bb-switch in a form', () => {
   });
 
   it('blocks form validity while required and off', async () => {
-    const { form, el } = await formFixture('<bb-switch name="terms" required>Kabul et</bb-switch>');
+    const { form, el } = await formFixture('<bb-switch name="terms" required>Accept</bb-switch>');
     expect(form.checkValidity()).toBe(false);
     el.click();
     await el.updateComplete;

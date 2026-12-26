@@ -1,7 +1,7 @@
 <title>Bonbon</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: dar sütun, kalın çerçeveli yüzeyler, sert ofset gölgeler. Hareket tokenları tek yerde. */
+/* Layout: a narrow column, surfaces with thick borders, hard offset shadows. Motion tokens in one place. */
 :root {
   --bg: #F7F1FB;
   --surface: #FFFFFF;
@@ -148,83 +148,83 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 </style>
 
 <div class="wrap">
-  <div class="eyebrow">Bonbon · saf CSS hareket · önizleme</div>
-  <h1>Her etkileşim yerine oturur.</h1>
-  <p class="lead">Bonbon, pastel renkleri sert çerçeve ve basınca çöken yüzeylerle birleştiren bir UI kütüphanesi taslağı. Aşağıdaki her şey tıklanabilir. Hareket, JS animasyon kütüphanesi olmadan CSS <code>linear()</code> eğrileriyle çalışıyor.</p>
-  <p class="note">Bu gerçek kütüphane değil, yönü göstermek için hazırlanmış bir önizleme.</p>
+  <div class="eyebrow">Bonbon · pure CSS motion · preview</div>
+  <h1>Every interaction settles into place.</h1>
+  <p class="lead">Bonbon is a draft of a UI library that joins pastel colors with hard borders and surfaces that sink when pressed. Everything below can be clicked. The motion runs on CSS <code>linear()</code> curves, without a JS animation library.</p>
+  <p class="note">This is not the real library but a preview that shows the direction.</p>
 
-  <section class="panel" aria-label="Tema ayarları">
+  <section class="panel" aria-label="Theme settings">
     <div>
-      <span class="label">Hareket karakteri</span>
-      <div class="seg" id="motion" role="radiogroup" aria-label="Hareket karakteri">
-        <input type="radio" name="motion" id="m1" value="mechanical" checked><label for="m1">Mekanik</label>
-        <input type="radio" name="motion" id="m2" value="soft"><label for="m2">Yumuşak</label>
-        <input type="radio" name="motion" id="m3" value="calm"><label for="m3">Sakin</label>
+      <span class="label">Motion character</span>
+      <div class="seg" id="motion" role="radiogroup" aria-label="Motion character">
+        <input type="radio" name="motion" id="m1" value="mechanical" checked><label for="m1">Mechanical</label>
+        <input type="radio" name="motion" id="m2" value="soft"><label for="m2">Soft</label>
+        <input type="radio" name="motion" id="m3" value="calm"><label for="m3">Calm</label>
       </div>
     </div>
     <div>
-      <span class="label">Vurgu rengi</span>
+      <span class="label">Accent color</span>
       <div class="swatches" id="swatches">
-        <button class="sw" style="background:#CDB8FF" data-c="#CDB8FF" data-on="#2B2640" aria-label="Lila" aria-pressed="true"></button>
-        <button class="sw" style="background:#AEEBD0" data-c="#AEEBD0" data-on="#2B2640" aria-label="Nane" aria-pressed="false"></button>
-        <button class="sw" style="background:#FFCDB5" data-c="#FFCDB5" data-on="#2B2640" aria-label="Şeftali" aria-pressed="false"></button>
-        <button class="sw" style="background:#FFE79A" data-c="#FFE79A" data-on="#2B2640" aria-label="Tereyağı" aria-pressed="false"></button>
+        <button class="sw" style="background:#CDB8FF" data-c="#CDB8FF" data-on="#2B2640" aria-label="Lilac" aria-pressed="true"></button>
+        <button class="sw" style="background:#AEEBD0" data-c="#AEEBD0" data-on="#2B2640" aria-label="Mint" aria-pressed="false"></button>
+        <button class="sw" style="background:#FFCDB5" data-c="#FFCDB5" data-on="#2B2640" aria-label="Peach" aria-pressed="false"></button>
+        <button class="sw" style="background:#FFE79A" data-c="#FFE79A" data-on="#2B2640" aria-label="Butter" aria-pressed="false"></button>
       </div>
     </div>
     <div>
-      <label class="label" for="radius">Köşe yuvarlaklığı</label>
+      <label class="label" for="radius">Corner radius</label>
       <input type="range" id="radius" min="0" max="24" value="10">
     </div>
     <div>
-      <label class="label" for="depth">Gölge derinliği</label>
+      <label class="label" for="depth">Shadow depth</label>
       <input type="range" id="depth" min="0" max="10" value="4">
     </div>
   </section>
 
   <div class="grid">
     <section class="card">
-      <span class="label">Buton</span>
+      <span class="label">Button</span>
       <div class="row">
-        <button class="btn">Kaydet</button>
-        <button class="btn ghost">Vazgeç</button>
-        <button class="btn" disabled>Devre dışı</button>
+        <button class="btn">Save</button>
+        <button class="btn ghost">Cancel</button>
+        <button class="btn" disabled>Disabled</button>
       </div>
-      <p class="fine">Basılı tutunca buton gölgesine çöker, bırakınca geri yaylanır.</p>
+      <p class="fine">Hold the button and it sinks into its shadow; let go and it springs back.</p>
     </section>
 
     <section class="card">
-      <span class="label">Switch ve checkbox</span>
+      <span class="label">Switch and checkbox</span>
       <div class="row" style="margin-bottom:18px">
         <button class="switch" id="sw1" role="switch" aria-checked="true" aria-labelledby="sw1l" data-testid="notifications" data-state="on"><span class="thumb"></span></button>
-        <span id="sw1l">Bildirimler</span>
+        <span id="sw1l">Notifications</span>
       </div>
       <label class="check">
         <input type="checkbox" id="cb1" data-testid="terms" data-state="unchecked">
         <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-        <span>Kullanım şartlarını kabul ediyorum</span>
+        <span>I accept the terms of use</span>
       </label>
     </section>
 
     <section class="card span">
-      <span class="label">Accordion · JS yok</span>
+      <span class="label">Accordion · no JS</span>
       <details id="faq1" data-testid="faq-1" data-state="closed">
-        <summary>Tema nasıl özelleştirilir?</summary>
-        <p>Renk, köşe, gölge ve hareket birer CSS değişkenidir. Yukarıdaki ayarlar sadece bu değişkenleri değiştiriyor, bileşen koduna dokunmuyor.</p>
+        <summary>How do I customize the theme?</summary>
+        <p>Color, corners, shadow and motion are CSS variables. The settings above change only these variables and touch no component code.</p>
       </details>
       <details id="faq2" data-testid="faq-2" data-state="closed">
-        <summary>Hangi framework'lerde çalışır?</summary>
-        <p>Çekirdek Web Component. React, Vue, Svelte ve Angular için sarmalayıcılar otomatik üretilir.</p>
+        <summary>Which frameworks does it work with?</summary>
+        <p>The core is Web Components. Wrappers for React, Vue, Svelte and Angular are generated.</p>
       </details>
       <details id="faq3" data-testid="faq-3" data-state="closed">
-        <summary>Hareketi kapatabilir miyim?</summary>
-        <p>Sistem "hareketi azalt" ayarı açıksa tüm süreler tek yerden sıfıra iner. Ayrıca "Sakin" karakteri aşım yapmaz.</p>
+        <summary>Can I turn the motion off?</summary>
+        <p>With "reduce motion" on in the system all durations go to zero in one place. The "Calm" character does not overshoot either.</p>
       </details>
     </section>
 
     <section class="card span">
-      <span class="label">Test sözleşmesi · canlı</span>
+      <span class="label">Test contract · live</span>
       <pre class="code" id="contract" aria-live="polite"></pre>
-      <p class="fine">Her bileşen kararlı bir <code>data-testid</code> ve <code>data-state</code> yayınlar. Yukarıdaki switch'e, checkbox'a ve accordion'a dokunun, bu kutu anında güncellenir.</p>
+      <p class="fine">Every component has a stable <code>data-testid</code> and <code>data-state</code>. Touch the switch, the checkbox or the accordion above and this box updates at once.</p>
     </section>
   </div>
 </div>

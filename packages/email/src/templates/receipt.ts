@@ -16,23 +16,16 @@ export interface ReceiptTemplateProps {
 
 export const receiptTemplate = defineTemplate<ReceiptTemplateProps>({
   name: 'receipt',
-  sample: (locale) => ({
-    orderNo: 'ORN-1042',
+  sample: () => ({
+    orderNo: 'ORD-1042',
     date: '2026-12-01',
-    items:
-      locale === 'tr'
-        ? [
-            { label: 'Defter, A5 (2 adet)', value: '120,00 TL' },
-            { label: 'Kalem seti', value: '85,50 TL' },
-            { label: 'Ataç kutusu', value: '24,50 TL' },
-          ]
-        : [
-            { label: 'Notebook, A5 (2 pcs)', value: '120.00 TRY' },
-            { label: 'Pen set', value: '85.50 TRY' },
-            { label: 'Paper clip box', value: '24.50 TRY' },
-          ],
-    shipping: locale === 'tr' ? '30,00 TL' : '30.00 TRY',
-    total: locale === 'tr' ? '260,00 TL' : '260.00 TRY',
+    items: [
+      { label: 'Notebook, A5 (2 pcs)', value: '120.00 EUR' },
+      { label: 'Pen set', value: '85.50 EUR' },
+      { label: 'Paper clip box', value: '24.50 EUR' },
+    ],
+    shipping: '30.00 EUR',
+    total: '260.00 EUR',
     orderUrl: 'https://shop.bonbon.test/orders/1042',
     unsubscribeUrl: 'https://shop.bonbon.test/unsubscribe',
   }),

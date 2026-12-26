@@ -4,7 +4,7 @@ import { Button, Dialog, Input, Switch, Tabs } from '../../src/index.js';
 export const ok = (
   <>
     <Button variant="ghost" loading>
-      Gönder
+      Send
     </Button>
     <Switch checked name="notify" onChange={(event: Event) => event.type} />
     <Input value="a" type="email" onInput={(event: Event) => event.type} />

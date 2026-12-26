@@ -11,63 +11,29 @@ import '../../../../packages/core/src/components/progress/index.js';
 import '../../../../packages/core/src/components/button/index.js';
 import '../../../../packages/core/src/components/theme-toggle/index.js';
 
-import {
-  card,
-  heading,
-  inner,
-  note,
-  page,
-  pick,
-  row,
-  settleAnimations,
-  subheading,
-} from './shared.js';
+import { card, heading, inner, note, page, row, settleAnimations, subheading } from './shared.js';
 
 const copy = {
-  tr: {
-    title: 'Ayarlar',
-    look: 'Görünüm',
-    notify: 'Bildirimler',
-    storage: 'Depolama',
-    density: 'Yoğunluk',
-    compact: 'Sıkı',
-    cozy: 'Rahat',
-    language: 'Dil',
-    turkish: 'Türkçe',
-    english: 'İngilizce',
-    theme: 'Tema',
-    themeNote: 'Tema yalnızca bu panelde değişir.',
-    push: 'Anlık bildirimler',
-    digest: 'Haftalık özet',
-    device: 'Cihaz adı',
-    deviceDesc: 'Bildirimlerde görünür',
-    used: 'Kullanılan alan',
-    clear: 'Önbelleği temizle',
-    status: 'Son değişiklik',
-    none: 'yok',
-  },
-  en: {
-    title: 'Settings',
-    look: 'Appearance',
-    notify: 'Notifications',
-    storage: 'Storage',
-    density: 'Density',
-    compact: 'Compact',
-    cozy: 'Cozy',
-    language: 'Language',
-    turkish: 'Turkish',
-    english: 'English',
-    theme: 'Theme',
-    themeNote: 'The theme changes inside this panel only.',
-    push: 'Push notifications',
-    digest: 'Weekly digest',
-    device: 'Device name',
-    deviceDesc: 'Shown in notifications',
-    used: 'Space used',
-    clear: 'Clear the cache',
-    status: 'Last change',
-    none: 'none',
-  },
+  title: 'Settings',
+  look: 'Appearance',
+  notify: 'Notifications',
+  storage: 'Storage',
+  density: 'Density',
+  compact: 'Compact',
+  cozy: 'Cozy',
+  language: 'Language',
+  german: 'German',
+  english: 'English',
+  theme: 'Theme',
+  themeNote: 'The theme changes inside this panel only.',
+  push: 'Push notifications',
+  digest: 'Weekly digest',
+  device: 'Device name',
+  deviceDesc: 'Shown in notifications',
+  used: 'Space used',
+  clear: 'Clear the cache',
+  status: 'Last change',
+  none: 'none',
 };
 
 const meta: Meta = {
@@ -80,7 +46,7 @@ export default meta;
 type Story = StoryObj;
 
 function panel() {
-  const c = pick(copy);
+  const c = copy;
   const report = (event: Event, label: string): void => {
     const host = event.currentTarget as HTMLElement & { value?: string; checked?: boolean };
     const value = typeof host.checked === 'boolean' ? String(host.checked) : (host.value ?? '');
@@ -135,10 +101,10 @@ function panel() {
                 data-testid="settings-language"
                 name="language"
                 label=${c.language}
-                value="tr"
+                value="de"
                 @change=${(e: Event) => report(e, c.language)}
               >
-                <bb-option value="tr">${c.turkish}</bb-option>
+                <bb-option value="de">${c.german}</bb-option>
                 <bb-option value="en">${c.english}</bb-option>
               </bb-select>
             </div>
@@ -164,7 +130,7 @@ function panel() {
                 name="device"
                 label=${c.device}
                 description=${c.deviceDesc}
-                value="Cihaz 1"
+                value="Laptop"
                 @change=${(e: Event) => report(e, c.device)}
               ></bb-input>
             </div>

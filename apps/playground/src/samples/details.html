@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,14 +8,14 @@
   </head>
   <body>
     <details data-testid="faq">
-      <summary>Kargo ne zaman gelir?</summary>
-      <p>Genellikle iki iş günü içinde.</p>
+      <summary>When does the parcel arrive?</summary>
+      <p>Usually within two working days.</p>
     </details>
 
-    <button type="button" data-testid="start-motion">Hareketi başlat</button>
-    <button type="button" data-testid="start-stuck">Takılı hareketi başlat</button>
-    <div data-testid="mover" style="--bb-dur: 200ms">Hareketli kutu</div>
-    <div data-testid="stuck" style="--bb-dur: 50ms">Takılı kutu</div>
+    <button type="button" data-testid="start-motion">Start the motion</button>
+    <button type="button" data-testid="start-stuck">Start the stuck motion</button>
+    <div data-testid="mover" style="--bb-dur: 200ms">Moving box</div>
+    <div data-testid="stuck" style="--bb-dur: 50ms">Stuck box</div>
 
     <script type="module">
       // Mimics a component: data-animating for D (200ms), then removed.

@@ -1,10 +1,10 @@
 # bb-badge
 
-Durumu yazıyla söyleyen küçük etiket; renk yalnızca destekler ("Hata: ödeme alınamadı").
+A small label that says a status in words; the color only supports it ("Error: payment failed").
 
-- `variant`: `accent` (varsayılan), `neutral`, `info`, `success`, `warning`, `error`; `size`: `sm`, `md`.
-- `dot` durum noktası ekler; `pulse` noktanın halkasını döndürür (azaltılmış harekette durur).
-- `live` verilirse `role="status"` ile içerik değişimi duyurulur.
-- `start` yuvası metinden önce simge alır.
+- `variant`: `accent` (default), `neutral`, `info`, `success`, `warning`, `error`; `size`: `sm`, `md`.
+- `dot` adds a status dot; `pulse` moves a ring around it (it rests under reduced motion).
+- `live` announces changes of the content with `role="status"`.
+- The slot `start` takes an icon before the text.
 
-Ayrıntılar için `bb-badge.mdx` sayfasına bak.
+See `bb-badge.mdx` for the details.

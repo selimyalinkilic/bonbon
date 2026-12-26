@@ -16,11 +16,11 @@ test.describe('bb-accordion accessibility', () => {
     page,
   }) => {
     await expect(
-      page.getByRole('heading', { level: 3, name: 'Teslimat süresi nedir?' }),
+      page.getByRole('heading', { level: 3, name: 'How long does delivery take?' }),
     ).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Seviye iki' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 4, name: 'Seviye dört' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 6, name: 'Seviye altı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Level two' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 4, name: 'Level four' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 6, name: 'Level six' })).toBeVisible();
   });
 
   test('the disclosure state follows the item across open and close', async ({ page }) => {

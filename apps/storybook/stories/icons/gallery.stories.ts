@@ -9,8 +9,6 @@ import '../../../../packages/core/src/components/input/index.js';
 import '../../../../packages/core/src/components/button/index.js';
 import { setupIconDemo } from '../../../../packages/core/src/components/icon/icon-demo.js';
 
-import { getLocale } from '../../.storybook/copy.js';
-
 setupIconDemo();
 
 interface IconEntry {
@@ -51,69 +49,39 @@ const entries: IconEntry[] = [...(data?.icons ?? []), ...(data?.aliases ?? [])]
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const copy = {
-  tr: {
-    title: 'Simge galerisi',
-    count: (n: number) => `${n} simge`,
-    search: 'Simge ara',
-    searchHint: 'Ad veya etiket (Türkçe ya da İngilizce)',
-    size: 'Boyut',
-    fill: 'Dolgu',
-    ink: 'Metin',
-    empty: 'Eşleşen simge yok.',
-    missing: 'Simge verisi henüz yok. Simge paketi derlenince galeri dolar.',
-    demo: 'currentColor demosu',
-    demoText: 'Simge, çevresindeki metnin rengini alır:',
-    demoPastel: 'Pastel dolgularda koyu mürekkep rengi kullanılır:',
-    grid: 'Simgeler',
-    detail: 'Seçili simge',
-    tags: 'Etiketler',
-    categories: 'Kategori',
-    copyTag: 'Etiketi kopyala',
-    copyImport: 'İçe aktarma kodunu kopyala',
-    copied: 'Kopyalandı',
-    tagLabel: 'Etiket kodu',
-    importLabel: 'İçe aktarma kodu',
-    pick: 'Ayrıntı için bir simge seç. Seçmek etiketi panoya kopyalar.',
-    sizeLabel: 'Simge boyutu',
-    fillLabel: 'Simge dolgusu',
-    alias: (target: string) => `${target} simgesinin takma adı`,
-  },
-  en: {
-    title: 'Icon gallery',
-    count: (n: number) => `${n} icons`,
-    search: 'Search icons',
-    searchHint: 'Name or tag (Turkish or English)',
-    size: 'Size',
-    fill: 'Fill',
-    ink: 'Text',
-    empty: 'No matching icon.',
-    missing: 'Icon data is not available yet. The gallery fills once the icons package is built.',
-    demo: 'currentColor demo',
-    demoText: 'The icon takes the color of the surrounding text:',
-    demoPastel: 'Pastel fills use the dark ink color:',
-    grid: 'Icons',
-    detail: 'Selected icon',
-    tags: 'Tags',
-    categories: 'Category',
-    copyTag: 'Copy the tag',
-    copyImport: 'Copy the import code',
-    copied: 'Copied',
-    tagLabel: 'Tag code',
-    importLabel: 'Import code',
-    pick: 'Pick an icon for details. Picking copies its tag to the clipboard.',
-    sizeLabel: 'Icon size',
-    fillLabel: 'Icon fill',
-    alias: (target: string) => `alias of the ${target} icon`,
-  },
+  title: 'Icon gallery',
+  count: (n: number) => `${n} icons`,
+  search: 'Search icons',
+  searchHint: 'Name or tag',
+  size: 'Size',
+  fill: 'Fill',
+  ink: 'Text',
+  empty: 'No matching icon.',
+  missing: 'Icon data is not available yet. The gallery fills once the icons package is built.',
+  demo: 'currentColor demo',
+  demoText: 'The icon takes the color of the surrounding text:',
+  demoPastel: 'Pastel fills use the dark ink color:',
+  grid: 'Icons',
+  detail: 'Selected icon',
+  tags: 'Tags',
+  categories: 'Category',
+  copyTag: 'Copy the tag',
+  copyImport: 'Copy the import code',
+  copied: 'Copied',
+  tagLabel: 'Tag code',
+  importLabel: 'Import code',
+  pick: 'Pick an icon for details. Picking copies its tag to the clipboard.',
+  sizeLabel: 'Icon size',
+  fillLabel: 'Icon fill',
+  alias: (target: string) => `alias of the ${target} icon`,
 };
 
 const SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 const FILLS = ['ink', 'lilac', 'mint', 'peach', 'sky', 'butter', 'pink'] as const;
 const ACCENTS = FILLS.filter((f) => f !== 'ink');
 
-/** Lowercase, drop accents, fold the Turkish dotless i, so that "başarılı" matches "basarili". */
-const fold = (s: string): string =>
-  s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+/** Lowercase, without accents. */
+const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 const exportName = (name: string): string =>
   'icon' +
@@ -235,7 +203,7 @@ class BbIconsExplorer extends LitElement {
     </li>`;
   }
 
-  #detail(c: (typeof copy)['tr'] | (typeof copy)['en']): TemplateResult {
+  #detail(c: typeof copy): TemplateResult {
     const entry = entries.find((e) => e.name === this.picked);
     if (!entry) return html`<p data-testid="icons-pick" style="margin:0">${c.pick}</p>`;
     return html`
@@ -268,7 +236,7 @@ class BbIconsExplorer extends LitElement {
   }
 
   override render(): TemplateResult {
-    const c = getLocale() === 'en' ? copy.en : copy.tr;
+    const c = copy;
     const list = this.#matches();
     return html`
       <style>

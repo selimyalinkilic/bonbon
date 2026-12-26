@@ -41,7 +41,6 @@ function firstPaint(value: string) {
 
 /**
  * One tab of a `bb-tabs`; the tabs element owns selection, focus and the panel wiring.
- * Sekmenin tek başlığı.
  *
  * @tag bb-tab
  * @summary Tab button (role tab) that selects the panel with the same value.
@@ -101,7 +100,6 @@ export class BbTab extends BonbonElement {
 
 /**
  * The content of one tab; shown while the tab with the same value is selected.
- * Bir sekmenin içeriği.
  *
  * @tag bb-tab-panel
  * @summary Tab panel (role tabpanel) that fades and slides in when its tab is selected.
@@ -145,7 +143,6 @@ export class BbTabPanel extends BonbonElement {
 
 /**
  * Tabs with a sliding pastel indicator, roving focus and automatic or manual activation.
- * Sekmeler: pastel gösterge sekmeler arasında kayar; oklarla gezilir.
  *
  * @tag bb-tabs
  * @summary WAI-ARIA tabs (tablist, tab, tabpanel) with a sliding indicator and auto or manual activation.

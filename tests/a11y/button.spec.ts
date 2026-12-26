@@ -15,12 +15,12 @@ test.describe('bb-button accessibility', () => {
 
   test('states expose roles, names and toggle/disabled state', async ({ page }) => {
     await expect(page.getByTestId('story-states')).toMatchAriaSnapshot(`
-      - button "Varsayılan"
-      - button "Devre dışı" [disabled]
-      - button "Kaydediliyor"
-      - button "Kapalı" [pressed=false]
-      - button "Açık" [pressed=true]
-      - link "Bağlantı devre dışı"
+      - button "Default"
+      - button "Disabled" [disabled]
+      - button "Saving"
+      - button "Off" [pressed=false]
+      - button "On" [pressed=true]
+      - link "Link off"
     `);
   });
 
@@ -30,17 +30,17 @@ test.describe('bb-button accessibility', () => {
   });
 
   test('a link button is exposed as a link, not a button', async ({ page }) => {
-    await expect(page.getByRole('link', { name: 'Sayfayı yenile' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Reload the page' })).toHaveAttribute(
       'href',
       '/pages/button.html',
     );
   });
 
   test('Tab reaches an enabled button and skips a disabled one', async ({ page }) => {
-    await page.getByRole('button', { name: 'Varsayılan' }).focus();
+    await page.getByRole('button', { name: 'Default' }).focus();
     await page.keyboard.press('Tab');
     await expect(button(page, 'disabled').base).not.toBeFocused();
-    await expect(page.getByRole('button', { name: 'Kaydediliyor' }).first()).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Saving' }).first()).toBeFocused();
   });
 
   test('a focused toggle changes state with Space', async ({ page }) => {

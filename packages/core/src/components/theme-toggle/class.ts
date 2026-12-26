@@ -26,7 +26,6 @@ const icon = (name: string, d: string) =>
 
 /**
  * A button that switches the page between light, dark and system themes and remembers the choice.
- * Temayı açık, koyu ve sistem arasında değiştiren, seçimi hatırlayan düğme.
  *
  * @tag bb-theme-toggle
  * @summary Theme switch that sets data-theme on its target and persists to cookie and localStorage.

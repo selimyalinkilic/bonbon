@@ -1,10 +1,10 @@
-<!-- @dsCard group="Forms" height=170 subtitle="Açık, kapalı ve etiketli" -->
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+<!-- @dsCard group="Forms" height=170 subtitle="On, off and labelled" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
 html{background:var(--bg)}body{margin:0;padding:var(--space-5);background:var(--bg);color:var(--ink);font:400 15px/22px var(--font-sans)}
 .row{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4)}
 </style></head><body>
-<div class="row"><button class="bb-switch" id="sw1" role="switch" aria-checked="true" aria-labelledby="l1" data-testid="notifications" data-state="on"><span class="bb-switch__thumb"></span></button><span id="l1">Bildirimler</span></div>
-<div class="row"><button class="bb-switch" id="sw2" role="switch" aria-checked="false" aria-labelledby="l2" data-testid="dark-mode" data-state="off"><span class="bb-switch__thumb"></span></button><span id="l2">Koyu tema</span></div>
+<div class="row"><button class="bb-switch" id="sw1" role="switch" aria-checked="true" aria-labelledby="l1" data-testid="notifications" data-state="on"><span class="bb-switch__thumb"></span></button><span id="l1">Notifications</span></div>
+<div class="row"><button class="bb-switch" id="sw2" role="switch" aria-checked="false" aria-labelledby="l2" data-testid="dark-mode" data-state="off"><span class="bb-switch__thumb"></span></button><span id="l2">Dark theme</span></div>
 <script>
 document.querySelectorAll('.bb-switch').forEach(function(sw){
   sw.addEventListener('click',function(){

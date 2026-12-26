@@ -20,7 +20,7 @@ test.describe('bb-toast', () => {
       await page.getByTestId('api-info-btn').click();
       const toast = page.getByTestId('api-info');
       await expect(toast).toHaveBbState('open');
-      await expect(toast).toContainText('Paket yola çıktı.');
+      await expect(toast).toContainText('The parcel is on its way.');
       await expect(toast).toHaveAttribute('variant', 'info');
     });
 
@@ -32,7 +32,7 @@ test.describe('bb-toast', () => {
 
     test('the action button runs onClick and dismisses the toast', async ({ page }) => {
       await page.getByTestId('api-sticky-btn').click();
-      await page.getByRole('button', { name: 'Geri al' }).click();
+      await page.getByRole('button', { name: 'Undo' }).click();
       await expect(page.getByTestId('action-result')).toHaveText('undo');
       await expect(page.getByTestId('api-sticky')).toHaveCount(0);
     });

@@ -10,7 +10,6 @@ import { strings } from './stepper.strings.js';
 
 /**
  * One step of a `bb-stepper`, which tells it its number and its state.
- * Adımlardan biri.
  *
  * @tag bb-step
  * @summary Numbered step with a heading, a description and a line to the next one.
@@ -112,7 +111,6 @@ export class BbStep extends BonbonElement {
 
 /**
  * Shows how far somebody is in a task with several steps.
- * Birkaç adımlı bir işte nerede olduğunu gösterir.
  *
  * @tag bb-stepper
  * @summary Progress through numbered steps, side by side or below each other; done ones can be opened again.

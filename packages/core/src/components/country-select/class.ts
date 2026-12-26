@@ -14,7 +14,6 @@ import { styles } from './country-select.styles.js';
 
 /**
  * A list of the countries of the world with their flags; type to find one.
- * Bayraklarıyla dünya ülkeleri; yazarak bulunur.
  *
  * @tag bb-country-select
  * @summary Form-associated country picker: a searchable list with flags, named in the language of the page.

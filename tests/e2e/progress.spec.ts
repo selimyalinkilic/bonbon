@@ -44,7 +44,7 @@ test.describe('bb-progress', () => {
 
     await page.getByTestId('advance').click();
     await expect(page.getByTestId('live')).toHaveBbState('complete');
-    await expect(live).toHaveText('Tamamlandı');
+    await expect(live).toHaveText('Complete');
     await expect(page.getByTestId('live').locator('[aria-live]')).toHaveCount(1);
   });
 

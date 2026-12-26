@@ -16,7 +16,6 @@ import { styles } from './slider.styles.js';
 
 /**
  * A slider that picks a number from a range, with a thumb that springs to its place.
- * Bir aralıktan sayı seçtiren sürgü: tutamaç yaylanarak yerine oturur.
  *
  * @tag bb-slider
  * @summary Form-associated slider for a number in a range, with a springy thumb.

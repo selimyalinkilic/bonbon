@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { after, before, describe, it, type TestContext } from 'node:test';
-import { build, LOCALES, type BuildEntry } from '../src/build.ts';
+import { build, type BuildEntry } from '../src/build.ts';
 import { strings } from '../src/templates/strings.ts';
 
 /**
@@ -39,13 +39,11 @@ function darkBlock(source: string): string | undefined {
 
 describe('template snapshots', () => {
   it('matches the HTML snapshot of every template x locale', (t: TestContext) => {
-    for (const e of entries)
-      t.assert.fileSnapshot(read(e.htmlFile), snapshotPath(e, 'html'), asIs);
+    for (const e of entries) t.assert.fileSnapshot(read(e.htmlFile), snapshotPath(e, 'html'), asIs);
   });
 
   it('matches the plain text snapshot of every template x locale', (t: TestContext) => {
-    for (const e of entries)
-      t.assert.fileSnapshot(read(e.textFile), snapshotPath(e, 'txt'), asIs);
+    for (const e of entries) t.assert.fileSnapshot(read(e.textFile), snapshotPath(e, 'txt'), asIs);
   });
 });
 
@@ -58,7 +56,9 @@ describe('layout contract', () => {
         const preheader = /display:none/.test(tag);
         const wrapper = /role="article"/.test(tag);
         // Text-only box (the one-time code); it must not carry layout styles.
-        const textBox = /class="bb-code\b/.test(tag) && !/width|float|display:\s*(flex|grid|inline-block)/.test(tag);
+        const textBox =
+          /class="bb-code\b/.test(tag) &&
+          !/width|float|display:\s*(flex|grid|inline-block)/.test(tag);
         assert.ok(preheader || wrapper || textBox, `${label(e)}: ${tag}`);
       }
     }
@@ -67,7 +67,8 @@ describe('layout contract', () => {
   it('never puts a filled cell behind a rounded component, which paints a square halo at its corners', () => {
     // The Outlook-only VML and the [if !mso] markers sit in comments; the clients that draw the
     // radius see the cell directly around the component.
-    const haloed = /<td\b[^>]*\bbgcolor=[^>]*>\s*<[a-z]+\b[^>]*class="[^"]*\bbb-(?:btn|badge|card)\b/;
+    const haloed =
+      /<td\b[^>]*\bbgcolor=[^>]*>\s*<[a-z]+\b[^>]*class="[^"]*\bbb-(?:btn|badge|card)\b/;
     for (const e of entries) {
       const source = read(e.htmlFile).replace(/<!--[\s\S]*?-->/g, '');
       assert.doesNotMatch(source, haloed, label(e));
@@ -98,7 +99,9 @@ describe('dark mode contract', () => {
     for (const e of entries) {
       const source = read(e.htmlFile).replace(/<!--[\s\S]*?-->/g, '');
       // From each pastel cell to the end of its table; a bb-ink there would turn light in dark mode.
-      for (const m of source.matchAll(/<td class="bb-onpastel"[^>]*>([\s\S]*?)<\/td>\s*<\/tr>\s*<\/table>/g))
+      for (const m of source.matchAll(
+        /<td class="bb-onpastel"[^>]*>([\s\S]*?)<\/td>\s*<\/tr>\s*<\/table>/g,
+      ))
         assert.doesNotMatch(m[1] ?? '', /\bbb-ink2?\b/, `${label(e)}: light text on a pastel fill`);
     }
   });
@@ -124,16 +127,6 @@ describe('locale contract', () => {
       const text = read(e.textFile);
       const own = strings[e.locale].common.unsubscribe;
       assert.ok(text.includes(own), `${label(e)} misses "${own}"`);
-    }
-  });
-
-  it('keeps the other locale out of each output', () => {
-    for (const e of entries) {
-      const other = LOCALES.find((l) => l !== e.locale);
-      assert.ok(other);
-      const foreign = strings[other].common.unsubscribe;
-      assert.ok(!read(e.textFile).includes(foreign), `${label(e)} leaks "${foreign}"`);
-      assert.ok(!read(e.htmlFile).includes(foreign), `${label(e)} leaks "${foreign}" in HTML`);
     }
   });
 

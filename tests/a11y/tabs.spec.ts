@@ -29,7 +29,7 @@ test.describe('bb-tabs accessibility', () => {
     await expect(tab(page, 'tab-overview').host).toHaveAttribute('role', 'tab');
     await expect(tab(page, 'tab-overview').host).toHaveAttribute('aria-selected', 'true');
     await expect(tab(page, 'tab-specs').host).toHaveAttribute('aria-selected', 'false');
-    await expect(tab(page, 'tab-overview').host).toHaveAccessibleName('Genel bakış');
+    await expect(tab(page, 'tab-overview').host).toHaveAccessibleName('Overview');
   });
 
   test('a tab controls the panel with its value and the panel is labelled by the tab', async ({
@@ -39,7 +39,7 @@ test.describe('bb-tabs accessibility', () => {
     expect(panelId).toBeTruthy();
     await expect(tab(page, 'tab-overview').host).toHaveAttribute('aria-controls', panelId!);
     await expect(tabPanel(page, 'panel-overview').host).toHaveAttribute('role', 'tabpanel');
-    await expect(tabPanel(page, 'panel-overview').host).toHaveAccessibleName('Genel bakış');
+    await expect(tabPanel(page, 'panel-overview').host).toHaveAccessibleName('Overview');
   });
 
   test('a disabled tab is marked aria-disabled', async ({ page }) => {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,39 +9,39 @@
   <body>
     <main>
       <section data-testid="story-top-edge">
-        <bb-tooltip data-testid="tip-edge" content="Kenarda açılır">
+        <bb-tooltip data-testid="tip-edge" content="Opens at the edge">
           <button
             type="button"
             data-testid="tip-edge-trigger"
             style="min-width: 44px; min-height: 44px"
           >
-            Üst kenar
+            Top edge
           </button>
         </bb-tooltip>
       </section>
 
       <section data-testid="story-default">
         <button type="button" data-testid="tip-before" style="min-width: 44px; min-height: 44px">
-          Önceki
+          Previous
         </button>
-        <bb-tooltip data-testid="tip-default" content="Kargo bilgisi">
+        <bb-tooltip data-testid="tip-default" content="About shipping">
           <button type="button" data-testid="tip-trigger" style="min-width: 44px; min-height: 44px">
-            Kargo
+            Shipping
           </button>
         </bb-tooltip>
         <button type="button" data-testid="tip-after" style="min-width: 44px; min-height: 44px">
-          Sonraki
+          Next
         </button>
       </section>
 
       <section data-testid="story-placement">
-        <bb-tooltip data-testid="tip-right" placement="right" content="Sağda">
+        <bb-tooltip data-testid="tip-right" placement="right" content="On the right">
           <button
             type="button"
             data-testid="tip-right-trigger"
             style="min-width: 44px; min-height: 44px"
           >
-            Sağ tarafta
+            On the right side
           </button>
         </bb-tooltip>
       </section>
@@ -53,22 +53,22 @@
             data-testid="tip-rich-trigger"
             style="min-width: 44px; min-height: 44px"
           >
-            Ayrıntılar
+            Details
           </button>
           <span slot="content" data-testid="tip-rich-content"
-            >Ürün <strong>yedi</strong> günde iade edilir.</span
+            >Return it within <strong>seven</strong> days.</span
           >
         </bb-tooltip>
       </section>
 
       <section data-testid="story-disabled">
-        <bb-tooltip data-testid="tip-disabled" content="Gösterilmez" disabled>
+        <bb-tooltip data-testid="tip-disabled" content="Not shown" disabled>
           <button
             type="button"
             data-testid="tip-disabled-trigger"
             style="min-width: 44px; min-height: 44px"
           >
-            Kapalı ipucu
+            Disabled tooltip
           </button>
         </bb-tooltip>
       </section>

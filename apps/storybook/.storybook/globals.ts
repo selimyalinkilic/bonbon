@@ -5,14 +5,12 @@ export const ACCENTS = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'] as co
 export const MOTIONS = ['mechanical', 'soft', 'calm', 'reduced'] as const;
 export const RADII = ['square', 'soft', 'round'] as const;
 export const DEPTHS = ['flat', 'low', 'base', 'deep'] as const;
-export const LOCALES = ['tr', 'en'] as const;
 
 export type ThemeGlobal = (typeof THEMES)[number];
 export type AccentGlobal = (typeof ACCENTS)[number];
 export type MotionGlobal = (typeof MOTIONS)[number];
 export type RadiusGlobal = (typeof RADII)[number];
 export type DepthGlobal = (typeof DEPTHS)[number];
-export type LocaleGlobal = (typeof LOCALES)[number];
 
 export interface BonbonGlobals {
   theme: ThemeGlobal;
@@ -20,7 +18,6 @@ export interface BonbonGlobals {
   motion: MotionGlobal;
   radius: RadiusGlobal;
   depth: DepthGlobal;
-  locale: LocaleGlobal;
 }
 
 export const initialGlobals: BonbonGlobals = {
@@ -29,7 +26,6 @@ export const initialGlobals: BonbonGlobals = {
   motion: 'mechanical',
   radius: 'soft',
   depth: 'base',
-  locale: 'en',
 };
 
 function pick<T extends string>(allowed: readonly T[], value: unknown, fallback: T): T {
@@ -44,7 +40,6 @@ export function resolveGlobals(raw: Record<string, unknown>): BonbonGlobals {
     motion: pick(MOTIONS, raw['motion'], initialGlobals.motion),
     radius: pick(RADII, raw['radius'], initialGlobals.radius),
     depth: pick(DEPTHS, raw['depth'], initialGlobals.depth),
-    locale: pick(LOCALES, raw['locale'], initialGlobals.locale),
   };
 }
 
@@ -58,5 +53,4 @@ export const globalTypes = {
   motion: toolbar('Motion', 'play', MOTIONS),
   radius: toolbar('Radius', 'sidebar', RADII),
   depth: toolbar('Depth', 'layers', DEPTHS),
-  locale: toolbar('Locale', 'globe', LOCALES),
 };

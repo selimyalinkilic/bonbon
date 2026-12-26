@@ -10,7 +10,6 @@ import { styles } from './switch.styles.js';
 
 /**
  * An on/off switch with a springy thumb that takes effect immediately.
- * Anında etki eden açma-kapama anahtarı: yaylanan bir tutamaçla yerine oturur.
  *
  * @tag bb-switch
  * @summary Form-associated on/off switch with a thumb that stretches while held.
@@ -72,7 +71,8 @@ export class BbSwitch extends FormControlMixin(BonbonElement) {
 
   readonly #onKeydown = (event: KeyboardEvent): void => {
     if (this.disabled) return;
-    if (event.key === ' ') event.preventDefault(); // no page scroll; Space acts on keyup
+    if (event.key === ' ')
+      event.preventDefault(); // no page scroll; Space acts on keyup
     else if (event.key === 'Enter') {
       event.preventDefault();
       this.#toggle();

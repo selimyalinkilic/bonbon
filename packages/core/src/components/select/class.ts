@@ -23,7 +23,6 @@ const CHEVRON = 'M6 9l6 6 6-6';
 
 /**
  * One choice of a `bb-select` or `bb-combobox`, which owns selection, focus and the ARIA wiring.
- * Seçeneklerden biri.
  *
  * @tag bb-option
  * @summary Option (role option) of a bb-select or bb-combobox list, with a check that draws on when selected.
@@ -102,7 +101,6 @@ export class BbOption extends BonbonElement {
 
 /**
  * A select-only combobox: a button that opens a listbox of `bb-option`s.
- * Seçim kutusu: düğmeye basınca seçenek listesi açılır.
  *
  * @tag bb-select
  * @summary Form-associated select (APG select-only combobox) whose list is a popover anchored to the trigger.

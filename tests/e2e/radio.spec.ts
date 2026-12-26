@@ -26,7 +26,7 @@ test.describe('bb-radio-group', () => {
     });
 
     test('clicking the label text selects the radio', async ({ page }) => {
-      await page.getByText('E-posta', { exact: true }).first().click();
+      await page.getByText('Email', { exact: true }).first().click();
       await expect(page.getByTestId('channel')).toHaveAttribute('data-value', 'mail');
     });
 

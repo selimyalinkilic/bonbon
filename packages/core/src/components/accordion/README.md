@@ -1,10 +1,10 @@
 # bb-accordion
 
-Başlığa basınca içeriği yaylanarak açan bölümler: `bb-accordion` grubu ve `bb-accordion-item` öğesi.
+Sections whose content opens with a small spring: the group `bb-accordion` and its `bb-accordion-item`.
 
-- `exclusive` ile aynı anda yalnızca bir öğe açık kalır (yerel `<details name>` adı grup tarafından verilir).
-- Öğede `open`, `disabled`, `heading-level` (2-6, varsayılan 3) vardır; başlık yuvası `summary`'dir.
-- `bb-toggle` olayı `{ open }` taşır.
-- Firefox'ta `::details-content` animasyonu yoksa içerik animasyonsuz açılır.
+- `exclusive` keeps only one item open at a time (the group gives the native `<details name>`).
+- An item has `open`, `disabled` and `heading-level` (2 to 6, 3 by default); its heading goes into the slot `summary`.
+- The event `bb-toggle` carries `{ open }`.
+- Without `::details-content` in Firefox the content opens without an animation.
 
-Ayrıntılar için `bb-accordion.mdx` sayfasına bak.
+See `bb-accordion.mdx` for the details.

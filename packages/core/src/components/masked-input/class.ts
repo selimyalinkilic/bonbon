@@ -9,7 +9,6 @@ import { styles } from './masked-input.styles.js';
 
 /**
  * A text field that writes its value in a format while you type: a card number, an IBAN or a mask.
- * Yazarken biçimlenen alan: kart numarası, son kullanma tarihi, IBAN ya da kendi kalıbın.
  *
  * @tag bb-masked-input
  * @summary Text input for card numbers, expiry dates, security codes, IBANs and custom masks, with a check of the number.

@@ -37,26 +37,26 @@ const AUTO_KEYS: KeyRow[] = [
 
 /** Manual activation: arrows and Home/End only move focus; Enter and Space select. */
 const MANUAL_KEYS: KeyRow[] = [
-  { key: 'ArrowRight', from: 'tab-elle-1', to: 'tab-elle-2', valueAfter: 'elle-1' },
-  { key: 'ArrowLeft', from: 'tab-elle-1', to: 'tab-elle-3', valueAfter: 'elle-1' },
-  { key: 'End', from: 'tab-elle-1', to: 'tab-elle-3', valueAfter: 'elle-1' },
-  { key: 'Home', from: 'tab-elle-3', to: 'tab-elle-1', valueAfter: 'elle-1' },
-  { key: 'Enter', from: 'tab-elle-2', to: 'tab-elle-2', valueAfter: 'elle-2' },
-  { key: 'Space', from: 'tab-elle-3', to: 'tab-elle-3', valueAfter: 'elle-3' },
+  { key: 'ArrowRight', from: 'tab-manual-1', to: 'tab-manual-2', valueAfter: 'manual-1' },
+  { key: 'ArrowLeft', from: 'tab-manual-1', to: 'tab-manual-3', valueAfter: 'manual-1' },
+  { key: 'End', from: 'tab-manual-1', to: 'tab-manual-3', valueAfter: 'manual-1' },
+  { key: 'Home', from: 'tab-manual-3', to: 'tab-manual-1', valueAfter: 'manual-1' },
+  { key: 'Enter', from: 'tab-manual-2', to: 'tab-manual-2', valueAfter: 'manual-2' },
+  { key: 'Space', from: 'tab-manual-3', to: 'tab-manual-3', valueAfter: 'manual-3' },
 ];
 
 /** Vertical: ArrowDown and ArrowUp move, ArrowRight is not a key for this orientation. */
 const VERTICAL_KEYS: KeyRow[] = [
-  { key: 'ArrowDown', from: 'tab-dikey-a', to: 'tab-dikey-b', valueAfter: 'dikey-b' },
-  { key: 'ArrowUp', from: 'tab-dikey-b', to: 'tab-dikey-a', valueAfter: 'dikey-a' },
-  { key: 'ArrowDown', from: 'tab-dikey-b', to: 'tab-dikey-a', valueAfter: 'dikey-a' },
-  { key: 'ArrowRight', from: 'tab-dikey-a', to: 'tab-dikey-a', valueAfter: 'dikey-a' },
+  { key: 'ArrowDown', from: 'tab-vertical-a', to: 'tab-vertical-b', valueAfter: 'vertical-b' },
+  { key: 'ArrowUp', from: 'tab-vertical-b', to: 'tab-vertical-a', valueAfter: 'vertical-a' },
+  { key: 'ArrowDown', from: 'tab-vertical-b', to: 'tab-vertical-a', valueAfter: 'vertical-a' },
+  { key: 'ArrowRight', from: 'tab-vertical-a', to: 'tab-vertical-a', valueAfter: 'vertical-a' },
 ];
 
 /** RTL: ArrowRight goes backward and ArrowLeft forward. */
 const RTL_KEYS: KeyRow[] = [
-  { key: 'ArrowRight', from: 'tab-birinci', to: 'tab-ucuncu', valueAfter: 'ucuncu' },
-  { key: 'ArrowLeft', from: 'tab-birinci', to: 'tab-ikinci', valueAfter: 'ikinci' },
+  { key: 'ArrowRight', from: 'tab-first', to: 'tab-third', valueAfter: 'third' },
+  { key: 'ArrowLeft', from: 'tab-first', to: 'tab-second', valueAfter: 'second' },
 ];
 
 /**
@@ -84,8 +84,9 @@ async function expectIndicatorOver(
       expect(vars.h).toBe(`${Math.round(i.height)}px`);
     } else {
       const x = rtl ? i.x + i.width - (l.x + l.width) : i.x - l.x;
-      expect(vars.x).toBe(`${Math.round(x)}px`);
-      expect(vars.w).toBe(`${Math.round(i.width)}px`);
+      // Firefox measures the box a fraction apart from its rounded layout size.
+      expect(Math.abs(parseFloat(vars.x) - x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(parseFloat(vars.w) - i.width)).toBeLessThanOrEqual(1);
     }
   }).toPass();
 }
@@ -203,10 +204,10 @@ test.describe('bb-tabs', () => {
     });
 
     test('sits under the selected tab in the block axis when vertical', async ({ page }) => {
-      await tab(page, 'tab-dikey-b').host.click();
+      await tab(page, 'tab-vertical-b').host.click();
       await expectIndicatorOver(
         page.getByTestId('tabs-vertical__tablist'),
-        page.getByTestId('tab-dikey-b'),
+        page.getByTestId('tab-vertical-b'),
         'y',
       );
     });
@@ -214,7 +215,7 @@ test.describe('bb-tabs', () => {
     test('measures from the right edge in RTL', async ({ page }) => {
       await expectIndicatorOver(
         page.getByTestId('tabs-rtl__tablist'),
-        page.getByTestId('tab-birinci'),
+        page.getByTestId('tab-first'),
         'x',
         true,
       );

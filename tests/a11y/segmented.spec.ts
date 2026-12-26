@@ -16,14 +16,14 @@ test.describe('bb-segmented accessibility', () => {
   test('the group is a radiogroup named by its aria-label', async ({ page }) => {
     const group = page.getByTestId('seg-default');
     await expect(group).toHaveAttribute('role', 'radiogroup');
-    await expect(group).toHaveAccessibleName('Görünüm');
+    await expect(group).toHaveAccessibleName('View');
   });
 
   test('each segment is a radio and only the selected one is checked', async ({ page }) => {
     await expect(page.getByTestId('seg-week')).toHaveAttribute('role', 'radio');
     await expect(page.getByTestId('seg-week')).toHaveAttribute('aria-checked', 'true');
     await expect(page.getByTestId('seg-day')).toHaveAttribute('aria-checked', 'false');
-    await expect(page.getByTestId('seg-week')).toHaveAccessibleName('Hafta');
+    await expect(page.getByTestId('seg-week')).toHaveAccessibleName('Week');
   });
 
   test('a disabled segment is marked aria-disabled', async ({ page }) => {
@@ -44,6 +44,6 @@ test.describe('bb-segmented accessibility', () => {
 
   test('a form field exposes its required state on the group', async ({ page }) => {
     await expect(page.getByTestId('seg-form-field')).toHaveAttribute('aria-required', 'true');
-    await expect(page.getByTestId('seg-form-field')).toHaveAccessibleName('Ödeme sıklığı');
+    await expect(page.getByTestId('seg-form-field')).toHaveAccessibleName('Billing period');
   });
 });

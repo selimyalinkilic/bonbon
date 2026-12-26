@@ -29,9 +29,9 @@ test('bb-loading-dots gives each dot an indexed test id', async () => {
 
 test('bb-loading-dots renders a custom label as the status text', async () => {
   const result = await renderComponent('loading-dots', {
-    attrs: { label: 'Veriler getiriliyor' },
+    attrs: { label: 'Fetching data' },
     content: '',
   });
   assertDsd(result);
-  assert.match(result.html, /Veriler getiriliyor/);
+  assert.match(result.html, /Fetching data/);
 });

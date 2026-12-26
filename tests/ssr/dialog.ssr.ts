@@ -12,22 +12,22 @@ import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-dialog renders Declarative Shadow DOM with its dialog, panel and close button', async (t) => {
   const result = await renderComponent('dialog', {
-    attrs: { label: 'Silme onayı' },
-    content: 'Bu kayıt kalıcı olarak silinecek.',
+    attrs: { label: 'Confirm deletion' },
+    content: 'This entry will be deleted for good.',
   });
   assertDsd(result);
   assert.match(result.html, /part="dialog"/);
   assert.match(result.html, /part="panel"/);
   assert.match(result.html, /part="close"/);
-  assert.match(result.html, /aria-label="Silme onayı"/);
-  assert.match(result.html, />Bu kayıt kalıcı olarak silinecek\.</);
+  assert.match(result.html, /aria-label="Confirm deletion"/);
+  assert.match(result.html, />This entry will be deleted for good\.</);
   t.assert.snapshot(result.html);
 });
 
 test('bb-dialog non-dismissible renders without a close button', async () => {
   const result = await renderComponent('dialog', {
-    attrs: { 'non-dismissible': true, label: 'Zorunlu güncelleme' },
-    content: 'Devam etmek için güncelleyin.',
+    attrs: { 'non-dismissible': true, label: 'Required update' },
+    content: 'Update to go on.',
   });
   assertDsd(result);
   assert.match(result.html, /non-dismissible/);

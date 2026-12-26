@@ -9,7 +9,6 @@ import { styles } from './skeleton.styles.js';
 
 /**
  * The shape of content that is still loading.
- * Yüklenmekte olan içeriğin yerini tutan şekil.
  *
  * @tag bb-skeleton
  * @summary Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.

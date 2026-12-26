@@ -18,7 +18,7 @@ test.describe('bb-dialog accessibility', () => {
     await page.evaluate(() =>
       (document.querySelector('[data-testid="plain"]') as HTMLElement & { show(): void }).show(),
     );
-    await expect(page.getByRole('dialog', { name: 'Silme onayı' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Confirm deletion' })).toBeVisible();
   });
 
   test('an open dialog takes its name from the slotted heading when there is no label', async ({
@@ -28,7 +28,7 @@ test.describe('bb-dialog accessibility', () => {
     await page.evaluate(() =>
       (document.querySelector('[data-testid="headed"]') as HTMLElement & { show(): void }).show(),
     );
-    await expect(page.getByRole('dialog', { name: 'Adres bilgisi' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Address' })).toBeVisible();
   });
 
   test('the close button has an accessible name', async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe('bb-dialog accessibility', () => {
     await page.evaluate(() =>
       (document.querySelector('[data-testid="plain"]') as HTMLElement & { show(): void }).show(),
     );
-    await expect(page.getByTestId('plain__close')).toHaveAccessibleName('Kapat');
+    await expect(page.getByTestId('plain__close')).toHaveAccessibleName('Close');
   });
 
   test('a non-dismissible dialog offers no close button', async ({ page }) => {

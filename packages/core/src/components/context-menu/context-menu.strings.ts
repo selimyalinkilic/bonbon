@@ -1,1 +1,1 @@
-export const strings = { tr: { label: 'Seçenekler' }, en: { label: 'Options' } } as const;
+export const strings = { en: { label: 'Options' } } as const;

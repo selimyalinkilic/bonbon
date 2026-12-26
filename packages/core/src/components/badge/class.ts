@@ -8,7 +8,6 @@ import { styles } from './badge.styles.js';
 
 /**
  * A small status label. The status is always spelled in text; color only supports it.
- * Durumu her zaman yazıyla söyleyen küçük etiket; renk yalnızca destekler.
  *
  * @tag bb-badge
  * @summary Static status pill with optional dot, pulse and live announcement.

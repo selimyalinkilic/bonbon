@@ -26,7 +26,6 @@ const YEARS = 12;
 
 /**
  * A month to choose a day or a range of days from.
- * Gün ya da gün aralığı seçilen takvim.
  *
  * @tag bb-calendar
  * @summary Month grid for one day or a range, with quick month and year choice, limits and full keyboard use.

@@ -46,7 +46,7 @@ export const States = {
     <div style=${row}>
       <bb-badge dot variant="success">Online</bb-badge>
       <bb-badge pulse variant="error">Live now</bb-badge>
-      <bb-badge live data-testid="live">3 yeni ileti</bb-badge>
+      <bb-badge live data-testid="live">3 new messages</bb-badge>
     </div>
   `,
 };

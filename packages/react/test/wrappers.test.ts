@@ -26,7 +26,7 @@ test('Button renders bb-button with attributes, class and passthrough props', ()
         'data-testid': 'go',
         onClick: () => undefined,
       },
-      'Gönder',
+      'Send',
     ),
   );
   assert.match(html, /^<bb-button /);
@@ -34,7 +34,7 @@ test('Button renders bb-button with attributes, class and passthrough props', ()
   assert.match(html, / loading=""/);
   assert.match(html, /class="x"/);
   assert.match(html, /data-testid="go"/);
-  assert.match(html, />Gönder<\/bb-button>$/);
+  assert.match(html, />Send<\/bb-button>$/);
 });
 
 test('Switch: a false boolean prop leaves no attribute', () => {

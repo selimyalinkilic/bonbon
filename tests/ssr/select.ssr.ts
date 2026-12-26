@@ -17,19 +17,19 @@ const OPTIONS = `
 
 test('bb-select renders Declarative Shadow DOM with its trigger and listbox', async (t) => {
   const result = await renderComponent('select', {
-    attrs: { name: 'sehir', label: 'Şehir', placeholder: 'Şehir seç' },
+    attrs: { name: 'city', label: 'City', placeholder: 'Choose a city' },
     content: OPTIONS,
   });
   assertDsd(result);
   assert.match(result.html, /part="trigger"/);
   assert.match(result.html, /part="listbox"/);
-  assert.match(result.html, /Şehir seç/);
+  assert.match(result.html, /Choose a city/);
   t.assert.snapshot(result.html);
 });
 
 test('bb-select with a preset option shows the chosen label and no placeholder', async () => {
   const result = await renderComponent('select', {
-    attrs: { name: 'sehir', label: 'Şehir' },
+    attrs: { name: 'city', label: 'City' },
     content: OPTIONS.replace('value="bursa"', 'value="bursa" selected'),
   });
   assertDsd(result);
@@ -38,7 +38,7 @@ test('bb-select with a preset option shows the chosen label and no placeholder',
 
 test('bb-select disabled renders the disabled trigger', async () => {
   const result = await renderComponent('select', {
-    attrs: { name: 'sehir', label: 'Şehir', disabled: true },
+    attrs: { name: 'city', label: 'City', disabled: true },
     content: OPTIONS,
   });
   assertDsd(result);

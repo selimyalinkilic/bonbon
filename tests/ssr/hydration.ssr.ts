@@ -25,16 +25,16 @@ const componentsDir = join(root, 'packages/core/src/components');
 
 /** One representative server-rendered fragment for every tag that is used on its own. */
 const SAMPLES: Record<string, string> = {
-  'bb-accordion': `<bb-accordion exclusive><bb-accordion-item open><span slot="summary">Soru</span><p>Cevap</p></bb-accordion-item><bb-accordion-item><span slot="summary">Başka</span><p>Yanıt</p></bb-accordion-item></bb-accordion>`,
-  'bb-badge': `<bb-badge variant="success" dot>Hazır</bb-badge>`,
-  'bb-button': `<bb-button variant="ghost" size="lg">Vazgeç</bb-button>`,
-  'bb-card': `<bb-card elevation="flat"><h3 slot="heading">Kargo takibi</h3><p>Takip kodu</p></bb-card>`,
-  'bb-checkbox': `<bb-checkbox checked>Haber bülteni</bb-checkbox>`,
-  'bb-dialog': `<bb-dialog label="Silme onayı">Bu kayıt silinecek.</bb-dialog>`,
+  'bb-accordion': `<bb-accordion exclusive><bb-accordion-item open><span slot="summary">Question</span><p>Answer</p></bb-accordion-item><bb-accordion-item><span slot="summary">Other</span><p>Reply</p></bb-accordion-item></bb-accordion>`,
+  'bb-badge': `<bb-badge variant="success" dot>Ready</bb-badge>`,
+  'bb-button': `<bb-button variant="ghost" size="lg">Cancel</bb-button>`,
+  'bb-card': `<bb-card elevation="flat"><h3 slot="heading">Track a parcel</h3><p>Tracking code</p></bb-card>`,
+  'bb-checkbox': `<bb-checkbox checked>Newsletter</bb-checkbox>`,
+  'bb-dialog': `<bb-dialog label="Confirm deletion">This entry will be deleted.</bb-dialog>`,
   'bb-drawer': `<bb-drawer label="Filters" placement="start">Pick a color.</bb-drawer>`,
   'bb-icon': `<bb-icon name="check"></bb-icon>`,
-  'bb-input': `<bb-input label="Ad soyad" value="Deniz"></bb-input>`,
-  'bb-loading-dots': `<bb-loading-dots label="Yükleniyor"></bb-loading-dots>`,
+  'bb-input': `<bb-input label="Full name" value="Robin"></bb-input>`,
+  'bb-loading-dots': `<bb-loading-dots label="Loading"></bb-loading-dots>`,
   'bb-menu': `<bb-menu><bb-button slot="trigger">File</bb-button><bb-menu-item value="copy">Copy</bb-menu-item><bb-menu-item type="checkbox" checked>Grid</bb-menu-item></bb-menu>`,
   'bb-combobox': `<bb-combobox label="City" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-combobox>`,
   'bb-alert': `<bb-alert heading="Hello" closable>Text</bb-alert>`,
@@ -75,18 +75,18 @@ const SAMPLES: Record<string, string> = {
   'bb-file-drop': `<bb-file-drop label="Papers" multiple></bb-file-drop>`,
   'bb-number-field': `<bb-number-field label="Cups" value="2" min="0"></bb-number-field>`,
   'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,
-  'bb-progress': `<bb-progress label="Yükleme" value="40" show-value></bb-progress>`,
-  'bb-radio-group': `<bb-radio-group label="İletişim" value="mail"><bb-radio value="mail">E-posta</bb-radio><bb-radio value="sms">SMS</bb-radio></bb-radio-group>`,
-  'bb-segmented': `<bb-segmented value="week"><bb-segment value="day">Gün</bb-segment><bb-segment value="week">Hafta</bb-segment></bb-segmented>`,
-  'bb-select': `<bb-select label="Şehir" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-select>`,
+  'bb-progress': `<bb-progress label="Upload" value="40" show-value></bb-progress>`,
+  'bb-radio-group': `<bb-radio-group label="Contact" value="mail"><bb-radio value="mail">Email</bb-radio><bb-radio value="sms">SMS</bb-radio></bb-radio-group>`,
+  'bb-segmented': `<bb-segmented value="week"><bb-segment value="day">Day</bb-segment><bb-segment value="week">Week</bb-segment></bb-segmented>`,
+  'bb-select': `<bb-select label="City" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-select>`,
   'bb-slider': `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>`,
-  'bb-switch': `<bb-switch checked>Bildirimler</bb-switch>`,
-  'bb-tabs': `<bb-tabs value="overview"><bb-tab value="overview">Genel</bb-tab><bb-tab value="specs">Teknik</bb-tab><bb-tab-panel value="overview"><p>Her gün kargoda.</p></bb-tab-panel><bb-tab-panel value="specs"><p>Ölçüler.</p></bb-tab-panel></bb-tabs>`,
+  'bb-switch': `<bb-switch checked>Notifications</bb-switch>`,
+  'bb-tabs': `<bb-tabs value="overview"><bb-tab value="overview">General</bb-tab><bb-tab value="specs">Specs</bb-tab><bb-tab-panel value="overview"><p>Ships every day.</p></bb-tab-panel><bb-tab-panel value="specs"><p>Size.</p></bb-tab-panel></bb-tabs>`,
   'bb-textarea': `<bb-textarea label="Note" value="Two\nlines" counter></bb-textarea>`,
   'bb-theme-toggle': `<bb-theme-toggle></bb-theme-toggle>`,
-  'bb-toast': `<bb-toast variant="success" heading="Kaydedildi">Değişiklikler kaydedildi.</bb-toast>`,
+  'bb-toast': `<bb-toast variant="success" heading="Saved">Changes saved.</bb-toast>`,
   'bb-toast-region': `<bb-toast-region></bb-toast-region>`,
-  'bb-tooltip': `<bb-tooltip content="Kargo bilgisi"><button type="button">Kargo</button></bb-tooltip>`,
+  'bb-tooltip': `<bb-tooltip content="About shipping"><button type="button">Shipping</button></bb-tooltip>`,
 };
 
 /**
@@ -161,7 +161,7 @@ before(async () => {
   const css = ['tokens', 'themes']
     .map((name) => readFileSync(join(root, 'packages/tokens/dist', `${name}.css`), 'utf8'))
     .join('\n');
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${css}</style></head><body>${fragments.join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head><body>${fragments.join('')}</body></html>`;
 
   // The client bundle is built with the Vite of the playground app, as the browser would get it.
   const vite = createRequire(join(root, 'apps/playground/package.json'))('vite') as {
@@ -326,16 +326,20 @@ describe('hydration of every element', () => {
   });
 
   it('is rendered in the language given to renderToString, or in the one of the element', async () => {
-    const input = '<bb-chip removable>Tea</bb-chip>';
-    assert.match(await renderToString(input), /Kaldır/);
-    assert.match(await renderToString(input, { lang: 'en-GB' }), /Remove/);
-    assert.match(await renderToString('<bb-chip lang="en" removable>Tea</bb-chip>'), /Remove/);
-    const [tr, en] = await Promise.all([
-      renderToString(input, { lang: 'tr' }),
+    const input = '<bb-number-field value="1234.5"></bb-number-field>';
+    assert.match(await renderToString(input), /1,234\.5/);
+    assert.match(await renderToString(input, { lang: 'en-GB' }), /1,234\.5/);
+    assert.match(
+      await renderToString('<bb-number-field lang="de" value="1234.5"></bb-number-field>'),
+      /1\.234,5/,
+    );
+    // Two pages at the same time do not mix their languages.
+    const [de, en] = await Promise.all([
+      renderToString(input, { lang: 'de' }),
       renderToString(input, { lang: 'en' }),
     ]);
-    assert.match(tr, /Kaldır/);
-    assert.match(en, /Remove/);
+    assert.match(de, /1\.234,5/);
+    assert.match(en, /1,234\.5/);
   });
 
   it('still differs where a known gap is listed (delete the entry once it is fixed)', () => {

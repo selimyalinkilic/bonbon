@@ -9,55 +9,30 @@ import type {
   ToastHandle,
 } from '../../../../packages/core/src/components/toast/index.js';
 
-import { card, heading, inner, note, page, pick, row } from './shared.js';
+import { card, heading, inner, note, page, row } from './shared.js';
 
 const copy = {
-  tr: {
-    title: 'Bildirim akışı',
-    intro:
-      'Her düğme toast() çağırır. Bölge aynı anda en fazla üç bildirim gösterir; fazlası sırada bekler.',
-    info: 'Bilgi',
-    success: 'Başarı',
-    warning: 'Uyarı',
-    error: 'Hata',
-    undo: 'Eylemli',
-    burst: 'Beş bildirim',
-    dismissAll: 'Hepsini kapat',
-    messages: {
-      info: 'Yeni sürüm hazır.',
-      success: 'Değişiklikler kaydedildi.',
-      warning: 'Depolama alanı dolmak üzere.',
-      error: 'Bağlantı kurulamadı.',
-    },
-    headings: { info: 'Bilgi', success: 'Kaydedildi', warning: 'Dikkat', error: 'Hata' },
-    action: 'Geri al',
-    actionMessage: 'Not silindi.',
-    queued: (n: number) => `Sıra ${n}`,
-    count: 'Açık bildirim',
+  title: 'Toast flow',
+  intro:
+    'Each button calls toast(). The region shows at most three at once; the rest wait their turn.',
+  info: 'Info',
+  success: 'Success',
+  warning: 'Warning',
+  error: 'Error',
+  undo: 'With action',
+  burst: 'Five toasts',
+  dismissAll: 'Dismiss all',
+  messages: {
+    info: 'A new version is ready.',
+    success: 'Changes saved.',
+    warning: 'Storage is almost full.',
+    error: 'Could not connect.',
   },
-  en: {
-    title: 'Toast flow',
-    intro:
-      'Each button calls toast(). The region shows at most three at once; the rest wait their turn.',
-    info: 'Info',
-    success: 'Success',
-    warning: 'Warning',
-    error: 'Error',
-    undo: 'With action',
-    burst: 'Five toasts',
-    dismissAll: 'Dismiss all',
-    messages: {
-      info: 'A new version is ready.',
-      success: 'Changes saved.',
-      warning: 'Storage is almost full.',
-      error: 'Could not connect.',
-    },
-    headings: { info: 'Info', success: 'Saved', warning: 'Careful', error: 'Error' },
-    action: 'Undo',
-    actionMessage: 'Note deleted.',
-    queued: (n: number) => `Queue ${n}`,
-    count: 'Open toasts',
-  },
+  headings: { info: 'Info', success: 'Saved', warning: 'Careful', error: 'Error' },
+  action: 'Undo',
+  actionMessage: 'Note deleted.',
+  queued: (n: number) => `Queue ${n}`,
+  count: 'Open toasts',
 };
 
 const meta: Meta = {
@@ -77,7 +52,7 @@ function regionOf(from: Element): BbToastRegion | undefined {
 }
 
 function flow() {
-  const c = pick(copy);
+  const c = copy;
   const open: ToastHandle[] = [];
   let queued = 0;
   const track = (handle: ToastHandle, onChange: () => void): void => {

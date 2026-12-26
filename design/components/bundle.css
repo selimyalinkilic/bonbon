@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* Çalışma değişkenleri: hareket karakteri ve vurgu rengi. Tokenlardan türer. */
+/* Working variables: motion character and accent color. Derived from the tokens. */
 :root{--bb-dur:var(--dur-base);--bb-ease:var(--ease-mechanical);--bb-accent:var(--lilac);--bb-on-accent:var(--on-pastel);interpolate-size:allow-keywords}
 [data-motion="soft"]{--bb-dur:var(--dur-soft);--bb-ease:var(--ease-soft)}
 [data-motion="calm"]{--bb-dur:var(--dur-calm);--bb-ease:var(--ease-calm)}
@@ -11,7 +11,7 @@
 [data-accent="pink"]{--bb-accent:var(--pink)}
 @media (prefers-reduced-motion:reduce){:root,[data-motion]{--bb-dur:.01s}}
 
-/* Düğme */
+/* Button */
 .bb-btn{font:600 15px/1 var(--font-sans);color:var(--bb-on-accent);background:var(--bb-accent);padding:13px 20px;border:2px solid var(--line);border-radius:var(--radius-md);cursor:pointer;box-shadow:var(--shadow-rest);transform:translate(0,0);transition:transform var(--bb-dur) var(--bb-ease),box-shadow var(--bb-dur) var(--bb-ease)}
 .bb-btn--ghost{background:var(--surface);color:var(--ink)}
 .bb-btn:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-hover)}
@@ -29,7 +29,7 @@
 .bb-switch:active .bb-switch__thumb{width:28px}
 .bb-switch[aria-checked="true"]:active .bb-switch__thumb{transform:translateX(20px)}
 
-/* Onay kutusu */
+/* Checkbox */
 .bb-field{display:inline-flex;align-items:center;gap:12px;font:400 15px/22px var(--font-sans);color:var(--ink);cursor:pointer}
 .bb-check{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin:0;flex:none;display:inline-grid;place-content:center;cursor:pointer;border:2px solid var(--line);border-radius:var(--radius-sm);background:var(--bg);box-shadow:var(--shadow-small);transition:transform var(--bb-dur) var(--bb-ease),box-shadow var(--bb-dur) var(--bb-ease),background-color .15s}
 .bb-check::after{content:"";width:12px;height:7px;border:3px solid var(--bb-on-accent);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .18s ease-out}
@@ -39,7 +39,7 @@
 .bb-check:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .bb-check:disabled{opacity:.45;cursor:not-allowed}
 
-/* Segment seçici: radyolar sırayla input, label, input, label. --bb-n seçenek sayısıdır (en çok 4). */
+/* Segmented: radios in the order input, label, input, label. --bb-n is the number of options (4 at most). */
 .bb-seg{--bb-n:3;--bb-i:0;display:inline-grid;grid-template-columns:repeat(var(--bb-n),auto);position:relative;max-width:100%;padding:3px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--bg);box-shadow:var(--shadow-small)}
 .bb-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--bb-n));border-radius:calc(var(--radius-md) - 4px);background:var(--ink);transform:translateX(calc(var(--bb-i)*100%));transition:transform var(--bb-dur) var(--bb-ease)}
 .bb-seg input{position:absolute;opacity:0;pointer-events:none}
@@ -50,7 +50,7 @@
 .bb-seg:has(input:nth-of-type(3):checked){--bb-i:2}
 .bb-seg:has(input:nth-of-type(4):checked){--bb-i:3}
 
-/* Accordion: yalnızca CSS, <details> üzerinde */
+/* Accordion: CSS only, on <details> */
 .bb-acc{border:2px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-small)}
 .bb-acc + .bb-acc{margin-top:var(--space-3)}
 .bb-acc::details-content{block-size:0;overflow:clip;transition:block-size var(--bb-dur) var(--bb-ease),content-visibility var(--bb-dur) allow-discrete}

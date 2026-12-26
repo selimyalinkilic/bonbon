@@ -48,17 +48,17 @@ afterEach(() => {
 
 describe('toast() API', () => {
   it('creates a region and the toast when the page has none', () => {
-    const handle = toast({ message: 'Kaydedildi.', testId: 'saved' });
+    const handle = toast({ message: 'Saved.', testId: 'saved' });
     const region = document.querySelector<BbToastRegion>('bb-toast-region');
     expect(region).not.toBeNull();
     expect(region?.placement).toBe('bottom-end');
     expect(handle.element?.parentElement).toBe(region);
-    expect(handle.element?.textContent?.trim()).toBe('Kaydedildi.');
+    expect(handle.element?.textContent?.trim()).toBe('Saved.');
     expect(handle.element?.getAttribute('data-testid')).toBe('saved');
   });
 
   it('uses the placement option for the region it creates', async () => {
-    toast({ message: 'Üstte', placement: 'top-start' });
+    toast({ message: 'Above', placement: 'top-start' });
     const region = document.querySelector<BbToastRegion>('bb-toast-region');
     await region?.updateComplete;
     expect(region?.getAttribute('placement')).toBe('top-start');
@@ -69,32 +69,32 @@ describe('toast() API', () => {
     host.innerHTML = '<bb-toast-region data-testid="existing"></bb-toast-region>';
     document.body.append(host);
     const region = host.querySelector<BbToastRegion>('bb-toast-region');
-    const handle = toast('Aynı bölge');
+    const handle = toast('Same region');
     expect(document.querySelectorAll('bb-toast-region')).toHaveLength(1);
     expect(handle.element?.parentElement).toBe(region);
   });
 
   it('dismiss() closes the toast and resolves closed with api', async () => {
-    const handle = toast({ message: 'Kapanacak', duration: 0 });
+    const handle = toast({ message: 'Closes soon', duration: 0 });
     handle.dismiss();
     expect(await handle.closed).toBe('api');
     expect(handle.element?.isClosing).toBe(true);
   });
 
   it('resolves closed with timeout when its duration runs out', async () => {
-    const handle = toast({ message: 'Kısa', duration: 30 });
+    const handle = toast({ message: 'Short', duration: 30 });
     expect(await handle.closed).toBe('timeout');
   });
 
   it('an action button runs onClick once and dismisses with dismiss', async () => {
     const onClick = vi.fn();
     const handle = toast({
-      message: 'Geri alınabilir',
+      message: 'Can be undone',
       duration: 0,
-      action: { label: 'Geri al', onClick },
+      action: { label: 'Undo', onClick },
     });
     const action = handle.element?.querySelector<HTMLButtonElement>('button[slot="action"]');
-    expect(action?.textContent).toBe('Geri al');
+    expect(action?.textContent).toBe('Undo');
     action?.click();
     expect(onClick).toHaveBeenCalledOnce();
     expect(await handle.closed).toBe('dismiss');
@@ -102,7 +102,7 @@ describe('toast() API', () => {
 
   it('keeps a toast with duration 0 until it is dismissed', async () => {
     vi.useFakeTimers();
-    const handle = toast({ message: 'Kalıcı', duration: 0 });
+    const handle = toast({ message: 'Stays', duration: 0 });
     await flush();
     vi.advanceTimersByTime(60_000);
     expect(handle.element?.getAttribute('data-state')).toBe('open');
@@ -115,7 +115,7 @@ describe('region queue', () => {
   it('shows at most max toasts and queues the rest', async () => {
     const host = document.createElement('div');
     host.innerHTML =
-      '<bb-toast-region max="2"><bb-toast duration="0">Bir</bb-toast><bb-toast duration="0">İki</bb-toast><bb-toast duration="0">Üç</bb-toast></bb-toast-region>';
+      '<bb-toast-region max="2"><bb-toast duration="0">One</bb-toast><bb-toast duration="0">Two</bb-toast><bb-toast duration="0">Three</bb-toast></bb-toast-region>';
     document.body.append(host);
     const toasts = Array.from(host.querySelectorAll<BbToast>('bb-toast'));
     await nextFrame();
@@ -126,7 +126,7 @@ describe('region queue', () => {
   it('a dismissed toast lets the next queued one in', async () => {
     const host = document.createElement('div');
     host.innerHTML =
-      '<bb-toast-region max="1"><bb-toast duration="0">Bir</bb-toast><bb-toast duration="0">İki</bb-toast></bb-toast-region>';
+      '<bb-toast-region max="1"><bb-toast duration="0">One</bb-toast><bb-toast duration="0">Two</bb-toast></bb-toast-region>';
     document.body.append(host);
     const [first, second] = Array.from(host.querySelectorAll<BbToast>('bb-toast'));
     await nextFrame();
@@ -140,7 +140,7 @@ describe('region queue', () => {
 describe('timer and pause', () => {
   it('hover pauses the timer, and leaving resumes it with the time that was left', async () => {
     vi.useFakeTimers();
-    const handle = toast({ message: 'Üzerinde dur', duration: 1000 });
+    const handle = toast({ message: 'Hover it', duration: 1000 });
     await flush();
     const el = handle.element as BbToast;
 
@@ -160,7 +160,7 @@ describe('timer and pause', () => {
 
   it('focus inside the toast pauses the timer until focus leaves', async () => {
     vi.useFakeTimers();
-    const handle = toast({ message: 'Odak', duration: 1000 });
+    const handle = toast({ message: 'Focus', duration: 1000 });
     await flush();
     const el = handle.element as BbToast;
 
@@ -181,7 +181,7 @@ describe('timer and pause', () => {
 
 describe('keyboard and roles', () => {
   it('Escape on a focused toast dismisses it with reason dismiss', async () => {
-    const handle = toast({ message: 'Escape ile kapan', duration: 0 });
+    const handle = toast({ message: 'Closes with Escape', duration: 0 });
     await nextFrame();
     part(handle.element as BbToast, 'close').focus();
     await userEvent.keyboard('{Escape}');
@@ -189,16 +189,14 @@ describe('keyboard and roles', () => {
   });
 
   it('an error toast is announced with role alert', async () => {
-    const el = await fixture(
-      '<bb-toast variant="error" duration="0">Bağlantı kurulamadı.</bb-toast>',
-    );
+    const el = await fixture('<bb-toast variant="error" duration="0">No connection.</bb-toast>');
     expect(part(el, 'toast').getAttribute('role')).toBe('alert');
     expect(part(el, 'toast').localName).toBe('div');
   });
 
   it('the other variants are output elements, which are polite status', async () => {
     for (const variant of ['info', 'success', 'warning', 'neutral']) {
-      const el = await fixture(`<bb-toast variant="${variant}" duration="0">Not</bb-toast>`);
+      const el = await fixture(`<bb-toast variant="${variant}" duration="0">Note</bb-toast>`);
       expect(part(el, 'toast').localName).toBe('output');
       expect(part(el, 'toast').hasAttribute('role')).toBe(false);
       document.body.innerHTML = '';

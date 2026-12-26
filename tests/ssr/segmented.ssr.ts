@@ -10,7 +10,7 @@ import { test } from 'node:test';
 
 import { assertDsd, renderComponent } from './harness.ts';
 
-const SEGMENTS = `<bb-segment value="day">Gün</bb-segment><bb-segment value="week">Hafta</bb-segment>`;
+const SEGMENTS = `<bb-segment value="day">Day</bb-segment><bb-segment value="week">Week</bb-segment>`;
 
 test('bb-segmented renders Declarative Shadow DOM with its indicator and slot', async (t) => {
   const result = await renderComponent('segmented', {

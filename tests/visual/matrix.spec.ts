@@ -63,7 +63,7 @@ for (const pattern of patterns) {
       for (const depth of depths) {
         test(`pattern ${pattern} (${theme}, ${accent}, ${depth})`, async ({ page }) => {
           await page.setViewportSize({ width: 900, height: 800 });
-          const globals = `theme:${theme};accent:${accent};depth:${depth};motion:reduced;locale:tr`;
+          const globals = `theme:${theme};accent:${accent};depth:${depth};motion:reduced`;
           await page.goto(
             `${base}/iframe.html?id=patterns-${pattern}--default&viewMode=story&globals=${globals}`,
           );

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,56 +9,54 @@
   <body>
     <main>
       <section data-testid="story-default">
-        <bb-button data-testid="save">Kaydet</bb-button>
+        <bb-button data-testid="save">Save</bb-button>
       </section>
 
       <section data-testid="story-variants">
-        <bb-button data-testid="solid" variant="solid">Kaydet</bb-button>
-        <bb-button data-testid="ghost" variant="ghost">Vazgeç</bb-button>
-        <bb-button data-testid="danger" variant="danger">Sil</bb-button>
-        <bb-button data-testid="link" href="/pages/button.html">Sayfayı yenile</bb-button>
+        <bb-button data-testid="solid" variant="solid">Save</bb-button>
+        <bb-button data-testid="ghost" variant="ghost">Cancel</bb-button>
+        <bb-button data-testid="danger" variant="danger">Delete</bb-button>
+        <bb-button data-testid="link" href="/pages/button.html">Reload the page</bb-button>
       </section>
 
       <section data-testid="story-accents">
-        <bb-button data-testid="accent-save">Kaydet</bb-button>
-        <bb-button data-testid="accent-mint" data-accent="mint">Nane</bb-button>
-        <bb-button data-testid="accent-peach" data-accent="peach">Şeftali</bb-button>
-        <bb-button data-testid="accent-sky" data-accent="sky">Gökyüzü</bb-button>
-        <bb-button data-testid="accent-butter" data-accent="butter">Tereyağı</bb-button>
-        <bb-button data-testid="accent-pink" data-accent="pink">Pembe</bb-button>
+        <bb-button data-testid="accent-save">Save</bb-button>
+        <bb-button data-testid="accent-mint" data-accent="mint">Mint</bb-button>
+        <bb-button data-testid="accent-peach" data-accent="peach">Peach</bb-button>
+        <bb-button data-testid="accent-sky" data-accent="sky">Sky</bb-button>
+        <bb-button data-testid="accent-butter" data-accent="butter">Butter</bb-button>
+        <bb-button data-testid="accent-pink" data-accent="pink">Pink</bb-button>
       </section>
 
       <section data-testid="story-states">
-        <bb-button data-testid="plain">Varsayılan</bb-button>
-        <bb-button data-testid="disabled" disabled>Devre dışı</bb-button>
-        <bb-button data-testid="loading" loading>Kaydediliyor</bb-button>
-        <bb-button data-testid="ghost-loading" variant="ghost" loading>Kaydediliyor</bb-button>
-        <bb-button data-testid="pressed-off" pressed="false">Kapalı</bb-button>
-        <bb-button data-testid="pressed-on" pressed>Açık</bb-button>
+        <bb-button data-testid="plain">Default</bb-button>
+        <bb-button data-testid="disabled" disabled>Disabled</bb-button>
+        <bb-button data-testid="loading" loading>Saving</bb-button>
+        <bb-button data-testid="ghost-loading" variant="ghost" loading>Saving</bb-button>
+        <bb-button data-testid="pressed-off" pressed="false">Off</bb-button>
+        <bb-button data-testid="pressed-on" pressed>On</bb-button>
         <bb-button data-testid="link-disabled" href="/pages/button.html" disabled
-          >Bağlantı devre dışı</bb-button
+          >Link off</bb-button
         >
         <bb-button data-testid="with-icons"
-          ><span slot="start" aria-hidden="true">+</span>Ekle<span slot="end" aria-hidden="true"
+          ><span slot="start" aria-hidden="true">+</span>Add<span slot="end" aria-hidden="true"
             >&rarr;</span
           ></bb-button
         >
       </section>
 
       <section data-testid="story-sizes">
-        <bb-button data-testid="size-sm" size="sm">Küçük</bb-button>
-        <bb-button data-testid="size-md" size="md">Orta</bb-button>
-        <bb-button data-testid="size-lg" size="lg">Büyük</bb-button>
+        <bb-button data-testid="size-sm" size="sm">Small</bb-button>
+        <bb-button data-testid="size-md" size="md">Medium</bb-button>
+        <bb-button data-testid="size-lg" size="lg">Large</bb-button>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="profile-form">
-          <label>Ad <input data-testid="name-input" name="name" value="" /></label>
-          <bb-button data-testid="submit" type="submit" name="intent" value="save"
-            >Kaydet</bb-button
-          >
-          <bb-button data-testid="submit-loading" type="submit" loading>Gönderiliyor</bb-button>
-          <bb-button data-testid="reset" type="reset" variant="ghost">Temizle</bb-button>
+          <label>Name <input data-testid="name-input" name="name" value="" /></label>
+          <bb-button data-testid="submit" type="submit" name="intent" value="save">Save</bb-button>
+          <bb-button data-testid="submit-loading" type="submit" loading>Sending</bb-button>
+          <bb-button data-testid="reset" type="reset" variant="ghost">Clear</bb-button>
         </form>
         <output data-testid="form-result"></output>
       </section>

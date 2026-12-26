@@ -20,14 +20,14 @@ afterEach(() => {
 
 describe('bb-progress under reduced motion', () => {
   it('does not play the completion pop', async () => {
-    const el = await mount('<bb-progress label="Kurulum" value="100"></bb-progress>');
+    const el = await mount('<bb-progress label="Setup" value="100"></bb-progress>');
     const track = el.shadowRoot?.querySelector<HTMLElement>('[part~="track"]');
     expect(track).toBeTruthy();
     expect(getComputedStyle(track as HTMLElement).animationName).toBe('none');
   });
 
   it('does not drift the stripes while indeterminate', async () => {
-    const el = await mount('<bb-progress label="Hazırlanıyor" indeterminate></bb-progress>');
+    const el = await mount('<bb-progress label="Preparing" indeterminate></bb-progress>');
     const fill = el.shadowRoot?.querySelector<HTMLElement>('[part~="fill"]');
     expect(fill).toBeTruthy();
     expect(getComputedStyle(fill as HTMLElement, '::before').animationName).toBe('none');

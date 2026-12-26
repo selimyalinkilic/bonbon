@@ -17,18 +17,18 @@ test.describe('bb-input', () => {
   test.describe('value and name', () => {
     test('typing sets the value of the native input', async ({ page }) => {
       const field = input(page, 'plain');
-      await field.fill('Deniz');
-      await expect(field.input).toHaveValue('Deniz');
+      await field.fill('Robin');
+      await expect(field.input).toHaveValue('Robin');
       await expect(field.host).not.toHaveAttribute('data-empty', /.*/);
     });
 
     test('the label is the accessible name of the native input', async ({ page }) => {
-      await expect(page.getByTestId('plain__input')).toHaveAccessibleName('Ad soyad');
+      await expect(page.getByTestId('plain__input')).toHaveAccessibleName('Full name');
     });
 
     test('the description is linked to the input as its description', async ({ page }) => {
       await expect(page.getByTestId('described__description')).toContainText(
-        'Harf ve rakam kullan',
+        'Use letters and digits',
       );
       await expect(page.getByTestId('described__input')).toHaveAttribute(
         'aria-describedby',
@@ -45,42 +45,42 @@ test.describe('bb-input', () => {
   });
 
   test.describe('validation messages', () => {
-    test('a required field left empty reports the Turkish message after submit', async ({
-      page,
-    }) => {
+    test('a required field left empty reports the message after submit', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
       const field = input(page, 'required');
       await expect(field.host).toHaveBbState('invalid');
-      await expect(field.error).toContainText('Bu alanı doldurman gerekiyor');
+      await expect(field.error).toContainText('Please fill in this field');
       await expect(field.input).toHaveAttribute('aria-invalid', 'true');
     });
 
     test('an email type with a non-email value reports the type message', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
       await expect(input(page, 'type-email').error).toContainText(
-        'Bu alan için geçerli bir değer gir',
+        'Enter a valid value for this field',
       );
     });
 
     test('a value that misses the pattern reports the pattern message', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
-      await expect(input(page, 'pattern').error).toContainText('Değer istenen biçimde değil');
+      await expect(input(page, 'pattern').error).toContainText(
+        'The value does not match the requested format',
+      );
     });
 
     test('a value shorter than minlength reports the short message', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
-      await expect(input(page, 'short').error).toContainText('Bu değer çok kısa');
+      await expect(input(page, 'short').error).toContainText('This value is too short');
     });
 
     test('a value longer than maxlength reports the long message', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
-      await expect(input(page, 'long').error).toContainText('Bu değer çok uzun');
+      await expect(input(page, 'long').error).toContainText('This value is too long');
     });
 
     test('the error attribute shows its custom message at once', async ({ page }) => {
       const field = input(page, 'custom-error');
       await expect(field.host).toHaveBbState('invalid');
-      await expect(field.error).toContainText('Bu ad alınmış');
+      await expect(field.error).toContainText('This name is taken');
     });
 
     test('the messages are English under lang="en"', async ({ page }) => {
@@ -97,8 +97,8 @@ test.describe('bb-input', () => {
     test('the message clears once the user fixes and commits the value', async ({ page }) => {
       await page.getByTestId('validation-submit').click();
       const field = input(page, 'required');
-      await expect(field.error).toContainText('Bu alanı doldurman gerekiyor');
-      await field.fill('Deniz');
+      await expect(field.error).toContainText('Please fill in this field');
+      await field.fill('Robin');
       await field.press('Tab');
       await expect(field.host).toHaveBbState('valid');
       await expect(field.error).toHaveText('');
@@ -111,10 +111,10 @@ test.describe('bb-input', () => {
     }) => {
       const field = input(page, 'password');
       await expect(field.input).toHaveAttribute('type', 'password');
-      await expect(field.reveal).toHaveAttribute('aria-label', 'Parolayı göster');
+      await expect(field.reveal).toHaveAttribute('aria-label', 'Show password');
       await field.toggleReveal();
       await expect(field.input).toHaveAttribute('type', 'text');
-      await expect(field.reveal).toHaveAttribute('aria-label', 'Parolayı gizle');
+      await expect(field.reveal).toHaveAttribute('aria-label', 'Hide password');
       await field.toggleReveal();
       await expect(field.input).toHaveAttribute('type', 'password');
     });
@@ -173,40 +173,40 @@ test.describe('bb-input', () => {
       await expect(field.input).toBeDisabled();
       // A disabled host fails Playwright's enabled check, so the click is dispatched directly.
       await page.getByTestId('disabled').dispatchEvent('click');
-      await expect(field.input).toHaveValue('Devre dışı');
+      await expect(field.input).toHaveValue('Disabled');
     });
 
     test('a readonly field cannot be edited', async ({ page }) => {
       const field = input(page, 'readonly');
       await field.input.focus();
       await page.keyboard.press('x');
-      await expect(field.input).toHaveValue('Salt okunur');
+      await expect(field.input).toHaveValue('Read only');
     });
   });
 
   test.describe('form', () => {
     test('Enter in the field submits the form with its values', async ({ page }) => {
-      await input(page, 'form-name').fill('Deniz');
+      await input(page, 'form-name').fill('Robin');
       await input(page, 'form-name').press('Enter');
-      await expect(page.getByTestId('form-result')).toContainText('"ad":"Deniz"');
+      await expect(page.getByTestId('form-result')).toContainText('"name":"Robin"');
     });
 
     test('a required field that is empty blocks the submit', async ({ page }) => {
       await page.getByTestId('form-submit').click();
       await expect(page.getByTestId('form-result')).toBeEmpty();
-      await expect(input(page, 'form-name').error).toContainText('Bu alanı doldurman gerekiyor');
+      await expect(input(page, 'form-name').error).toContainText('Please fill in this field');
     });
 
     test('reset restores the default value of the field', async ({ page }) => {
       const note = input(page, 'form-note');
-      await note.fill('Değişti');
+      await note.fill('Changed');
       await page.getByTestId('form-reset').click();
-      await expect(note.input).toHaveValue('Varsayılan');
+      await expect(note.input).toHaveValue('Default');
     });
 
     test('reset clears a typed value when the default is empty', async ({ page }) => {
       const name = input(page, 'form-name');
-      await name.fill('Deniz');
+      await name.fill('Robin');
       await page.getByTestId('form-reset').click();
       await expect(name.input).toHaveValue('');
     });
@@ -221,8 +221,8 @@ test.describe('bb-input', () => {
 
     test('a focused field takes text from the keyboard', async ({ page }) => {
       await page.getByTestId('plain__input').focus();
-      await page.keyboard.type('Ayşe');
-      await expect(input(page, 'plain').input).toHaveValue('Ayşe');
+      await page.keyboard.type('Ada');
+      await expect(input(page, 'plain').input).toHaveValue('Ada');
     });
   });
 });

@@ -33,7 +33,6 @@ const icon = (path: string) =>
 
 /**
  * A field for a number with buttons to step it up and down; the digits roll to the new value.
- * Artır ve azalt düğmeli sayı alanı: rakamlar yeni değere dönerek geçer.
  *
  * @tag bb-number-field
  * @summary Form-associated number input with step buttons, limits and rolling digits.

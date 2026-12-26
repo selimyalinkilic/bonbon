@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,32 +9,32 @@
   <body>
     <main>
       <section data-testid="story-default">
-        <bb-switch data-testid="plain">Bildirimler</bb-switch>
+        <bb-switch data-testid="plain">Notifications</bb-switch>
       </section>
 
       <section data-testid="story-states">
-        <bb-switch data-testid="on" checked>Açık</bb-switch>
-        <bb-switch data-testid="off-disabled" disabled>Kapalı, devre dışı</bb-switch>
-        <bb-switch data-testid="on-disabled" checked disabled>Açık, devre dışı</bb-switch>
-        <bb-switch data-testid="required" required>Kabul etmek zorunlu</bb-switch>
+        <bb-switch data-testid="on" checked>On</bb-switch>
+        <bb-switch data-testid="off-disabled" disabled>Off, disabled</bb-switch>
+        <bb-switch data-testid="on-disabled" checked disabled>On, disabled</bb-switch>
+        <bb-switch data-testid="required" required>You have to accept</bb-switch>
       </section>
 
       <section data-testid="story-label">
-        <label for="label-switch">Kampanya e-postaları</label>
+        <label for="label-switch">Campaign emails</label>
         <bb-switch
           data-testid="label-switch"
           id="label-switch"
-          aria-label="Kampanya e-postaları"
+          aria-label="Campaign emails"
         ></bb-switch>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="settings-form">
-          <bb-switch data-testid="notify" name="notify" value="yes">E-posta bildirimleri</bb-switch>
-          <bb-switch data-testid="dark" name="dark" checked>Koyu tema</bb-switch>
-          <bb-switch data-testid="terms" name="terms" required>Kabul et</bb-switch>
-          <button type="submit" data-testid="form-submit">Kaydet</button>
-          <button type="reset" data-testid="form-reset">Sıfırla</button>
+          <bb-switch data-testid="notify" name="notify" value="yes">Email notifications</bb-switch>
+          <bb-switch data-testid="dark" name="dark" checked>Dark theme</bb-switch>
+          <bb-switch data-testid="terms" name="terms" required>Accept</bb-switch>
+          <button type="submit" data-testid="form-submit">Save</button>
+          <button type="reset" data-testid="form-reset">Reset</button>
         </form>
         <output data-testid="form-result"></output>
       </section>

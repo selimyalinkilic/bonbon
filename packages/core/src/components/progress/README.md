@@ -1,10 +1,10 @@
 # bb-progress
 
-Bir işlemin ilerlemesini gösteren çubuk ya da halka. `value` ve `max` ile belirli, `indeterminate` ile belirsiz çalışır.
+A bar or a ring that shows how far something is. With `value` and `max`, or `indeterminate`.
 
-- `variant`: `bar` (varsayılan) ya da `ring`; `show-value` yüzdeyi yazar.
-- `role="progressbar"`, `aria-valuenow/min/max` ve `aria-valuetext` istemcide eklenir; belirsizken `aria-valuenow` yoktur.
-- `%100`'de `complete` durumu: nane dolgu, küçük pop; `celebrate` ile konfeti (isteğe bağlı).
-- Azaltılmış harekette şeritler kaymaz, pop oynamaz.
+- `variant`: `bar` (default) or `ring`; `show-value` writes the percentage.
+- `role="progressbar"`, `aria-valuenow/min/max` and `aria-valuetext` are added in the browser; there is no `aria-valuenow` while it is indeterminate.
+- At 100% the state is `complete`: a mint fill and a small pop; `celebrate` adds confetti.
+- Under reduced motion the stripes rest and there is no pop.
 
-Ayrıntılar için `bb-progress.mdx` sayfasına bak.
+See `bb-progress.mdx` for the details.

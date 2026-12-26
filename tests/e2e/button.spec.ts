@@ -20,7 +20,7 @@ test.describe('bb-button', () => {
 
   test.describe('activation', () => {
     test('a plain button is reachable by its role and name', async ({ page }) => {
-      await expect(page.getByRole('button', { name: 'Kaydet', exact: true }).first()).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Save', exact: true }).first()).toBeVisible();
     });
 
     test('a toggle flips data-pressed on each click', async ({ page }) => {
@@ -33,14 +33,14 @@ test.describe('bb-button', () => {
     });
 
     test('Enter on a focused button activates it', async ({ page }) => {
-      await page.getByTestId('name-input').fill('Ayşe');
+      await page.getByTestId('name-input').fill('Ada');
       await button(page, 'submit').base.focus();
       await page.keyboard.press('Enter');
       await expect(page.getByTestId('form-result')).toContainText('"intent":"save"');
     });
 
     test('Space on a focused button activates it', async ({ page }) => {
-      await page.getByTestId('name-input').fill('Ayşe');
+      await page.getByTestId('name-input').fill('Ada');
       await button(page, 'submit').base.focus();
       await page.keyboard.press('Space');
       await expect(page.getByTestId('form-result')).toContainText('"intent":"save"');
@@ -49,15 +49,15 @@ test.describe('bb-button', () => {
 
   test.describe('form submit and reset', () => {
     test('submit sends the field values and the button name/value', async ({ page }) => {
-      await page.getByTestId('name-input').fill('Ayşe');
+      await page.getByTestId('name-input').fill('Ada');
       await button(page, 'submit').click();
       const result = page.getByTestId('form-result');
-      await expect(result).toContainText('"name":"Ayşe"');
+      await expect(result).toContainText('"name":"Ada"');
       await expect(result).toContainText('"intent":"save"');
     });
 
     test('reset clears the fields', async ({ page }) => {
-      await page.getByTestId('name-input').fill('Ayşe');
+      await page.getByTestId('name-input').fill('Ada');
       await button(page, 'reset').click();
       await expect(page.getByTestId('name-input')).toHaveValue('');
     });
@@ -73,7 +73,7 @@ test.describe('bb-button', () => {
     });
 
     test('a loading button does not submit the form', async ({ page }) => {
-      await page.getByTestId('name-input').fill('Ayşe');
+      await page.getByTestId('name-input').fill('Ada');
       await button(page, 'submit-loading').click();
       await expect(page.getByTestId('form-result')).toBeEmpty();
     });
@@ -85,7 +85,7 @@ test.describe('bb-button', () => {
     });
 
     test('a disabled link has no href', async ({ page }) => {
-      const link = page.getByRole('link', { name: 'Bağlantı devre dışı' });
+      const link = page.getByRole('link', { name: 'Link off' });
       await expect(link).toBeVisible();
       await expect(link).not.toHaveAttribute('href', /.+/);
     });

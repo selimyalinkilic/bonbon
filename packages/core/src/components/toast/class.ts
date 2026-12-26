@@ -23,7 +23,6 @@ const SWIPE_VELOCITY = 0.5;
 
 /**
  * The stack that holds toasts: a labelled region in the top layer with a maximum of visible toasts.
- * Bildirimleri üst katmanda yığan, en fazla `max` tanesini gösteren bölge.
  *
  * @tag bb-toast-region
  * @summary Top-layer region that stacks toasts, queues the extras and re-flows with FLIP.
@@ -140,7 +139,6 @@ export class BbToastRegion extends BonbonElement {
 
 /**
  * A short message that appears, waits and leaves by itself; it pauses while hovered or focused.
- * Kendiliğinden kaybolan kısa mesaj; üzerine gelince ya da odaklanınca bekler.
  *
  * @tag bb-toast
  * @summary Status message with variant icon, timer bar, swipe to dismiss and an optional action.

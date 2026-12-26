@@ -14,7 +14,7 @@ const ALL = [
   command('New file', 'File', 'create'),
   command('Dark theme', 'View', 'night'),
   command('Profile', 'You'),
-  command('Işıkları aç', 'Ev'),
+  command('İstanbul', 'Cities'),
 ];
 const found = (query: string, lang = 'en') => search(ALL, query, lang).map(({ text }) => text);
 
@@ -29,6 +29,6 @@ describe('search', () => {
     expect(found('file op')).toEqual(['Open file']);
     expect(found('night')).toEqual(['Dark theme']);
     expect(found('create open')).toEqual([]);
-    expect(found('isik', 'tr')).toEqual(['Işıkları aç']);
+    expect(found('istanbul', 'tr')).toEqual(['İstanbul']);
   });
 });

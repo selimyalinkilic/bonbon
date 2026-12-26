@@ -8,67 +8,8 @@ interface Common {
   openInBrowser: string;
 }
 
-/** Copy for every template. Turkish is the brand voice; labels are verbs, no emoji. */
+/** Copy for every template. Labels are verbs, no emoji. */
 export const strings = {
-  tr: {
-    common: {
-      wordmark: 'Bonbon',
-      address: 'Örnek Sokak No: 1, Örnek Şehir',
-      unsubscribe: 'Abonelikten çık',
-      smallPrint: 'Bu iletiyi hesabınla ilgili bir işlem nedeniyle aldın.',
-      openInBrowser: 'Tarayıcıda aç',
-    },
-    welcome: {
-      subject: 'Bonbon’a hoş geldin',
-      preheader: 'Hesabın hazır, birkaç adımda başlayabilirsin.',
-      heading: (name: string) => `Hoş geldin, ${name}`,
-      body: 'Hesabın hazır. Panelini aç, ilk projeni oluştur ve renklerini seç.',
-      tips: ['Temanı seç', 'İlk bileşenini ekle', 'Ekibini davet et'],
-      tipsTitle: 'İlk adımlar',
-      cta: 'Panele git',
-    },
-    verifyEmail: {
-      subject: 'E-posta adresini doğrula',
-      preheader: 'Doğrulama kodun içeride.',
-      heading: 'Adresini doğrula',
-      body: 'Doğrulamayı tamamlamak için aşağıdaki kodu uygulamaya gir.',
-      expires: (m: number) => `Kod ${m} dakika geçerli.`,
-      ignore: 'Bunu sen istemediysen bu iletiyi yok sayabilirsin.',
-    },
-    passwordReset: {
-      subject: 'Parolanı sıfırla',
-      preheader: 'Parolanı yenilemek için bağlantı içeride.',
-      heading: 'Parolanı sıfırla',
-      body: 'Parolanı yenilemek için aşağıdaki düğmeyi kullan.',
-      cta: 'Parolayı yenile',
-      expires: (m: number) => `Bağlantı ${m} dakika geçerli.`,
-      ignore: 'Bunu sen istemediysen hiçbir şey yapma, parolan değişmez.',
-    },
-    receipt: {
-      subject: 'Sipariş özetin',
-      preheader: 'Siparişinin özeti içeride.',
-      shop: 'Örnek Kırtasiye',
-      heading: 'Siparişin alındı',
-      body: 'Ödemen için teşekkürler. Özet aşağıda.',
-      order: 'Sipariş no',
-      date: 'Tarih',
-      shipping: 'Kargo',
-      total: 'Toplam',
-      cta: 'Siparişi görüntüle',
-    },
-    weeklyDigest: {
-      subject: 'Haftalık özet',
-      preheader: 'Bu haftanın öne çıkanları.',
-      heading: 'Haftalık özet',
-      intro: (week: string) => `${week} haftasının öne çıkanları.`,
-      read: 'Yazıyı oku',
-    },
-    notification: {
-      subject: 'Yeni bildirim',
-      preheader: 'Hesabında yeni bir gelişme var.',
-      cta: 'Ayrıntıyı aç',
-    },
-  },
   en: {
     common: {
       wordmark: 'Bonbon',

@@ -1,8 +1,8 @@
-Tek seçim için 2–4 seçenekli segment seçici: koyu bir gösterge seçenekten seçeneğe yaylanarak kayar.
+One choice out of 2 to 4 options: a dark thumb slides from one to the next with a small spring.
 
-`<div class="bb-seg" role="radiogroup" style="--bb-n:3">` içine sırayla `<input type="radio">` ve `<label>` çiftleri koy (önce input, sonra label; her çift benzersiz `id` ve `for` ile bağlı, aynı `name`). `--bb-n` seçenek sayısıdır. JavaScript gerekmez; gösterge CSS `:has()` ile konumlanır.
+Put pairs of `<input type="radio">` and `<label>` into `<div class="bb-seg" role="radiogroup" style="--bb-n:3">` (the input first, then the label; each pair joined by a unique `id` and `for`, all with the same `name`). `--bb-n` is the number of options. No JavaScript is needed; the thumb is placed with CSS `:has()`.
 
-- Seçenek sayısı 2–4 olsun; daha fazlası için açılır liste kullan.
-- Çoklu seçim için Checkbox kullan.
-- Etiketler kısa ve mono yazılır ("Mekanik", "Yumuşak", "Sakin").
-- Gösterge hareketi `data-motion` karakterini izler.
+- Use 2 to 4 options; a dropdown list suits more.
+- Use Checkbox for more than one choice.
+- Labels are short and set in mono ("Mechanical", "Soft", "Calm").
+- The thumb follows the `data-motion` character.

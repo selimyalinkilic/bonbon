@@ -14,7 +14,7 @@ export class Typeahead {
 
   constructor(options: TypeaheadOptions = {}) {
     this.#timeout = options.timeout ?? 500;
-    this.#lang = options.lang ?? (() => 'tr');
+    this.#lang = options.lang ?? (() => 'en');
   }
 
   /** Feed a key event; returns the index of the next matching label, or -1. */

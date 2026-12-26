@@ -150,7 +150,7 @@ test.describe('bb-switch on a phone', () => {
     },
     {
       what: 'a <label for> outside it',
-      target: byText('Kampanya e-postaları'),
+      target: byText('Campaign emails'),
       host: 'label-switch',
       attribute: 'aria-checked',
       before: 'false',
@@ -218,7 +218,7 @@ test.describe('bb-checkbox on a phone', () => {
     },
     {
       what: 'the description',
-      target: byText('Ayda bir e-posta'),
+      target: byText('One email a month'),
       host: 'with-description',
       attribute: 'aria-checked',
       before: 'false',
@@ -226,7 +226,7 @@ test.describe('bb-checkbox on a phone', () => {
     },
     {
       what: 'a <label for> outside it',
-      target: byText('Kampanya e-postaları'),
+      target: byText('Campaign emails'),
       host: 'label-checkbox',
       attribute: 'aria-checked',
       before: 'false',
@@ -424,7 +424,7 @@ test.describe('bb-segmented on a phone', () => {
 
   test('still fits after a label grows', async ({ page }) => {
     await page.getByTestId('seg-grow').tap();
-    await expect(page.getByTestId('seg-resize-b')).toContainText('uzun');
+    await expect(page.getByTestId('seg-resize-b')).toContainText('longer');
     await waitForMotionIdle(page.locator('body'));
     await expectSegmentedFits(page);
     await expectNoSidewaysScroll(page);

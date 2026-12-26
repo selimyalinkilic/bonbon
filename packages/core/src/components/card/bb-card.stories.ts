@@ -69,7 +69,7 @@ export const Accents = {
 export const States = {
   render: () => html`
     <div style=${row}>
-      <bb-card interactive href="#bir"
+      <bb-card interactive href="#one"
         ><h3 slot="heading">Link card</h3>
         Focus shows the ring.</bb-card
       >

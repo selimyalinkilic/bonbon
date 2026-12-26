@@ -11,7 +11,6 @@ import { styles } from './card.styles.js';
 /**
  * A content card. Interactive cards use the block-link pattern: one primary link, stretched over
  * the whole card, so nested buttons keep working and the card has a single tab stop.
- * Bir içeriği toplayan kart; etkileşimli kartta tek bir ana bağlantı tüm kartı kaplar.
  *
  * @tag bb-card
  * @summary Article card with media, header, body and footer; optionally one block link.

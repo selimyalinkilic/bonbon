@@ -8,7 +8,6 @@ import { readRules, strength } from './strength.js';
 
 /**
  * A password field with a show button, a strength meter and rules that tick off while you type.
- * Göster düğmesi, güç göstergesi ve yazdıkça işaretlenen kuralları olan parola alanı.
  *
  * @tag bb-password-input
  * @summary Password input with show and hide, strength meter, rule checklist and a Caps Lock hint.

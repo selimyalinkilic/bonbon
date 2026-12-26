@@ -8,7 +8,6 @@ import { styles } from './divider.styles.js';
 
 /**
  * A line between two groups of content, with or without a word in it.
- * İki bölümün arasına çizgi; istenirse ortasında bir sözcük.
  *
  * @tag bb-divider
  * @summary Horizontal or vertical separator with an optional label.

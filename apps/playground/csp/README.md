@@ -29,8 +29,8 @@ import 'bonbon-ui/button';
 
 const app = express();
 app.get('/', async (_req, res) => {
-  const body = await renderToString('<bb-button>Kaydet</bb-button>');
-  const html = `<!doctype html><html lang="tr"><head><script>${themeInitScript}</script></head><body>${body}</body></html>`;
+  const body = await renderToString('<bb-button>Save</bb-button>');
+  const html = `<!doctype html><html lang="en"><head><script>${themeInitScript}</script></head><body>${body}</body></html>`;
   res.setHeader(
     'Content-Security-Policy',
     contentSecurityPolicy({ styleHashes: styleHashes(html), scriptHashes: [themeInitScriptHash] }),

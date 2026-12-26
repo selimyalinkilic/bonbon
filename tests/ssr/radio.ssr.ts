@@ -12,9 +12,9 @@ import { test } from 'node:test';
 import { assertDsd, renderComponent } from './harness.ts';
 
 test('bb-radio renders Declarative Shadow DOM with its label', async (t) => {
-  const result = await renderComponent('radio', { attrs: { value: 'mail' }, content: 'E-posta' });
+  const result = await renderComponent('radio', { attrs: { value: 'mail' }, content: 'Email' });
   assertDsd(result);
-  assert.match(result.html, />E-posta</);
+  assert.match(result.html, />Email</);
   assert.match(result.html, /part="dot"/);
   t.assert.snapshot(result.html);
 });

@@ -17,7 +17,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 1. Reading mode and Tab reach it. Name, role and state match the Accessibility section of its page.
 2. A state change is announced: toggle, selected option, tab, opened accordion, finished progress.
 3. On touch, swiping reaches every control and a double tap activates it. Nothing is an unnamed "button".
-4. With `lang="tr"` and `lang="en"`, the built-in strings are spoken in that language.
+4. The built-in strings are spoken in English; dates and numbers follow the closest `lang`.
 
 ## Some elements
 
@@ -63,4 +63,4 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-menu`: the trigger says it opens a menu and whether it is open; items are read with their position, a checkbox item with its state; Escape returns to the trigger.
 - `bb-popover`: opening moves focus to the named panel; tabbing past its content closes it and goes on in the page.
 - `bb-toast`: a normal toast is read without moving focus, an error toast interrupts, the close button is reachable.
-- `bb-select`: options, position ("2 of 5") and selection are announced; typing Turkish letters finds the option.
+- `bb-select`: options, position ("2 of 5") and selection are announced; typing the first letters finds the option.

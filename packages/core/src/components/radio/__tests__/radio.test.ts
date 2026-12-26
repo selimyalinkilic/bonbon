@@ -14,8 +14,8 @@ import '../index.js';
 
 const OPTIONS = `
   <bb-radio value="sms">SMS</bb-radio>
-  <bb-radio value="mail">E-posta</bb-radio>
-  <bb-radio value="push">Bildirim</bb-radio>`;
+  <bb-radio value="mail">Email</bb-radio>
+  <bb-radio value="push">Notification</bb-radio>`;
 
 /** Mount markup, wait for the first render, and return the group. */
 async function fixture(markup: string): Promise<BbRadioGroup> {
@@ -77,7 +77,7 @@ describe('bb-radio-group properties', () => {
 
   it('exposes the label slot with its test id', async () => {
     const group = await fixture(
-      `<bb-radio-group data-testid="channel"><span slot="label">Kanal</span>${OPTIONS}</bb-radio-group>`,
+      `<bb-radio-group data-testid="channel"><span slot="label">Channel</span>${OPTIONS}</bb-radio-group>`,
     );
     expect(group.shadowRoot?.querySelector('[data-testid="channel__label"]')).not.toBeNull();
     expect(group.shadowRoot?.querySelector('[data-testid="channel__items"]')).not.toBeNull();
@@ -110,7 +110,7 @@ describe('bb-radio-group selection', () => {
   it('does not select a disabled radio', async () => {
     const group = await fixture(`<bb-radio-group>
       <bb-radio value="sms" disabled>SMS</bb-radio>
-      <bb-radio value="mail">E-posta</bb-radio>
+      <bb-radio value="mail">Email</bb-radio>
     </bb-radio-group>`);
     option(group, 'sms').click();
     await group.updateComplete;
@@ -168,8 +168,8 @@ describe('bb-radio-group keyboard', () => {
   it('skips disabled radios when moving with the arrows', async () => {
     const group = await fixture(`<bb-radio-group value="sms">
       <bb-radio value="sms">SMS</bb-radio>
-      <bb-radio value="mail" disabled>E-posta</bb-radio>
-      <bb-radio value="push">Bildirim</bb-radio>
+      <bb-radio value="mail" disabled>Email</bb-radio>
+      <bb-radio value="push">Notification</bb-radio>
     </bb-radio-group>`);
     option(group, 'sms').focus();
     await userEvent.keyboard('{ArrowDown}');

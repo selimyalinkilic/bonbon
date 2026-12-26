@@ -21,7 +21,7 @@ import { renderToString } from 'bonbon-ui/ssr';
 const html = await renderToString('<bb-button>Save</bb-button>', { lang: 'en' });
 ```
 
-Pass the language of the page as `lang`: built-in texts such as "Close" are rendered in it. Without it they are Turkish until the page hydrates. A `lang` on the element itself also works.
+Pass the language of the page as `lang`: dates and numbers are written the way of that language. Without it they are written in English until the page hydrates. A `lang` on the element itself also works.
 
 On the client, load the hydration support **before** any component:
 

@@ -22,7 +22,6 @@ const pressedConverter = {
 
 /**
  * A button with a hard shadow that sinks when pressed; renders a link when `href` is set.
- * Basınca gölgesine çöken, sert gölgeli düğme: bir eylemi tek kelimeyle söyler.
  *
  * @tag bb-button
  * @summary Button, link-button or toggle with solid, ghost and danger looks.

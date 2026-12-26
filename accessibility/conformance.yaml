@@ -145,7 +145,7 @@ criteria:
     remarks: 'Page level: up to the consumer.'
   '3.1.2':
     result: supports
-    remarks: 'Built-in strings follow the closest `lang` (Turkish and English); other languages need the consumer to supply strings.'
+    remarks: 'Built-in strings are in English; dates and numbers follow the closest `lang`. Other languages need the consumer to supply strings.'
   '3.2.1':
     result: supports
     remarks: 'Focus alone changes nothing except showing a tooltip.'

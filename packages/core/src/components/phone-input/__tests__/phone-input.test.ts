@@ -61,7 +61,7 @@ describe('bb-phone-input', () => {
   it('starts with the country of the language', async () => {
     const text = (el: BbPhoneInput) =>
       el.shadowRoot!.querySelector('[part="country"]')!.getAttribute('aria-label');
-    expect(text(await fixture('', 'tr'))).toBe('Ülke kodu: Türkiye +90');
+    expect(text(await fixture('', 'tr'))).toBe('Country code: Türkiye +90');
     expect(text(await fixture('', 'en'))).toBe('Country code: United States +1');
     expect(text(await fixture('countries="NL DE"', 'en'))).toBe('Country code: Netherlands +31');
   });

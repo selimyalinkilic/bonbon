@@ -13,7 +13,7 @@ test.describe('bb-radio-group accessibility', () => {
   });
 
   test('the group is a radiogroup named by its label slot', async ({ page }) => {
-    await expect(page.getByTestId('channel')).toHaveAccessibleName('Kanal');
+    await expect(page.getByTestId('channel')).toHaveAccessibleName('Channel');
     await expect(page.getByTestId('size')).toHaveAttribute('aria-orientation', 'horizontal');
   });
 
@@ -24,12 +24,12 @@ test.describe('bb-radio-group accessibility', () => {
       'false',
     );
     await expect(
-      page.getByTestId('size').getByRole('radio', { name: 'Orta', checked: true }),
+      page.getByTestId('size').getByRole('radio', { name: 'Medium', checked: true }),
     ).toBeVisible();
   });
 
   test('a disabled option is marked aria-disabled', async ({ page }) => {
-    await expect(page.getByRole('radio', { name: 'Havale, devre dışı' })).toHaveAttribute(
+    await expect(page.getByRole('radio', { name: 'Transfer, disabled' })).toHaveAttribute(
       'aria-disabled',
       'true',
     );

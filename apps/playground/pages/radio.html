@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,47 +10,47 @@
     <main>
       <section data-testid="story-default">
         <bb-radio-group data-testid="channel">
-          <span slot="label">Kanal</span>
+          <span slot="label">Channel</span>
           <bb-radio data-testid="channel-sms" value="sms">SMS</bb-radio>
-          <bb-radio data-testid="channel-mail" value="mail">E-posta</bb-radio>
-          <bb-radio data-testid="channel-push" value="push">Bildirim</bb-radio>
+          <bb-radio data-testid="channel-mail" value="mail">Email</bb-radio>
+          <bb-radio data-testid="channel-push" value="push">Notification</bb-radio>
         </bb-radio-group>
       </section>
 
       <section data-testid="story-horizontal">
         <bb-radio-group data-testid="size" orientation="horizontal" value="md">
-          <span slot="label">Boyut</span>
-          <bb-radio data-testid="size-sm" value="sm">Küçük</bb-radio>
-          <bb-radio value="md">Orta</bb-radio>
-          <bb-radio value="lg">Büyük</bb-radio>
+          <span slot="label">Size</span>
+          <bb-radio data-testid="size-sm" value="sm">Small</bb-radio>
+          <bb-radio value="md">Medium</bb-radio>
+          <bb-radio value="lg">Large</bb-radio>
         </bb-radio-group>
       </section>
 
       <section data-testid="story-disabled">
         <bb-radio-group data-testid="partly-disabled">
-          <span slot="label">Ödeme</span>
-          <bb-radio data-testid="partly-card" value="card">Kart</bb-radio>
+          <span slot="label">Payment</span>
+          <bb-radio data-testid="partly-card" value="card">Card</bb-radio>
           <bb-radio data-testid="partly-transfer" value="transfer" disabled
-            >Havale, devre dışı</bb-radio
+            >Transfer, disabled</bb-radio
           >
         </bb-radio-group>
         <bb-radio-group data-testid="group-disabled" disabled value="card">
-          <span slot="label">Teslimat, devre dışı</span>
-          <bb-radio data-testid="group-cargo" value="cargo">Kargo</bb-radio>
-          <bb-radio value="card">Mağazadan</bb-radio>
+          <span slot="label">Delivery, disabled</span>
+          <bb-radio data-testid="group-cargo" value="cargo">Shipping</bb-radio>
+          <bb-radio value="card">At the store</bb-radio>
         </bb-radio-group>
       </section>
 
       <section data-testid="story-form">
         <form data-testid="channel-form">
           <bb-radio-group data-testid="form-channel" name="channel" value="sms" required>
-            <span slot="label">Gönderim kanalı</span>
+            <span slot="label">Delivery channel</span>
             <bb-radio data-testid="form-channel-sms" value="sms">SMS</bb-radio>
-            <bb-radio data-testid="form-channel-mail" value="mail">E-posta</bb-radio>
-            <bb-radio data-testid="form-channel-push" value="push">Bildirim</bb-radio>
+            <bb-radio data-testid="form-channel-mail" value="mail">Email</bb-radio>
+            <bb-radio data-testid="form-channel-push" value="push">Notification</bb-radio>
           </bb-radio-group>
-          <button type="submit" data-testid="form-submit">Kaydet</button>
-          <button type="reset" data-testid="form-reset">Sıfırla</button>
+          <button type="submit" data-testid="form-submit">Save</button>
+          <button type="reset" data-testid="form-reset">Reset</button>
         </form>
         <output data-testid="form-result"></output>
       </section>

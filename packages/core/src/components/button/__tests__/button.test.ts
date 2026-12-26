@@ -38,14 +38,16 @@ afterEach(() => {
 
 describe('bb-button properties', () => {
   it('reflects variant, size and type to attributes', async () => {
-    const el = await fixture('<bb-button variant="danger" size="lg" type="submit">Sil</bb-button>');
+    const el = await fixture(
+      '<bb-button variant="danger" size="lg" type="submit">Delete</bb-button>',
+    );
     expect(el.getAttribute('variant')).toBe('danger');
     expect(el.getAttribute('size')).toBe('lg');
     expect(el.getAttribute('type')).toBe('submit');
   });
 
   it('defaults to solid, md and type button', async () => {
-    const el = await fixture('<bb-button>Kaydet</bb-button>');
+    const el = await fixture('<bb-button>Save</bb-button>');
     expect(el.variant).toBe('solid');
     expect(el.size).toBe('md');
     expect(el.type).toBe('button');
@@ -53,24 +55,24 @@ describe('bb-button properties', () => {
   });
 
   it('reads pressed="false" as off and a bare pressed attribute as on', async () => {
-    const off = await fixture('<bb-button pressed="false">Kapalı</bb-button>');
+    const off = await fixture('<bb-button pressed="false">Off</bb-button>');
     expect(off.pressed).toBe(false);
     expect(off.getAttribute('data-pressed')).toBe('off');
 
-    const on = await fixture('<bb-button pressed>Açık</bb-button>');
+    const on = await fixture('<bb-button pressed>On</bb-button>');
     expect(on.pressed).toBe(true);
     expect(on.getAttribute('data-pressed')).toBe('on');
   });
 
   it('leaves pressed unset (null) for a plain button', async () => {
-    const el = await fixture('<bb-button>Kaydet</bb-button>');
+    const el = await fixture('<bb-button>Save</bb-button>');
     expect(el.pressed).toBeNull();
     expect(el.hasAttribute('data-pressed')).toBe(false);
     expect(el.hasAttribute('pressed')).toBe(false);
   });
 
   it('writes pressed back as "true" or "false" when set as a property', async () => {
-    const el = await fixture('<bb-button pressed>Açık</bb-button>');
+    const el = await fixture('<bb-button pressed>On</bb-button>');
     el.pressed = false;
     await el.updateComplete;
     expect(el.getAttribute('pressed')).toBe('false');
@@ -80,7 +82,7 @@ describe('bb-button properties', () => {
 
 describe('bb-button activation', () => {
   it('flips pressed on each click of a toggle button', async () => {
-    const el = await fixture('<bb-button pressed="false">Kapalı</bb-button>');
+    const el = await fixture('<bb-button pressed="false">Off</bb-button>');
     base(el).click();
     await el.updateComplete;
     expect(el.pressed).toBe(true);
@@ -90,15 +92,15 @@ describe('bb-button activation', () => {
   });
 
   it('exposes aria-pressed on the native control only for a toggle', async () => {
-    const plain = await fixture('<bb-button>Kaydet</bb-button>');
+    const plain = await fixture('<bb-button>Save</bb-button>');
     expect(base(plain).hasAttribute('aria-pressed')).toBe(false);
 
-    const toggle = await fixture('<bb-button pressed="false">Kapalı</bb-button>');
+    const toggle = await fixture('<bb-button pressed="false">Off</bb-button>');
     expect(base(toggle).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('does not call a consumer click listener while loading', async () => {
-    const el = await fixture('<bb-button loading>Kaydediliyor</bb-button>');
+    const el = await fixture('<bb-button loading>Saving</bb-button>');
     const spy = vi.fn();
     el.addEventListener('click', spy);
     base(el).click();
@@ -106,7 +108,7 @@ describe('bb-button activation', () => {
   });
 
   it('does not call a consumer click listener while disabled', async () => {
-    const el = await fixture('<bb-button disabled>Devre dışı</bb-button>');
+    const el = await fixture('<bb-button disabled>Disabled</bb-button>');
     const spy = vi.fn();
     el.addEventListener('click', spy);
     el.click();
@@ -116,7 +118,7 @@ describe('bb-button activation', () => {
 
 describe('bb-button keyboard', () => {
   it('activates with Enter', async () => {
-    const el = await fixture('<bb-button>Kaydet</bb-button>');
+    const el = await fixture('<bb-button>Save</bb-button>');
     const spy = vi.fn();
     el.addEventListener('click', spy);
     base(el).focus();
@@ -125,7 +127,7 @@ describe('bb-button keyboard', () => {
   });
 
   it('activates with Space', async () => {
-    const el = await fixture('<bb-button>Kaydet</bb-button>');
+    const el = await fixture('<bb-button>Save</bb-button>');
     const spy = vi.fn();
     el.addEventListener('click', spy);
     base(el).focus();
@@ -134,7 +136,7 @@ describe('bb-button keyboard', () => {
   });
 
   it('toggles pressed with Space', async () => {
-    const el = await fixture('<bb-button pressed="false">Kapalı</bb-button>');
+    const el = await fixture('<bb-button pressed="false">Off</bb-button>');
     base(el).focus();
     await userEvent.keyboard(' ');
     await el.updateComplete;
@@ -144,19 +146,19 @@ describe('bb-button keyboard', () => {
 
 describe('bb-button loading and disabled', () => {
   it('sets data-state="loading" and aria-busy="true" while loading', async () => {
-    const el = await fixture('<bb-button loading>Kaydediliyor</bb-button>');
+    const el = await fixture('<bb-button loading>Saving</bb-button>');
     expect(el.getAttribute('data-state')).toBe('loading');
     expect(base(el).getAttribute('aria-busy')).toBe('true');
     expect(base(el).getAttribute('aria-disabled')).toBe('true');
   });
 
   it('keeps the native control focusable while loading', async () => {
-    const el = await fixture('<bb-button loading>Kaydediliyor</bb-button>');
+    const el = await fixture('<bb-button loading>Saving</bb-button>');
     expect((base(el) as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('renders the loading dots as the spinner only while loading', async () => {
-    const el = await fixture('<bb-button loading>Kaydediliyor</bb-button>');
+    const el = await fixture('<bb-button loading>Saving</bb-button>');
     const spinner = el.shadowRoot?.querySelector('[part~="spinner"]');
     expect(spinner).not.toBeNull();
     // Presentational inside the button: busy is announced by aria-busy on the base.
@@ -170,12 +172,12 @@ describe('bb-button loading and disabled', () => {
   });
 
   it('disables the native control when disabled', async () => {
-    const el = await fixture('<bb-button disabled>Devre dışı</bb-button>');
+    const el = await fixture('<bb-button disabled>Disabled</bb-button>');
     expect((base(el) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('marks a disabled link inert: no href, role link, aria-disabled', async () => {
-    const el = await fixture('<bb-button href="/x" disabled>Bağlantı</bb-button>');
+    const el = await fixture('<bb-button href="/x" disabled>Link</bb-button>');
     const link = base(el) as HTMLAnchorElement;
     expect(link.tagName).toBe('A');
     expect(link.hasAttribute('href')).toBe(false);
@@ -185,14 +187,14 @@ describe('bb-button loading and disabled', () => {
 
 describe('bb-button href', () => {
   it('renders a native link with the href when enabled', async () => {
-    const el = await fixture('<bb-button href="/kargo">Siteye git</bb-button>');
+    const el = await fixture('<bb-button href="/shipping">Go to the site</bb-button>');
     const link = base(el) as HTMLAnchorElement;
     expect(link.tagName).toBe('A');
-    expect(link.getAttribute('href')).toBe('/kargo');
+    expect(link.getAttribute('href')).toBe('/shipping');
   });
 
   it('blocks navigation and consumer clicks on a loading link', async () => {
-    const el = await fixture('<bb-button href="#gidildi" loading>Siteye git</bb-button>');
+    const el = await fixture('<bb-button href="#visited" loading>Go to the site</bb-button>');
     const link = base(el) as HTMLAnchorElement;
     expect(link.getAttribute('aria-disabled')).toBe('true');
     expect(link.getAttribute('aria-busy')).toBe('true');
@@ -205,7 +207,7 @@ describe('bb-button href', () => {
   });
 
   it('exposes the test id on each part', async () => {
-    const el = await fixture('<bb-button data-testid="save" loading>Kaydet</bb-button>');
+    const el = await fixture('<bb-button data-testid="save" loading>Save</bb-button>');
     for (const part of ['base', 'label', 'start', 'end', 'spinner']) {
       expect(el.shadowRoot?.querySelector(`[data-testid="save__${part}"]`)).not.toBeNull();
     }
@@ -215,8 +217,8 @@ describe('bb-button href', () => {
 describe('bb-button in a form', () => {
   it('submits the form when type="submit" is activated', async () => {
     const form = document.createElement('form');
-    form.innerHTML = `<input name="ad" value="Deniz" />
-      <bb-button type="submit" name="intent" value="save">Kaydet</bb-button>`;
+    form.innerHTML = `<input name="name" value="Robin" />
+      <bb-button type="submit" name="intent" value="save">Save</bb-button>`;
     document.body.append(form);
     const el = form.querySelector<BbButton>('bb-button');
     if (!el) throw new Error('no bb-button');
@@ -230,8 +232,8 @@ describe('bb-button in a form', () => {
 
   it('sends its name and value with the form only when it is the submitter', async () => {
     const form = document.createElement('form');
-    form.innerHTML = `<input name="ad" value="Deniz" />
-      <bb-button type="submit" name="intent" value="save">Kaydet</bb-button>`;
+    form.innerHTML = `<input name="name" value="Robin" />
+      <bb-button type="submit" name="intent" value="save">Save</bb-button>`;
     document.body.append(form);
     const el = form.querySelector<BbButton>('bb-button');
     if (!el) throw new Error('no bb-button');
@@ -244,16 +246,16 @@ describe('bb-button in a form', () => {
     });
     base(el).click();
     expect(sent).toEqual([
-      ['ad', 'Deniz'],
+      ['name', 'Robin'],
       ['intent', 'save'],
     ]);
     // After the submit the value is withdrawn again.
-    expect([...new FormData(form).keys()]).toEqual(['ad']);
+    expect([...new FormData(form).keys()]).toEqual(['name']);
   });
 
   it('does not submit the form while loading', async () => {
     const form = document.createElement('form');
-    form.innerHTML = `<bb-button type="submit" loading>Gönderiliyor</bb-button>`;
+    form.innerHTML = `<bb-button type="submit" loading>Sending</bb-button>`;
     document.body.append(form);
     const el = form.querySelector<BbButton>('bb-button');
     if (!el) throw new Error('no bb-button');
@@ -267,15 +269,15 @@ describe('bb-button in a form', () => {
 
   it('resets the form fields when type="reset" is activated', async () => {
     const form = document.createElement('form');
-    form.innerHTML = `<input name="ad" value="" />
-      <bb-button type="reset">Temizle</bb-button>`;
+    form.innerHTML = `<input name="name" value="" />
+      <bb-button type="reset">Clear</bb-button>`;
     document.body.append(form);
     const input = form.querySelector('input');
     const el = form.querySelector<BbButton>('bb-button');
     if (!input || !el) throw new Error('fixture incomplete');
     await el.updateComplete;
 
-    input.value = 'Deniz';
+    input.value = 'Robin';
     base(el).click();
     expect(input.value).toBe('');
   });

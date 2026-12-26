@@ -17,13 +17,13 @@ test('BbButton renders bb-button with props as attributes', async () => {
   const html = await render(
     BbButton,
     { variant: 'ghost', loading: true, 'data-testid': 'go' },
-    { default: () => 'Gönder' },
+    { default: () => 'Send' },
   );
   assert.match(html, /^<bb-button /);
   assert.match(html, /variant="ghost"/);
   assert.match(html, / loading/);
   assert.doesNotMatch(html, /loading="false"/);
-  assert.match(html, />(<!--\[-->)?Gönder(<!--\]-->)?<\/bb-button>$/);
+  assert.match(html, />(<!--\[-->)?Send(<!--\]-->)?<\/bb-button>$/);
 });
 
 test('false booleans never render as attr="false"', async () => {
@@ -37,9 +37,9 @@ test('v-model value maps to the model property', async () => {
 });
 
 test('named slots are wrapped in a display:contents span with slot', async () => {
-  const html = await render(BbCard, {}, { heading: () => 'Başlık', default: () => 'Gövde' });
-  assert.match(html, /<span slot="heading" style="display:contents">Başlık<\/span>/);
-  assert.match(html, /Gövde/);
+  const html = await render(BbCard, {}, { heading: () => 'Heading', default: () => 'Body' });
+  assert.match(html, /<span slot="heading" style="display:contents">Heading<\/span>/);
+  assert.match(html, /Body/);
 });
 
 test('renderElement emits update:modelValue from the model event', () => {

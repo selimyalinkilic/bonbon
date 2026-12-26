@@ -15,7 +15,7 @@ Automated and keyboard checks run in Chromium. The screen reader pass and the ch
 - Work with the keyboard alone. Each [component page](/components/) lists its keys.
 - Show a clear focus ring and keep targets at least 24 by 24 pixels.
 - Say state in more than color: shape, icon or text changes too.
-- Speak their built-in strings in the closest `lang`, Turkish or English.
+- Speak their built-in strings in English; dates and numbers follow the closest `lang`.
 
 ## User preferences
 

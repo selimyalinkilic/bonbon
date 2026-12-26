@@ -14,7 +14,6 @@ const STAR = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9
 
 /**
  * Stars to give or to show a rating.
- * Yıldızla puan verme ya da gösterme.
  *
  * @tag bb-rating
  * @summary Star rating as a form control, or read-only with halves for an average.

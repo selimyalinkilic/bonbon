@@ -13,8 +13,8 @@ test.describe('bb-badge accessibility', () => {
   });
 
   test('the status is spelled in text, so it reads without color', async ({ page }) => {
-    await expect(page.getByTestId('v-warning')).toContainText('Uyarı');
-    await expect(page.getByTestId('v-error')).toContainText('Hata: ödeme alınamadı');
+    await expect(page.getByTestId('v-warning')).toContainText('Warning');
+    await expect(page.getByTestId('v-error')).toContainText('Error: payment failed');
   });
 
   test('a plain badge has no live region', async ({ page }) => {
@@ -23,9 +23,9 @@ test.describe('bb-badge accessibility', () => {
   });
 
   test('a live badge is the only status region and announces its text', async ({ page }) => {
-    await expect(page.getByTestId('live')).toContainText('Bekliyor');
+    await expect(page.getByTestId('live')).toContainText('Waiting');
     await page.getByTestId('update-live').click();
-    await expect(page.getByTestId('live')).toContainText('Gönderildi');
+    await expect(page.getByTestId('live')).toContainText('Sent');
   });
 
   test('the decorative dot is hidden from assistive technology', async ({ page }) => {

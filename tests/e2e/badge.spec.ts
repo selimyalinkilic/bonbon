@@ -18,7 +18,7 @@ test.describe('bb-badge', () => {
     const error = badge(page, 'v-error');
     await expect(error.host).toHaveAttribute('variant', 'error');
     await expect(error.host).toBeVisible();
-    expect(await error.text()).toBe('Hata: ödeme alınamadı');
+    expect(await error.text()).toBe('Error: payment failed');
     expect(await badge(page, 'v-success').variant()).toBe('success');
   });
 
@@ -40,7 +40,7 @@ test.describe('bb-badge', () => {
     const live = badge(page, 'live');
     expect(await live.isLive()).toBe(true);
     await page.getByTestId('update-live').click();
-    await expect(page.getByTestId('live')).toContainText('Gönderildi');
+    await expect(page.getByTestId('live')).toContainText('Sent');
     expect(await live.isLive()).toBe(true);
   });
 

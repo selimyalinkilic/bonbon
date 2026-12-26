@@ -18,7 +18,7 @@
   } from '@bonbon-ui/svelte';
   import { toast } from 'bonbon-ui/toast';
 
-  let name = $state('Deniz');
+  let name = $state('Robin');
   let language = $state('en');
   let newsletter = $state(true);
   let terms = $state(false);
@@ -55,7 +55,7 @@
           <Input label="Name" name="name" bind:value={name} />
           <Select label="Language" bind:value={language}>
             <Option value="en">English</Option>
-            <Option value="tr">Türkçe</Option>
+            <Option value="de">Deutsch</Option>
           </Select>
           <Progress label="Profile complete" value={saved > 0 ? 100 : 60} showValue />
         </div>

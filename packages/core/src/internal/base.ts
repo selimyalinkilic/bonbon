@@ -33,7 +33,7 @@ const parseDuration = (value: string): number => {
 export class BonbonElement extends LitElement {
   static override styles: CSSResultGroup = [hostStyles, ...a11ySheets];
 
-  /** Per-component strings, `{ tr: {...}, en: {...} }`. Set by the component. */
+  /** Per-component strings, `{ en: {...}, de: {...} }`; English is the fallback. Set by the component. */
   static strings: Strings = {};
 
   /** The server rendered this element and the browser has not updated it yet. */
@@ -42,14 +42,14 @@ export class BonbonElement extends LitElement {
   constructor() {
     super();
     // The browser has to know which language is in the markup, see `performUpdate`.
-    if (isServer && serverLang() !== 'tr') this.setAttribute('data-ssr-lang', serverLang());
+    if (isServer && serverLang() !== 'en') this.setAttribute('data-ssr-lang', serverLang());
   }
 
   /** Language of the closest `lang`; on the server that of the element or the page. */
   protected get language(): string {
     if (isServer) return this.getAttribute('lang') ?? serverLang();
     if (this.#served)
-      return this.getAttribute('lang') ?? this.getAttribute('data-ssr-lang') ?? 'tr';
+      return this.getAttribute('lang') ?? this.getAttribute('data-ssr-lang') ?? 'en';
     return closestLang(this);
   }
 

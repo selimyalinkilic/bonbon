@@ -19,7 +19,6 @@ const split = (text: string): string[] => [
 
 /**
  * A field for several short texts; each one becomes a chip.
- * Birden çok kısa metin için alan: her biri bir etikete dönüşür.
  *
  * @tag bb-tag-input
  * @summary Text input that collects tags, email addresses or keywords as removable chips.

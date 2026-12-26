@@ -1,10 +1,10 @@
 # bb-card
 
-İçeriği toplayan `<article>` kartı: `media`, `eyebrow`, `heading`, gövde ve `footer` yuvaları.
+An `<article>` that holds content together: the slots `media`, `eyebrow`, `heading`, the body and `footer`.
 
-- `interactive` ile tüm kart tek bir ana bağlantıdır; `href` verirsen bağlantıyı kart çizer, vermezsen `heading` yuvasına tek bir `a` ya da `button` koy.
-- Kartın tek bir Tab durağı vardır; `footer` içindeki düğmeler ayrı tıklanır.
-- `elevation`: `rest` (varsayılan) ya da `flat`; `accent` başlık bandını boyar.
-- Yalnızca etkileşimli kart hover'da kalkar, basınca çöker.
+- With `interactive` the whole card is one main link; with `href` the card draws it, without it put a single `a` or `button` into `heading`.
+- The card is one tab stop; buttons in `footer` are clicked on their own.
+- `elevation`: `rest` (default) or `flat`; `accent` colors the band of the heading.
+- Only an interactive card lifts on hover and sinks when pressed.
 
-Ayrıntılar için `bb-card.mdx` sayfasına bak.
+See `bb-card.mdx` for the details.

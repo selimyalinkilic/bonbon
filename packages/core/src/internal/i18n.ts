@@ -8,10 +8,10 @@ export const setServerLang = (read: () => string | undefined): void => {
 };
 
 /** Language of the page on the server, where an element cannot look at its parents. */
-export const serverLang = (): string => current() ?? 'tr';
+export const serverLang = (): string => current() ?? 'en';
 
 /** Closest `lang` of an element, walking up through shadow roots. Falls back to `fallback`. */
-export function closestLang(el: Element, fallback = 'tr'): string {
+export function closestLang(el: Element, fallback = 'en'): string {
   let node: Node | null = el;
   while (node) {
     if (node instanceof Element) {
@@ -23,8 +23,8 @@ export function closestLang(el: Element, fallback = 'tr'): string {
   return fallback;
 }
 
-/** Look up `key` in `strings[lang]`, then `strings[base language]`, then `strings.tr`, then the key. */
+/** Look up `key` in `strings[lang]`, then `strings[base language]`, then `strings.en`, then the key. */
 export function translate(strings: Strings, lang: string, key: string): string {
   const base = lang.toLowerCase().split('-')[0] ?? '';
-  return strings[lang]?.[key] ?? strings[base]?.[key] ?? strings['tr']?.[key] ?? key;
+  return strings[lang]?.[key] ?? strings[base]?.[key] ?? strings['en']?.[key] ?? key;
 }

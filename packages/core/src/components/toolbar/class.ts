@@ -18,7 +18,6 @@ const KEEPS_ARROWS = 'bb-input, bb-number-field, input:not([type="checkbox"], [t
 
 /**
  * A row of buttons that belong together, with one tab stop.
- * Birlikte duran düğmeler için araç çubuğu.
  *
  * @tag bb-toolbar
  * @summary Toolbar around your own controls: Tab enters once, the arrows move inside.
@@ -98,7 +97,6 @@ export class BbToolbar extends BonbonElement {
 
 /**
  * Buttons of which one or several can be on, such as bold and italic.
- * Biri ya da birkaçı açık olabilen düğmeler.
  *
  * @tag bb-toggle-group
  * @summary Group of toggle buttons with a value of its own; one at a time or several.

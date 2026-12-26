@@ -1,10 +1,10 @@
 # bb-switch
 
-Anında etki eden açma-kapama anahtarı. Yaylanan tutamaç, basılı tutunca genişler.
+A switch that takes effect at once. Its thumb springs, and widens while it is held.
 
-- Form ile çalışır: `name` verilirse `FormData` içine girer, `form.reset()` ilk değere döner.
-- `<label for>` ile bağlanır; `disabled` ve `required` desteklenir.
-- Olaylar yerel adlarla gelir: `input`, `change`.
-- Hareket tokenlardan gelir; azaltılmış harekette süreler kısalır.
+- Works in forms: with a `name` it is part of `FormData`, and `form.reset()` brings the first value back.
+- `<label for>` works; so do `disabled` and `required`.
+- Events have the native names: `input`, `change`.
+- Motion comes from the tokens; reduced motion shortens it.
 
-Ayrıntılar için `bb-switch.mdx` sayfasına bak.
+See `bb-switch.mdx` for the details.

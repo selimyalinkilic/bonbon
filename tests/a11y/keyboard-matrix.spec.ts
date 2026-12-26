@@ -143,18 +143,12 @@ const removesChip = (key: string) => async (page: Page) => {
   await expect(page.locator('#x')).toHaveCount(0);
 };
 const closeButton = (key: string) => async (page: Page) => {
-  await page
-    .locator('#d')
-    .getByRole('button', { name: /kapat|close/i })
-    .focus();
+  await page.locator('#d').getByRole('button', { name: /close/i }).focus();
   await press(page, key);
   await expectProp(page, 'd', 'open', false);
 };
 const toastAction = (key: string) => async (page: Page) => {
-  await page
-    .locator('#t')
-    .getByRole('button', { name: /kapat|close/i })
-    .focus();
+  await page.locator('#t').getByRole('button', { name: /close/i }).focus();
   await press(page, key);
   await expect(page.locator('#t')).toHaveCount(0);
 };

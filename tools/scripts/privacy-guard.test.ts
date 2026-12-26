@@ -35,7 +35,7 @@ describe('privacy guard built-in rules', () => {
 
   it('allows neutral content', () => {
     for (const ok of [
-      'mail someone@example.com or deniz@example.org',
+      'mail someone@example.com or robin@example.org',
       'Co-Authored-By: Jane Doe <noreply@mail.test>',
       'import x from "@bonbon-ui/tokens"; // vitest@5.1.1',
       'version 1.2.3.4 and 10.1 and this.local',

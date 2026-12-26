@@ -34,7 +34,7 @@ test.describe('bb-switch', () => {
     });
 
     test('a label for the switch toggles it when clicked', async ({ page }) => {
-      await page.getByText('Kampanya e-postaları', { exact: true }).click();
+      await page.getByText('Campaign emails', { exact: true }).click();
       await expect(page.getByTestId('label-switch')).toHaveBbState('on');
     });
   });

@@ -1,5 +1,3 @@
-import { getLocale } from '../../.storybook/copy.js';
-
 /** Shared layout strings for the pattern stories. Tokens only. */
 export const page =
   'box-sizing:border-box;max-inline-size:44rem;margin-inline:auto;padding:var(--bb-space-5);display:grid;gap:var(--bb-space-5);color:var(--bb-ink)';
@@ -14,13 +12,6 @@ export const subheading = 'margin:0;font:var(--bb-text-label)';
 export const note = 'margin:0;font:var(--bb-text-body);color:var(--bb-ink-2)';
 export const output =
   'display:block;margin:0;padding:var(--bb-space-3);border:2px solid var(--bb-line);border-radius:var(--bb-radius-sm);background:var(--bb-bg);color:var(--bb-ink);font:var(--bb-text-code);white-space:pre-wrap;overflow-wrap:anywhere';
-
-export type Lang = 'tr' | 'en';
-
-/** Picks the dictionary for the toolbar locale. The decorator sets it before a story renders. */
-export function pick<T>(dictionaries: Record<Lang, T>): T {
-  return dictionaries[getLocale() === 'en' ? 'en' : 'tr'];
-}
 
 /** The deepest focused element, looking through open shadow roots. */
 export function deepActive(): Element | null {

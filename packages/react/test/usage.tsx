@@ -6,7 +6,7 @@ const click = (): void => undefined;
 export const ok = (
   <>
     <Button onClick={click} variant="ghost" data-testid="go">
-      Gönder
+      Send
     </Button>
     <Switch checked onChange={(event: Event) => event.type} />
     <Dialog open onRequestClose={(event) => event.detail.reason} />

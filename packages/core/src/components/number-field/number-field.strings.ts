@@ -1,13 +1,4 @@
 export const strings = {
-  tr: {
-    required: 'Bu alanı doldurman gerekiyor',
-    number: 'Bir sayı gir',
-    min: 'En az {n} olmalı',
-    max: 'En fazla {n} olabilir',
-    step: '{n} adımlarla ilerleyen bir sayı gir',
-    increase: 'Artır',
-    decrease: 'Azalt',
-  },
   en: {
     required: 'Please fill in this field',
     number: 'Enter a number',

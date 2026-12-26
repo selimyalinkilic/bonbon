@@ -13,7 +13,6 @@ import '../index.js';
 
 async function fixture(markup: string): Promise<BbThemeToggle> {
   const host = document.createElement('div');
-  host.lang = 'tr';
   host.innerHTML = markup;
   document.body.append(host);
   const el = host.querySelector<BbThemeToggle>('bb-theme-toggle');
@@ -83,7 +82,7 @@ describe('bb-theme-toggle modes', () => {
 
   it('names the button after the theme it switches to', async () => {
     const el = await fixture('<bb-theme-toggle mode="light"></bb-theme-toggle>');
-    expect(button(el).getAttribute('aria-label')).toBe('Koyu tema');
+    expect(button(el).getAttribute('aria-label')).toBe('Dark theme');
   });
 });
 

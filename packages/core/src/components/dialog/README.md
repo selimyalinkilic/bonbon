@@ -1,10 +1,10 @@
 # bb-dialog
 
-Yerel `<dialog>` ile çalışan pencere: odak tuzağı, Escape ve odağın geri dönüşü hazır gelir.
+A dialog on the native `<dialog>`: focus trap, Escape and the return of the focus are built in.
 
 - `open`, `non-modal`, `non-dismissible`, `size` (`sm`, `md`, `lg`, `full`), `label`.
-- `bb-request-close` iptal edilebilir; neden: `escape`, `backdrop`, `close-button`, `api`.
-- `bb-after-close` çıkış animasyonu bittikten sonra gelir.
-- Yuvalar: `heading`, varsayılan, `footer`, `close`.
+- `bb-request-close` can be canceled; its reason is `escape`, `backdrop`, `close-button` or `api`.
+- `bb-after-close` comes when the exit animation is over.
+- Slots: `heading`, the default one, `footer`, `close`.
 
-Ayrıntılar için `bb-dialog.mdx` sayfasına bak.
+See `bb-dialog.mdx` for the details.
