@@ -119,7 +119,10 @@ export class BbPopover extends HostLabelMixin(BonbonElement) {
   }
 
   protected override firstUpdated(): void {
-    if (!isServer) this.#popup.connect();
+    if (isServer) return;
+    this.#popup.connect();
+    // In server markup the slot is filled before anyone hears of it.
+    this.#syncTrigger();
   }
 
   protected override updated(changed: PropertyValues<this>): void {

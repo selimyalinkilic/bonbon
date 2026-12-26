@@ -18,8 +18,10 @@ Every element renders meaningful HTML on the server through Declarative Shadow D
 import 'bonbon-ui/button';
 import { renderToString } from 'bonbon-ui/ssr';
 
-const html = await renderToString('<bb-button>Save</bb-button>');
+const html = await renderToString('<bb-button>Save</bb-button>', { lang: 'en' });
 ```
+
+Pass the language of the page as `lang`: built-in texts such as "Close" are rendered in it. Without it they are Turkish until the page hydrates. A `lang` on the element itself also works.
 
 On the client, load the hydration support **before** any component:
 

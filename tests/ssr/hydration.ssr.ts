@@ -238,6 +238,67 @@ describe('hydration of every element', () => {
     assert.deepEqual(moved, []);
   });
 
+  it('speaks the language of the page after the upgrade, like an element that never saw a server', async () => {
+    const english = await browser.newPage({ viewport: { width: 1000, height: 900 } });
+    const samples = Object.fromEntries(
+      await Promise.all(tags.map(async (tag) => [tag, await renderToString(SAMPLES[tag]!)])),
+    ) as Record<string, string>;
+    await english.setContent(
+      `<!doctype html><html lang="en"><body>${tags.map((t) => `<section data-sample="${t}">${samples[t]}</section>`).join('')}</body></html>`,
+    );
+    await english.addScriptTag({ content: bundle });
+    // esbuild names the functions below with a helper the page does not have.
+    await english.evaluate('globalThis.__name = (f) => f');
+    const wrong = await english.evaluate(async (sources) => {
+      const settle = async (el: Element) => {
+        const lit = el as Element & { updateComplete?: Promise<unknown> };
+        for (let i = 0; i < 3; i++) await lit.updateComplete;
+      };
+      const read = (el: Element): string => {
+        const root = el.shadowRoot!;
+        const names = [...root.querySelectorAll('*')].flatMap((n) =>
+          ['aria-label', 'aria-valuetext', 'placeholder', 'title'].map(
+            (a) => n.getAttribute(a) ?? '',
+          ),
+        );
+        const values = [...root.querySelectorAll('input')].map((n) => n.value);
+        const text = [...root.querySelectorAll('*')]
+          .filter((n) => n.localName !== 'style')
+          .flatMap((n) => [...n.childNodes].filter((c) => c.nodeType === 3))
+          .map((c) => c.textContent!.trim());
+        return [...names, ...values, ...text].filter(Boolean).join(' | ');
+      };
+      const out: string[] = [];
+      for (const [tag, markup] of Object.entries(sources)) {
+        const served = document.querySelector(`[data-sample="${tag}"] > ${tag}`)!;
+        const box = document.createElement('div');
+        document.body.append(box);
+        box.innerHTML = markup;
+        const fresh = box.querySelector(tag)!;
+        await settle(served);
+        await settle(fresh);
+        if (read(served) !== read(fresh)) out.push(`${tag}: ${read(served)} <> ${read(fresh)}`);
+        box.remove();
+      }
+      return out;
+    }, SAMPLES);
+    await english.close();
+    assert.deepEqual(wrong, []);
+  });
+
+  it('is rendered in the language given to renderToString, or in the one of the element', async () => {
+    const input = '<bb-chip removable>Tea</bb-chip>';
+    assert.match(await renderToString(input), /Kaldır/);
+    assert.match(await renderToString(input, { lang: 'en-GB' }), /Remove/);
+    assert.match(await renderToString('<bb-chip lang="en" removable>Tea</bb-chip>'), /Remove/);
+    const [tr, en] = await Promise.all([
+      renderToString(input, { lang: 'tr' }),
+      renderToString(input, { lang: 'en' }),
+    ]);
+    assert.match(tr, /Kaldır/);
+    assert.match(en, /Remove/);
+  });
+
   it('still differs where a known gap is listed (delete the entry once it is fixed)', () => {
     for (const tag of Object.keys(KNOWN_GAPS)) {
       const a = after_.find((s) => s.tag === tag)!;

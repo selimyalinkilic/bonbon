@@ -1,4 +1,4 @@
-import { html, isServer, nothing, type PropertyValues } from 'lit';
+import { html, nothing, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 
@@ -7,7 +7,6 @@ import { isRtl, logicalStep } from '../../internal/dir.js';
 import { emitChange } from '../../internal/events.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { formatNumber } from '../../internal/intl.js';
 import { decimals, toNumber } from '../../internal/number.js';
@@ -183,7 +182,7 @@ export class BbSlider extends FormControlMixin(HostLabelMixin(BonbonElement)) {
 
   get #text(): string {
     if (this.formatValue) return this.formatValue(this.value);
-    const lang = isServer ? 'tr' : closestLang(this);
+    const lang = this.language;
     const digits = { maximumFractionDigits: 10 };
     if (this.unit) {
       try {

@@ -6,7 +6,6 @@ import { live } from 'lit/directives/live.js';
 import { BonbonElement } from '../../internal/base.js';
 import { FormControlMixin } from '../../internal/form-mixin.js';
 import { HostLabelMixin } from '../../internal/host-label.js';
-import { closestLang } from '../../internal/i18n.js';
 import { uniqueId } from '../../internal/id.js';
 import { formatNumber } from '../../internal/intl.js';
 import { decimals, parseNumber, toNumber } from '../../internal/number.js';
@@ -175,17 +174,13 @@ export class BbNumberField extends FormControlMixin(HostLabelMixin(BonbonElement
     if (typeof state === 'string') this.value = this.#number(state);
   }
 
-  get #lang(): string {
-    return isServer ? 'tr' : closestLang(this);
-  }
-
   #number(value: unknown): number | null {
     const number = toNumber(value, Number.NaN);
     return Number.isNaN(number) ? null : number;
   }
 
   #format(value: number | null): string {
-    return value === null ? '' : formatNumber(value, this.#lang, { maximumFractionDigits: 10 });
+    return value === null ? '' : formatNumber(value, this.language, { maximumFractionDigits: 10 });
   }
 
   get #range(): { min: number; max: number; step: number } {
@@ -291,7 +286,7 @@ export class BbNumberField extends FormControlMixin(HostLabelMixin(BonbonElement
     this.value = this.#number(this.value);
     // What the user is typing stays as it is while it means the same number.
     if (changed.has('value')) {
-      const typed = parseNumber(this._text, this.#lang);
+      const typed = parseNumber(this._text, this.language);
       const same = typed === this.value || (Number.isNaN(typed) && this.value === null);
       if (!same) {
         this._text = this.#format(this.value);
@@ -309,7 +304,7 @@ export class BbNumberField extends FormControlMixin(HostLabelMixin(BonbonElement
   readonly #onInput = (event: Event): void => {
     this._text = (event.target as HTMLInputElement).value;
     this._roll = undefined;
-    this.value = this.#number(parseNumber(this._text, this.#lang));
+    this.value = this.#number(parseNumber(this._text, this.language));
     this.#syncForm();
   };
 

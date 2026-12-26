@@ -22,6 +22,7 @@ const BIG: Readonly<Record<string, number>> = {
   dialog: 9,
   drawer: 9,
   'file-drop': 9,
+  input: 7,
   menu: 9,
   select: 9,
   toast: 9,
