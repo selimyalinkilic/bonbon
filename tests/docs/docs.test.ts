@@ -138,9 +138,17 @@ describe('every token is documented', () => {
     const known = new Set(tokenNames());
     // Component-scoped custom properties (--bb-button-padding-inline) come from the manifest.
     for (const el of elements) for (const p of el.cssProperties) known.add(p.name);
-    // The editor is a package of its own and not in the manifest.
-    const editor = read(join(root, 'packages/editor/src/editor/class.ts'));
-    for (const m of editor.matchAll(/@cssprop (--bb-[a-z0-9-]+)/g)) known.add(m[1] ?? '');
+    // These are packages of their own and not in the manifest.
+    for (const path of [
+      'editor/src/editor',
+      ...['bar-chart', 'line-chart', 'donut-chart', 'sparkline'].map(
+        (name) => `charts/src/${name}`,
+      ),
+    ])
+      for (const m of read(join(root, `packages/${path}/class.ts`)).matchAll(
+        /@cssprop (--bb-[a-z0-9-]+)/g,
+      ))
+        known.add(m[1] ?? '');
     const unknown: string[] = [];
     for (const [where, text] of [
       ['skill', skill],

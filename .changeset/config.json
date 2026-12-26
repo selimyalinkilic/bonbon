@@ -12,6 +12,7 @@
       "@bonbon-ui/editor",
       "@bonbon-ui/lightbox",
       "@bonbon-ui/video",
+      "@bonbon-ui/charts",
       "@bonbon-ui/react",
       "@bonbon-ui/vue",
       "@bonbon-ui/svelte",

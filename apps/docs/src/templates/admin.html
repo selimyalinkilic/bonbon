@@ -36,12 +36,24 @@
       <section data-view="overview">
         <h1 tabindex="-1">Good morning, Maya</h1>
         <div class="admin-stats">
-          <bb-stat framed size="sm" label="Orders" value="1,284" change="12%">This month</bb-stat>
-          <bb-stat framed size="sm" label="Income" value="$18.4k" change="6%">This month</bb-stat>
+          <bb-stat framed size="sm" label="Orders" value="1,284" change="12%"
+            ><bb-sparkline values="82, 91, 78, 95, 104, 99, 118" area></bb-sparkline
+          ></bb-stat>
+          <bb-stat framed size="sm" label="Income" value="$18.4k" change="6%"
+            ><bb-sparkline values="12, 14, 13, 15, 17, 16, 18" area></bb-sparkline
+          ></bb-stat>
           <bb-stat framed size="sm" label="Returns" value="18" change="4%" trend="down" tone="good"
-            >Fewer is better</bb-stat
-          >
+            ><bb-sparkline values="31, 26, 28, 22, 24, 19, 18" type="bars"></bb-sparkline
+          ></bb-stat>
         </div>
+        <bb-card class="admin-sales">
+          <h2 slot="heading">Orders</h2>
+          <bb-segmented value="week" size="sm" aria-label="Time">
+            <bb-segment value="week">Week</bb-segment>
+            <bb-segment value="year">Year</bb-segment>
+          </bb-segmented>
+          <bb-bar-chart label="Orders" stacked with-table></bb-bar-chart>
+        </bb-card>
         <div class="admin-columns">
           <bb-card>
             <h2 slot="heading">This week</h2>

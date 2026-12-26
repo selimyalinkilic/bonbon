@@ -18,6 +18,7 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p csp/tsconfig.json"
   },
   "dependencies": {
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",

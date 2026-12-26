@@ -71,6 +71,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
 - `bb-lightbox`: the link opens "Photos, dialog"; an arrow says "2 of 3" and the text of the picture; closing goes to the link of that picture. The slideshow does not read its slides.
 - `bb-video`: each button has a name that says what it does now; the time is read as "12 seconds of 3 minutes" when the arrows move it, and not while the video plays.
+- `bb-bar-chart`, `bb-line-chart`, `bb-donut-chart`: the table with the numbers is read; the arrows on the chart say each label with its numbers; the names in the legend say whether they are on.
 - `bb-drawer`: the same as `bb-dialog`; with `non-modal` the page behind stays reachable.
 - `bb-menu`: the trigger says it opens a menu and whether it is open; items are read with their position, a checkbox item with its state; Escape returns to the trigger.
 - `bb-popover`: opening moves focus to the named panel; tabbing past its content closes it and goes on in the page.

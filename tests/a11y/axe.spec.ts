@@ -25,6 +25,7 @@ const pages = [
   'file-drop',
   'editor',
   'video',
+  'charts',
   'time-picker',
   'sidebar',
   'field-group',

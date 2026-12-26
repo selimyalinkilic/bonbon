@@ -1,3 +1,4 @@
+import '@bonbon-ui/charts';
 import { toast } from 'bonbon-ui';
 
 // The orders: load them from your own server.
@@ -14,6 +15,22 @@ const orders = [
   { id: '1033', who: 'Leo Novak', what: 'Espresso', total: 14, state: 'sent' },
   { id: '1032', who: 'Nora Lind', what: 'Travel mug', total: 29, state: 'sent' },
 ];
+const sales = {
+  week: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    series: [
+      { name: 'Online', values: [31, 38, 27, 42, 51, 64, 45] },
+      { name: 'In the shop', values: [22, 25, 19, 30, 36, 58, 40] },
+    ],
+  },
+  year: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    series: [
+      { name: 'Online', values: [610, 580, 640, 660, 700, 690, 650, 620, 720, 760, 840, 910] },
+      { name: 'In the shop', values: [420, 410, 450, 470, 520, 560, 580, 590, 510, 480, 500, 610] },
+    ],
+  },
+};
 const states = {
   new: { text: 'New', variant: 'warning', step: 1 },
   packed: { text: 'Packed', variant: 'info', step: 2 },
@@ -29,6 +46,11 @@ const search = find('.admin-tools bb-input');
 const state = find('.admin-tools bb-segmented');
 const pack = find('.admin-pack');
 const drawer = find('.admin-order');
+
+const time = find('.admin-sales bb-segmented');
+const showSales = () => Object.assign(find('bb-bar-chart'), sales[time.value]);
+time.addEventListener('change', showSales);
+showSales();
 
 // The entries of the menu show one part of the page at a time.
 sidebar.addEventListener('click', (event) => {

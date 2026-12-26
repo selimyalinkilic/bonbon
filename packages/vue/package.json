@@ -24,7 +24,8 @@
     "./dist/generated/*.js",
     "./dist/editor/*",
     "./dist/lightbox/*",
-    "./dist/video/*"
+    "./dist/video/*",
+    "./dist/charts/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,6 +46,10 @@
       "types": "./dist/video/index.d.ts",
       "default": "./dist/video/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts/index.d.ts",
+      "default": "./dist/charts/index.js"
+    },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
   },
@@ -64,6 +69,7 @@
     "test:smoke": "playwright test -c test-app/playwright.config.ts"
   },
   "peerDependencies": {
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -71,6 +77,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -83,6 +90,9 @@
     "vue": "catalog:"
   },
   "peerDependenciesMeta": {
+    "@bonbon-ui/charts": {
+      "optional": true
+    },
     "@bonbon-ui/editor": {
       "optional": true
     },

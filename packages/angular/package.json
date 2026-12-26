@@ -24,7 +24,8 @@
     "./dist/generated/*.js",
     "./dist/editor/*",
     "./dist/lightbox/*",
-    "./dist/video/*"
+    "./dist/video/*",
+    "./dist/charts/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -44,6 +45,10 @@
     "./video": {
       "types": "./dist/video/index.d.ts",
       "default": "./dist/video/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts/index.d.ts",
+      "default": "./dist/charts/index.js"
     },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
@@ -65,6 +70,7 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -77,6 +83,7 @@
     "@angular/core": "catalog:",
     "@angular/forms": "~22.3.0",
     "@angular/platform-browser": "~22.3.0",
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -87,6 +94,9 @@
     "typescript": "~6.0.3"
   },
   "peerDependenciesMeta": {
+    "@bonbon-ui/charts": {
+      "optional": true
+    },
     "@bonbon-ui/editor": {
       "optional": true
     },

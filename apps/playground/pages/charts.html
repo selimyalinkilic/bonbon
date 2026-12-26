@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: charts</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/charts.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 40rem); gap: 24px">
+      <h1>Charts</h1>
+      <bb-bar-chart data-testid="bars" label="Drinks" with-table>
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Coffee</th>
+              <th>Tea</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mon</td>
+              <td>120</td>
+              <td>54</td>
+            </tr>
+            <tr>
+              <td>Tue</td>
+              <td>148</td>
+              <td>none</td>
+            </tr>
+            <tr>
+              <td>Wed</td>
+              <td>96</td>
+              <td>66</td>
+            </tr>
+            <tr>
+              <td>Thu</td>
+              <td>171</td>
+              <td>61</td>
+            </tr>
+          </tbody>
+        </table>
+      </bb-bar-chart>
+      <bb-line-chart data-testid="lines" label="Lines" target="100" show-values>
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Coffee</th>
+              <th>Tea</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mon</td>
+              <td>120</td>
+              <td>54</td>
+            </tr>
+            <tr>
+              <td>Tue</td>
+              <td>148</td>
+              <td>none</td>
+            </tr>
+            <tr>
+              <td>Wed</td>
+              <td>96</td>
+              <td>66</td>
+            </tr>
+            <tr>
+              <td>Thu</td>
+              <td>171</td>
+              <td>61</td>
+            </tr>
+          </tbody>
+        </table>
+      </bb-line-chart>
+      <bb-donut-chart data-testid="donut" label="Payment">
+        <table>
+          <tbody>
+            <tr>
+              <td>Card</td>
+              <td>60</td>
+            </tr>
+            <tr>
+              <td>Cash</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td>Voucher</td>
+              <td>10</td>
+            </tr>
+          </tbody>
+        </table>
+      </bb-donut-chart>
+      <bb-bar-chart data-testid="data" label="From data" horizontal show-values></bb-bar-chart>
+      <bb-sparkline data-testid="spark" values="3, 5, 2, 8"></bb-sparkline>
+    </main>
+  </body>
+</html>

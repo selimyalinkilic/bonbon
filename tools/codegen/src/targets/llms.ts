@@ -127,7 +127,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const extras =
     options.extras ??
     new Map(
-      ['core', 'editor', 'lightbox', 'video'].flatMap((name) => [
+      ['core', 'editor', 'lightbox', 'video', 'charts'].flatMap((name) => [
         ...loadExtras(join(repoRoot, 'packages', name, 'dist/custom-elements.json')),
       ]),
     );
@@ -135,7 +135,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const files = new Map<string, string>();
   files.set(
     'llms.txt',
-    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*; the rich text editor is in @bonbon-ui/editor, the lightbox in @bonbon-ui/lightbox, the video player in @bonbon-ui/video). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
+    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*; the rich text editor is in @bonbon-ui/editor, the lightbox in @bonbon-ui/lightbox, the video player in @bonbon-ui/video, bar, line, donut and spark charts in @bonbon-ui/charts). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
       .map((el) => `- ${el.tag}: ${el.summary || firstLine(el.description)}`)
       .join(
         '\n',
@@ -145,7 +145,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const parts = [
     '# bonbonUI API',
     '',
-    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-. The rich text editor and viewer are in a package of their own, @bonbon-ui/editor; its text is JSON, and a server checks it with parseContent() from @bonbon-ui/editor/schema. The lightbox for pictures and videos is in @bonbon-ui/lightbox, the video player around your own video element in @bonbon-ui/video.',
+    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-. The rich text editor and viewer are in a package of their own, @bonbon-ui/editor; its text is JSON, and a server checks it with parseContent() from @bonbon-ui/editor/schema. The lightbox for pictures and videos is in @bonbon-ui/lightbox, the video player around your own video element in @bonbon-ui/video, bar, line, donut and spark charts in @bonbon-ui/charts.',
   ];
   if (usage) parts.push('', usage);
   if (guidelines) parts.push('', guidelines);

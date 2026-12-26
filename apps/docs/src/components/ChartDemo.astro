@@ -1,0 +1,36 @@
+---
+/** One demo of the charts with its code. The script is only on this page. */
+import { Code } from '@astrojs/starlight/components';
+
+import { chartDemos } from '../demos/charts.ts';
+
+interface Props {
+  name: keyof typeof chartDemos;
+}
+
+const { name } = Astro.props;
+const html = chartDemos[name];
+---
+
+<div class="bb-sample">
+  <div class:list={["bb-demo bb-demo--stack chart-demo not-content", { side: name === "sparkline" || name === "stat" }]} set:html={html} />
+  <Code code={html} lang="html" title="Markup" />
+</div>
+
+<style is:global>
+  .chart-demo {
+    background: var(--bb-surface);
+  }
+  .chart-demo > * {
+    inline-size: 100%;
+  }
+  .chart-demo.side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/charts';
+</script>
