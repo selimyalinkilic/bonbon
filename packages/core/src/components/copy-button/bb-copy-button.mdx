@@ -1,0 +1,60 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-copy-button.stories';
+
+<Meta of={Stories} />
+
+# Copy button
+
+Copies a text to the clipboard and says that it did.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put it next to the thing it copies: a link, a code, a command.
+**Don't:** rely on it on a page without https; browsers have no clipboard there.
+
+Give it a `value`, or point `from` to a field or a text on the page.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute   | Values                            |
+| ----------- | --------------------------------- |
+| `value`     | the text                          |
+| `from`      | id of an element to copy from     |
+| `variant`   | `solid`, `ghost`                  |
+| `size`      | `sm`, `md`, `lg`                  |
+| `icon-only` | boolean; the label stays the name |
+| `disabled`  | boolean                           |
+
+Events: `bb-copy` with the text, `bb-error`. Method: `copy()`. `data-state` is `idle`, `complete` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__icon`, `x__label`.
+
+## Accessibility
+
+The name of the button stays the same. A status region says "Copied".
+
+## Motion
+
+The check mark lands with a small spring; under reduced motion it is just there.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -61,5 +61,5 @@ test('definedProps drops false for an attribute-named key on the client too', ()
 test('multi-word props are passed under their attribute name', () => {
   assert.match(read('Progress.svelte'), /definedProps\(\{[^}]*'show-value': showValue/);
   assert.match(read('Dialog.svelte'), /'non-modal': nonModal/);
-  assert.match(read('Button.svelte'), /definedProps\(\{ disabled, href, loading/);
+  assert.match(read('Button.svelte'), /definedProps\(\{ disabled, download, href, loading/);
 });

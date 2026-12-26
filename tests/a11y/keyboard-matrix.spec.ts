@@ -706,6 +706,40 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  'copy-button': {
+    html: '<bb-copy-button id="x" value="abc"></bb-copy-button>',
+    start: 'x',
+    keys: {
+      Tab: async (page) => {
+        await expect(page.locator('#x')).toBeFocused();
+      },
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expect(page.locator('#x')).not.toHaveAttribute('data-state', 'idle');
+      },
+      Space: async (page) => {
+        await press(page, 'Space');
+        await expect(page.locator('#x')).not.toHaveAttribute('data-state', 'idle');
+      },
+    },
+  },
+  'download-button': {
+    html: '<bb-download-button id="x" href="/none.pdf"></bb-download-button>',
+    start: 'x',
+    keys: {
+      Tab: async (page) => {
+        await expect(page.locator('#x')).toBeFocused();
+      },
+      Enter: async (page) => {
+        await press(page, 'Enter');
+        await expect(page.locator('#x')).not.toHaveAttribute('data-state', 'idle');
+      },
+      Space: async (page) => {
+        await press(page, 'Space');
+        await expect(page.locator('#x')).not.toHaveAttribute('data-state', 'idle');
+      },
+    },
+  },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',

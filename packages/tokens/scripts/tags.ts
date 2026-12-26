@@ -66,6 +66,8 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-tree-item', display: 'block', minBlock: '2.25rem' },
   { tag: 'bb-sortable', display: 'block', minBlock: '3.25rem' },
   { tag: 'bb-table', display: 'block', minBlock: '6rem' },
+  { tag: 'bb-copy-button', display: 'inline-block', minInline: '5.5rem', minBlock: '2.75rem' },
+  { tag: 'bb-download-button', display: 'inline-block', minInline: '5.5rem', minBlock: '2.75rem' },
   { tag: 'bb-chip', display: 'inline-block', minInline: '3rem', minBlock: '2rem' },
   { tag: 'bb-avatar', display: 'inline-block', minInline: '2.75rem', minBlock: '2.75rem' },
   { tag: 'bb-avatar-group', display: 'inline-block', minBlock: '2.75rem' },

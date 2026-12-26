@@ -27,7 +27,7 @@ Each import registers its tag, so import only what you render. `import 'bonbon-u
 
 ## Elements
 
-`bb-accordion`, `bb-alert`, `bb-avatar`, `bb-badge`, `bb-breadcrumbs`, `bb-button`, `bb-calendar`, `bb-card`, `bb-carousel`, `bb-celebrate`, `bb-checkbox`, `bb-chip`, `bb-color-picker`, `bb-combobox`, `bb-command`, `bb-country-select`, `bb-date-picker`, `bb-dialog`, `bb-divider`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-kbd`, `bb-loading-dots`, `bb-marquee`, `bb-masked-input`, `bb-menu`, `bb-number-field`, `bb-pagination`, `bb-password-input`, `bb-phone-input`, `bb-pin-input`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-rating`, `bb-segmented`, `bb-select`, `bb-skeleton`, `bb-slider`, `bb-sortable`, `bb-stepper`, `bb-sticker`, `bb-switch`, `bb-table`, `bb-tabs`, `bb-tag-input`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-toolbar`, `bb-tooltip`, `bb-tree`
+`bb-accordion`, `bb-alert`, `bb-avatar`, `bb-badge`, `bb-breadcrumbs`, `bb-button`, `bb-calendar`, `bb-card`, `bb-carousel`, `bb-celebrate`, `bb-checkbox`, `bb-chip`, `bb-color-picker`, `bb-combobox`, `bb-command`, `bb-copy-button`, `bb-country-select`, `bb-date-picker`, `bb-dialog`, `bb-divider`, `bb-download-button`, `bb-drawer`, `bb-file-drop`, `bb-icon`, `bb-input`, `bb-kbd`, `bb-loading-dots`, `bb-marquee`, `bb-masked-input`, `bb-menu`, `bb-number-field`, `bb-pagination`, `bb-password-input`, `bb-phone-input`, `bb-pin-input`, `bb-popover`, `bb-progress`, `bb-radio-group`, `bb-rating`, `bb-segmented`, `bb-select`, `bb-skeleton`, `bb-slider`, `bb-sortable`, `bb-stepper`, `bb-sticker`, `bb-switch`, `bb-table`, `bb-tabs`, `bb-tag-input`, `bb-textarea`, `bb-theme-toggle`, `bb-toast`, `bb-toolbar`, `bb-tooltip`, `bb-tree`
 
 ## Also in the package
 

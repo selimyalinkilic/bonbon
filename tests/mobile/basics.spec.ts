@@ -81,6 +81,8 @@ test.describe('simple components fit a phone', () => {
     'progress',
     'loading-dots',
     'theme-toggle',
+    'download-button',
+    'copy-button',
     'table',
     'sortable',
     'tree',

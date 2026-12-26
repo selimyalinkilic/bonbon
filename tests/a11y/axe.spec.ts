@@ -23,6 +23,8 @@ const pages = [
   'number-field',
   'combobox',
   'file-drop',
+  'download-button',
+  'copy-button',
   'table',
   'sortable',
   'tree',
