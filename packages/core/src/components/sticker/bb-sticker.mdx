@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-sticker.stories';
+
+<Meta of={Stories} />
+
+# Sticker
+
+A pastel shape stuck on the page, with a word on it or alone.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use one or two on a page, in the accent color of the thing they are about.
+**Don't:** put something on it that has to be read; it is decoration.
+
+`spin` turns the shape slowly while the text stands still.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                                                                           |
+| --------- | -------------------------------------------------------------------------------- |
+| `shape`   | `burst`, `flower`, `seal`, `star`, `sparkle`, `heart`, `bolt`, `cloud`, `circle` |
+| `size`    | `sm`, `md`, `lg`                                                                 |
+| `spin`    | boolean                                                                          |
+
+No events. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+The shape is hidden from assistive technology, its text is read as normal text.
+
+## Motion
+
+It tilts to the other side under the pointer. Under reduced motion it does not turn.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

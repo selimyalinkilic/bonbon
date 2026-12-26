@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-marquee.stories';
+
+<Meta of={Stories} />
+
+# Marquee
+
+A band of logos or words that goes by without an end.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for logos, words or pictures that nobody has to read to the end.
+**Don't:** put news or anything important in it.
+
+Give every entry an element of its own. Nothing is copied for the loop, so links and names are there once. It stops under the pointer, while something in it has the focus, off the screen and with its button.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values             |
+| --------- | ------------------ |
+| `speed`   | pixels in a second |
+| `reverse` | boolean            |
+| `paused`  | boolean            |
+
+No events. `data-state` is `on` while it moves, otherwise `off`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__toggle`.
+
+## Accessibility
+
+The button stops the movement (WCAG 2.2.2). Keep the button when you style the band.
+
+## Motion
+
+Under reduced motion the entries stand still in rows and there is no button.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

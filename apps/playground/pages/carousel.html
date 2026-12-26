@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-carousel</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Carousel</h1>
+      <bb-carousel data-testid="cards" label="Cards"
+        ><bb-card
+          ><h3>Slide 1</h3>
+          <p>Some words about number 1.</p></bb-card
+        ><bb-card
+          ><h3>Slide 2</h3>
+          <p>Some words about number 2.</p></bb-card
+        ><bb-card
+          ><h3>Slide 3</h3>
+          <p>Some words about number 3.</p></bb-card
+        ><bb-card
+          ><h3>Slide 4</h3>
+          <p>Some words about number 4.</p></bb-card
+        ></bb-carousel
+      >
+      <bb-carousel data-testid="two" per-view="2" label="Two"
+        ><bb-card
+          ><h3>Slide 1</h3>
+          <p>Some words about number 1.</p></bb-card
+        ><bb-card
+          ><h3>Slide 2</h3>
+          <p>Some words about number 2.</p></bb-card
+        ><bb-card
+          ><h3>Slide 3</h3>
+          <p>Some words about number 3.</p></bb-card
+        ><bb-card
+          ><h3>Slide 4</h3>
+          <p>Some words about number 4.</p></bb-card
+        ><bb-card
+          ><h3>Slide 5</h3>
+          <p>Some words about number 5.</p></bb-card
+        ></bb-carousel
+      >
+    </main>
+  </body>
+</html>

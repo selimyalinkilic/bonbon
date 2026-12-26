@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-toolbar.stories';
+
+<Meta of={Stories} />
+
+# Toolbar
+
+A row of buttons that belong together, with one tab stop.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give it a `label` that says what the buttons are for.
+**Don't:** use it for the navigation of a page.
+
+`bb-toggle-group` holds `bb-button` elements with a `value` and keeps track of which are on: one at a time, or several with `multiple`. It works in a toolbar and alone. The value has spaces between several names.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute     | Values                          |
+| ------------- | ------------------------------- |
+| `label`       | accessible name (both)          |
+| `orientation` | `horizontal`, `vertical` (both) |
+| `plain`       | boolean; no box                 |
+| `value`       | on `bb-toggle-group`            |
+| `multiple`    | boolean, on `bb-toggle-group`   |
+
+`bb-toggle-group` sends `input` and `change`. `data-state` of both is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+Tab enters the toolbar once, at the control used last; the arrows move inside. In a text field in the toolbar the arrows stay with the text.
+
+## Motion
+
+That of the controls inside.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

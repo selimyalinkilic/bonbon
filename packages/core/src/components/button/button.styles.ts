@@ -82,6 +82,12 @@ export const styles = css`
     box-shadow: var(--bb-shadow-pressed);
   }
 
+  /* Without a color of its own it takes the accent, so that on and off are easy to tell apart. */
+  :host([variant='ghost'][data-pressed='on']) [part~='base'] {
+    background: var(--bb-accent);
+    color: var(--bb-on-accent);
+  }
+
   /* Loading: label fades out, the dots pop in; focusable but inert, no motion. */
   [part~='spinner'] {
     position: absolute;

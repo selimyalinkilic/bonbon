@@ -492,6 +492,220 @@ const matrix: Record<string, Matrix> = {
       ]),
     ),
   },
+  rating: {
+    html: '<bb-rating id="x" value="3"></bb-rating>',
+    start: 'x',
+    keys: {
+      Tab: async (page) => {
+        await expect(page.locator('#x').getByRole('radio', { name: '3 stars' })).toBeFocused();
+      },
+      ArrowRight: async (page) => {
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'x', 'value', 4);
+      },
+      ArrowLeft: async (page) => {
+        await press(page, 'ArrowLeft');
+        await expectProp(page, 'x', 'value', 2);
+      },
+      Space: async (page) => {
+        await page
+          .locator('#x')
+          .evaluate((el) => ((el as HTMLElement & { value: number }).value = 0));
+        await page.locator('#x').getByRole('radio').first().focus();
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'value', 1);
+      },
+    },
+  },
+  sticker: { html: '<bb-sticker id="x">New</bb-sticker>', start: '', keys: {} },
+  marquee: {
+    html: '<div data-motion="soft"><bb-marquee id="x"><span>A</span></bb-marquee></div>',
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button')).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button').focus();
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'paused', true);
+      },
+      Space: async (page) => {
+        await page.locator('#x').getByRole('button').focus();
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'paused', true);
+      },
+    },
+  },
+  toolbar: {
+    html: '<bb-toolbar id="x" label="X"><bb-button id="a">A</bb-button><bb-button id="b">B</bb-button><bb-button id="c">C</bb-button></bb-toolbar><button id="y">Y</button>',
+    start: 'a',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'ArrowRight');
+        await press(page, 'Tab');
+        await expectFocus(page, 'y');
+        await press(page, 'Shift+Tab');
+        await expectFocus(page, 'b');
+      },
+      ArrowRight: async (page) => {
+        await press(page, 'ArrowRight');
+        await expectFocus(page, 'b');
+      },
+      ArrowLeft: async (page) => {
+        await press(page, 'ArrowLeft');
+        await expectFocus(page, 'c');
+      },
+      Home: async (page) => {
+        await press(page, 'ArrowRight');
+        await press(page, 'Home');
+        await expectFocus(page, 'a');
+      },
+      End: async (page) => {
+        await press(page, 'End');
+        await expectFocus(page, 'c');
+      },
+    },
+  },
+  carousel: {
+    html: '<bb-carousel id="x"><p>A</p><p>B</p><p>C</p></bb-carousel>',
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.locator('#x [part="track"]')).toBeFocused();
+      },
+      ArrowRight: async (page) => {
+        await page.locator('#x [part="track"]').focus();
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'x', 'index', 1);
+      },
+      ArrowLeft: async (page) => {
+        await page.locator('#x [part="track"]').focus();
+        await press(page, 'ArrowRight');
+        await press(page, 'ArrowLeft');
+        await expectProp(page, 'x', 'index', 0);
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'Go to slide 3' }).focus();
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'index', 2);
+      },
+    },
+  },
+  command: {
+    html: '<button id="y">Y</button><bb-command id="x"><button value="a">Alpha</button><button value="b">Beta</button></bb-command>',
+    start: 'y',
+    keys: Object.fromEntries(
+      ['Control+K', 'ArrowDown', 'ArrowUp', 'Enter', 'Escape'].map((key) => [
+        key,
+        async (page: Page) => {
+          const chosen = page.locator('#x').locator('[role="option"][aria-selected="true"]');
+          await press(page, 'Control+k');
+          await expect(page.locator('#x').getByRole('combobox')).toBeFocused();
+          await expect(chosen).toHaveText('Alpha');
+          if (key === 'Control+K') {
+            await press(page, 'Control+k');
+            await expectFocus(page, 'y');
+            return;
+          }
+          await press(page, key);
+          if (key.startsWith('Arrow')) await expect(chosen).toHaveText('Beta');
+          else {
+            await expectProp(page, 'x', 'open', false);
+            await expectFocus(page, 'y');
+          }
+        },
+      ]),
+    ),
+  },
+  tree: {
+    html: '<bb-tree id="x" label="X"><bb-tree-item id="a" label="Apple" expanded><bb-tree-item id="b" label="Bean"></bb-tree-item></bb-tree-item><bb-tree-item id="c" label="Corn"></bb-tree-item></bb-tree><button id="y">Y</button>',
+    start: '',
+    keys: Object.fromEntries(
+      Object.entries({
+        Tab: ['a', 'y'],
+        ArrowDown: ['a', 'b'],
+        ArrowUp: ['c', 'b'],
+        ArrowRight: ['a', 'b'],
+        ArrowLeft: ['b', 'a'],
+        Home: ['c', 'a'],
+        End: ['a', 'c'],
+        Enter: ['c', 'c'],
+        Space: ['c', 'c'],
+        'Printable characters': ['a', 'c'],
+      }).map(([key, [from, to]]) => [
+        key,
+        async (page: Page) => {
+          await page.locator(`#${from}`).evaluate((el) => el.focus());
+          await press(page, key === 'Printable characters' ? 'c' : key);
+          await expectFocus(page, to!);
+          if (key === 'Enter' || key === 'Space') await expectProp(page, 'x', 'value', 'Corn');
+        },
+      ]),
+    ),
+  },
+  sortable: {
+    html: '<bb-sortable id="x"><div id="a">A</div><div id="b">B</div><div id="c">C</div></bb-sortable>',
+    start: '',
+    keys: Object.fromEntries(
+      Object.entries({
+        Tab: 'abc',
+        Space: 'bac',
+        Enter: 'bac',
+        ArrowDown: 'bac',
+        ArrowUp: 'acb',
+        Escape: 'abc',
+      }).map(([key, order]) => [
+        key,
+        async (page: Page) => {
+          const x = page.locator('#x');
+          const from = key === 'ArrowUp' ? 'C' : 'A';
+          await x.getByRole('button', { name: `Move ${from}` }).focus();
+          if (key === 'Tab') {
+            await press(page, 'Tab');
+            await expect(x.getByRole('button', { name: 'Move B' })).toBeFocused();
+          } else {
+            const grab = key === 'Enter' ? 'Enter' : 'Space';
+            await press(page, grab);
+            await press(page, key === 'ArrowUp' ? 'ArrowUp' : 'ArrowDown');
+            await press(page, key === 'Escape' ? 'Escape' : grab);
+            await expect(x.getByRole('button', { name: `Move ${from}` })).toBeFocused();
+          }
+          await expect
+            .poll(() => x.evaluate((el) => [...el.children].map((child) => child.id).join('')))
+            .toBe(order);
+        },
+      ]),
+    ),
+  },
+  table: {
+    html: `<bb-table id="x" selectable columns='[{"key":"n","label":"N","sortable":true}]' rows='[{"id":"b","n":"B"},{"id":"a","n":"A"}]'></bb-table>`,
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await page.locator('#x').getByRole('checkbox').first().focus();
+        await press(page, 'Tab');
+        await expect(page.locator('#x').getByRole('button', { name: 'N' })).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('button', { name: 'N' }).focus();
+        for (const direction of ['ascending', 'descending', 'none']) {
+          await press(page, 'Enter');
+          await expect(page.locator('#x').getByRole('columnheader').last()).toHaveAttribute(
+            'aria-sort',
+            direction,
+          );
+        }
+      },
+      Space: async (page) => {
+        await page.locator('#x').getByRole('checkbox').last().focus();
+        await press(page, 'Space');
+        await expect(page.locator('#x')).toHaveJSProperty('selected', ['a']);
+      },
+    },
+  },
   badge: { html: '<bb-badge id="x">New</bb-badge>', start: '', keys: {} },
   button: {
     html: '<bb-button id="x">Save</bb-button>',

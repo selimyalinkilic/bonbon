@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-carousel.stories';
+
+<Meta of={Stories} />
+
+# Carousel
+
+Slides in a row, moved with a finger, the arrows or the dots.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** let the next slide peep in with `per-view="1.2"`, so that people see there is more.
+**Don't:** hide something important on a later slide; many never get there.
+
+It is a normal scrolling row that snaps, so a finger, a trackpad and the keyboard work as everywhere. It never moves by itself. Every child is a slide.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute  | Values                     |
+| ---------- | -------------------------- |
+| `index`    | slide at the start, from 0 |
+| `per-view` | slides next to each other  |
+| `label`    | accessible name            |
+
+Event: `bb-slide-change` with `{ index }`. `data-state` is `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__track`, `x__controls`, `x__previous`, `x__next`, `x__dots`.
+
+## Accessibility
+
+It is a region with the description "carousel"; every slide is a group named "2 / 5". The row has a tab stop for the arrow keys.
+
+## Motion
+
+Smooth scrolling; it jumps under reduced motion.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

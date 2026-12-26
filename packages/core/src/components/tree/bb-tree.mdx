@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-tree.stories';
+
+<Meta of={Stories} />
+
+# Tree
+
+Nested entries that fold, such as folders with files.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for things that really are nested, and for no more than a few levels.
+**Don't:** use it for the navigation of a page; links in `bb-accordion` suit that better.
+
+Put `bb-tree-item` elements into each other. A click opens or closes an entry with children and chooses it. The value of the tree is the `value` of the chosen entry, or its label without one. Slots of an entry: `icon` and `end`.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute              | Values                                |
+| ---------------------- | ------------------------------------- |
+| `value`                | chosen entry (tree), own value (item) |
+| `label`                | accessible name (tree), text (item)   |
+| `expanded`, `disabled` | boolean, on `bb-tree-item`            |
+
+Events of the tree: `input`, `change`, `bb-toggle` with `{ value, open }`. `data-state` of an entry is `selected` or `unselected`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+It is a tree with one tab stop. Up and Down move, Right opens, Left closes, letters find an entry.
+
+## Motion
+
+The arrow turns and the children unfold.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

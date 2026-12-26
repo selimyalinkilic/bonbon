@@ -148,13 +148,13 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
     return ok;
   }
 
-  readonly #onCancel = (event: Event): void => {
+  protected readonly onCancel = (event: Event): void => {
     // Escape: never let the platform close it; our request decides.
     event.preventDefault();
     if (!this.nonDismissible) this.requestClose('escape');
   };
 
-  readonly #onNativeClose = (): void => {
+  protected readonly onNativeClose = (): void => {
     // The platform closed it anyway (for example repeated Escape); stay in sync. The event comes in
     // a later task, so after a quick reopen it still reports the previous close: ignore that one.
     if (this.#shown && !this.#dialog?.open) this.open = false;
@@ -240,8 +240,8 @@ export class BbDialog extends HostLabelMixin(BonbonElement) {
       data-testid=${testid('dialog')}
       aria-label=${ifDefined(name || undefined)}
       aria-labelledby=${ifDefined(name ? undefined : 'heading')}
-      @cancel=${this.#onCancel}
-      @close=${this.#onNativeClose}
+      @cancel=${this.onCancel}
+      @close=${this.onNativeClose}
     >
       <div part="backdrop" data-testid=${testid('backdrop')}></div>
       <div part="panel" data-testid=${testid('panel')}>

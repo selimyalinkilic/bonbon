@@ -39,6 +39,14 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-calendar`: each day is read in full with today, start or end; the grid has one tab stop.
 - `bb-date-picker`: the button opens a dialog; after a choice the focus is back on the button and the field has the date.
 - `bb-color-picker`: the button opens a dialog; the area reads saturation and brightness.
+- `bb-rating`: each star is read as "3 stars"; the read-only one as "3.5 out of 5".
+- `bb-marquee`: the entries are read once, in order; the button says Pause or Play.
+- `bb-toolbar`: the toolbar is announced with its name; toggle buttons say pressed or not.
+- `bb-carousel`: the region is a carousel; each slide says its number.
+- `bb-command`: the marked command is read while typing; the number of results is announced.
+- `bb-tree`: each entry says its level, open or closed, and chosen.
+- `bb-sortable`: each handle is named by its entry; picking up, moving and dropping are announced.
+- `bb-table`: the table has a name; sorted columns say their direction; each checkbox names its row.
 - `bb-combobox`: name and role are read; typing reads how many options are left, the arrow keys read each option, picking one reads its label.
 - `bb-file-drop`: label and prompt are read; after adding files their number is read, a refused file is read with its reason, each remove button names its file.
 - `bb-number-field`: name, value and limits are read; an arrow key or a button reads the new value once, not the rolling digits.

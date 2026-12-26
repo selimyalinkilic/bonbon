@@ -318,6 +318,110 @@ export const demos: Record<string, DemoDef> = {
   'bb-color-picker': {
     html: `<bb-color-picker label="Color" value="#cdb4ff"></bb-color-picker>`,
   },
+  'bb-rating': {
+    stack: true,
+    html: `<bb-rating label="How was it?" value="4"></bb-rating>
+<bb-rating label="Average" readonly value="3.5" size="sm"></bb-rating>`,
+  },
+  'bb-sticker': {
+    html: `<bb-sticker shape="burst">New</bb-sticker>
+<bb-sticker shape="flower" data-accent="pink">Hi!</bb-sticker>
+<bb-sticker shape="heart" data-accent="peach" style="--bb-sticker-tilt:10deg"></bb-sticker>
+<bb-sticker shape="seal" data-accent="mint" spin>Fresh</bb-sticker>
+<bb-sticker shape="sparkle" data-accent="butter"></bb-sticker>
+<bb-sticker shape="bolt" data-accent="sky"></bb-sticker>`,
+  },
+  'bb-marquee': {
+    stack: true,
+    html: `<bb-marquee style="inline-size:100%">
+  <span>Coffee</span>
+  <bb-sticker size="sm" shape="flower"></bb-sticker>
+  <span>Cocoa</span>
+  <bb-sticker size="sm" shape="star" data-accent="butter"></bb-sticker>
+  <span>Lemonade</span>
+  <bb-sticker size="sm" shape="heart" data-accent="pink"></bb-sticker>
+</bb-marquee>`,
+  },
+  'bb-toolbar': {
+    stack: true,
+    html: `<bb-toolbar label="Text">
+  <bb-toggle-group label="Style" multiple value="bold">
+    <bb-button variant="ghost" value="bold">Bold</bb-button>
+    <bb-button variant="ghost" value="italic">Italic</bb-button>
+  </bb-toggle-group>
+  <bb-divider orientation="vertical"></bb-divider>
+  <bb-button>Save</bb-button>
+</bb-toolbar>`,
+  },
+  'bb-toggle-group': {
+    stack: true,
+    html: `<bb-toggle-group label="View" value="list">
+  <bb-button variant="ghost" value="list">List</bb-button>
+  <bb-button variant="ghost" value="board">Board</bb-button>
+  <bb-button variant="ghost" value="calendar">Calendar</bb-button>
+</bb-toggle-group>`,
+  },
+  'bb-carousel': {
+    stack: true,
+    html: `<bb-carousel per-view="1.2" label="Drinks" style="inline-size:100%">
+  <bb-card><h3>Coffee</h3><p>Strong and warm.</p></bb-card>
+  <bb-card data-accent="mint"><h3>Tea</h3><p>Green, with mint.</p></bb-card>
+  <bb-card data-accent="peach"><h3>Cocoa</h3><p>For cold days.</p></bb-card>
+  <bb-card data-accent="sky"><h3>Lemonade</h3><p>For warm ones.</p></bb-card>
+</bb-carousel>`,
+  },
+  'bb-command': {
+    html: `<bb-command id="palette">
+  <button value="new" data-group="File" data-shortcut="Mod+N">New file</button>
+  <button value="open" data-group="File">Open file</button>
+  <button value="theme" data-group="View" data-keywords="dark night">Change the theme</button>
+  <a href="#api" data-group="Help">All attributes</a>
+</bb-command>
+<bb-button onclick="document.getElementById('palette').show()">Open the commands</bb-button>
+<bb-kbd keys="Mod+K"></bb-kbd>`,
+  },
+  'bb-tree': {
+    stack: true,
+    html: `<bb-tree label="Files" value="card.ts" style="inline-size:min(100%,18rem)">
+  <bb-tree-item label="src" expanded>
+    <bb-tree-item label="components" expanded>
+      <bb-tree-item label="button.ts"></bb-tree-item>
+      <bb-tree-item label="card.ts"></bb-tree-item>
+    </bb-tree-item>
+    <bb-tree-item label="main.ts"></bb-tree-item>
+  </bb-tree-item>
+  <bb-tree-item label="README.md"></bb-tree-item>
+</bb-tree>`,
+  },
+  'bb-tree-item': {
+    stack: true,
+    html: `<bb-tree label="Drinks" style="inline-size:min(100%,18rem)">
+  <bb-tree-item label="Warm" expanded>
+    <span slot="icon" aria-hidden="true">☕️</span>
+    <bb-tree-item label="Coffee"></bb-tree-item>
+    <bb-tree-item label="Tea" disabled></bb-tree-item>
+  </bb-tree-item>
+  <bb-tree-item label="Cold">
+    <span slot="icon" aria-hidden="true">🧃</span>
+    <bb-tree-item label="Lemonade"></bb-tree-item>
+  </bb-tree-item>
+</bb-tree>`,
+  },
+  'bb-sortable': {
+    stack: true,
+    html: `<bb-sortable label="Tasks" style="inline-size:min(100%,22rem)">
+  <div>Water the plants</div>
+  <div>Buy milk</div>
+  <div>Call home</div>
+  <div>Write a letter</div>
+</bb-sortable>`,
+  },
+  'bb-table': {
+    stack: true,
+    html: `<bb-table label="Drinks" selectable selected='["b"]' sort-key="name" style="inline-size:100%"
+  columns='[{"key":"name","label":"Name","sortable":true},{"key":"kind","label":"Kind"},{"key":"price","label":"Price","sortable":true}]'
+  rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12}]'></bb-table>`,
+  },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },

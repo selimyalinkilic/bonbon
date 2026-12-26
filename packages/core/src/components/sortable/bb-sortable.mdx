@@ -1,0 +1,56 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-sortable.stories';
+
+<Meta of={Stories} />
+
+# Sortable
+
+A list whose entries can be put in another order, with the pointer or the keyboard.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** save the new order right away and say so if that fails.
+**Don't:** use it for more entries than fit on two screens.
+
+Every child is an entry and gets a handle. After a drop the element moves in the page. If a framework renders the list, call `preventDefault()` on `bb-reorder` and change your own data.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute  | Values              |
+| ---------- | ------------------- |
+| `label`    | accessible name     |
+| `disabled` | boolean; no handles |
+
+Event: `bb-reorder` with `{ from, to, element }`, cancelable. `data-state` is `active` while an entry is picked up, otherwise `idle`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__list`, `x__item`, `x__handle`.
+
+## Accessibility
+
+Space on a handle picks the entry up, the arrows move it, Space drops it and Escape puts it back. Every step is announced.
+
+## Motion
+
+The entry tilts and the others make room.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

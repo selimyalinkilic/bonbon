@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-command</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Command</h1>
+      <bb-command data-testid="commands"
+        ><button
+          value="new"
+          data-group="File"
+          data-shortcut="Mod+N"
+          data-keywords="create document"
+        >
+          New file</button
+        ><button value="open" data-group="File">Open file</button
+        ><button value="theme" data-group="View" data-keywords="night dark">Change the theme</button
+        ><button value="off" data-group="View" disabled>Full screen</button
+        ><a href="#help" data-group="Help">Help pages</a></bb-command
+      >
+      <button id="opener">Something with the focus</button>
+      <p id="log"></p>
+    </main>
+  </body>
+</html>

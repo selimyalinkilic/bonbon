@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-rating</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Rating</h1>
+      <form>
+        <bb-rating data-testid="stars" name="stars" label="How was it?" required></bb-rating>
+      </form>
+      <bb-rating data-testid="average" label="Average" readonly value="3.5"></bb-rating>
+    </main>
+  </body>
+</html>

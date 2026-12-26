@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-sortable</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Sortable</h1>
+      <bb-sortable data-testid="tasks" label="Tasks"
+        ><div>Water the plants</div>
+        <div>Buy milk</div>
+        <div>Call home</div>
+        <div>Write a letter</div></bb-sortable
+      >
+      <bb-sortable data-testid="mixed" label="Mixed"
+        ><div>One</div>
+        <div>Two<br />lines</div>
+        <div>Three<br />lines<br />here</div></bb-sortable
+      >
+    </main>
+  </body>
+</html>
