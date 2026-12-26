@@ -67,6 +67,7 @@
     "./styles/motion.css": "./dist/styles/motion.css",
     "./cdn": "./dist/cdn/bonbon.js",
     "./custom-elements.json": "./dist/custom-elements.json",
+    "./strings.json": "./dist/strings.json",
     "./package.json": "./package.json",
     "./*": {
       "types": "./dist/components/*/index.d.ts",
@@ -82,7 +83,7 @@
   },
   "scripts": {
     "gen:barrels": "tsx ../../tools/scripts/gen-barrels.ts",
-    "build": "pnpm csp:check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem",
+    "build": "pnpm csp:check && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && pnpm gen:barrels && tsc -p tsconfig.build.json && tsx ../../tools/cem/copy-assets.ts && vite build -c vite.cdn.config.ts && pnpm cem && tsx ../../tools/scripts/gen-strings.ts",
     "cem": "cem analyze --config ../../tools/cem/custom-elements-manifest.config.mjs && tsx ../../tools/cem/validate.ts dist/custom-elements.json",
     "typecheck": "pnpm gen:barrels && tsc -p tsconfig.json",
     "csp:check": "tsx scripts/csp-hashes.ts --check",

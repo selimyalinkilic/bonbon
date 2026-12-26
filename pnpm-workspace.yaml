@@ -60,6 +60,7 @@ catalog:
   prosemirror-model: ~1.26.0
   prosemirror-schema-list: ~1.6.1
   prosemirror-state: ~1.4.4
+  prosemirror-tables: ~1.8.5
   prosemirror-view: ~1.45.0
   # Tooling not listed in the plan
   eslint: ~9.39.5

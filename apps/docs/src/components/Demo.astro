@@ -12,8 +12,15 @@ const demo = demos[tag];
 if (!demo) throw new Error(`No live demo registered for ${tag} (src/demos/index.ts).`);
 ---
 
-<div class={`bb-demo not-content${demo.stack ? ' bb-demo--stack' : ''}`} set:html={demo.html} />
-<Code code={demo.html.trim()} lang="html" title="Markup" />
+{
+  [{ ...demo, title: undefined }, ...(demo.more ?? [])].map(({ title, html, stack }) => (
+    <div class="bb-sample">
+      {title && <h3 class="bb-sample__title">{title}</h3>}
+      <div class={`bb-demo not-content${stack ? ' bb-demo--stack' : ''}`} set:html={html} />
+      <Code code={html.trim()} lang="html" title="Markup" />
+    </div>
+  ))
+}
 
 <script>
   import 'bonbon-ui';

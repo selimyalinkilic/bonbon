@@ -77,7 +77,7 @@ ${effects ? effects + '\n' : ''}${listeners ? listeners + '\n' : ''}  }
 ${accessor}`;
 }
 
-export function emitAngular(elements: ElementModel[]): Files {
+export function emitAngular(elements: ElementModel[], all = 'BONBON_ALL'): Files {
   const files: Files = new Map();
   for (const el of elements) files.set(`${fileName(el)}.ts`, elementFile(el));
   const classes = elements.flatMap((el) => [
@@ -94,8 +94,8 @@ export function emitAngular(elements: ElementModel[]): Files {
       .join('\n')}
 export * from './states.js';
 
-/** Every standalone component and value accessor: \`imports: [...BONBON_ALL]\`. */
-export const BONBON_ALL = [
+/** Every standalone component and value accessor: \`imports: [...${all}]\`. */
+export const ${all} = [
 ${classes.map((c) => `  ${c},`).join('\n')}
 ] as const;
 `,

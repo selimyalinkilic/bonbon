@@ -174,3 +174,32 @@ test('the real manifest generates every target', { skip: !existsSync(realCem) },
   assert.ok(real.some((e) => e.tag === 'bb-accordion-item'));
   assert.ok(real.some((e) => e.tag === 'bb-radio-group'));
 });
+
+const editorCem = join(import.meta.dirname, '../../../packages/editor/dist/custom-elements.json');
+test(
+  'the editor has wrappers of its own, that load its own package',
+  {
+    skip: !existsSync(editorCem),
+  },
+  () => {
+    const editor = buildModel(JSON.parse(readFileSync(editorCem, 'utf8')) as Cem);
+    assert.deepEqual(
+      editor.map((e) => [e.tag, e.module]),
+      [
+        ['bb-editor', '@bonbon-ui/editor'],
+        ['bb-rich-text', '@bonbon-ui/editor/rich-text'],
+      ],
+    );
+    const upload = editor[0]?.props.find((p) => p.name === 'upload');
+    assert.equal(upload?.type, '((file: File) => Promise<string>) | undefined');
+    assert.equal(upload?.attr, undefined);
+    // The viewer alone must not bring the editor with it.
+    assert.doesNotMatch(
+      get(emitTarget('react', editor, true), 'rich-text.ts'),
+      /from '@bonbon-ui\/editor';/,
+    );
+    assert.match(get(emitTarget('vue', editor, true), 'index.ts'), /const BonbonEditorVue/);
+    assert.match(get(emitTarget('angular', editor, true), 'index.ts'), /const BONBON_EDITOR/);
+    assert.match(get(emitLlms(editor), 'llms.txt'), /- bb-editor:/);
+  },
+);

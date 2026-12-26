@@ -1,6 +1,7 @@
 import { css, isServer, LitElement, type CSSResultGroup } from 'lit';
 
-import { closestLang, serverLang, translate, type Strings } from './i18n.js';
+import { tagOf } from './define.js';
+import { closestLang, live, serverLang, translate, type Strings } from './i18n.js';
 import { a11ySheets } from '../styles/a11y/index.js';
 
 /** Host styles shared by every component: box model, focus ring, `hidden`, safe motion defaults. */
@@ -33,7 +34,7 @@ const parseDuration = (value: string): number => {
 export class BonbonElement extends LitElement {
   static override styles: CSSResultGroup = [hostStyles, ...a11ySheets];
 
-  /** Per-component strings, `{ en: {...}, de: {...} }`; English is the fallback. Set by the component. */
+  /** Per-component strings, `{ en: {...} }`; an app adds languages with `setStrings()`. */
   static strings: Strings = {};
 
   /** The server rendered this element and the browser has not updated it yet. */
@@ -43,6 +44,16 @@ export class BonbonElement extends LitElement {
     super();
     // The browser has to know which language is in the markup, see `performUpdate`.
     if (isServer && serverLang() !== 'en') this.setAttribute('data-ssr-lang', serverLang());
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    live.add(this);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    live.delete(this);
   }
 
   /** Language of the closest `lang`; on the server that of the element or the page. */
@@ -86,7 +97,7 @@ export class BonbonElement extends LitElement {
   /** Look up a built-in string in the language of the closest `lang`. */
   protected t(key: string): string {
     const ctor = this.constructor as typeof BonbonElement;
-    return translate(ctor.strings, this.language, key);
+    return translate(ctor.strings, this.language, key, tagOf(ctor));
   }
 
   /**

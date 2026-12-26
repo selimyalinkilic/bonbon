@@ -41,3 +41,7 @@ export class SettingsComponent {
 ## Without the wrappers
 
 Add `CUSTOM_ELEMENTS_SCHEMA` to the component and import `bonbon-ui/button` for the elements you use.
+
+## Editor
+
+The rich text editor is behind a path of its own: `@bonbon-ui/angular/editor`. See [Editor](/editor/#frameworks).

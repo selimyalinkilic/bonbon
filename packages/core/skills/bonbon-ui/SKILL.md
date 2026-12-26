@@ -50,7 +50,7 @@ Per framework:
 - `bb-accordion` (`bonbon-ui/accordion`): Group of accordion items, optionally exclusive.
 - `bb-accordion-item` (`bonbon-ui/accordion`): Collapsible section with a heading, indicator and spring-open content.
 - `bb-alert` (`bonbon-ui/alert`): Inline message with an icon, a heading, actions and an optional close button.
-- `bb-avatar` (`bonbon-ui/avatar`): Round picture of a person with initials as the fallback and an optional status.
+- `bb-avatar` (`bonbon-ui/avatar`): Round or square picture of a person with initials as the fallback and an optional status.
 - `bb-avatar-group` (`bonbon-ui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
 - `bb-breadcrumbs` (`bonbon-ui/breadcrumbs`): Breadcrumb navigation around your own links, with a button for the pages between when the way is long.
@@ -122,6 +122,8 @@ Per framework:
 - `bb-tooltip` (`bonbon-ui/tooltip`): Hover and focus tooltip (popover hint) placed with CSS anchor positioning, with a lazy Floating UI fallback.
 - `bb-tree` (`bonbon-ui/tree`): Tree view with one chosen entry, full keyboard use and typing to find.
 - `bb-tree-item` (`bonbon-ui/tree`): Entry of a tree with a label, an icon and nested entries that fold.
+- `bb-editor` (`@bonbon-ui/editor`): Form-associated rich text editor whose value is JSON of a fixed schema, never HTML.
+- `bb-rich-text` (`@bonbon-ui/editor/rich-text`): Viewer for the JSON of bb-editor that never writes foreign HTML.
 
 <!-- /bonbon:generated:components -->
 
@@ -211,6 +213,8 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-tooltip`         | `open`, `closed`                            |
 | `bb-tree`            | `idle`                                      |
 | `bb-tree-item`       | `selected`, `unselected`                    |
+| `bb-editor`          | `valid`, `invalid`                          |
+| `bb-rich-text`       | `idle`, `invalid`                           |
 
 <!-- /bonbon:generated:states -->
 

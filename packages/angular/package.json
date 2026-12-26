@@ -21,7 +21,8 @@
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",
-    "./dist/generated/*.js"
+    "./dist/generated/*.js",
+    "./dist/editor/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,6 +30,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "default": "./dist/editor/index.js"
     },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
@@ -48,9 +53,10 @@
     "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
   },
   "peerDependencies": {
-    "bonbon-ui": "workspace:*",
     "@angular/core": "^22.0.0",
-    "@angular/forms": "^22.0.0"
+    "@angular/forms": "^22.0.0",
+    "@bonbon-ui/editor": "workspace:*",
+    "bonbon-ui": "workspace:*"
   },
   "devDependencies": {
     "@angular/common": "~22.3.0",
@@ -59,10 +65,16 @@
     "@angular/core": "catalog:",
     "@angular/forms": "~22.3.0",
     "@angular/platform-browser": "~22.3.0",
+    "@bonbon-ui/editor": "workspace:*",
     "@types/node": "catalog:",
     "bonbon-ui": "workspace:*",
     "rxjs": "~7.8.2",
     "tsx": "catalog:",
     "typescript": "~6.0.3"
+  },
+  "peerDependenciesMeta": {
+    "@bonbon-ui/editor": {
+      "optional": true
+    }
   }
 }

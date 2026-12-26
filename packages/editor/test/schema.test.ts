@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { isSafeHref, parseContent } from '../src/schema.js';
+import { isSafeHref, isSafeImage, parseContent } from '../src/schema.js';
 
 const doc = (...content: unknown[]) => ({ type: 'doc', content });
 const p = (...content: unknown[]) => ({ type: 'paragraph', content });
@@ -66,6 +66,49 @@ describe('parseContent', () => {
       [],
     ])
       assert.equal(parseContent(value), undefined, JSON.stringify(value));
+  });
+
+  it('allows pictures of the web and of the same site only', () => {
+    const picture = (src: unknown, more = {}) => doc({ type: 'image', attrs: { src, ...more } });
+    for (const src of ['https://a.b/c.png?d', 'http://a.b/c', '/c.png'])
+      assert.ok(parseContent(picture(src)), src);
+    for (const src of [
+      'javascript:alert(1)',
+      'data:image/svg+xml,<svg onload=alert(1)>',
+      'blob:https://a.b/c',
+      'mailto:a@b.c',
+      '#a',
+      '//evil.example/a.png',
+      'a.png',
+      ' https://a.b',
+      '',
+      null,
+      undefined,
+    ]) {
+      assert.equal(isSafeImage(src), false, String(src));
+      assert.equal(parseContent(picture(src)), undefined, String(src));
+    }
+    assert.equal(parseContent(picture('/a.png', { alt: { a: 1 } })), undefined);
+    const own = { images: (src: string) => src.startsWith('https://cdn.example/') };
+    assert.ok(parseContent(picture('https://cdn.example/a.png'), own));
+    assert.equal(parseContent(picture('https://evil.example/a.png'), own), undefined);
+    const hidden = { type: 'blockquote', content: picture('https://evil.example/a.png').content };
+    assert.equal(parseContent(doc(hidden, p()), own), undefined);
+  });
+
+  it('allows tables, but no cell that covers a million others', () => {
+    const table = (attrs: unknown, ...inside: unknown[]) =>
+      doc({
+        type: 'table',
+        content: [{ type: 'table_row', content: [{ type: 'table_cell', attrs, content: inside }] }],
+      });
+    assert.ok(parseContent(table({ colspan: 2, rowspan: 1 }, p())));
+    for (const span of [0, -1, 1.5, 51, 1e9, '2', '2 onclick=x', null, NaN])
+      for (const name of ['colspan', 'rowspan'])
+        assert.equal(parseContent(table({ [name]: span }, p())), undefined, `${name} ${span}`);
+    assert.equal(parseContent(table({})), undefined, 'an empty cell');
+    assert.equal(parseContent(table({}, ...table({}, p()).content)), undefined, 'a table inside');
+    assert.equal(parseContent(doc({ type: 'table', content: [p()] })), undefined);
   });
 
   it('drops attributes that are not in the schema', () => {

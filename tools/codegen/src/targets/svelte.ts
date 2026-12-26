@@ -121,8 +121,7 @@ export function emitSvelte(elements: ElementModel[]): Files {
   for (const el of elements) files.set(`${el.pascal}.svelte`, component(el));
   files.set(
     'types.ts',
-    `${HEADER}import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+    `${HEADER}${elements.some((el) => el.slots.length > 0) ? "import type { Snippet } from 'svelte';\n" : ''}import type { HTMLAttributes } from 'svelte/elements';
 
 ${elements.map(typesBlock).join('\n\n')}
 `,

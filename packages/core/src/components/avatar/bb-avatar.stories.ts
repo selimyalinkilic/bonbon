@@ -29,6 +29,18 @@ export const Variants = {
     </div>`,
 };
 
+export const Shapes = {
+  render: () =>
+    html`<div style=${row}>
+      <bb-avatar shape="square" name="Lemon Studio"></bb-avatar
+      ><bb-avatar shape="square" name="Lemon Studio" size="lg" status="online"></bb-avatar
+      ><bb-avatar-group shape="square" label="Projects" max="2"
+        ><bb-avatar name="Lemon Studio"></bb-avatar><bb-avatar name="Blue Boat"></bb-avatar
+        ><bb-avatar name="Paper Moon"></bb-avatar
+      ></bb-avatar-group>
+    </div>`,
+};
+
 export const Accents = {
   render: () =>
     html`<div style=${row}>

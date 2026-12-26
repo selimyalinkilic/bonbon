@@ -1,7 +1,12 @@
 /** Live demo markup per element. Real bb elements, upgraded in the browser by the Demo component. */
-export interface DemoDef {
+export interface DemoSample {
   html: string;
   stack?: boolean;
+}
+
+/** One idea per sample: `more` holds the others, each in a frame of its own under its title. */
+export interface DemoDef extends DemoSample {
+  more?: (DemoSample & { title: string })[];
 }
 
 const accordion: DemoDef = {
@@ -41,24 +46,34 @@ const menu: DemoDef = {
   <bb-menu-item value="copy">Make a copy</bb-menu-item>
   <hr>
   <bb-menu-item value="delete" variant="danger">Delete</bb-menu-item>
-</bb-menu>
-<bb-menu>
+</bb-menu>`,
+  more: [
+    {
+      title: 'Items that are on or off',
+      html: `<bb-menu>
   <bb-button slot="trigger" variant="ghost">View</bb-button>
   <bb-menu-item type="checkbox" value="grid" checked>Show the grid</bb-menu-item>
   <bb-menu-item type="checkbox" value="rulers">Show the rulers</bb-menu-item>
 </bb-menu>`,
+    },
+  ],
 };
 const select: DemoDef = {
   html: `<bb-select name="fruit" label="Fruit" placeholder="Pick one">
   <bb-option value="apple">Apple</bb-option>
   <bb-option value="pear">Pear</bb-option>
   <bb-option value="fig">Fig</bb-option>
-</bb-select>
-<bb-select label="Drink" value="coffee">
+</bb-select>`,
+  more: [
+    {
+      title: 'With pictures',
+      html: `<bb-select label="Drink" value="coffee">
   <bb-option value="coffee"><span slot="start" aria-hidden="true">☕️</span>Coffee</bb-option>
   <bb-option value="tea"><span slot="start" aria-hidden="true">🍵</span>Tea</bb-option>
   <bb-option value="juice"><span slot="start" aria-hidden="true">🧃</span>Juice</bb-option>
 </bb-select>`,
+    },
+  ],
 };
 
 const tabs: DemoDef = {
@@ -94,11 +109,39 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-card': {
     html: `<bb-card style="inline-size:min(100%,22rem)">
+  <img slot="media" src="/demo/coffee.svg" alt="A cup of coffee" width="960" height="540" style="block-size:auto">
+  <span slot="eyebrow">Recipe</span>
+  <h3 slot="heading">Coffee with cardamom</h3>
+  Ready in five minutes, enough for two.
+  <bb-button slot="footer">Read the recipe</bb-button>
+</bb-card>`,
+    more: [
+      {
+        title: 'Text only',
+        html: `<bb-card style="inline-size:min(100%,22rem)">
   <span slot="eyebrow">Plan</span>
   <h3 slot="heading">Starter</h3>
   Everything a small team needs.
   <bb-button slot="footer" variant="ghost">Manage</bb-button>
 </bb-card>`,
+      },
+      {
+        title: 'With a colored header',
+        html: `<bb-card accent="mint" style="inline-size:min(100%,22rem)">
+  <span slot="eyebrow">This week</span>
+  <h3 slot="heading">12 orders</h3>
+  Three more than last week.
+</bb-card>`,
+      },
+      {
+        title: 'The whole card is a link',
+        html: `<bb-card href="#lake" style="inline-size:min(100%,22rem)">
+  <img slot="media" src="/demo/lake.svg" alt="" width="960" height="480" style="block-size:auto">
+  <h3 slot="heading">A weekend by the lake</h3>
+  Two days, one tent and a boat.
+</bb-card>`,
+      },
+    ],
   },
   'bb-checkbox': {
     stack: true,
@@ -117,18 +160,29 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-drawer': {
     html: `<bb-button data-demo-open="#demo-drawer">Open the filters</bb-button>
-<bb-button variant="ghost" data-demo-open="#demo-sheet">Open a bottom sheet</bb-button>
 <bb-drawer id="demo-drawer">
   <h2 slot="heading">Filters</h2>
-  <p><bb-checkbox checked>In stock</bb-checkbox></p>
-  <p><bb-checkbox>On sale</bb-checkbox></p>
+  <div style="display:grid;gap:var(--bb-space-5)">
+    <bb-field-group label="Show only">
+      <bb-checkbox checked>In stock</bb-checkbox>
+      <bb-checkbox>On sale</bb-checkbox>
+      <bb-checkbox>New this month</bb-checkbox>
+    </bb-field-group>
+    <bb-slider label="Highest price" value="40" show-value></bb-slider>
+  </div>
   <bb-button slot="footer" data-demo-close="#demo-drawer">Show results</bb-button>
-</bb-drawer>
+</bb-drawer>`,
+    more: [
+      {
+        title: 'From the bottom',
+        html: `<bb-button variant="ghost" data-demo-open="#demo-sheet">Share the list</bb-button>
 <bb-drawer id="demo-sheet" placement="bottom" size="sm">
   <h2 slot="heading">Share the list</h2>
   <p>On a phone you can swipe this sheet down.</p>
   <bb-button slot="footer" data-demo-close="#demo-sheet">Copy the link</bb-button>
 </bb-drawer>`,
+      },
+    ],
   },
   'bb-icon': {
     html: `<bb-icon name="sparkle" size="lg" animation="pop" trigger="always"></bb-icon>
@@ -137,10 +191,17 @@ export const demos: Record<string, DemoDef> = {
 <bb-icon name="check" size="lg"></bb-icon>`,
   },
   'bb-input': {
-    stack: true,
-    html: `<bb-input label="Name" description="As shown on your invoice." style="inline-size:min(100%,20rem)"></bb-input>
-<bb-input label="Password" type="password" style="inline-size:min(100%,20rem)"></bb-input>
-<bb-input label="Search" type="search" error="Nothing found." style="inline-size:min(100%,20rem)"></bb-input>`,
+    html: `<bb-input label="Name" description="As shown on your invoice." style="inline-size:min(100%,20rem)"></bb-input>`,
+    more: [
+      {
+        title: 'Search',
+        html: `<bb-input label="Search" type="search" placeholder="Coffee, tea …" style="inline-size:min(100%,20rem)"></bb-input>`,
+      },
+      {
+        title: 'With an error',
+        html: `<bb-input label="Email" type="email" value="ada@" error="Write the whole address." style="inline-size:min(100%,20rem)"></bb-input>`,
+      },
+    ],
   },
   'bb-loading-dots': {
     html: `<bb-loading-dots size="sm"></bb-loading-dots>
@@ -151,22 +212,35 @@ export const demos: Record<string, DemoDef> = {
   'bb-popover': {
     html: `<bb-popover id="demo-popover">
   <bb-button slot="trigger">Calendar view</bb-button>
-  <div style="display: grid; gap: 0.75rem; justify-items: start">
+  <div style="display:grid;gap:var(--bb-space-4);justify-items:start">
     <bb-switch checked>Show the weekends</bb-switch>
     <bb-switch>Start on Monday</bb-switch>
     <bb-button size="sm" data-demo-close="#demo-popover">Save the view</bb-button>
   </div>
-</bb-popover>
-<bb-popover placement="top">
+</bb-popover>`,
+    more: [
+      {
+        title: 'Above the button',
+        html: `<bb-popover placement="top">
   <bb-button slot="trigger" variant="ghost">About this price</bb-button>
   <p>The price includes tax. Shipping is added at the next step.</p>
 </bb-popover>`,
+      },
+    ],
   },
   'bb-progress': {
     stack: true,
-    html: `<bb-progress label="Upload" value="40" show-value style="inline-size:min(100%,22rem)"></bb-progress>
-<bb-progress variant="ring" label="Ring" value="65" show-value></bb-progress>
-<bb-progress variant="ring" label="Working" indeterminate></bb-progress>`,
+    html: `<bb-progress label="Upload" value="40" show-value style="inline-size:min(100%,22rem)"></bb-progress>`,
+    more: [
+      {
+        title: 'As a ring',
+        html: `<bb-progress variant="ring" label="Storage" value="65" show-value></bb-progress>`,
+      },
+      {
+        title: 'Without a known end',
+        html: `<bb-progress variant="ring" label="Working" indeterminate></bb-progress>`,
+      },
+    ],
   },
   'bb-radio-group': radio,
   'bb-segmented': segmented,
@@ -183,21 +257,55 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-alert': {
     stack: true,
-    html: `<bb-alert heading="New version" closable>Reload the page to get it.</bb-alert>
-<bb-alert variant="error" heading="Payment failed">Your card was declined.<bb-button slot="action" size="sm">Try again</bb-button></bb-alert>`,
+    html: `<bb-alert heading="New version" closable>Reload the page to get it.</bb-alert>`,
+    more: [
+      {
+        title: 'With an action',
+        stack: true,
+        html: `<bb-alert variant="error" heading="Payment failed">Your card was declined.<bb-button slot="action" size="sm">Try again</bb-button></bb-alert>`,
+      },
+    ],
   },
   'bb-avatar': {
-    html: `<bb-avatar name="Ada Lovelace" status="online"></bb-avatar>
-<bb-avatar name="Grace Hopper" status="away"></bb-avatar>
+    html: `<bb-avatar name="Mia Lindqvist" src="/demo/person-1.svg" size="lg"></bb-avatar>
+<bb-avatar name="Kofi Mensah" src="/demo/person-2.svg" size="lg"></bb-avatar>
+<bb-avatar name="Nora Byrne" src="/demo/person-3.svg" size="lg"></bb-avatar>
+<bb-avatar name="Luis Romero" src="/demo/person-4.svg" size="lg"></bb-avatar>`,
+    more: [
+      {
+        title: 'Initials, when there is no picture',
+        html: `<bb-avatar name="Ada Lovelace"></bb-avatar>
+<bb-avatar name="Grace Hopper"></bb-avatar>
+<bb-avatar name="Alan Turing"></bb-avatar>
+<bb-avatar></bb-avatar>`,
+      },
+      {
+        title: 'With a status',
+        html: `<bb-avatar name="Mia Lindqvist" src="/demo/person-1.svg" status="online"></bb-avatar>
+<bb-avatar name="Kofi Mensah" src="/demo/person-2.svg" status="away"></bb-avatar>
 <bb-avatar name="Alan Turing" status="busy"></bb-avatar>`,
+      },
+      {
+        title: 'Square',
+        html: `<bb-avatar shape="square" name="Nora Byrne" src="/demo/person-3.svg"></bb-avatar>
+<bb-avatar shape="square" name="Lemon Studio"></bb-avatar>`,
+      },
+      {
+        title: 'Sizes',
+        html: `<bb-avatar size="sm" name="Luis Romero" src="/demo/person-4.svg"></bb-avatar>
+<bb-avatar name="Luis Romero" src="/demo/person-4.svg"></bb-avatar>
+<bb-avatar size="lg" name="Luis Romero" src="/demo/person-4.svg"></bb-avatar>
+<bb-avatar name="Luis Romero" src="/demo/person-4.svg" style="--bb-avatar-size:96px"></bb-avatar>`,
+      },
+    ],
   },
   'bb-avatar-group': {
     html: `<bb-avatar-group label="Team" max="3">
+  <bb-avatar name="Mia Lindqvist" src="/demo/person-1.svg"></bb-avatar>
+  <bb-avatar name="Kofi Mensah" src="/demo/person-2.svg"></bb-avatar>
+  <bb-avatar name="Nora Byrne" src="/demo/person-3.svg"></bb-avatar>
+  <bb-avatar name="Luis Romero" src="/demo/person-4.svg"></bb-avatar>
   <bb-avatar name="Ada Lovelace"></bb-avatar>
-  <bb-avatar name="Grace Hopper"></bb-avatar>
-  <bb-avatar name="Alan Turing"></bb-avatar>
-  <bb-avatar name="Katherine Johnson"></bb-avatar>
-  <bb-avatar name="Edsger Dijkstra"></bb-avatar>
 </bb-avatar-group>`,
   },
   'bb-chip': {
@@ -207,19 +315,33 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-divider': {
     stack: true,
-    html: `<div style="inline-size:min(100%,24rem)">
+    html: `<div style="inline-size:min(100%,20rem)">
   <bb-button>Continue with email</bb-button>
   <bb-divider label="or"></bb-divider>
   <bb-button variant="ghost">Continue with a passkey</bb-button>
-  <bb-divider></bb-divider>
+</div>`,
+    more: [
+      {
+        title: 'Between words',
+        stack: true,
+        html: `<div>
   <span>Terms</span>
   <bb-divider orientation="vertical"></bb-divider>
   <span>Privacy</span>
   <bb-divider orientation="vertical"></bb-divider>
   <span>Help</span>
-  <bb-divider variant="dashed"></bb-divider>
-  <span>A dashed line is a softer break.</span>
 </div>`,
+      },
+      {
+        title: 'Dashed, for a softer break',
+        stack: true,
+        html: `<div style="inline-size:min(100%,20rem)">
+  <span>Two coffees</span>
+  <bb-divider variant="dashed"></bb-divider>
+  <span>Total: 9.00</span>
+</div>`,
+      },
+    ],
   },
   'bb-kbd': {
     html: `<span>Search with <bb-kbd keys="Mod+K"></bb-kbd></span>
@@ -237,10 +359,19 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-masked-input': {
     stack: true,
-    html: `<bb-masked-input label="Card number" value="4242424242424242"></bb-masked-input>
-<bb-masked-input format="expiry" label="Valid until" placeholder="MM / YY"></bb-masked-input>
-<bb-masked-input format="cvc" label="Security code"></bb-masked-input>
-<bb-masked-input format="iban" label="IBAN"></bb-masked-input>`,
+    html: `<bb-masked-input label="Card number" value="4242424242424242"></bb-masked-input>`,
+    more: [
+      {
+        title: 'Expiry date and security code',
+        html: `<bb-masked-input format="expiry" label="Valid until" placeholder="MM / YY"></bb-masked-input>
+<bb-masked-input format="cvc" label="Security code"></bb-masked-input>`,
+      },
+      {
+        title: 'Bank account',
+        stack: true,
+        html: `<bb-masked-input format="iban" label="IBAN"></bb-masked-input>`,
+      },
+    ],
   },
   'bb-password-input': {
     stack: true,
@@ -248,13 +379,25 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-pin-input': {
     stack: true,
-    html: `<bb-pin-input label="Code from the SMS" value="482"></bb-pin-input>
-<bb-pin-input label="PIN" length="4" masked value="12"></bb-pin-input>`,
+    html: `<bb-pin-input label="Code from the SMS" value="482"></bb-pin-input>`,
+    more: [
+      {
+        title: 'Hidden',
+        stack: true,
+        html: `<bb-pin-input label="PIN" length="4" masked value="12"></bb-pin-input>`,
+      },
+    ],
   },
   'bb-phone-input': {
     stack: true,
-    html: `<bb-phone-input label="Phone" value="+12025550143"></bb-phone-input>
-<bb-phone-input label="Only a few countries" countries="NL DE BE"></bb-phone-input>`,
+    html: `<bb-phone-input label="Phone" value="+12025550143"></bb-phone-input>`,
+    more: [
+      {
+        title: 'Only a few countries',
+        stack: true,
+        html: `<bb-phone-input label="Phone" countries="NL DE BE"></bb-phone-input>`,
+      },
+    ],
   },
   'bb-country-select': {
     stack: true,
@@ -266,8 +409,14 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-pagination': {
     stack: true,
-    html: `<bb-pagination page="5" total="20"></bb-pagination>
-<bb-pagination page="3" total="20" compact size="sm" label="Compact"></bb-pagination>`,
+    html: `<bb-pagination page="5" total="20"></bb-pagination>`,
+    more: [
+      {
+        title: 'Compact',
+        stack: true,
+        html: `<bb-pagination page="3" total="20" compact size="sm" label="Compact"></bb-pagination>`,
+      },
+    ],
   },
   'bb-breadcrumbs': {
     stack: true,
@@ -275,13 +424,19 @@ export const demos: Record<string, DemoDef> = {
   <a href="#home">Home</a>
   <a href="#shop">Shop</a>
   <span>Coffee</span>
-</bb-breadcrumbs>
-<bb-breadcrumbs max="2" label="Folded">
+</bb-breadcrumbs>`,
+    more: [
+      {
+        title: 'A long path, folded',
+        stack: true,
+        html: `<bb-breadcrumbs max="2" label="Folded">
   <a href="#home">Home</a>
   <a href="#shop">Shop</a>
   <a href="#drinks">Drinks</a>
   <span>Coffee</span>
 </bb-breadcrumbs>`,
+      },
+    ],
   },
   'bb-stepper': {
     stack: true,
@@ -289,35 +444,73 @@ export const demos: Record<string, DemoDef> = {
   <bb-step>Cart</bb-step>
   <bb-step description="Where to">Address</bb-step>
   <bb-step>Payment</bb-step>
-</bb-stepper>
-<bb-stepper step="3" orientation="vertical">
+</bb-stepper>`,
+    more: [
+      {
+        title: 'Vertical, with a problem',
+        stack: true,
+        html: `<bb-stepper step="3" orientation="vertical">
   <bb-step>Cart</bb-step>
   <bb-step invalid description="The code is missing">Address</bb-step>
   <bb-step>Payment</bb-step>
 </bb-stepper>`,
+      },
+    ],
   },
   'bb-celebrate': {
-    html: `<bb-celebrate on="click"><bb-button>All pastels</bb-button></bb-celebrate>
-<bb-celebrate on="click" colors="#e63946 #ffb703 #2a9d8f"><bb-button>My colors</bb-button></bb-celebrate>
-<bb-celebrate on="click" size="lg" spread="160"><bb-button>Big</bb-button></bb-celebrate>
+    html: `<bb-celebrate on="click"><bb-button>All pastels</bb-button></bb-celebrate>`,
+    more: [
+      {
+        title: 'Your colors',
+        html: `<bb-celebrate on="click" colors="#e63946 #ffb703 #2a9d8f"><bb-button>My colors</bb-button></bb-celebrate>`,
+      },
+      {
+        title: 'Size and speed',
+        html: `<bb-celebrate on="click" size="lg" spread="160"><bb-button>Big</bb-button></bb-celebrate>
 <bb-celebrate on="click" speed="0.4"><bb-button variant="ghost">Slow</bb-button></bb-celebrate>
 <bb-celebrate on="click" speed="2.5"><bb-button variant="ghost">Fast</bb-button></bb-celebrate>`,
+      },
+    ],
   },
   'bb-calendar': {
-    html: `<bb-calendar value="2026-12-17"></bb-calendar>
-<bb-calendar range value="2026-12-09/2026-12-18" label="Trip"></bb-calendar>`,
+    html: `<bb-calendar value="2026-12-17"></bb-calendar>`,
+    more: [
+      {
+        title: 'From one day to another',
+        html: `<bb-calendar range value="2026-12-09/2026-12-18" label="Trip"></bb-calendar>`,
+      },
+      {
+        title: 'In another language',
+        html: `<bb-calendar lang="fr" value="2026-12-17" label="Calendrier"></bb-calendar>`,
+      },
+    ],
   },
   'bb-date-picker': {
-    html: `<bb-date-picker label="Delivery day" value="2026-12-17"></bb-date-picker>
-<bb-date-picker range label="Trip" value="2026-12-09/2026-12-18"></bb-date-picker>`,
+    html: `<bb-date-picker label="Delivery day" value="2026-12-17"></bb-date-picker>`,
+    more: [
+      {
+        title: 'From one day to another',
+        html: `<bb-date-picker range label="Trip" value="2026-12-09/2026-12-18"></bb-date-picker>`,
+      },
+      {
+        title: 'In another language',
+        html: `<bb-date-picker lang="fr" label="Jour de livraison" value="2026-12-17"></bb-date-picker>`,
+      },
+    ],
   },
   'bb-color-picker': {
     html: `<bb-color-picker label="Color" value="#cdb4ff"></bb-color-picker>`,
   },
   'bb-rating': {
     stack: true,
-    html: `<bb-rating label="How was it?" value="4"></bb-rating>
-<bb-rating label="Average" readonly value="3.5" size="sm"></bb-rating>`,
+    html: `<bb-rating label="How was it?" value="4"></bb-rating>`,
+    more: [
+      {
+        title: 'To show an average',
+        stack: true,
+        html: `<bb-rating label="Average" readonly value="3.5" size="sm"></bb-rating>`,
+      },
+    ],
   },
   'bb-sticker': {
     html: `<bb-sticker shape="burst">New</bb-sticker>
@@ -405,17 +598,28 @@ export const demos: Record<string, DemoDef> = {
   rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12}]'></bb-table>`,
   },
   'bb-copy-button': {
-    html: `<bb-copy-button value="npm i bonbon-ui">Copy the command</bb-copy-button>
-<span style="display:inline-flex;align-items:center;gap:var(--bb-space-2)">
-  <code id="invite">https://example.com/invite/4242</code>
-  <bb-copy-button from="invite" icon-only variant="ghost" size="sm">Copy the link</bb-copy-button>
-</span>`,
+    html: `<bb-copy-button value="npm i bonbon-ui">Copy the command</bb-copy-button>`,
+    more: [
+      {
+        title: 'Next to a text',
+        html: `<code id="invite">https://example.com/invite/4242</code>
+<bb-copy-button from="invite" icon-only variant="ghost" size="sm">Copy the link</bb-copy-button>`,
+      },
+    ],
   },
   'bb-download-button': {
-    html: `<bb-download-button href="/llms.txt" filename="bonbon.txt"></bb-download-button>
-<bb-download-button href="/llms-full.txt" variant="ghost">Get the full guide</bb-download-button>
-<bb-download-button href="/llms.txt" icon-only variant="ghost" size="sm"></bb-download-button>
-<bb-download-button href="/missing.pdf" variant="ghost">This one fails</bb-download-button>`,
+    html: `<bb-download-button href="/llms.txt" filename="bonbon.txt"></bb-download-button>`,
+    more: [
+      {
+        title: 'Other looks',
+        html: `<bb-download-button href="/llms-full.txt" variant="ghost">Get the full guide</bb-download-button>
+<bb-download-button href="/llms.txt" icon-only variant="ghost" size="sm"></bb-download-button>`,
+      },
+      {
+        title: 'When it fails',
+        html: `<bb-download-button href="/missing.pdf" variant="ghost">This one fails</bb-download-button>`,
+      },
+    ],
   },
   'bb-context-menu': {
     stack: true,
@@ -437,11 +641,17 @@ export const demos: Record<string, DemoDef> = {
   Save the ones you like and find them here.
   <bb-button slot="actions">Add a recipe</bb-button>
   <bb-button slot="actions" variant="ghost">Look around</bb-button>
-</bb-empty-state>
-<bb-empty-state framed size="sm" heading="Nothing found" data-accent="peach">
+</bb-empty-state>`,
+    more: [
+      {
+        title: 'Small, with your picture',
+        stack: true,
+        html: `<bb-empty-state size="sm" heading="Nothing found" data-accent="peach" style="width: 100%">
   <bb-sticker slot="picture" shape="burst">0</bb-sticker>
   Try fewer words.
 </bb-empty-state>`,
+      },
+    ],
   },
   'bb-field-group': {
     stack: true,
@@ -450,11 +660,17 @@ export const demos: Record<string, DemoDef> = {
   <bb-input label="Last name"></bb-input>
   <bb-input label="City"></bb-input>
   <bb-input label="Postcode"></bb-input>
-</bb-field-group>
-<bb-field-group label="How may we reach you?" error="Choose at least one way.">
+</bb-field-group>`,
+    more: [
+      {
+        title: 'With an error for the group',
+        stack: true,
+        html: `<bb-field-group label="How may we reach you?" error="Choose at least one way.">
   <bb-checkbox>Email</bb-checkbox>
   <bb-checkbox>Phone</bb-checkbox>
 </bb-field-group>`,
+      },
+    ],
   },
   'bb-sidebar': {
     stack: true,
@@ -479,19 +695,40 @@ export const demos: Record<string, DemoDef> = {
 </div>`,
   },
   'bb-time-picker': {
-    html: `<bb-time-picker label="Start" value="09:30" min="08:00" max="18:00" step="15"></bb-time-picker>
-<bb-time-picker label="Alarm" value="21:45" hours="12"></bb-time-picker>`,
+    html: `<bb-time-picker label="Start" value="09:30" hours="24" min="08:00" max="18:00" step="15"></bb-time-picker>`,
+    more: [
+      {
+        title: '12 hours with AM and PM',
+        html: `<bb-time-picker label="Alarm" value="21:45" hours="12"></bb-time-picker>`,
+      },
+      {
+        title: 'As the language writes it',
+        html: `<bb-time-picker lang="en-GB" label="British" value="21:45"></bb-time-picker>
+<bb-time-picker lang="en-US" label="American" value="21:45"></bb-time-picker>
+<bb-time-picker lang="ko" label="Korean" value="21:45"></bb-time-picker>`,
+      },
+    ],
   },
   'bb-file-drop': {
     html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
   },
   'bb-number-field': {
-    html: `<bb-number-field label="Cups" value="2" min="0" max="12"></bb-number-field>
-<bb-number-field label="Weight" value="1.5" min="0" step="0.5" description="Hold a button to go on."><span slot="end">kg</span></bb-number-field>`,
+    html: `<bb-number-field label="Cups" value="2" min="0" max="12"></bb-number-field>`,
+    more: [
+      {
+        title: 'With a unit and half steps',
+        html: `<bb-number-field label="Weight" value="1.5" min="0" step="0.5" description="Hold a button to go on."><span slot="end">kg</span></bb-number-field>`,
+      },
+    ],
   },
   'bb-slider': {
-    html: `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>
-<bb-slider label="Delivery distance" min="1" max="10" value="4" show-value unit="kilometer" description="Counted from the shop."></bb-slider>`,
+    html: `<bb-slider label="Volume" value="40" show-value unit="percent"></bb-slider>`,
+    more: [
+      {
+        title: 'With a unit',
+        html: `<bb-slider label="Delivery distance" min="1" max="10" value="4" show-value unit="kilometer" description="Counted from the shop."></bb-slider>`,
+      },
+    ],
   },
   'bb-switch': {
     stack: true,
@@ -500,8 +737,13 @@ export const demos: Record<string, DemoDef> = {
   },
   'bb-tabs': tabs,
   'bb-textarea': {
-    html: `<bb-textarea label="Note for the courier" description="It grows as you write." style="inline-size:min(100%,20rem)"></bb-textarea>
-<bb-textarea label="Review" counter maxlength="200" value="The cups arrived safely." style="inline-size:min(100%,20rem)"></bb-textarea>`,
+    html: `<bb-textarea label="Note for the courier" description="It grows as you write." style="inline-size:min(100%,20rem)"></bb-textarea>`,
+    more: [
+      {
+        title: 'With a counter',
+        html: `<bb-textarea label="Review" counter maxlength="200" value="The cups arrived safely." style="inline-size:min(100%,20rem)"></bb-textarea>`,
+      },
+    ],
   },
   'bb-theme-toggle': {
     html: `<div id="demo-theme" style="display:flex;gap:1rem;align-items:center;padding:1rem;background:var(--bb-bg);color:var(--bb-ink)">

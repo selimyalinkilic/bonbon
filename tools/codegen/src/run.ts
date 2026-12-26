@@ -4,7 +4,8 @@
  *   tsx tools/codegen/src/run.ts <react|vue|svelte|angular|solid|ide|states|llms|all> [--out <dir>] [--cem <file>]
  *
  * Framework targets write `<out>/src/generated/` (plus `<out>/ide/` data files); `--out` defaults
- * to the current directory. The manifest defaults to packages/core/dist/custom-elements.json.
+ * to the current directory. The wrappers of `@bonbon-ui/editor` go to `<out>/src/editor/`, behind a
+ * subpath of their own, so that nobody loads the editor by accident. The manifest defaults to packages/core/dist/custom-elements.json.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -26,16 +27,16 @@ export const TARGETS: Target[] = ['react', 'vue', 'svelte', 'angular', 'solid'];
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..', '..');
 
-export function emitTarget(target: Target, elements: ElementModel[]): Files {
+export function emitTarget(target: Target, elements: ElementModel[], editor = false): Files {
   const files =
     target === 'react'
       ? emitReact(elements)
       : target === 'vue'
-        ? emitVue(elements)
+        ? emitVue(elements, editor ? 'BonbonEditorVue' : undefined)
         : target === 'svelte'
           ? emitSvelte(elements)
           : target === 'angular'
-            ? emitAngular(elements)
+            ? emitAngular(elements, editor ? 'BONBON_EDITOR' : undefined)
             : emitSolid(elements);
   // Every framework package ships the data-state types for @bonbon-ui/testing users.
   files.set('states.ts', emitStates(elements));
@@ -79,9 +80,7 @@ export async function writeFiles(
 
 export function loadModel(cemPath: string): ElementModel[] {
   if (!existsSync(cemPath)) {
-    throw new Error(
-      `Custom Elements Manifest not found at ${cemPath}. Run "pnpm -F bonbon-ui build" first.`,
-    );
+    throw new Error(`Custom Elements Manifest not found at ${cemPath}. Run "pnpm build" first.`);
   }
   return buildModel(JSON.parse(readFileSync(cemPath, 'utf8')) as Cem);
 }
@@ -110,41 +109,29 @@ async function main(argv: string[]): Promise<void> {
   };
   const out = resolve(opt('--out') ?? process.cwd());
   const cem = resolve(opt('--cem') ?? join(repoRoot, 'packages/core/dist/custom-elements.json'));
+  const elements = loadModel(cem);
+  const editor = loadModel(join(repoRoot, 'packages/editor/dist/custom-elements.json'));
+  const everything = [...elements, ...editor];
+  const writeWrappers = async (dir: string, name: Target): Promise<void> => {
+    await writeFiles(join(dir, 'src/generated'), emitTarget(name, elements), true, format);
+    await writeFiles(join(dir, 'src/editor'), emitTarget(name, editor, true), true, format);
+    await writeFiles(join(dir, 'ide'), ideFiles(everything, coreVersion()), true, format);
+  };
   if (!target)
     throw new Error(
       'Usage: run.ts <react|vue|svelte|angular|solid|ide|states|llms|all> [--out dir] [--cem file]',
     );
-  const elements = loadModel(cem);
 
   if ((TARGETS as string[]).includes(target)) {
-    await writeFiles(
-      join(out, 'src/generated'),
-      emitTarget(target as Target, elements),
-      true,
-      format,
-    );
-    await writeFiles(join(out, 'ide'), ideFiles(elements, coreVersion()), true, format);
+    await writeWrappers(out, target as Target);
   } else if (target === 'ide') {
-    await writeFiles(out, ideFiles(elements, coreVersion()), false, format);
+    await writeFiles(out, ideFiles(everything, coreVersion()), false, format);
   } else if (target === 'states') {
-    await writeFiles(out, new Map([['states.ts', emitStates(elements)]]), false, format);
+    await writeFiles(out, new Map([['states.ts', emitStates(everything)]]), false, format);
   } else if (target === 'llms') {
-    await writeFiles(out, emitLlms(elements), false, format);
+    await writeFiles(out, emitLlms(everything), false, format);
   } else if (target === 'all') {
-    for (const t of TARGETS) {
-      await writeFiles(
-        join(repoRoot, 'packages', t, 'src/generated'),
-        emitTarget(t, elements),
-        true,
-        format,
-      );
-      await writeFiles(
-        join(repoRoot, 'packages', t, 'ide'),
-        ideFiles(elements, coreVersion()),
-        true,
-        format,
-      );
-    }
+    for (const t of TARGETS) await writeWrappers(join(repoRoot, 'packages', t), t);
   } else {
     throw new Error(`Unknown target "${target}"`);
   }

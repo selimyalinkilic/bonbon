@@ -1,4 +1,5 @@
 /** Type-level usage of the Solid wrappers; checked by tsc via test/types.test.ts. */
+import type { BbEditorAttributes } from '../../src/editor/index.js';
 import type {
   BbButtonAttributes,
   BbInputAttributes,
@@ -28,3 +29,7 @@ export const wrongChecked: BbSwitchAttributes = { 'prop:checked': 'yes' };
 export const wrongVariant: BbButtonAttributes = { variant: 'rainbow' };
 // @ts-expect-error activation is a closed union
 export const wrongActivation: BbTabsAttributes = { activation: 'diagonal' };
+
+export const editor: BbEditorAttributes = { 'prop:upload': async (file) => file.name };
+// @ts-expect-error upload gives back an address
+export const wrongUpload: BbEditorAttributes = { 'prop:upload': async () => 4 };

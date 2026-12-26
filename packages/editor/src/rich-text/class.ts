@@ -6,6 +6,8 @@ import type { Mark, Node } from 'prosemirror-model';
 import { read, type Content } from '../schema.js';
 import { textStyles } from '../text.styles.js';
 
+export type { Content };
+
 type Piece = TemplateResult | string | typeof nothing;
 
 const children = (node: Node): Piece[] => node.children.map(show);
@@ -19,6 +21,9 @@ const MARKS: Record<string, (inner: Piece, mark: Mark) => Piece> = {
   strike: (inner) => html`<s>${inner}</s>`,
   code: (inner) => html`<code>${inner}</code>`,
 };
+
+const span = (node: Node, name: string) =>
+  node.attrs[name] === 1 ? nothing : (node.attrs[name] as number);
 
 const NODES: Record<string, (node: Node) => Piece> = {
   paragraph: (node) => html`<p>${children(node)}</p>`,
@@ -36,6 +41,34 @@ const NODES: Record<string, (node: Node) => Piece> = {
       ${children(node)}
     </ol>`,
   list_item: (node) => html`<li>${children(node)}</li>`,
+  image: (node) =>
+    html`<img
+      src=${node.attrs['src'] as string}
+      alt=${node.attrs['alt'] as string}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />`,
+  table: (node) =>
+    html`<div class="scroll" tabindex="0">
+      <table>
+        <tbody>
+          ${children(node)}
+        </tbody>
+      </table>
+    </div>`,
+  table_row: (node) =>
+    html`<tr>
+      ${children(node)}
+    </tr>`,
+  table_cell: (node) =>
+    html`<td colspan=${span(node, 'colspan')} rowspan=${span(node, 'rowspan')}>
+      ${children(node)}
+    </td>`,
+  table_header: (node) =>
+    html`<th colspan=${span(node, 'colspan')} rowspan=${span(node, 'rowspan')}>
+      ${children(node)}
+    </th>`,
   hard_break: () => html`<br />`,
 };
 

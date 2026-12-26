@@ -28,7 +28,7 @@ const tint = (name: string): number =>
  * A person as a picture, or as initials on a color that belongs to the name.
  *
  * @tag bb-avatar
- * @summary Round picture of a person with initials as the fallback and an optional status.
+ * @summary Round or square picture of a person with initials as the fallback and an optional status.
  * @state idle | loading | ready | missing
  * @testid-part base image status
  * @motion picture fades in over the initials
@@ -46,6 +46,7 @@ export class BbAvatar extends BonbonElement {
     name: { type: String, reflect: true },
     src: { type: String, reflect: true },
     size: { type: String, reflect: true },
+    shape: { type: String, reflect: true },
     status: { type: String, reflect: true },
     _state: { state: true },
   };
@@ -56,6 +57,8 @@ export class BbAvatar extends BonbonElement {
   declare src: string;
   /** Size: `sm`, `md` or `lg`. */
   declare size: 'sm' | 'md' | 'lg';
+  /** `round`, or `square` with soft corners, as for a company or a project. */
+  declare shape: 'round' | 'square';
   /** Status dot: `online`, `away`, `busy` or unset for none. */
   declare status: 'online' | 'away' | 'busy' | undefined;
   declare _state: 'loading' | 'ready' | 'missing';
@@ -65,6 +68,7 @@ export class BbAvatar extends BonbonElement {
     this.name = '';
     this.src = '';
     this.size = 'md';
+    this.shape = 'round';
     this.status = undefined;
     this._state = 'loading';
   }
@@ -137,6 +141,7 @@ export class BbAvatarGroup extends BonbonElement {
     label: { type: String, reflect: true },
     max: { type: Number, reflect: true },
     size: { type: String, reflect: true },
+    shape: { type: String, reflect: true },
     _over: { state: true },
   };
 
@@ -146,6 +151,8 @@ export class BbAvatarGroup extends BonbonElement {
   declare max: number;
   /** Size of every avatar: `sm`, `md` or `lg`. */
   declare size: 'sm' | 'md' | 'lg';
+  /** Shape of every avatar: `round` or `square`. */
+  declare shape: 'round' | 'square';
   declare _over: number;
 
   constructor() {
@@ -153,6 +160,7 @@ export class BbAvatarGroup extends BonbonElement {
     this.label = '';
     this.max = 0;
     this.size = 'md';
+    this.shape = 'round';
     this._over = 0;
   }
 
@@ -166,6 +174,7 @@ export class BbAvatarGroup extends BonbonElement {
     const shown = this.max > 0 ? this.max : avatars.length;
     for (const [i, avatar] of avatars.entries()) {
       avatar.setAttribute('size', this.size);
+      avatar.setAttribute('shape', this.shape);
       avatar.toggleAttribute('data-over', i >= shown);
     }
     this._over = Math.max(0, avatars.length - shown);

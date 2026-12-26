@@ -21,7 +21,8 @@
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",
-    "./dist/generated/*.js"
+    "./dist/generated/*.js",
+    "./dist/editor/*"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,6 +30,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "default": "./dist/editor/index.js"
     },
     "./ide/*": "./ide/*",
     "./package.json": "./package.json"
@@ -49,10 +54,12 @@
     "test:smoke": "playwright test -c test-app/playwright.config.ts"
   },
   "peerDependencies": {
+    "@bonbon-ui/editor": "workspace:*",
     "bonbon-ui": "workspace:*",
     "react": "^19.0.0"
   },
   "devDependencies": {
+    "@bonbon-ui/editor": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "~19.3.0",
@@ -63,5 +70,10 @@
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@bonbon-ui/editor": {
+      "optional": true
+    }
   }
 }

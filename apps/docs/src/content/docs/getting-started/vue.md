@@ -41,3 +41,7 @@ Tell the compiler that `bb-` tags are custom elements:
 // vite.config.ts
 vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('bb-') } } });
 ```
+
+## Editor
+
+The rich text editor is behind a path of its own: `@bonbon-ui/vue/editor`. See [Editor](/editor/#frameworks).

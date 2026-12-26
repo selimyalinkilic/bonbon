@@ -13,6 +13,9 @@ const box = css`
   :host([size='lg']) {
     --_size: var(--bb-avatar-size, 64px);
   }
+  :host([shape='square']) .circle {
+    border-radius: calc(var(--_size) * 0.25);
+  }
   .circle {
     display: grid;
     place-items: center;
@@ -122,7 +125,8 @@ export const groupStyles = [
     }
     ::slotted(bb-avatar:not(:first-child)),
     [part~='more'] {
-      margin-inline-start: calc(var(--_size) * -0.18);
+      /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
+      margin-inline-start: calc(var(--_size) * -0.18) !important;
     }
     ::slotted([data-over]) {
       display: none;

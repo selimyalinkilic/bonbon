@@ -21,7 +21,17 @@ import '@bonbon-ui/tokens/themes.css'; // data-theme, data-accent, data-motion, 
 import '@bonbon-ui/tokens/undefined.css'; // size placeholders before elements upgrade
 ```
 
-Fonts are never fetched by the library. Opt in with `@bonbon-ui/tokens/fonts.css` (self-hosted through Fontsource) or add your own `link` tag.
+Fonts are never fetched by the library. To host them yourself, install the three packages and import `fonts.css`:
+
+```bash
+npm install @fontsource/figtree @fontsource/gabarito @fontsource/jetbrains-mono
+```
+
+```js
+import '@bonbon-ui/tokens/fonts.css';
+```
+
+Without them, or with a `link` tag of your own, the elements use what your page has.
 
 ## 3. Import the elements you use
 

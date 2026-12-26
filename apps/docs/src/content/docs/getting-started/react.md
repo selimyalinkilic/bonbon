@@ -41,3 +41,7 @@ React 19 supports custom elements natively, so you can use `<bb-button>` directl
 ## Server rendering
 
 See [Server rendering](/getting-started/ssr/) for Next.js.
+
+## Editor
+
+The rich text editor is behind a path of its own: `@bonbon-ui/react/editor`. See [Editor](/editor/#frameworks).

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { Editor, RichText } from '../src/editor/index.js';
 import { Button, Switch, Dialog } from '../src/index.js';
 import { assignChangedProps, attributeValue, hostProps } from '../src/runtime.js';
 
@@ -76,4 +77,14 @@ test('props are assigned when they change, not again on every commit', () => {
   // An undefined prop leaves the element alone.
   assignChangedProps(element, props, {}, { value: 'billing' });
   assert.equal(element['value'], 'billing');
+});
+
+test('the editor and the viewer come from the subpath', () => {
+  const html = renderToStaticMarkup(
+    createElement(Editor, { images: true, value: '{}', upload: () => Promise.resolve('/a.png') }),
+  );
+  assert.match(html, /^<bb-editor /);
+  assert.match(html, / images=""/);
+  assert.doesNotMatch(html, /upload/);
+  assert.match(renderToStaticMarkup(createElement(RichText, { value: '{}' })), /^<bb-rich-text /);
 });
