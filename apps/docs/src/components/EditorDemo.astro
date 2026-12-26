@@ -1,0 +1,20 @@
+---
+/** The editor with the text it writes shown below it. Its script is only on this page. */
+const value = "{\"type\": \"doc\", \"content\": [{\"type\": \"heading\", \"attrs\": {\"level\": 2}, \"content\": [{\"type\": \"text\", \"text\": \"Plan\"}]}, {\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Bring \"}, {\"type\": \"text\", \"marks\": [{\"type\": \"strong\"}], \"text\": \"warm\"}, {\"type\": \"text\", \"text\": \" clothes, see \"}, {\"type\": \"text\", \"marks\": [{\"type\": \"link\", \"attrs\": {\"href\": \"https://example.com/list\"}}], \"text\": \"the list\"}, {\"type\": \"text\", \"text\": \".\"}]}, {\"type\": \"bullet_list\", \"content\": [{\"type\": \"list_item\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Tent\"}]}]}, {\"type\": \"list_item\", \"content\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"text\": \"Lamp\"}]}]}]}]}";
+---
+
+<div class="bb-demo bb-demo--stack not-content" id="editor-demo">
+  <bb-editor label="Message" placeholder="Write something" style="width: 100%" value={value}
+  ></bb-editor>
+  <bb-divider label="The same text in the viewer" style="width: 100%"></bb-divider>
+  <bb-rich-text style="width: 100%" value={value}></bb-rich-text>
+</div>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/editor';
+
+  const editor = document.querySelector('#editor-demo bb-editor')!;
+  const view = document.querySelector('#editor-demo bb-rich-text')!;
+  editor.addEventListener('input', () => (view.value = editor.value));
+</script>

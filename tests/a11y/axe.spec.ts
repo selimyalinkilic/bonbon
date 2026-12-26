@@ -23,6 +23,7 @@ const pages = [
   'number-field',
   'combobox',
   'file-drop',
+  'editor',
   'time-picker',
   'sidebar',
   'field-group',

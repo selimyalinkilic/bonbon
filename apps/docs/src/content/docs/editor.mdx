@@ -1,0 +1,79 @@
+---
+title: 'Editor'
+description: 'A rich text editor and a viewer. The content is JSON, never HTML.'
+---
+
+`@bonbon-ui/editor` is a package of its own, so apps without an editor do not load it. It is built on [ProseMirror](https://prosemirror.net).
+
+import EditorDemo from '../../components/EditorDemo.astro';
+
+<EditorDemo />
+
+```sh
+npm install @bonbon-ui/editor bonbon-ui
+```
+
+```js
+import '@bonbon-ui/editor'; // <bb-editor> and <bb-rich-text>
+import '@bonbon-ui/editor/rich-text'; // the viewer alone, much smaller
+```
+
+## Write
+
+```html
+<form>
+  <bb-editor name="body" label="Message" placeholder="Write something" required></bb-editor>
+</form>
+```
+
+The form sends the text as JSON. `value` holds the same string and is empty when there is no text. The element fires `input` and `change` like a native field.
+
+| Attribute                             | What it does                              |
+| ------------------------------------- | ----------------------------------------- |
+| `value`                               | the text as JSON                          |
+| `label`, `description`, `placeholder` | texts around the field                    |
+| `error`                               | your own message; makes the field invalid |
+| `required`, `readonly`, `disabled`    | as on a native field                      |
+
+`--bb-editor-min-block-size` and `--bb-editor-max-block-size` set the height.
+
+## Show
+
+```html
+<bb-rich-text value="…"></bb-rich-text>
+```
+
+`value` takes the JSON as a string or as an object. The viewer also renders on the server.
+
+## Security
+
+Rich text is where foreign markup likes to get in, so there is no way to put HTML into either element.
+
+- Only paragraphs, two levels of headings, lists, quotes, code, lines and links exist, with bold, italic, underline, strikethrough and code. Everything else is dropped when it is pasted.
+- Links may point to `https:`, `http:`, `mailto:`, `tel:` and to places on the same site. `javascript:` and `data:` are refused.
+- A `value` with anything else in it is not shown at all, and the viewer has `data-state="invalid"`.
+- Both work under a strict Content Security Policy with Trusted Types.
+
+**Check the text on your server too.** A request can come from anywhere, not only from this editor:
+
+```js
+import { parseContent } from '@bonbon-ui/editor/schema';
+
+const body = parseContent(request.body);
+if (!body) throw new Error('Not a text of the editor');
+await save(body);
+```
+
+`parseContent` needs no browser. Limit the size of the request as well.
+
+## Keyboard
+
+| Key                                       | What it does                                                         |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| Ctrl or Cmd with B, I, U                  | bold, italic, underline                                              |
+| Ctrl or Cmd with K                        | link                                                                 |
+| Ctrl or Cmd with Z, and with Shift        | undo, redo                                                           |
+| Tab, Shift+Tab                            | moves an entry in or out of a list; anywhere else it leaves the text |
+| `## `, `- `, `1. `, `> `, three backticks | heading, lists, quote, code block at the start of a line             |
+
+The toolbar is one tab stop; the arrows move inside it.

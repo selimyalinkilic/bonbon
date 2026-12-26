@@ -53,6 +53,14 @@ catalog:
   svelte: ~5.59.0
   '@angular/core': ~22.3.0
   solid-js: ~2.0.3
+  prosemirror-commands: ~1.7.3
+  prosemirror-history: ~1.5.3
+  prosemirror-inputrules: ~1.7.0
+  prosemirror-keymap: ~1.2.3
+  prosemirror-model: ~1.26.0
+  prosemirror-schema-list: ~1.6.1
+  prosemirror-state: ~1.4.4
+  prosemirror-view: ~1.45.0
   # Tooling not listed in the plan
   eslint: ~9.39.5
   '@eslint/js': ~9.39.5
