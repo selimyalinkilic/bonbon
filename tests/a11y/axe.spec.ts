@@ -22,6 +22,7 @@ const pages = [
   'slider',
   'number-field',
   'combobox',
+  'file-drop',
   'segmented',
   'tabs',
   'tooltip',

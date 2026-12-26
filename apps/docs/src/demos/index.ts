@@ -181,6 +181,9 @@ export const demos: Record<string, DemoDef> = {
   <bb-option value="tr">Türkiye</bb-option>
 </bb-combobox>`,
   },
+  'bb-file-drop': {
+    html: `<bb-file-drop label="Photos" description="Images, up to 5 MB each" accept="image/*" max-size="5000000" multiple></bb-file-drop>`,
+  },
   'bb-number-field': {
     html: `<bb-number-field label="Cups" value="2" min="0" max="12"></bb-number-field>
 <bb-number-field label="Weight" value="1.5" min="0" step="0.5" description="Hold a button to go on."><span slot="end">kg</span></bb-number-field>`,

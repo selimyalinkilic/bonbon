@@ -31,6 +31,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-textarea', display: 'block', minBlock: '5rem' },
   { tag: 'bb-number-field', display: 'inline-block', minInline: '10rem', minBlock: '2.75rem' },
   { tag: 'bb-slider', display: 'inline-block', minInline: '10rem', minBlock: '2.75rem' },
+  { tag: 'bb-file-drop', display: 'inline-block', minInline: '10rem', minBlock: '8rem' },
   { tag: 'bb-combobox', display: 'inline-block', minInline: '10rem', minBlock: '2.75rem' },
   { tag: 'bb-select', display: 'block', minBlock: '2.75rem' },
   { tag: 'bb-option', display: 'none' },

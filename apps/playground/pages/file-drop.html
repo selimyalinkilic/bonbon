@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-file-drop</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; gap: 16px; justify-items: start">
+      <h1>File drop</h1>
+      <form data-testid="form" style="max-width: 100%">
+        <bb-file-drop
+          data-testid="papers"
+          name="papers"
+          label="Papers"
+          description="Text files, up to 1 kB each"
+          accept=".txt"
+          max-size="1000"
+          max-files="3"
+          multiple
+          required
+        ></bb-file-drop>
+        <button type="submit" data-testid="send" style="min-height: 44px">Send</button>
+      </form>
+      <bb-file-drop data-testid="photo" label="Photo">Drop your best photo</bb-file-drop>
+      <bb-file-drop data-testid="off" label="Disabled" disabled></bb-file-drop>
+    </main>
+  </body>
+</html>
