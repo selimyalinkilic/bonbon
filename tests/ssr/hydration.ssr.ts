@@ -37,6 +37,7 @@ const SAMPLES: Record<string, string> = {
   'bb-loading-dots': `<bb-loading-dots label="Yükleniyor"></bb-loading-dots>`,
   'bb-menu': `<bb-menu><bb-button slot="trigger">File</bb-button><bb-menu-item value="copy">Copy</bb-menu-item><bb-menu-item type="checkbox" checked>Grid</bb-menu-item></bb-menu>`,
   'bb-combobox': `<bb-combobox label="City" value="bursa"><bb-option value="ankara">Ankara</bb-option><bb-option value="bursa">Bursa</bb-option></bb-combobox>`,
+  'bb-file-drop': `<bb-file-drop label="Papers" multiple></bb-file-drop>`,
   'bb-number-field': `<bb-number-field label="Cups" value="2" min="0"></bb-number-field>`,
   'bb-popover': `<bb-popover><bb-button slot="trigger">View</bb-button><p>Any content.</p></bb-popover>`,
   'bb-progress': `<bb-progress label="Yükleme" value="40" show-value></bb-progress>`,

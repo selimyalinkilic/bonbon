@@ -75,6 +75,7 @@ const COMPONENTS = [
   'combobox',
   'dialog',
   'drawer',
+  'file-drop',
   'icon',
   'input',
   'loading-dots',
@@ -100,6 +101,8 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   combobox: 12 * KB,
   dialog: 9 * KB,
   drawer: 9 * KB,
+  // Carries the bb-input styles.
+  'file-drop': 9 * KB,
   menu: 9 * KB,
   // Carries the bb-input styles, and reads and writes numbers per language on top.
   'number-field': 9 * KB,

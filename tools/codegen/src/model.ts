@@ -103,6 +103,9 @@ const PRIMITIVES = new Set([
   'void',
 ]);
 
+/** Browser types a wrapper can name without an import. */
+const DOM_TYPES = new Set(['CustomEvent', 'Event', 'File']);
+
 /** Collapse whitespace and drop a leading pipe from multi-line unions. */
 function tidyType(text: string | undefined): string {
   const t = (text ?? '')
@@ -122,7 +125,7 @@ export function sanitizeType(text: string | undefined): string {
   // A parameter name in a function type is not a type.
   const types = stripped.includes('=>') ? stripped.replace(/[\w$]+\??\s*:/g, '') : stripped;
   const idents = types.match(/[A-Za-z_$][\w$]*/g) ?? [];
-  const external = idents.filter((i) => !PRIMITIVES.has(i) && i !== 'CustomEvent' && i !== 'Event');
+  const external = idents.filter((i) => !PRIMITIVES.has(i) && !DOM_TYPES.has(i));
   const objectKeys = /\{[^}]*:/.test(stripped);
   if (external.length > 0 && !objectKeys) return /\bstring\b/.test(t) ? 'string' : 'unknown';
   return t;

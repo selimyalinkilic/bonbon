@@ -1,0 +1,67 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-file-drop.stories';
+
+<Meta of={Stories} />
+
+# File drop
+
+An area to drop files on or to choose them from, with a list of the chosen ones.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** say in the description which files you take and how large they may be.
+**Don't:** rely on `accept` and `max-size` for safety; they help people, and the server still has to check.
+
+The component does not upload anything. Submit the form, or read `files` on `change` and send them yourself.
+
+## Limits
+
+`accept`, `max-size` and `max-files` refuse files and say why; the others are kept. Without `multiple` a new file replaces the old one. Dropped folders are left out.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute                       | Values                                                 |
+| ------------------------------- | ------------------------------------------------------ |
+| `accept`                        | types as on a native input, for example `image/*,.pdf` |
+| `multiple`                      | boolean; more than one file                            |
+| `max-size`                      | bytes; 0 for no limit                                  |
+| `max-files`                     | number with `multiple`; 0 for no limit                 |
+| `label`, `description`, `error` | text, or the slot of the same name                     |
+| `required`, `disabled`          | boolean                                                |
+| `name`                          | the form gets every file under it                      |
+
+Property: `files`, an array of `File`. The default slot replaces the prompt.
+
+Events: `input` and `change` when files are added or removed, `bb-reject` with `detail.files` for refused ones. `data-state` is `valid` or `invalid`; `data-dragging`, `data-empty` and `data-focused` are set on the host.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__field`, `x__label`, `x__input`, `x__icon`, `x__prompt`, `x__list`, `x__description`, `x__error`, and `x__file-0`, `x__remove-0` and so on for each file. In Playwright, `setInputFiles` on `x__input` adds files.
+
+## Accessibility
+
+The area is a native file input, so Enter and Space open the picker. Each remove button names its file, and the focus moves to the next one after a removal. A status region reads how many files there are; refused files are read with their reason.
+
+## Motion
+
+While files hover over it, the area fills with the accent and the icon jumps up. Added files pop in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

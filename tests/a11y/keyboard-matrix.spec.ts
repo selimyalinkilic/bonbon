@@ -98,6 +98,15 @@ const pick = (key: string) => async (page: Page) => {
   await expectProp(page, 's', 'value', 'denizli');
   await expectExpanded(page, false);
 };
+const textFile = (name: string) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('x') });
+const fileKey = (key: string) => async (page: Page) => {
+  const picker = page.waitForEvent('filechooser');
+  await press(page, key);
+  await (await picker).setFiles([textFile('a.txt')]);
+  await page.locator('#g').getByRole('button', { name: 'Remove a.txt' }).focus();
+  await press(page, key);
+  await expect(page.locator('#g').getByRole('listitem')).toHaveCount(0);
+};
 const closeButton = (key: string) => async (page: Page) => {
   await page
     .locator('#d')
@@ -488,6 +497,24 @@ const matrix: Record<string, Matrix> = {
         await openSelect(page);
         await press(page, 'Tab');
         await expectProp(page, 's', 'value', 'ankara');
+        await expectFocus(page, 'after');
+      },
+    },
+  },
+  'file-drop': {
+    html: around('<bb-file-drop id="g" label="Papers" multiple></bb-file-drop>'),
+    start: 'g',
+    keys: {
+      Enter: fileKey('Enter'),
+      Space: fileKey('Space'),
+      Tab: async (page) => {
+        await page.locator('#g input').setInputFiles([textFile('a.txt'), textFile('b.txt')]);
+        await page.locator('#before').focus();
+        for (const at of [/^g > input$/, /^g > remove remove-0$/, /^g > remove remove-1$/]) {
+          await press(page, 'Tab');
+          await expectFocus(page, at);
+        }
+        await press(page, 'Tab');
         await expectFocus(page, 'after');
       },
     },

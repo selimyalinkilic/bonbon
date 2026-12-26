@@ -40,6 +40,7 @@ test('model: sorted elements, public props only, model event cleaned', () => {
 test('model: types that name unknown identifiers are widened', () => {
   assert.equal(sanitizeType('IconName | (string & {})'), 'string');
   assert.equal(sanitizeType('Foo'), 'unknown');
+  assert.equal(sanitizeType('File[]'), 'File[]');
   assert.equal(sanitizeType("| 'a'\n | 'b'"), "'a' | 'b'");
   assert.equal(sanitizeType('{ a: Foo }'), '{ a: Foo }');
   const format = '((value: number) => string) | undefined';

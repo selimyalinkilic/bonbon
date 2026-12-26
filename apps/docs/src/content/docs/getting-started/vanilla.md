@@ -46,7 +46,7 @@ The CDN build registers every element from one file. Serve it from your own orig
 
 ## Forms and events
 
-Form controls (`bb-input`, `bb-number-field`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-combobox`, `bb-slider`, `bb-switch`) take part in native forms and emit the native `input` and `change` events. Other events are named `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed.
+Form controls (`bb-input`, `bb-number-field`, `bb-checkbox`, `bb-radio-group`, `bb-segmented`, `bb-select`, `bb-combobox`, `bb-file-drop`, `bb-slider`, `bb-switch`) take part in native forms and emit the native `input` and `change` events. Other events are named `bb-<verb>`. `bb-open`, `bb-close` and the other open and close events stay on their element, like the native `toggle`; the rest bubble and are composed.
 
 ```js
 document.querySelector('bb-select').addEventListener('change', (e) => {
