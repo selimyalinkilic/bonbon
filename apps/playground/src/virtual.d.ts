@@ -7,4 +7,7 @@ declare module 'virtual:bb-blocks' {
   /** The blocks of the docs, by slug; see `blocks-plugin.ts`. */
   export const react: Blocks;
   export const vue: Blocks;
+  export const svelte: Blocks;
+  export const angular: Blocks;
+  export const solid: Blocks;
 }

@@ -20,11 +20,11 @@ Add the stylesheets to `angular.json` (or import them in `styles.css`):
 ```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BbButton, BbSwitch } from '@bonbon-ui/angular';
+import { BbButton, BbSwitch, BbSwitchValueAccessor } from '@bonbon-ui/angular';
 
 @Component({
   selector: 'app-settings',
-  imports: [FormsModule, BbButton, BbSwitch],
+  imports: [FormsModule, BbButton, BbSwitch, BbSwitchValueAccessor],
   template: `
     <bb-switch [(ngModel)]="on">Notifications</bb-switch>
     <bb-button variant="danger" (click)="remove()">Delete</bb-button>
@@ -36,7 +36,7 @@ export class SettingsComponent {
 }
 ```
 
-`BONBON_ALL` lists every wrapper if you want to import them at once. Form controls work with `ngModel`, `formControl` and `formControlName`.
+`BONBON_ALL` lists every wrapper if you want to import them at once. Form controls work with `ngModel`, `formControl` and `formControlName`; each has a value accessor to import, such as `BbSwitchValueAccessor`.
 
 ## Without the wrappers
 

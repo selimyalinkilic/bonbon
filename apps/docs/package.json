@@ -16,7 +16,7 @@
     "dev": "pnpm gen && astro dev",
     "build": "pnpm gen && astro build && tsx scripts/verify-pages.ts && node -e \"require('fs').rmSync('.astro',{recursive:true,force:true})\"",
     "preview": "astro preview",
-    "typecheck": "tsc -p tsconfig.json && tsc -p src/blocks/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/blocks/tsconfig.json && tsc -p src/blocks/solid/tsconfig.json",
     "test": "tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
@@ -32,16 +32,28 @@
     "bonbon-ui": "workspace:*"
   },
   "devDependencies": {
+    "@angular/common": "~22.3.2",
+    "@angular/core": "catalog:",
+    "@angular/forms": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@bonbon-ui/angular": "workspace:*",
     "@bonbon-ui/codegen": "workspace:*",
     "@bonbon-ui/conformance": "workspace:*",
     "@bonbon-ui/react": "workspace:*",
+    "@bonbon-ui/solid": "workspace:*",
+    "@bonbon-ui/svelte": "workspace:*",
     "@bonbon-ui/vue": "workspace:*",
+    "@solidjs/web": "~2.0.5",
     "@types/node": "catalog:",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
     "prettier": "catalog:",
+    "prettier-plugin-svelte": "^4.2.0",
     "react": "catalog:",
     "react-dom": "~19.3.1",
+    "rxjs": "~7.8.2",
+    "solid-js": "catalog:",
+    "svelte": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vue": "catalog:"

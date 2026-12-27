@@ -184,16 +184,21 @@ test('the card travels to its place when it is dropped', async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(target.x + target.width - 60, target.y + 150, { steps: 8 });
   const held = await box(row(page, 'Order beans'));
-  await page.mouse.up();
-  const ys = await page.getByTestId('done').evaluate(async (el) => {
+  // The watching begins before the drop: in a browser far away the first pictures would be missed.
+  const done = page.getByTestId('done');
+  const watched = await done.evaluateHandle((el) => {
     const all: number[] = [];
-    for (let i = 0; i < 60; i += 1) {
-      await new Promise(requestAnimationFrame);
+    const look = () => {
       const handle = el.shadowRoot!.querySelector('[part="handle"]');
       if (handle) all.push(handle.getBoundingClientRect().y);
-    }
+      if (all.length < 60) requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
     return all;
   });
+  await page.mouse.up();
+  await expect.poll(() => watched.evaluate((all) => all.length)).toBe(60);
+  const ys = await watched.jsonValue();
   // It starts near where it was let go, not at its place.
   expect(Math.abs(ys[0]! - held.y)).toBeLessThan(40);
   expect(ys.at(-1)!).toBeLessThan(held.y - 40);

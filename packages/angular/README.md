@@ -15,11 +15,11 @@ Add `tokens.css`, `themes.css` and `undefined.css` from `node_modules/@bonbon-ui
 ```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BbButton, BbSwitch } from '@bonbon-ui/angular';
+import { BbButton, BbSwitch, BbSwitchValueAccessor } from '@bonbon-ui/angular';
 
 @Component({
   selector: 'app-settings',
-  imports: [FormsModule, BbButton, BbSwitch],
+  imports: [FormsModule, BbButton, BbSwitch, BbSwitchValueAccessor],
   template: `
     <bb-switch [(ngModel)]="on">Notifications</bb-switch>
     <bb-button variant="danger">Delete</bb-button>

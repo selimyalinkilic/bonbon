@@ -4,13 +4,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
-import type {
-  EnvironmentInjector} from '@angular/core';
+import type { EnvironmentInjector } from '@angular/core';
 import {
   ElementRef,
   Injector,
   runInInjectionContext,
-  createEnvironmentInjector
+  createEnvironmentInjector,
 } from '@angular/core';
 
 import { BbSwitchValueAccessor } from '../src/generated/switch.js';
@@ -19,6 +18,15 @@ const dir = join(import.meta.dirname, '..', 'src', 'generated');
 const sources = readdirSync(dir)
   .filter((f) => f.endsWith('.ts') && f !== 'index.ts' && f !== 'states.ts')
   .map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const);
+
+test('an event of the element itself has no output: Angular would tell it twice', () => {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts')))
+    assert.doesNotMatch(
+      readFileSync(join(dir, file), 'utf8'),
+      /readonly (?:change|input) = output</,
+      file,
+    );
+});
 
 test('every element gets a standalone component with its tag as selector', () => {
   assert.ok(sources.length >= 17);

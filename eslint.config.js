@@ -55,6 +55,11 @@ export default tseslint.config(
     },
   },
   {
+    // Code to copy into an Angular project.
+    files: ['apps/docs/src/blocks/angular/*.ts'],
+    rules: { 'no-restricted-syntax': 'off' },
+  },
+  {
     // The blocks and the email preview of the docs run in the browser.
     files: ['apps/docs/src/{blocks,email,templates}/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },
