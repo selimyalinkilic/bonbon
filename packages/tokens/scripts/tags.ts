@@ -71,6 +71,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-context-menu', display: 'block', minBlock: '2rem' },
   { tag: 'bb-tour', display: 'none' },
   { tag: 'bb-board', display: 'block', minBlock: '10rem' },
+  { tag: 'bb-audio', display: 'block', minBlock: '4.75rem' },
   { tag: 'bb-timeline', display: 'block', minBlock: '8rem' },
   { tag: 'bb-stat', display: 'block', minBlock: '6rem' },
   { tag: 'bb-chat-bubble', display: 'block', minBlock: '4.5rem' },

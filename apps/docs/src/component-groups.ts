@@ -82,6 +82,7 @@ export const groups: { label: string; items: string[] }[] = [
       'board',
       'accordion',
       'carousel',
+      'audio',
       'compare',
       'avatar',
       'avatar-group',

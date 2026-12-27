@@ -20,6 +20,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BIG: Readonly<Record<string, number>> = {
   tour: 12,
   board: 9,
+  audio: 8,
   'time-picker': 12,
   sidebar: 12,
   'context-menu': 11,

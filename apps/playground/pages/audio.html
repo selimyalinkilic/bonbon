@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-audio</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/audio.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 44rem); gap: 24px">
+      <h1>Audio</h1>
+      <bb-audio
+        data-testid="all"
+        heading="Music box"
+        description="Bonbon"
+        skip="3"
+        speed
+        download
+        waveform
+      >
+        <svg slot="cover" viewBox="0 0 10 10" role="img" aria-label="Cover">
+          <rect width="10" height="10" fill="#c9b6ff" />
+          <circle cx="5" cy="5" r="3" fill="#2a2440" />
+        </svg>
+        <audio data-tune controls preload="metadata"></audio>
+      </bb-audio>
+      <bb-audio data-testid="plain" label="Voice note" no-volume>
+        <audio data-tune controls preload="metadata"></audio>
+      </bb-audio>
+      <bb-audio
+        data-testid="known"
+        label="With peaks"
+        peaks="0.2,0.5,0.9,1,0.7,0.4,0.6,0.8,0.5,0.3,0.1"
+      >
+        <audio data-tune controls preload="metadata"></audio>
+      </bb-audio>
+      <bb-audio data-testid="gone" label="Gone">
+        <audio src="/none.flac" controls></audio>
+      </bb-audio>
+    </main>
+  </body>
+</html>

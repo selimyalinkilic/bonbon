@@ -1,5 +1,6 @@
 export * from './anchor.js';
 export * from './base.js';
+export * from './clock.js';
 export * from './define.js';
 export * from './dir.js';
 export * from './events.js';
