@@ -12,8 +12,8 @@ It asks for a name, a framework, a template and an accent color, then writes the
 | Framework                      | Made with   | Templates                              |
 | ------------------------------ | ----------- | -------------------------------------- |
 | None: HTML, CSS and JavaScript | Vite        | Blank and all [templates](/templates/) |
-| React, Vue (typed)             | Vite        | Blank and all [templates](/templates/) |
-| Svelte, Solid (typed)          | Vite        | Blank, landing page                    |
+| React, Vue, Svelte (typed)     | Vite        | Blank and all [templates](/templates/) |
+| Solid (typed)                  | Vite        | Blank, landing page                    |
 | Angular                        | Angular CLI | Blank, landing page                    |
 
 The project holds plain code that is yours: the page, the [blocks](/blocks/) it is made of with their stylesheets, and the sample pictures. Nothing in it needs this tool again.
