@@ -14,7 +14,7 @@ import { promisify } from 'node:util';
 import { chromium, type Browser } from '@playwright/test';
 
 import { frameworks, loadRegistry } from '../src/registry.js';
-import { bonbon, read } from './helpers.js';
+import { bonbon, filesIn, read } from './helpers.js';
 
 const here = resolve(import.meta.dirname, '..');
 // Inside the package, so that the compilers find the linked packages from the real path as well.
@@ -116,6 +116,11 @@ for (const [title, kinds] of [
           ]);
           assert.equal(made.code, 0, made.err);
           await Promise.all([run(project, 'typecheck'), run(project, 'build')]);
+          // Only what the page uses: the wrappers once brought every element along.
+          const scripts = filesIn(join(project, 'dist')).filter((file) => file.endsWith('.js'));
+          for (const tag of ['bb-color-picker', 'bb-calendar', 'bb-command'])
+            for (const file of slug === 'blank' || slug === 'landing' ? scripts : [])
+              assert.ok(!read(project, 'dist', file).includes(tag), `${tag} is in ${file}`);
           const seen = await visit(join(project, 'dist'));
           assert.deepEqual(seen.errors, []);
           assert.deepEqual(seen.unknown, []);
