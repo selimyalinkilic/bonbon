@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-cropper</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/cropper.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Cropper</h1>
+      <bb-cropper data-testid="free">
+        <img
+          alt="Four colors"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cpath fill='red' d='M0 0h200v100H0z'/%3E%3Cpath fill='lime' d='M200 0h200v100H200z'/%3E%3Cpath fill='blue' d='M0 100h200v100H0z'/%3E%3Cpath fill='yellow' d='M200 100h200v100H200z'/%3E%3C/svg%3E"
+        />
+      </bb-cropper>
+      <bb-cropper data-testid="face" label="Profile picture" shape="round" fixed>
+        <img
+          alt="Four colors"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cpath fill='red' d='M0 0h200v100H0z'/%3E%3Cpath fill='lime' d='M200 0h200v100H200z'/%3E%3Cpath fill='blue' d='M0 100h200v100H0z'/%3E%3Cpath fill='yellow' d='M200 100h200v100H200z'/%3E%3C/svg%3E"
+        />
+      </bb-cropper>
+      <bb-cropper data-testid="gone" label="Gone"><img alt="Gone" src="/nowhere.png" /></bb-cropper>
+    </main>
+  </body>
+</html>

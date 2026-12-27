@@ -141,6 +141,7 @@ describe('every token is documented', () => {
     // These are packages of their own and not in the manifest.
     for (const path of [
       'editor/src/editor',
+      'cropper/src/cropper',
       ...['bar-chart', 'line-chart', 'donut-chart', 'sparkline'].map(
         (name) => `charts/src/${name}`,
       ),

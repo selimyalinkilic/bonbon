@@ -1,0 +1,115 @@
+---
+title: 'Cropper'
+description: 'Cuts out a part of a picture: drag, zoom, turn and flip, then take the result as a file.'
+---
+
+import CropperDemo from '../../components/CropperDemo.astro';
+import CropperTry from '../../components/CropperTry.astro';
+import TryIt from '../../components/TryIt.astro';
+import { cropperDemos } from '../../demos/cropper.ts';
+
+`@bonbon-ui/cropper` is a package of its own, so apps without it do not load it. Turn its parts on and off:
+
+<TryIt
+  tag="bb-cropper"
+  options={[
+    { text: 'Square', attribute: 'aspect', value: '1' },
+    { text: 'Round', attribute: 'shape', value: 'round' },
+    { text: 'Frame stands still', attribute: 'fixed' },
+    { text: 'No zoom', attribute: 'no-zoom' },
+    { text: 'No turning', attribute: 'no-rotate' },
+    { text: 'No flipping', attribute: 'no-flip' },
+    { text: 'No reset', attribute: 'no-reset' },
+  ]}
+>
+  <div style="inline-size: 100%" set:html={cropperDemos.everything} />
+</TryIt>
+
+```sh
+npm install @bonbon-ui/cropper bonbon-ui
+```
+
+```js
+import '@bonbon-ui/cropper'; // <bb-cropper>
+```
+
+## Try it with your own picture
+
+It stays in your browser: nothing is sent anywhere.
+
+<CropperTry />
+
+```js
+drop.addEventListener('change', () => cropper.load(drop.files[0]));
+
+button.addEventListener('click', async () => {
+  const file = await cropper.toBlob({ type: 'image/webp', width: 512 });
+  const form = new FormData();
+  form.append('picture', file, 'me.webp');
+  await fetch('/profile', { method: 'POST', body: form });
+});
+```
+
+## Any shape
+
+Drag the frame to move it and its dots to change its size. A click beside it brings it there.
+
+<CropperDemo name="free" />
+
+## One shape
+
+With `aspect` the frame keeps its shape, for example for the picture at the top of an article.
+
+<CropperDemo name="aspect" />
+
+## Profile picture
+
+With `fixed` the frame stands still and the picture moves under it. `round` only shows a circle: the file stays a square, and `border-radius: 50%` makes it round on your page.
+
+<CropperDemo name="face" />
+
+## Attributes
+
+| Attribute                                     | What it does                                                  |
+| --------------------------------------------- | ------------------------------------------------------------- |
+| `aspect`                                      | the shape, such as `1`, `16/9` or `4:3`; any shape without it |
+| `shape`                                       | `rectangle` or `round`                                        |
+| `fixed`                                       | the frame stands still; a square without `aspect`             |
+| `max-zoom`                                    | how far one can zoom in, 5 at first                           |
+| `label`                                       | the name for screen readers                                   |
+| `no-zoom`, `no-rotate`, `no-flip`, `no-reset` | leave a control out                                           |
+
+`--bb-cropper-size` is the height of the area with the picture.
+
+## Script
+
+| Name                               | What it does                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `load(file)`                       | shows a file that somebody chose                                                       |
+| `toBlob({ type, quality, width })` | the result as a file: PNG at first, JPEG or WebP when you say so                       |
+| `toCanvas({ width })`              | the result on a canvas                                                                 |
+| `crop`                             | `{ x, y, width, height, turn, flip }` in pixels of the turned picture; can also be set |
+| `reset()`                          | starts again                                                                           |
+| `bb-crop`                          | event with the new `crop`, when people let go                                          |
+
+Send the numbers of `crop` when your server does the cutting. `data-state` is `loading`, `idle`, `active` or `invalid`.
+
+A picture from another domain can only be cut out when that domain allows it with CORS and the `img` has `crossorigin`. Give `width` for photos: some phones cannot draw a very large canvas.
+
+## Frameworks
+
+| Package              | Import                                                                    |
+| -------------------- | ------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Cropper } from '@bonbon-ui/react/cropper'`                      |
+| `@bonbon-ui/vue`     | `import { BbCropper } from '@bonbon-ui/vue/cropper'`                      |
+| `@bonbon-ui/svelte`  | `import { Cropper } from '@bonbon-ui/svelte/cropper'`                     |
+| `@bonbon-ui/angular` | `import { BONBON_CROPPER } from '@bonbon-ui/angular/cropper'`             |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/cropper'` for the types of the tag |
+
+## Keyboard
+
+| Key       | What it does                                                       |
+| --------- | ------------------------------------------------------------------ |
+| Tab       | to the place, the size (when it is free), the zoom and the buttons |
+| Arrows    | move the frame, or change its size; with Shift ten times as far    |
+| Home, End | to one edge or the other                                           |

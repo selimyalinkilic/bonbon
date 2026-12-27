@@ -417,6 +417,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../../packages/cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../../packages/editor
@@ -484,6 +487,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../../packages/cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../../packages/editor
@@ -827,6 +833,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
@@ -952,6 +961,34 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.1(@types/node@24.19.2)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/cropper:
+    dependencies:
+      bonbon-ui:
+        specifier: workspace:*
+        version: link:../core
+      lit:
+        specifier: 'catalog:'
+        version: 3.3.3
+    devDependencies:
+      '@custom-elements-manifest/analyzer':
+        specifier: 'catalog:'
+        version: 0.11.0
+      '@lit-labs/ssr':
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.19.2)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/editor:
     dependencies:
@@ -1081,6 +1118,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
@@ -1126,6 +1166,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
@@ -1159,6 +1202,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor
@@ -1253,6 +1299,9 @@ importers:
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
+      '@bonbon-ui/cropper':
+        specifier: workspace:*
+        version: link:../cropper
       '@bonbon-ui/editor':
         specifier: workspace:*
         version: link:../editor

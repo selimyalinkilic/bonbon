@@ -77,6 +77,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-slider`: name, value with its unit and the limits are read; each arrow key reads the new value once.
 - `bb-dialog`: opening moves focus inside, the heading is the name, the page behind is unreachable, closing returns focus.
 - `bb-lightbox`: the link opens "Photos, dialog"; an arrow says "2 of 3" and the text of the picture; closing goes to the link of that picture. The slideshow does not read its slides.
+- `bb-cropper`: "Crop the picture, group", then "Horizontal position, slider, 50 percent"; arrows move the frame and say the new place; the zoom is a slider with a name; Rotate, Flip and Reset are buttons.
 - `bb-video`: each button has a name that says what it does now; the time is read as "12 seconds of 3 minutes" when the arrows move it, and not while the video plays.
 - `bb-bar-chart`, `bb-line-chart`, `bb-donut-chart`: the table with the numbers is read; the arrows on the chart say each label with its numbers; the names in the legend say whether they are on.
 - `bb-drawer`: the same as `bb-dialog`; with `non-modal` the page behind stays reachable.

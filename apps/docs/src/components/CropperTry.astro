@@ -1,0 +1,56 @@
+---
+/** Choose a picture, crop it and see the file that comes out. */
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack not-content crop-try">
+    <bb-file-drop label="Your picture" accept="image/*">Drop a picture here or choose one</bb-file-drop>
+    <bb-cropper label="Your profile picture" shape="round" fixed>
+      <img src="/demo/person-2.svg" alt="A portrait" />
+    </bb-cropper>
+    <div class="crop-try-row">
+      <bb-button>Cut it out</bb-button>
+      <img alt="" width="96" height="96" hidden />
+      <span role="status"></span>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .crop-try-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bb-space-4);
+  }
+  .crop-try-row img {
+    border: 2px solid var(--bb-line);
+    border-radius: 50%;
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import type { BbFileDrop } from 'bonbon-ui/file-drop';
+  import type { BbCropper } from '@bonbon-ui/cropper';
+  import '@bonbon-ui/cropper';
+
+  const box = document.querySelector('.crop-try')!;
+  const drop = box.querySelector<BbFileDrop>('bb-file-drop')!;
+  const cropper = box.querySelector<BbCropper>('bb-cropper')!;
+  const result = box.querySelector<HTMLImageElement>('.crop-try-row img')!;
+  drop.addEventListener('change', () => {
+    const [file] = drop.files;
+    if (file) cropper.load(file);
+  });
+  box.querySelector('bb-button')!.addEventListener('click', async () => {
+    const file = await cropper.toBlob({ width: 256 });
+    if (!file) return;
+    URL.revokeObjectURL(result.src);
+    result.src = URL.createObjectURL(file);
+    result.alt = 'What you cut out';
+    result.hidden = false;
+    box.querySelector('[role=status]')!.textContent =
+      `PNG, 256 × 256, ${Math.ceil(file.size / 1024)} KB`;
+  });
+</script>

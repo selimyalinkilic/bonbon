@@ -214,6 +214,18 @@ test(
   },
 );
 
+const cropperCem = join(
+  import.meta.dirname,
+  '../../../packages/cropper/dist/custom-elements.json',
+);
+test('the cropper has wrappers of its own as well', { skip: !existsSync(cropperCem) }, () => {
+  const cropper = buildModel(JSON.parse(readFileSync(cropperCem, 'utf8')) as Cem);
+  assert.deepEqual(
+    cropper.map((e) => [e.tag, e.module]),
+    [['bb-cropper', '@bonbon-ui/cropper']],
+  );
+});
+
 const lightboxCem = join(
   import.meta.dirname,
   '../../../packages/lightbox/dist/custom-elements.json',

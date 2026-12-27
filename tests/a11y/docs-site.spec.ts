@@ -105,7 +105,7 @@ for (const path of pages) {
 }
 
 for (const path of pages.filter((page) =>
-  /^\/(components\/[^/]+|lightbox|video|charts|editor)\/$/.test(page),
+  /^\/(components\/[^/]+|lightbox|video|cropper|charts|editor)\/$/.test(page),
 )) {
   test(`docs ${path}: nothing in the live demo collapsed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -166,6 +166,30 @@ for (const path of pages.filter((page) =>
     expect(errors).toEqual([]);
   });
 }
+
+test('cropper: a file goes in and the part that is cut out comes back', async ({ page }) => {
+  await page.goto(`${base}/cropper/`, { waitUntil: 'networkidle' });
+  const demo = page.locator('.crop-try');
+  await demo.locator('input[type=file]').setInputFiles({
+    name: 'wide.svg',
+    mimeType: 'image/svg+xml',
+    buffer: Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300"><path fill="teal" d="M0 0h600v300H0z"/></svg>',
+    ),
+  });
+  await expect
+    .poll(() =>
+      demo
+        .locator('bb-cropper')
+        .evaluate((el) => (el as HTMLElement & { crop?: { x: number } }).crop?.x),
+    )
+    .toBe(150);
+  await demo.getByRole('button', { name: 'Cut it out' }).click();
+  await expect(demo.getByText('PNG, 256 × 256')).toBeVisible();
+  const result = demo.getByAltText('What you cut out');
+  await expect(result).toBeVisible();
+  expect(await result.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(256);
+});
 
 test('blocks: the frame follows the width that is chosen and the theme of the page', async ({
   page,

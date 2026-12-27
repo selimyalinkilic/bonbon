@@ -22,6 +22,7 @@
   "dependencies": {
     "@astrojs/starlight": "catalog:",
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/email": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",

@@ -167,6 +167,7 @@ const PACKAGES: Record<string, string> = {
   'rich-text': '@bonbon-ui/editor/rich-text',
   lightbox: '@bonbon-ui/lightbox',
   video: '@bonbon-ui/video',
+  cropper: '@bonbon-ui/cropper',
   'bar-chart': '@bonbon-ui/charts/bar-chart',
   'line-chart': '@bonbon-ui/charts/line-chart',
   'donut-chart': '@bonbon-ui/charts/donut-chart',

@@ -2,5 +2,6 @@ src/generated/
 src/editor/
 src/lightbox/
 src/video/
+src/cropper/
 ide/
 src/charts/
