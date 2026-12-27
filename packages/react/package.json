@@ -19,17 +19,7 @@
   },
   "homepage": "https://bonbon.sylab.dev/getting-started/react/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
-  "sideEffects": [
-    "./dist/index.js",
-    "./dist/generated/*.js",
-    "./dist/editor/*",
-    "./dist/lightbox/*",
-    "./dist/video/*",
-    "./dist/annotate/*",
-    "./dist/form-builder/*",
-    "./dist/cropper/*",
-    "./dist/charts/*"
-  ],
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
