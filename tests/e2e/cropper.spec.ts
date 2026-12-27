@@ -93,8 +93,10 @@ test('the frame is moved and pulled, and says so once', async ({ page }) => {
   // The frame on the screen is where the numbers say.
   const seen = (await frame.boundingBox())!;
   const whole = (await picture.boundingBox())!;
-  expect(seen.x - whole.x).toBeCloseTo(60 * by, 0);
-  expect(seen.width).toBeCloseTo(220 * by, 0);
+  const now = await cropOf(page, 'free');
+  // The numbers are whole pixels of the file, the frame can stand half of one beside them.
+  expect(Math.abs(seen.x - whole.x - now.x * by)).toBeLessThan(by / 2 + 0.5);
+  expect(Math.abs(seen.width - now.width * by)).toBeLessThan(by + 0.5);
 });
 
 test('a click beside the frame brings it there', async ({ page }) => {
