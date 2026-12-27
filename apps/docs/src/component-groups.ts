@@ -85,6 +85,7 @@ export const groups: { label: string; items: string[] }[] = [
       'audio',
       'countdown',
       'qr-code',
+      'code',
       'compare',
       'avatar',
       'avatar-group',

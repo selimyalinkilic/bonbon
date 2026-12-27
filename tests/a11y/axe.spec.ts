@@ -40,6 +40,7 @@ const pages = [
   'countdown',
   'signature',
   'qr-code',
+  'code',
   'timeline',
   'stat',
   'chat-bubble',

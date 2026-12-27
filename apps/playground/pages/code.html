@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-code</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Code</h1>
+      <bb-code data-testid="text" syntax="html" label="card.html" lines mark="2">
+        <pre>
+        &lt;bb-card heading="Beans"&gt;
+          &lt;b&gt;A long line that does not fit on a phone and therefore has to scroll to the side, however long the phone may be&lt;/b&gt;
+        &lt;/bb-card&gt;
+        </pre>
+      </bb-code>
+      <bb-code
+        data-testid="value"
+        syntax="js"
+        value="const cups = 2; // two&#10;order(cups);"
+      ></bb-code>
+    </main>
+  </body>
+</html>

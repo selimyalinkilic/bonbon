@@ -82,6 +82,7 @@ const COMPONENTS = [
   'chat-bubble',
   'checkbox',
   'chip',
+  'code',
   'color-picker',
   'combobox',
   'command',
@@ -156,6 +157,8 @@ export const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   accordion: 6.5 * KB,
   // two thumbs, and it takes the pointer itself
   'range-slider': 6.5 * KB,
+  // bb-copy-button is inside
+  code: 8 * KB,
   // bb-button is inside
   tour: 10 * KB,
   // pointer, keyboard and announcements

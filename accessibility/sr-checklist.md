@@ -56,6 +56,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-hover-card`: "Maya Lin, link"; the next Tab goes into the card: "Maya Lin, group".
 - `bb-countdown`: "Time left: 0 days 0 hours 1 minute 30 seconds, timer"; the end is announced once.
 - `bb-signature`: "Signature, group", "Signature: empty, image", "Or type your name, edit text", "Undo, button, dimmed".
+- `bb-code`: "hello.js, group", then the code line by line without the numbers, then "Copy, button".
 - `bb-qr-code`: "QR code: https://example.com, image".
 - `bb-timeline`: "Order, list, 3 items"; the second heading says "On its way, now".
 - `bb-stat`: "Orders, 1,284, Up 12%".

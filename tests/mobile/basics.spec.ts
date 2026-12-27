@@ -97,6 +97,7 @@ test.describe('simple components fit a phone', () => {
     'countdown',
     'signature',
     'qr-code',
+    'code',
     'timeline',
     'stat',
     'chat-bubble',

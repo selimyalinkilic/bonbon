@@ -819,6 +819,26 @@ export const demos: Record<string, DemoDef> = {
     stack: true,
     html: `<bb-signature label="Your signature" name="signature" required></bb-signature>`,
   },
+  'bb-code': {
+    stack: true,
+    html: `<bb-code syntax="js" label="hello.js" lines mark="4">
+  <pre>
+    import { greet } from './greet.js';
+
+    // Say hello to everybody.
+    for (const name of ['Ada', 'Lin']) {
+      greet(name, { times: 2 });
+    }
+  </pre>
+</bb-code>`,
+    more: [
+      {
+        title: 'A command to copy',
+        stack: true,
+        html: `<bb-code syntax="sh" value="npm install bonbon-ui"></bb-code>`,
+      },
+    ],
+  },
   'bb-qr-code': {
     html: `<bb-qr-code value="https://example.com/menu" label="QR code: the menu" framed></bb-qr-code>
 <bb-qr-code value="https://example.com/menu" label="QR code: the menu" look="round" framed></bb-qr-code>

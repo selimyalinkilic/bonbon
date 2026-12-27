@@ -1012,6 +1012,24 @@ const matrix: Record<string, Matrix> = {
     },
   },
   countdown: { html: `<bb-countdown id="x" seconds="90"></bb-countdown>`, start: '', keys: {} },
+  code: {
+    html: `<bb-code id="x" style="inline-size:8rem" value="const cups = 'a very long line of code';"></bb-code>`,
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expect(page.getByRole('group', { name: 'Code' })).toBeFocused();
+        await press(page, 'Tab');
+        await expect(page.getByRole('button', { name: 'Copy' })).toBeFocused();
+      },
+      ArrowRight: async (page) => {
+        const box = page.getByRole('group', { name: 'Code' });
+        await box.focus();
+        await press(page, 'ArrowRight');
+        await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      },
+    },
+  },
   'qr-code': { html: `<bb-qr-code id="x" value="a"></bb-qr-code>`, start: '', keys: {} },
   timeline: {
     html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,

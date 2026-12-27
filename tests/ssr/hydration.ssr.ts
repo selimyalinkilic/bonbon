@@ -74,6 +74,8 @@ const SAMPLES: Record<string, string> = {
   'bb-hover-card': `<bb-hover-card data-testid="it"><a slot="trigger" href="#there">Maya</a>Roaster</bb-hover-card>`,
   'bb-countdown': `<bb-countdown data-testid="it" seconds="90"></bb-countdown>`,
   'bb-signature': `<bb-signature data-testid="it" label="Signature"></bb-signature>`,
+  // With `value`: a server cannot see the text in an element, that is colored once the script is there.
+  'bb-code': `<bb-code data-testid="it" syntax="js" value="const cups = 2;"></bb-code>`,
   'bb-qr-code': `<bb-qr-code data-testid="it" value="https://example.com"></bb-qr-code>`,
   'bb-timeline': `<bb-timeline data-testid="it" label="Order"><bb-timeline-item time="Monday, 09:12" heading="Order placed">Two cups and a bag of beans.</bb-timeline-item><bb-timeline-item time="Tuesday, 16:40" heading="On its way" status="current">The courier has your parcel.</bb-timeline-item><bb-timeline-item time="Thursday" heading="Delivered" status="upcoming"></bb-timeline-item></bb-timeline>`,
   'bb-stat': `<bb-stat data-testid="it" label="Orders" value="1,284" change="12%">Compared with last week</bb-stat>`,
