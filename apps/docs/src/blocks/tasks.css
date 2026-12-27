@@ -1,0 +1,49 @@
+.tasks {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5);
+}
+.tasks > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-4);
+  margin-block-end: var(--bb-space-5);
+}
+.tasks > header > div {
+  flex: 1 1 14rem;
+}
+.tasks :is(h1, h2, p) {
+  margin: 0;
+}
+.tasks h1 {
+  font: var(--bb-text-title);
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.tasks > header p {
+  color: var(--bb-ink-2);
+}
+.tasks bb-board {
+  --bb-board-column-size: 15rem;
+}
+.tasks-card {
+  display: grid;
+  gap: var(--bb-space-3);
+}
+.tasks-card div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 2rem;
+}
+.tasks-card bb-avatar {
+  margin-inline-start: auto;
+}
+.tasks form {
+  display: grid;
+  gap: var(--bb-space-4);
+}
+.tasks form > * {
+  inline-size: 100%;
+}

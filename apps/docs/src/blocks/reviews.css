@@ -1,0 +1,74 @@
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-7);
+  align-items: start;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5);
+}
+@media (width >= 48rem) {
+  .reviews {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
+.reviews :is(h2, h3, p) {
+  margin: 0;
+}
+.reviews h2 {
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.15;
+}
+.reviews-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-3);
+  justify-items: start;
+}
+.reviews-average strong {
+  color: var(--bb-ink);
+  font: var(--bb-text-display);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+.reviews-shares {
+  display: grid;
+  gap: var(--bb-space-3);
+  inline-size: 100%;
+  margin-block: var(--bb-space-2);
+}
+.reviews ul {
+  margin: var(--bb-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reviews li {
+  display: grid;
+  gap: var(--bb-space-3);
+  padding-block: var(--bb-space-5);
+}
+.reviews li + li {
+  border-block-start: 2px solid var(--bb-line);
+}
+.reviews-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-3);
+}
+.reviews-who small {
+  color: var(--bb-ink-2);
+  font-size: 0.875rem;
+}
+.reviews-who bb-rating {
+  margin-inline-start: auto;
+}
+.reviews form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+}
+.reviews :is(bb-input, bb-textarea) {
+  inline-size: 100%;
+}

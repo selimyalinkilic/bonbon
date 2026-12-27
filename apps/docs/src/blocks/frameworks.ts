@@ -90,7 +90,8 @@ function write(kind: 'react' | 'vue', used: Set<string>) {
       if (value === undefined) return key;
       const number = /\bnumber\b/.test(type) && !/string/.test(type) && value !== '';
       if (kind === 'vue') return number ? `:${key}="${value}"` : `${key}="${value}"`;
-      if (!own && key === 'tabindex') return `tabIndex={${value}}`;
+      if (!own && (key === 'tabindex' || key === 'colspan'))
+        return `${key === 'tabindex' ? 'tabIndex' : 'colSpan'}={${value}}`;
       const prop = property ? (property.fieldName ?? key) : (native[key] ?? key);
       return number ? `${prop}={${value}}` : `${prop}="${value}"`;
     });

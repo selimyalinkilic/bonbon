@@ -1,0 +1,38 @@
+<section class="booking" aria-labelledby="booking-title">
+  <bb-card>
+    <h2 slot="heading" id="booking-title">Book a table</h2>
+    <form>
+      <p>Tuesday to Sunday, from five in the evening.</p>
+      <div class="booking-when">
+        <bb-date-picker name="day" label="Day" required></bb-date-picker>
+        <bb-time-picker
+          name="time"
+          label="Time"
+          placeholder="19:30"
+          min="17:00"
+          max="21:30"
+          step="15"
+          required
+        ></bb-time-picker>
+        <bb-number-field name="guests" label="Guests" value="2" min="1" max="8"></bb-number-field>
+      </div>
+      <bb-input name="name" label="Name" autocomplete="name" required></bb-input>
+      <bb-phone-input name="phone" label="Phone" country="GB" required></bb-phone-input>
+      <bb-textarea
+        name="wish"
+        label="Anything we should know?"
+        description="An allergy, a birthday, a dog"
+        rows="2"
+      ></bb-textarea>
+      <bb-button type="submit">Book the table</bb-button>
+    </form>
+    <bb-empty-state tabindex="-1" hidden>
+      <bb-celebrate slot="picture"
+        ><bb-sticker shape="flower" size="lg">Yes!</bb-sticker></bb-celebrate
+      >
+      <h3 slot="heading">Your table is booked</h3>
+      <span></span>
+      <bb-button slot="actions" variant="ghost">Change it</bb-button>
+    </bb-empty-state>
+  </bb-card>
+</section>

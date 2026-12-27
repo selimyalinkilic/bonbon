@@ -1,0 +1,32 @@
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="reviews-sum">
+    <h2 id="reviews-title">Reviews</h2>
+    <p class="reviews-average"><strong>4.4</strong> of 5, from <span>212</span> people</p>
+    <bb-rating value="4.4" readonly></bb-rating>
+    <div class="reviews-shares">
+      <bb-progress label="5 stars" value="62" show-value></bb-progress>
+      <bb-progress label="4 stars" value="24" show-value></bb-progress>
+      <bb-progress label="3 stars" value="8" show-value></bb-progress>
+      <bb-progress label="2 stars" value="4" show-value></bb-progress>
+      <bb-progress label="1 star" value="2" show-value></bb-progress>
+    </div>
+    <bb-button>Write a review</bb-button>
+  </div>
+  <div class="reviews-list">
+    <bb-segmented value="new" size="sm" aria-label="Order">
+      <bb-segment value="new">Newest</bb-segment>
+      <bb-segment value="best">Best</bb-segment>
+      <bb-segment value="worst">Worst</bb-segment>
+    </bb-segmented>
+    <ul></ul>
+  </div>
+  <bb-dialog size="sm">
+    <h3 slot="heading">Your review</h3>
+    <form>
+      <bb-rating name="stars" label="How was it?" size="lg" required></bb-rating>
+      <bb-input name="name" label="Name" autocomplete="name" required></bb-input>
+      <bb-textarea name="text" label="What should others know?" rows="3" required></bb-textarea>
+      <bb-button type="submit">Send it</bb-button>
+    </form>
+  </bb-dialog>
+</section>

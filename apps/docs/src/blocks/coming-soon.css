@@ -1,0 +1,48 @@
+.soon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: var(--bb-space-5);
+  box-sizing: border-box;
+  max-inline-size: 44rem;
+  min-block-size: 40rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+  text-align: center;
+}
+.soon :is(h1, p) {
+  margin: 0;
+  text-wrap: balance;
+}
+.soon h1 {
+  font: var(--bb-text-display);
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  line-height: 1.05;
+}
+.soon > p {
+  font-size: 1.2rem;
+}
+.soon .soon-open {
+  font: var(--bb-text-title);
+  font-size: 1.75rem;
+}
+.soon form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: var(--bb-space-3);
+  inline-size: 100%;
+  text-align: start;
+}
+.soon bb-input {
+  flex: 0 1 20rem;
+}
+.soon bb-button {
+  margin-block-end: var(--bb-space-1);
+}
+.soon .soon-note {
+  color: var(--bb-ink-2);
+  font-size: 1rem;
+}

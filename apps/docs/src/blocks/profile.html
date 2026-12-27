@@ -1,0 +1,48 @@
+<section class="profile">
+  <h1>Your profile</h1>
+  <form>
+    <div class="profile-picture">
+      <img src="/demo/person-1.svg" alt="Your picture" width="128" height="128" />
+      <div>
+        <p>Others see it beside your reviews and messages.</p>
+        <bb-button size="sm" variant="ghost">Change the picture</bb-button>
+      </div>
+    </div>
+    <bb-field-group framed label="About you" columns="2">
+      <bb-input name="name" label="Name" value="Maya Chen" autocomplete="name" required></bb-input>
+      <bb-input name="job" label="What you do" value="Roaster"></bb-input>
+      <bb-country-select name="country" label="Where you live" value="GB"></bb-country-select>
+      <bb-input name="site" type="url" label="Website" placeholder="https://"></bb-input>
+    </bb-field-group>
+    <bb-textarea
+      name="text"
+      label="A few words"
+      value="I roast on Tuesdays and swim before work."
+      rows="3"
+      maxlength="160"
+      counter
+    ></bb-textarea>
+    <bb-tag-input
+      name="topics"
+      label="You like to talk about"
+      value="Filter coffee,Bikes"
+    ></bb-tag-input>
+    <div class="profile-actions">
+      <bb-switch name="visible" value="yes" checked>Everybody can see it</bb-switch>
+      <bb-button type="submit">Save</bb-button>
+    </div>
+  </form>
+  <bb-dialog>
+    <h2 slot="heading">Your picture</h2>
+    <div class="profile-crop">
+      <bb-cropper label="Your picture" shape="round" fixed no-flip>
+        <img src="/demo/person-1.svg" alt="" />
+      </bb-cropper>
+      <bb-file-drop label="Take another one" accept="image/*"
+        >Drop a picture here or choose one</bb-file-drop
+      >
+    </div>
+    <bb-button slot="footer" variant="ghost">Cancel</bb-button>
+    <bb-button slot="footer">Use it</bb-button>
+  </bb-dialog>
+</section>

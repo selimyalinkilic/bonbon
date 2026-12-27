@@ -26,6 +26,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         what: 'Three plans and a switch between monthly and yearly.',
       },
       {
+        slug: 'plans',
+        title: 'Plan comparison',
+        what: 'What is in each plan, line by line; the first column stays on a phone.',
+      },
+      {
         slug: 'questions',
         title: 'Questions',
         what: 'Answers that open one at a time, beside a way to ask more.',
@@ -38,6 +43,16 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         what: 'Ways to reach you beside a form that says thank you.',
       },
       { slug: 'newsletter', title: 'Newsletter', what: 'One field, one button and a promise.' },
+      {
+        slug: 'coming-soon',
+        title: 'Coming soon',
+        what: 'Counts down to the opening and takes the email of who waits for it.',
+      },
+      {
+        slug: 'reservation',
+        title: 'Reservation',
+        what: 'Day, time and number of guests, with the days that are closed left out.',
+      },
       {
         slug: 'not-found',
         title: 'Not found',
@@ -60,6 +75,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         what: 'Profile, messages and the way out of an account.',
       },
       {
+        slug: 'profile',
+        title: 'Edit profile',
+        what: 'A picture that is cut to a circle, a few words and who may see them.',
+      },
+      {
         slug: 'password',
         title: 'Forgotten password',
         what: 'Asks for the email and says that the link is on its way.',
@@ -79,6 +99,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         title: 'Dashboard',
         what: 'Sidebar, numbers, a table and the plan of the day.',
       },
+      {
+        slug: 'tasks',
+        title: 'Task board',
+        what: 'Cards that move from column to column, and a dialog for a new one.',
+      },
       { slug: 'chat', title: 'Chat', what: 'People on one side, the conversation on the other.' },
       {
         slug: 'notifications',
@@ -94,6 +119,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         slug: 'files',
         title: 'Files',
         what: 'Drop files, find them in a list and see the room left.',
+      },
+      {
+        slug: 'contract',
+        title: 'Contract',
+        what: 'The text to read, a field to sign in and the signature under it.',
       },
       {
         slug: 'empty',
@@ -116,6 +146,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         what: 'Pictures that open large, sizes and the way into the basket.',
       },
       {
+        slug: 'reviews',
+        title: 'Product reviews',
+        what: 'The average, how the stars are spread and a dialog to write one.',
+      },
+      {
         slug: 'cart',
         title: 'Basket',
         what: 'Lines with a number field and a total that follows them.',
@@ -129,6 +164,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         slug: 'tracking',
         title: 'Order on its way',
         what: 'Where the parcel is, what is in it and its number.',
+      },
+      {
+        slug: 'ticket',
+        title: 'Ticket',
+        what: 'Day, place and a code for the door on paper to tear.',
       },
     ],
   },
