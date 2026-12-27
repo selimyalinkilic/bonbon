@@ -251,7 +251,9 @@ test('blocks: every small picture is in the middle of its card and has no scroll
         const outer = card.getBoundingClientRect();
         const at = frame.getBoundingClientRect();
         const scale = at.width / frame.offsetWidth;
-        const boxes = [...block.children].map((child) => child.getBoundingClientRect());
+        const boxes = [...block.children]
+          .map((child) => child.getBoundingClientRect())
+          .filter((box) => box.width > 0);
         const top = at.top + Math.min(...boxes.map((b) => b.top)) * scale - outer.top;
         const bottom = outer.bottom - at.top - Math.max(...boxes.map((b) => b.bottom)) * scale;
         const problems = [];
