@@ -46,6 +46,7 @@ import '../../packages/core/dist/components/context-menu/index.js';
 import '../../packages/core/dist/components/empty-state/index.js';
 import '../../packages/core/dist/components/tour/index.js';
 import '../../packages/core/dist/components/board/index.js';
+import '../../packages/core/dist/components/audio/index.js';
 import '../../packages/core/dist/components/timeline/index.js';
 import '../../packages/core/dist/components/stat/index.js';
 import '../../packages/core/dist/components/chat-bubble/index.js';

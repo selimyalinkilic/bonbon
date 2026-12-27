@@ -50,6 +50,7 @@ Per framework:
 - `bb-accordion` (`bonbon-ui/accordion`): Group of accordion items, optionally exclusive.
 - `bb-accordion-item` (`bonbon-ui/accordion`): Collapsible section with a heading, indicator and spring-open content.
 - `bb-alert` (`bonbon-ui/alert`): Inline message with an icon, a heading, actions and an optional close button.
+- `bb-audio` (`bonbon-ui/audio`): Gives a native audio element the same controls in every browser, with a waveform when wanted; without script the browser shows its own.
 - `bb-avatar` (`bonbon-ui/avatar`): Round or square picture of a person with initials as the fallback and an optional status.
 - `bb-avatar-group` (`bonbon-ui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
@@ -164,6 +165,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-accordion`       | `idle`                                      |
 | `bb-accordion-item`  | `open`, `closed`                            |
 | `bb-alert`           | `open`, `closed`                            |
+| `bb-audio`           | `idle`, `active`, `complete`, `invalid`     |
 | `bb-avatar`          | `idle`, `loading`, `ready`, `missing`       |
 | `bb-avatar-group`    | `idle`                                      |
 | `bb-badge`           | `idle`                                      |

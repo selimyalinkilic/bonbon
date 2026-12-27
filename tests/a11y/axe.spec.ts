@@ -32,6 +32,7 @@ const pages = [
   'empty-state',
   'tour',
   'board',
+  'audio',
   'timeline',
   'stat',
   'chat-bubble',

@@ -70,6 +70,7 @@ const SAMPLES: Record<string, string> = {
   'bb-context-menu': `<bb-context-menu data-testid="it" label="File"><p slot="area">plan.pdf</p><bb-menu-item value="open">Open</bb-menu-item></bb-context-menu>`,
   'bb-tour': `<bb-tour data-testid="it"><bb-tour-step heading="Welcome">Four stops, one minute.</bb-tour-step></bb-tour>`,
   'bb-board': `<bb-board data-testid="it" label="Roastery"><bb-board-column heading="To do"><div>Order beans</div><div>Call the baker</div></bb-board-column><bb-board-column heading="Done"><div>Print labels</div></bb-board-column></bb-board>`,
+  'bb-audio': `<bb-audio data-testid="it" heading="Music box"><audio controls></audio></bb-audio>`,
   'bb-timeline': `<bb-timeline data-testid="it" label="Order"><bb-timeline-item time="Monday, 09:12" heading="Order placed">Two cups and a bag of beans.</bb-timeline-item><bb-timeline-item time="Tuesday, 16:40" heading="On its way" status="current">The courier has your parcel.</bb-timeline-item><bb-timeline-item time="Thursday" heading="Delivered" status="upcoming"></bb-timeline-item></bb-timeline>`,
   'bb-stat': `<bb-stat data-testid="it" label="Orders" value="1,284" change="12%">Compared with last week</bb-stat>`,
   'bb-chat-bubble': `<bb-chat-bubble data-testid="it" name="Maya" time="09:41"><bb-avatar slot="avatar" name="Maya Chen" size="sm"></bb-avatar>The parcel is here!</bb-chat-bubble>`,
@@ -113,6 +114,7 @@ const CLIENT_PARTS: Record<string, string> = {
   'bb-marquee': 'the pause button, once it moves',
   'bb-carousel': 'a dot for every slide',
   'bb-sortable': 'a row with a handle for every entry',
+  'bb-audio': 'the controls, in place of those of the browser',
   'bb-board': 'a row with a handle for every card',
 };
 

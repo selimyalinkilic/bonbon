@@ -72,6 +72,37 @@ const boardFocus = (page: Page) =>
     document.activeElement?.shadowRoot?.activeElement?.getAttribute('aria-label'),
   );
 
+/** A WAV file with nothing to hear, as long as it is said. */
+const silence = (seconds: number) => {
+  const size = seconds * 8000;
+  const file = Buffer.alloc(44 + size, 128);
+  file.write('RIFF', 0);
+  file.writeUInt32LE(36 + size, 4);
+  file.write('WAVEfmt ', 8);
+  file.writeUInt32LE(16, 16);
+  file.writeUInt16LE(1, 20);
+  file.writeUInt16LE(1, 22);
+  file.writeUInt32LE(8000, 24);
+  file.writeUInt32LE(8000, 28);
+  file.writeUInt16LE(1, 32);
+  file.writeUInt16LE(8, 34);
+  file.write('data', 36);
+  file.writeUInt32LE(size, 40);
+  return `data:audio/wav;base64,${file.toString('base64')}`;
+};
+const expectSoundAt = (page: Page, seconds: number) =>
+  expect
+    .poll(() => page.locator('#sound').evaluate((el) => (el as HTMLAudioElement).currentTime))
+    .toBeCloseTo(seconds, 1);
+/** The focus on the position, which stands at that second. */
+const soundAt = async (page: Page, seconds: number) => {
+  await expect(page.getByRole('slider', { name: 'Position' })).toBeEnabled();
+  await page.locator('#sound').evaluate((el, to) => {
+    (el as HTMLAudioElement).currentTime = to;
+  }, seconds);
+  await page.getByRole('slider', { name: 'Position' }).focus();
+};
+
 const radios = `<bb-radio-group id="g" value="b"><span slot="label">Size</span>
   <bb-radio id="a" value="a">A</bb-radio><bb-radio id="b" value="b">B</bb-radio><bb-radio id="c" value="c">C</bb-radio></bb-radio-group>`;
 const segments = `<bb-segmented id="g" value="b" aria-label="View">
@@ -876,6 +907,51 @@ const matrix: Record<string, Matrix> = {
         },
       ]),
     ),
+  },
+  audio: {
+    html: around(
+      `<bb-audio id="x" label="Tone"><audio id="sound" controls src="${silence(10)}"></audio></bb-audio>`,
+    ),
+    start: '',
+    keys: {
+      Tab: async (page) => {
+        await page.locator('#before').focus();
+        await press(page, 'Tab');
+        await expect.poll(() => focused(page)).toBe('x > play');
+        await press(page, 'Tab');
+        await expect.poll(() => focused(page)).toBe('x > input');
+      },
+      Enter: async (page) => {
+        await page.getByRole('button', { name: 'Play' }).focus();
+        await press(page, 'Enter');
+        await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+      },
+      Space: async (page) => {
+        await page.getByRole('button', { name: 'Play' }).focus();
+        await press(page, 'Space');
+        await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+      },
+      ArrowRight: async (page) => {
+        await soundAt(page, 1);
+        await press(page, 'ArrowRight');
+        await expectSoundAt(page, 6);
+      },
+      ArrowLeft: async (page) => {
+        await soundAt(page, 7);
+        await press(page, 'ArrowLeft');
+        await expectSoundAt(page, 2);
+      },
+      Home: async (page) => {
+        await soundAt(page, 7);
+        await press(page, 'Home');
+        await expectSoundAt(page, 0);
+      },
+      End: async (page) => {
+        await soundAt(page, 1);
+        await press(page, 'End');
+        await expectSoundAt(page, 10);
+      },
+    },
   },
   timeline: {
     html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,

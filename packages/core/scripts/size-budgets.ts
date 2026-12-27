@@ -69,6 +69,7 @@ const SHARED = ['lit', /^lit\//, /^@lit\//, /^@lit-labs\//, /^@bonbon-ui\/icons/
 const COMPONENTS = [
   'accordion',
   'alert',
+  'audio',
   'avatar',
   'badge',
   'board',
@@ -148,6 +149,8 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   tour: 12 * KB,
   // pointer, keyboard and announcements
   board: 9 * KB,
+  // position, volume, speed and the waveform
+  audio: 8 * KB,
   // bb-input is inside
   'time-picker': 12 * KB,
   // bb-drawer is inside

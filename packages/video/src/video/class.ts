@@ -1,10 +1,9 @@
-import { BonbonElement, emit, isReduced } from 'bonbon-ui/internal';
+import { BonbonElement, clock, emit, isReduced, spoken } from 'bonbon-ui/internal';
 import 'bonbon-ui/loading-dots';
 import 'bonbon-ui/menu';
 import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { clock, spoken } from './time.js';
 import { strings } from './video.strings.js';
 import { styles } from './video.styles.js';
 

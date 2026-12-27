@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-audio.stories';
+
+<Meta of={Stories} />
+
+# Audio
+
+An audio player around your own audio element.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** keep `controls` on the `audio` element, so it can be played before the script is there.
+**Don't:** start it by itself; let people press Play.
+
+The file, its sources and everything else stay on your `audio` element; the player only draws the controls. Another player that starts stops this one, unless it has `mix`.
+
+`waveform` draws the recording from the file itself: the browser loads it whole for that, and a file from another server has to allow it (CORS). When you know the peaks, give them in `peaks` instead, as numbers from 0 to 1; nothing is loaded then.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## API
+
+| Attribute                | Values                                        |
+| ------------------------ | --------------------------------------------- |
+| `heading`, `description` | text; the slot `heading` takes markup         |
+| `label`                  | name of the player; else the heading          |
+| `waveform`               | boolean; draws the file                       |
+| `peaks`                  | heights from 0 to 1, separated by commas      |
+| `skip`                   | seconds; two buttons that go back and forward |
+| `speed`                  | boolean; a button from 0.75 to 2 times        |
+| `download`               | boolean; a link that saves the file           |
+| `no-volume`              | boolean; without the sound buttons            |
+| `mix`                    | boolean; plays along with others              |
+
+Slots: your `audio`, `cover`, `heading`. Method: `toggle()`. Event: `bb-speed` with `rate`; everything else tells your `audio` element itself. Setting: `--bb-audio-cover-size`.
+
+## Test contract
+
+Host `data-testid="x"`; `x__base`, `x__play`, `x__seek`, `x__time`, `x__back`, `x__forward`, `x__speed`, `x__mute`, `x__volume`, `x__download`. `data-state`: `idle`, `active`, `complete`, `invalid`.
+
+## Accessibility
+
+A named group with native buttons and sliders. On the position the arrows go 5 seconds, Home and End to the ends, Space plays and pauses; the time is said in words.
+
+## Motion
+
+The play button lifts and sinks like every button.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -769,6 +769,29 @@ export const demos: Record<string, DemoDef> = {
   <bb-board-column heading="Done" value="done" data-accent="sky"></bb-board-column>
 </bb-board>`,
   },
+  'bb-audio': {
+    stack: true,
+    html: `<bb-audio heading="Music box" description="Twelve seconds, made for this page" waveform skip="5" speed download>
+  <img slot="cover" src="/demo/work-moon.svg" alt="">
+  <audio controls preload="metadata" src="/demo/tune.flac"></audio>
+</bb-audio>`,
+    more: [
+      {
+        title: 'A voice note',
+        stack: true,
+        html: `<bb-audio label="Voice note from Maya" no-volume peaks="0.1,0.3,0.6,0.9,0.7,0.4,0.2,0.5,0.8,1,0.8,0.5,0.6,0.3,0.1,0.2,0.6,0.9,0.7,0.5,0.8,0.6,0.3,0.4,0.7,0.5,0.2,0.1" style="inline-size:min(100%,24rem)">
+  <audio controls preload="metadata" src="/demo/tune.flac"></audio>
+</bb-audio>`,
+      },
+      {
+        title: 'With a plain line',
+        stack: true,
+        html: `<bb-audio heading="Episode 12: Water" description="The Coffee Hour">
+  <audio controls preload="metadata" src="/demo/tune.flac"></audio>
+</bb-audio>`,
+      },
+    ],
+  },
   'bb-timeline': {
     stack: true,
     html: `<bb-timeline label="Order" style="inline-size:min(100%,28rem)">
