@@ -1,0 +1,85 @@
+.plans {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+.plans h2 {
+  margin: 0 0 var(--bb-space-5);
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-align: center;
+}
+/* On a phone the table scrolls in its frame and the first column stays. */
+.plans-table {
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-surface);
+  box-shadow: var(--bb-shadow-rest);
+  overflow-x: auto;
+}
+.plans-table:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: 3px;
+}
+.plans table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.plans :is(th, td) {
+  min-inline-size: 6.5rem;
+  padding: var(--bb-space-3) var(--bb-space-4);
+  background: var(--bb-surface);
+  text-align: center;
+}
+.plans tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  min-inline-size: 8rem;
+  text-align: start;
+}
+.plans tbody th {
+  font: var(--bb-text-body);
+}
+.plans tbody tr:not(:last-child) > * {
+  border-block-end: 1px solid color-mix(in srgb, var(--bb-line) 25%, transparent);
+}
+.plans thead th {
+  padding-block: var(--bb-space-5) var(--bb-space-4);
+  color: var(--bb-ink);
+}
+.plans thead :is(strong, span) {
+  display: block;
+}
+.plans thead strong {
+  font: var(--bb-text-title);
+  font-size: 1.5rem;
+}
+.plans thead span {
+  margin-block-end: var(--bb-space-3);
+  color: var(--bb-ink-2);
+  font: var(--bb-text-body);
+}
+.plans .plans-group th {
+  border-block: 2px solid var(--bb-line);
+  background: var(--bb-butter);
+  color: var(--bb-on-pastel);
+  font: var(--bb-text-label);
+}
+.plans .plans-best {
+  background: color-mix(in srgb, var(--bb-lilac) 18%, var(--bb-surface));
+}
+@media (width < 40rem) {
+  .plans :is(th, td) {
+    min-inline-size: 5.5rem;
+    padding-inline: var(--bb-space-3);
+  }
+  .plans tr > :first-child {
+    min-inline-size: 6.5rem;
+  }
+}
+.plans td bb-icon {
+  vertical-align: middle;
+}

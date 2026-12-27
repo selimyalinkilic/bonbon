@@ -1,0 +1,197 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+/* The bar stays at the top: a heading that is jumped to stops below it. */
+html {
+  scroll-padding-block-start: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.resto main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--bb-space-7) * 1.5);
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.resto-top {
+  display: contents;
+}
+.resto-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.resto :is(h1, h2) {
+  margin: 0;
+  text-wrap: balance;
+}
+.resto h1 {
+  margin-block: var(--bb-space-4);
+  font: var(--bb-text-display);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.02;
+}
+.resto main > section h2 {
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.resto img {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+}
+.resto-hello,
+.resto-set,
+.resto-find {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-7);
+  align-items: center;
+}
+.resto-hello p {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.resto-hello > img,
+.resto-set > img {
+  aspect-ratio: 1;
+  box-shadow: var(--bb-shadow-rest);
+  object-fit: cover;
+}
+.resto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bb-space-3);
+  margin-block-start: var(--bb-space-5);
+}
+.resto-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-4);
+  margin-block-end: var(--bb-space-4);
+}
+.resto bb-tab-panel ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  column-gap: var(--bb-space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resto bb-tab-panel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--bb-space-1) var(--bb-space-4);
+  align-content: start;
+  padding-block: var(--bb-space-4);
+  border-block-end: 2px solid var(--bb-line);
+}
+.resto bb-tab-panel :is(h3, p) {
+  margin: 0;
+}
+.resto bb-tab-panel h3 {
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+}
+.resto bb-tab-panel li > strong {
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+}
+.resto bb-tab-panel li > p {
+  color: var(--bb-ink-2);
+}
+.resto bb-tab-panel li > bb-badge {
+  justify-self: end;
+}
+.resto-note {
+  margin: var(--bb-space-4) 0 0;
+  color: var(--bb-ink-2);
+}
+.resto-set p {
+  margin-block: var(--bb-space-4);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.resto-set h2 {
+  margin-block-start: var(--bb-space-3);
+}
+.resto-price strong {
+  font: var(--bb-text-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.resto-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--bb-space-4);
+  margin-block-start: var(--bb-space-5);
+}
+.resto-pictures a {
+  display: block;
+  border-radius: var(--bb-radius-lg);
+  transition: transform var(--bb-dur) var(--bb-ease);
+}
+.resto-pictures a:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .resto-pictures a:hover {
+    transform: rotate(-1deg) scale(1.02);
+  }
+}
+/* The block brings its own margins; the page has them already. */
+.resto .booking {
+  max-inline-size: 44rem;
+  padding: 0;
+}
+.resto address {
+  margin-block: var(--bb-space-4);
+  font-style: normal;
+  line-height: 1.9;
+}
+.resto address a {
+  color: var(--bb-ink);
+  font-weight: 600;
+}
+.resto table {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  border-collapse: collapse;
+}
+.resto caption {
+  padding-block: var(--bb-space-2);
+  font: var(--bb-text-label);
+  text-align: start;
+}
+.resto tbody th {
+  font-weight: inherit;
+  text-align: start;
+}
+.resto :is(tbody th, td) {
+  padding: var(--bb-space-2) var(--bb-space-3);
+}
+.resto td {
+  text-align: end;
+}
+.resto tr[data-today] {
+  background: var(--bb-butter);
+  color: var(--bb-on-pastel);
+  font-weight: 700;
+}

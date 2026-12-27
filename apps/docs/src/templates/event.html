@@ -1,0 +1,136 @@
+<div class="fest">
+  <header class="fest-top">
+    <bb-navbar sticky label="Main">
+      <a slot="brand" class="fest-brand" href="#hello">Slow Morning</a>
+      <a href="#programme">Programme</a>
+      <a href="#people">Speakers</a>
+      <a href="#place">Place</a>
+      <bb-button slot="end" size="sm" href="#tickets">Tickets</bb-button>
+    </bb-navbar>
+  </header>
+
+  <main>
+    <section class="fest-hello" id="hello">
+      <bb-badge class="fest-day"></bb-badge>
+      <h1>A whole day for one cup of coffee.</h1>
+      <p>Talks, tasting and a swim in the lake. For three hundred people who are in no hurry.</p>
+      <bb-countdown size="lg" label="Time until the doors open">
+        <p class="fest-now">The doors are open!</p>
+      </bb-countdown>
+      <div class="fest-actions">
+        <bb-button size="lg" href="#tickets">Get a ticket</bb-button>
+        <bb-button size="lg" variant="ghost" href="#programme">See the programme</bb-button>
+      </div>
+      <bb-sticker shape="burst" size="lg" aria-hidden="true">300 cups</bb-sticker>
+    </section>
+
+    <section id="programme" aria-labelledby="fest-programme">
+      <div class="fest-head">
+        <h2 id="fest-programme">Programme</h2>
+        <bb-segmented value="all" aria-label="Show">
+          <bb-segment value="all">All</bb-segment>
+          <bb-segment value="Boat house">Boat house</bb-segment>
+          <bb-segment value="Garden">Garden</bb-segment>
+          <bb-segment value="mine">My day</bb-segment>
+        </bb-segmented>
+      </div>
+      <p class="fest-found" role="status"></p>
+      <ol class="fest-programme"></ol>
+      <bb-empty-state hidden>
+        <h3 slot="heading">Your day is still empty</h3>
+        Press the heart beside a talk and it appears here.
+      </bb-empty-state>
+    </section>
+
+    <section id="people" aria-labelledby="fest-people">
+      <h2 id="fest-people">Speakers</h2>
+      <ul class="fest-people"></ul>
+    </section>
+
+    <section class="fest-tickets" id="tickets" aria-labelledby="fest-tickets">
+      <div class="fest-order">
+        <h2 id="fest-tickets">Tickets</h2>
+        <p>Coffee is part of every ticket. Children under twelve come along for free.</p>
+        <form>
+          <bb-radio-group name="kind" value="day">
+            <span slot="label">Which one?</span>
+            <bb-radio value="day">The day, $24</bb-radio>
+            <bb-radio value="breakfast">The day and breakfast, $36</bb-radio>
+            <bb-radio value="friend">The day, and I pay for somebody else too, $48</bb-radio>
+          </bb-radio-group>
+          <bb-input name="name" label="Name on the ticket" autocomplete="name" required></bb-input>
+          <bb-input
+            name="email"
+            type="email"
+            label="Email"
+            autocomplete="email"
+            required
+          ></bb-input>
+          <bb-button type="submit" size="lg">Pay $24</bb-button>
+        </form>
+      </div>
+      <div class="fest-done" tabindex="-1" hidden>
+        <bb-celebrate><h2>Here is your ticket</h2></bb-celebrate>
+        <!-- block: ticket -->
+        <bb-button variant="ghost" size="sm">Get another one</bb-button>
+      </div>
+    </section>
+
+    <section class="fest-place" id="place" aria-labelledby="fest-place">
+      <img
+        src="/demo/place-map.svg"
+        alt="Map: the boat house is at the end of the road, by the water"
+        width="800"
+        height="560"
+        loading="lazy"
+      />
+      <div>
+        <h2 id="fest-place">Place</h2>
+        <bb-accordion>
+          <bb-accordion-item heading-level="3" open>
+            <span slot="summary">How do I get there?</span>
+            Bus 9 to the last stop, then five minutes along the water. There is room for bikes and
+            none for cars.
+          </bb-accordion-item>
+          <bb-accordion-item heading-level="3">
+            <span slot="summary">And if it rains?</span>
+            The garden moves into the boat house. It gets full and rather nice.
+          </bb-accordion-item>
+          <bb-accordion-item heading-level="3">
+            <span slot="summary">Can I bring my dog?</span>
+            Yes, if it likes people and does not drink coffee.
+          </bb-accordion-item>
+          <bb-accordion-item heading-level="3">
+            <span slot="summary">I cannot come after all</span>
+            Give the ticket to somebody, or get the money back until a week before.
+          </bb-accordion-item>
+        </bb-accordion>
+      </div>
+    </section>
+  </main>
+
+  <bb-dialog class="fest-person" size="sm">
+    <h2 slot="heading"></h2>
+    <bb-avatar size="lg"></bb-avatar>
+    <p></p>
+    <h3>On stage</h3>
+    <ul></ul>
+  </bb-dialog>
+
+  <bb-footer>
+    <div slot="brand">
+      <strong class="fest-brand">Slow Morning</strong>
+      <p>Made by six friends and a borrowed boat house.</p>
+    </div>
+    <bb-footer-group label="The day">
+      <a href="#programme">Programme</a>
+      <a href="#people">Speakers</a>
+      <a href="#tickets">Tickets</a>
+    </bb-footer-group>
+    <bb-footer-group label="Help">
+      <a href="#place">Place</a>
+      <a href="mailto:hello@example.com">Write to us</a>
+    </bb-footer-group>
+    <span slot="legal">Slow Morning, once a year</span>
+  </bb-footer>
+</div>

@@ -1,0 +1,118 @@
+<div class="proj">
+  <bb-sidebar label="Main" collapsible>
+    <div slot="header" class="proj-brand">Bean &amp; Cup</div>
+    <bb-sidebar-group label="Spring roast">
+      <bb-sidebar-item href="#board" current
+        ><bb-icon slot="icon" name="check"></bb-icon>Board<bb-badge slot="end" size="sm"></bb-badge
+      ></bb-sidebar-item>
+      <bb-sidebar-item href="#calendar"
+        ><bb-icon slot="icon" name="calendar"></bb-icon>Calendar</bb-sidebar-item
+      >
+      <bb-sidebar-item href="#team"
+        ><bb-icon slot="icon" name="user"></bb-icon>Team</bb-sidebar-item
+      >
+    </bb-sidebar-group>
+  </bb-sidebar>
+
+  <div class="proj-page">
+    <header>
+      <bb-button class="proj-menu" size="sm" variant="ghost">Menu</bb-button>
+      <bb-progress label="Spring roast" show-value></bb-progress>
+      <bb-button class="proj-new" size="sm"
+        ><bb-icon slot="start" name="plus" size="sm"></bb-icon>New task</bb-button
+      >
+    </header>
+
+    <main>
+      <section data-view="board">
+        <h1 tabindex="-1">Board</h1>
+        <div class="proj-tools">
+          <bb-input type="search" label="Search a task" clearable></bb-input>
+          <bb-select label="Who" value="all"></bb-select>
+        </div>
+        <p class="proj-found" role="status"></p>
+        <bb-board label="Spring roast">
+          <bb-board-column heading="To do" value="todo" data-accent="butter"></bb-board-column>
+          <bb-board-column
+            heading="Doing"
+            value="doing"
+            limit="3"
+            data-accent="sky"
+          ></bb-board-column>
+          <bb-board-column heading="To check" value="check" data-accent="peach"></bb-board-column>
+          <bb-board-column heading="Done" value="done" data-accent="mint"></bb-board-column>
+        </bb-board>
+      </section>
+
+      <section data-view="calendar" hidden>
+        <h1 tabindex="-1">Calendar</h1>
+        <div class="proj-month">
+          <h2 aria-live="polite"></h2>
+          <bb-button size="sm" variant="ghost" data-turn="-1" aria-label="Month before"
+            ><bb-icon name="chevron-left" size="sm"></bb-icon
+          ></bb-button>
+          <bb-button size="sm" variant="ghost" data-turn="0">Today</bb-button>
+          <bb-button size="sm" variant="ghost" data-turn="1" aria-label="Month after"
+            ><bb-icon name="chevron-right" size="sm"></bb-icon
+          ></bb-button>
+        </div>
+        <div class="proj-week" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+          ><span>Sat</span><span>Sun</span>
+        </div>
+        <ol class="proj-days"></ol>
+        <p class="proj-free">Nothing is due this month.</p>
+      </section>
+
+      <section data-view="team" hidden>
+        <h1 tabindex="-1">Team</h1>
+        <ul class="proj-team"></ul>
+      </section>
+    </main>
+  </div>
+
+  <bb-drawer class="proj-task">
+    <h2 slot="heading"></h2>
+    <div class="proj-detail">
+      <p></p>
+      <bb-select name="state" label="Where it stands">
+        <bb-option value="todo">To do</bb-option>
+        <bb-option value="doing">Doing</bb-option>
+        <bb-option value="check">To check</bb-option>
+        <bb-option value="done">Done</bb-option>
+      </bb-select>
+      <bb-select name="who" label="Who does it"></bb-select>
+      <bb-date-picker name="due" label="Until when"></bb-date-picker>
+      <div class="proj-steps">
+        <bb-progress label="Steps" show-value></bb-progress>
+        <div></div>
+      </div>
+      <h3>Notes</h3>
+      <ul class="proj-notes"></ul>
+      <form>
+        <bb-textarea
+          name="text"
+          label="Write a note"
+          rows="1"
+          max-rows="4"
+          resize="auto"
+          required
+        ></bb-textarea>
+        <bb-button type="submit" size="sm">Send</bb-button>
+      </form>
+    </div>
+    <bb-button slot="footer" variant="danger" size="sm">Delete the task</bb-button>
+  </bb-drawer>
+
+  <bb-dialog class="proj-add" size="sm">
+    <h2 slot="heading">New task</h2>
+    <form>
+      <bb-input name="title" label="What is to do?" required></bb-input>
+      <bb-textarea name="text" label="A few words more" rows="2"></bb-textarea>
+      <bb-select name="who" label="Who does it?" value="Maya Chen"></bb-select>
+      <bb-date-picker name="due" label="Until when?" required></bb-date-picker>
+      <bb-button type="submit">Add it</bb-button>
+    </form>
+  </bb-dialog>
+  <bb-toast-region placement="bottom-end"></bb-toast-region>
+</div>

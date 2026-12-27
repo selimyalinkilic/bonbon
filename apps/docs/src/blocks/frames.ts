@@ -15,7 +15,10 @@ const place = (frame: HTMLIFrameElement, card: HTMLElement, body: HTMLElement): 
   const block = body.querySelector<HTMLElement>(':scope > :first-child');
   if (!block) return;
   const { clientWidth: width, clientHeight: height } = card;
-  const boxes = [...block.children].map((child) => child.getBoundingClientRect());
+  // A closed dialog has no box.
+  const boxes = [...block.children]
+    .map((child) => child.getBoundingClientRect())
+    .filter((box) => box.width > 0);
   const left = Math.min(...boxes.map((box) => box.left));
   const top = Math.min(...boxes.map((box) => box.top));
   const wide = Math.max(...boxes.map((box) => box.right)) - left;

@@ -25,6 +25,8 @@ const open = async (page: Page, name: string, kind: string) => {
 for (const name of slugs)
   test(`${name}: React and Vue show what the HTML shows`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    // A countdown says the same in all three only while the time stands still.
+    if (name === 'coming-soon') await page.clock.setFixedTime('2027-01-04T09:00:00Z');
     const app = page.locator('#app');
     const measure = () =>
       app.evaluate((root) =>
@@ -193,6 +195,116 @@ const works: Record<string, (page: Page) => Promise<void>> = {
     await page.getByRole('button', { name: /clear/i }).first().click();
     await expect(page.getByText('Maya Chen')).toBeVisible();
   },
+  tasks: async (page) => {
+    const cards = (state: string) => page.locator(`[value="${state}"] .tasks-card`);
+    await page.getByRole('button', { name: 'New task' }).click();
+    await page.getByLabel('What is to do?').fill('Call the baker');
+    await page.getByRole('checkbox', { name: 'It cannot wait' }).click();
+    await page.getByRole('button', { name: 'Add it' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(cards('todo')).toHaveCount(4);
+    await expect(cards('todo').last()).toContainText('Call the baker');
+    await expect(cards('todo').last()).toContainText('Urgent');
+    await expect(page.getByText('1 of 7 tasks are done')).toBeVisible();
+    // The last card of the first column goes to the top of the last one.
+    await page.locator('[value="todo"] [part~="handle"]').last().focus();
+    for (const key of ['Space', 'ArrowRight', 'ArrowRight', 'Home', 'Space'])
+      await page.keyboard.press(key);
+    await expect(cards('done').first()).toContainText('Call the baker');
+    await expect(cards('todo')).toHaveCount(3);
+    await expect(page.getByText('2 of 7 tasks are done')).toBeVisible();
+    // And the first card of the second one goes one down.
+    await page.locator('[value="doing"] [part~="handle"]').first().focus();
+    for (const key of ['Space', 'ArrowDown', 'Space']) await page.keyboard.press(key);
+    await expect(cards('doing').last()).toContainText('Taste batch 12');
+  },
+  profile: async (page) => {
+    const picture = page.locator('.profile-picture img');
+    await page.getByRole('button', { name: 'Change the picture' }).click();
+    await expect(page.locator('bb-cropper')).toBeInViewport();
+    await page.locator('bb-file-drop input[type="file"]').setInputFiles({
+      name: 'blue.svg',
+      mimeType: 'image/svg+xml',
+      buffer: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><path fill="#00f" d="M0 0h300v200H0z"/></svg>',
+      ),
+    });
+    await expect(page.locator('bb-cropper [part~="picture"]')).toHaveJSProperty(
+      'naturalWidth',
+      300,
+    );
+    await page.getByRole('button', { name: 'Use it' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(picture).toHaveAttribute('src', /^blob:/);
+    await expect(picture).toHaveJSProperty('naturalWidth', 256);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Your profile is saved').first()).toBeVisible();
+  },
+  reservation: async (page) => {
+    const form = page.locator('.booking form');
+    const day = page.getByRole('textbox', { name: 'Day' });
+    await day.fill('1/11/2027');
+    await page.getByRole('textbox', { name: 'Time' }).fill('7:30 PM');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Maya Chen');
+    await page.getByRole('textbox', { name: 'Phone' }).fill('7400123456');
+    await page.getByRole('button', { name: 'Book the table' }).click();
+    // The eleventh is a Monday.
+    await expect(form).toBeVisible();
+    await day.fill('1/12/2027');
+    await page.getByRole('button', { name: 'Book the table' }).click();
+    await expect(form).toBeHidden();
+    await expect(page.locator('.booking bb-empty-state')).toBeFocused();
+    await expect(page.getByText('Tuesday, January 12 at 19:30, for 2.')).toBeVisible();
+    await page.getByRole('button', { name: 'Change it' }).click();
+    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Maya Chen');
+    await expect(day).toBeFocused();
+  },
+  'coming-soon': async (page) => {
+    await expect(page.getByRole('timer')).toContainText('12');
+    await page.getByLabel('Email').fill('maya@example.com');
+    await page.getByRole('button', { name: 'Tell me first' }).click();
+    await expect(page.getByText('We write to maya@example.com.')).toBeVisible();
+    await expect(page.getByLabel('Email')).toHaveValue('');
+  },
+  reviews: async (page) => {
+    const names = page.locator('.reviews-who strong');
+    await page.getByRole('radio', { name: 'Worst' }).click();
+    await expect(names).toHaveText(['Omar Haddad', 'Ada Park', 'Maya Chen']);
+    await page.getByRole('button', { name: 'Write a review' }).click();
+    await page.getByLabel('Name').fill('Leo Novak');
+    await page.getByLabel('What should others know?').fill('Good.');
+    // No stars, no review.
+    await page.getByRole('button', { name: 'Send it' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.locator('.reviews form bb-rating label').nth(1).click();
+    await page.getByRole('button', { name: 'Send it' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(names.first()).toHaveText('Leo Novak');
+    await expect(page.getByRole('radio', { name: 'Newest' })).toBeChecked();
+    await page.getByRole('radio', { name: 'Best' }).click();
+    await expect(names.last()).toHaveText('Leo Novak');
+  },
+  contract: async (page) => {
+    await page.getByRole('checkbox').click();
+    await page.getByRole('button', { name: 'Sign it' }).click();
+    await expect(page.locator('.contract figure:visible')).toHaveCount(0);
+    const box = (await page
+      .locator('bb-signature canvas, bb-signature svg')
+      .first()
+      .boundingBox())!;
+    await page.mouse.move(box.x + 30, box.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 120, box.y + 70, { steps: 6 });
+    await page.mouse.up();
+    await page.getByRole('button', { name: 'Sign it' }).click();
+    await expect(page.locator('.contract figure')).toBeFocused();
+    await expect(page.getByRole('img', { name: 'Your signature' })).toHaveAttribute(
+      'src',
+      /^data:image\/svg/,
+    );
+    await expect(page.locator('.contract form')).toBeHidden();
+    await expect(page.locator('.contract bb-badge')).toHaveText('Signed');
+  },
   dashboard: async (page) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.getByRole('button', { name: 'Menu' }).click();
@@ -203,6 +315,7 @@ for (const [name, work] of Object.entries(works))
   for (const kind of ['html', 'react', 'vue'])
     test(`${name}: works in ${kind}`, async ({ page }) => {
       if (name === 'code') await page.clock.install();
+      if (name === 'reservation') await page.clock.setFixedTime('2027-01-04T09:00:00Z');
       const errors = await open(page, name, kind);
       await work(page);
       expect(errors).toEqual([]);

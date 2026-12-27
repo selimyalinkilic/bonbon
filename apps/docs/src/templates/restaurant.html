@@ -1,0 +1,151 @@
+<div class="resto">
+  <header class="resto-top">
+    <bb-navbar sticky label="Main">
+      <a slot="brand" class="resto-brand" href="#hello">Lemon &amp; Salt</a>
+      <a href="#menu">Menu</a>
+      <a href="#pictures">Pictures</a>
+      <a href="#find">Find us</a>
+      <bb-button slot="end" size="sm" href="#book">Book a table</bb-button>
+    </bb-navbar>
+  </header>
+
+  <main>
+    <section class="resto-hello" id="hello">
+      <div>
+        <bb-badge class="resto-now" dot>Tuesday to Sunday</bb-badge>
+        <h1>What the boats bring, cooked over fire.</h1>
+        <p>A small kitchen at the harbour. Twelve tables, one oven and a short menu.</p>
+        <div class="resto-actions">
+          <bb-button size="lg" href="#book">Book a table</bb-button>
+          <bb-button size="lg" variant="ghost" href="#menu">See the menu</bb-button>
+        </div>
+      </div>
+      <img
+        src="/demo/eat-terrace.svg"
+        alt="A table under a pink parasol, a boat sails past in the evening sun"
+        width="640"
+        height="800"
+      />
+    </section>
+
+    <section id="menu" aria-labelledby="resto-menu">
+      <div class="resto-head">
+        <h2 id="resto-menu">Menu</h2>
+        <bb-switch>Only without meat and fish</bb-switch>
+      </div>
+      <bb-tabs value="start">
+        <bb-tab slot="tab" value="start">To start</bb-tab>
+        <bb-tab slot="tab" value="main">Mains</bb-tab>
+        <bb-tab slot="tab" value="sweet">Sweet</bb-tab>
+        <bb-tab slot="tab" value="drinks">Drinks</bb-tab>
+        <bb-tab-panel value="start"><ul></ul></bb-tab-panel>
+        <bb-tab-panel value="main"><ul></ul></bb-tab-panel>
+        <bb-tab-panel value="sweet"><ul></ul></bb-tab-panel>
+        <bb-tab-panel value="drinks"><ul></ul></bb-tab-panel>
+      </bb-tabs>
+      <p class="resto-note">Tell us about allergies. We change almost every plate.</p>
+    </section>
+
+    <section class="resto-set" aria-labelledby="resto-set">
+      <img
+        src="/demo/eat-room.svg"
+        alt="A round table with wine under two lamps, the moon stands in the window"
+        width="640"
+        height="800"
+        loading="lazy"
+      />
+      <div>
+        <bb-badge variant="warning">Thursday only</bb-badge>
+        <h2 id="resto-set">Four plates, no choice</h2>
+        <p>
+          On Thursdays Ada cooks what she likes and everybody eats the same. It starts at seven and
+          takes as long as it takes.
+        </p>
+        <p class="resto-price"><strong>$48</strong> for each person, wine is extra</p>
+        <bb-button>Book a Thursday</bb-button>
+      </div>
+    </section>
+
+    <section id="pictures" aria-labelledby="resto-pictures">
+      <h2 id="resto-pictures">Pictures</h2>
+      <bb-lightbox class="resto-pictures" label="Pictures" loop thumbnails>
+        <a href="/demo/eat-fish.svg" data-caption="Sea bream, lemon, thyme"
+          ><img
+            src="/demo/eat-fish.svg"
+            alt="A whole fish on a plate with lemon"
+            width="800"
+            height="560"
+            loading="lazy"
+        /></a>
+        <a href="/demo/eat-pasta.svg" data-caption="The pasta is made at noon"
+          ><img
+            src="/demo/eat-pasta.svg"
+            alt="Pasta with tomatoes and basil"
+            width="800"
+            height="560"
+            loading="lazy"
+        /></a>
+        <a href="/demo/eat-salad.svg" data-caption="Leaves from the garden of Leo"
+          ><img
+            src="/demo/eat-salad.svg"
+            alt="A green salad with radish and cheese"
+            width="800"
+            height="560"
+            loading="lazy"
+        /></a>
+        <a href="/demo/eat-tart.svg" data-caption="Lemon tart, the reason for our name"
+          ><img
+            src="/demo/eat-tart.svg"
+            alt="A slice of lemon tart with berries"
+            width="800"
+            height="560"
+            loading="lazy"
+        /></a>
+      </bb-lightbox>
+    </section>
+
+    <div id="book">
+      <!-- block: reservation -->
+    </div>
+
+    <section class="resto-find" id="find" aria-labelledby="resto-find">
+      <div>
+        <h2 id="resto-find">Find us</h2>
+        <address>
+          Harbour Road 9, beside the old crane<br />
+          <a href="tel:+12025550143">+1 202 555 0143</a><br />
+          <a href="mailto:table@example.com">table@example.com</a>
+        </address>
+        <table>
+          <caption>
+            Opening hours
+          </caption>
+          <tbody></tbody>
+        </table>
+      </div>
+      <img
+        src="/demo/place-map.svg"
+        alt="Map: the restaurant is at the end of Harbour Road, by the water"
+        width="800"
+        height="560"
+        loading="lazy"
+      />
+    </section>
+  </main>
+
+  <bb-footer>
+    <div slot="brand">
+      <strong class="resto-brand">Lemon &amp; Salt</strong>
+      <p>Open since the crane stopped working.</p>
+    </div>
+    <bb-footer-group label="Eat">
+      <a href="#menu">Menu</a>
+      <a href="#book">Book a table</a>
+    </bb-footer-group>
+    <bb-footer-group label="Visit">
+      <a href="#find">Find us</a>
+      <a href="#pictures">Pictures</a>
+    </bb-footer-group>
+    <span slot="legal">2026 Lemon &amp; Salt</span>
+  </bb-footer>
+</div>

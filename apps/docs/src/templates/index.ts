@@ -32,6 +32,21 @@ export const templates: Block[] = [
     title: 'Chat app',
     what: 'Rooms and people, unread messages, search, members and somebody who writes back.',
   },
+  {
+    slug: 'project',
+    title: 'Project management',
+    what: 'Tasks on a board and in a calendar, each with steps and notes, and who has how much to do.',
+  },
+  {
+    slug: 'event',
+    title: 'Event',
+    what: 'Counts down to the day, with a programme to choose from, speakers and a ticket with a code.',
+  },
+  {
+    slug: 'restaurant',
+    title: 'Restaurant',
+    what: 'Menu with a filter, pictures, opening hours and a form to book a table.',
+  },
 ];
 
 /** The Starlight sidebar entries. */

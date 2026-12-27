@@ -1,0 +1,235 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+/* The bar stays at the top: a heading that is jumped to stops below it. */
+html {
+  scroll-padding-block-start: 6rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.fest {
+  overflow-x: clip;
+}
+.fest main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--bb-space-7) * 1.5);
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--bb-space-7) var(--bb-space-5);
+}
+/* Without a box of its own: the bar in it stays at the top of the whole page. */
+.fest-top {
+  display: contents;
+}
+.fest-brand {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.fest :is(h1, h2, h3) {
+  margin: 0;
+  text-wrap: balance;
+}
+.fest h1 {
+  font: var(--bb-text-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+}
+.fest main h2 {
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+.fest-hello {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--bb-space-5);
+  padding: var(--bb-space-7) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-accent) 12%, var(--bb-surface));
+  box-shadow: var(--bb-shadow-rest);
+  text-align: center;
+}
+.fest-hello h1 {
+  max-inline-size: 14ch;
+}
+.fest-hello p {
+  max-inline-size: 36rem;
+  margin: 0;
+  font-size: 1.2rem;
+}
+.fest-hello .fest-now {
+  font: var(--bb-text-title);
+  font-size: 2rem;
+}
+.fest-hello bb-sticker {
+  position: absolute;
+  inset: auto -1rem -2rem auto;
+}
+@media (width < 60rem) {
+  .fest-hello bb-sticker {
+    display: none;
+  }
+}
+.fest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bb-space-3);
+}
+.fest-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-4);
+}
+.fest-found {
+  margin-block: var(--bb-space-3) var(--bb-space-4);
+  color: var(--bb-ink-2);
+}
+.fest-programme {
+  display: grid;
+  gap: var(--bb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fest-programme li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--bb-space-2) var(--bb-space-4);
+  padding: var(--bb-space-4);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-surface);
+}
+.fest-programme li[data-mine] {
+  background: color-mix(in srgb, var(--bb-pink) 25%, var(--bb-surface));
+}
+.fest-programme time {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.fest-programme h3 {
+  font: var(--bb-text-title);
+  font-size: 1.15rem;
+}
+.fest-programme p {
+  margin: 0;
+  color: var(--bb-ink-2);
+}
+@media (width < 40rem) {
+  .fest-programme li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .fest-programme li > div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+.fest-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: var(--bb-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fest-people :is(li, bb-card) {
+  display: grid;
+}
+.fest-people img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.fest-people p {
+  margin: 0;
+}
+.fest-tickets {
+  padding: var(--bb-space-6) var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: color-mix(in srgb, var(--bb-butter) 25%, var(--bb-surface));
+  box-shadow: var(--bb-shadow-rest);
+}
+.fest-order {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+}
+.fest-order p {
+  margin-block: var(--bb-space-3) var(--bb-space-5);
+}
+.fest-order form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+}
+.fest-order bb-input {
+  inline-size: 100%;
+}
+.fest-order bb-button {
+  justify-self: start;
+}
+.fest-done:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--bb-space-5);
+}
+.fest-done:focus {
+  outline: none;
+}
+/* The block brings its own margins; the page has them already. */
+.fest .ticket {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0;
+}
+.fest .ticket h2 {
+  font: var(--bb-text-display);
+  font-size: clamp(2.25rem, 7vw, 3rem);
+  line-height: 1.05;
+}
+.fest .ticket-code {
+  --bb-bg: color-mix(in srgb, var(--bb-butter) 25%, var(--bb-surface));
+}
+.fest-place {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--bb-space-6);
+  align-items: start;
+}
+.fest-place img {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-rest);
+}
+.fest-place h2 {
+  margin-block-end: var(--bb-space-4);
+}
+.fest-person h3 {
+  font: var(--bb-text-label);
+}
+.fest-person ul {
+  margin: var(--bb-space-2) 0 0;
+  padding-inline-start: 1.2em;
+}

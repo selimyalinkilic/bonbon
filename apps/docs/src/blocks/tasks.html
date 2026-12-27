@@ -1,0 +1,34 @@
+<section class="tasks">
+  <header>
+    <div>
+      <h1>Spring roast</h1>
+      <p role="status">1 of 6 tasks are done</p>
+    </div>
+    <bb-avatar-group label="Team" size="sm">
+      <bb-avatar name="Maya Chen" src="/demo/person-1.svg"></bb-avatar>
+      <bb-avatar name="Ada Park" src="/demo/person-2.svg"></bb-avatar>
+      <bb-avatar name="Leo Novak" src="/demo/person-3.svg"></bb-avatar>
+    </bb-avatar-group>
+    <bb-button class="tasks-new" size="sm"
+      ><bb-icon slot="start" name="plus" size="sm"></bb-icon>New task</bb-button
+    >
+  </header>
+  <bb-board label="Spring roast">
+    <bb-board-column heading="To do" value="todo" data-accent="butter"></bb-board-column>
+    <bb-board-column heading="Doing" value="doing" limit="2" data-accent="sky"></bb-board-column>
+    <bb-board-column heading="Done" value="done" data-accent="mint"></bb-board-column>
+  </bb-board>
+  <bb-dialog size="sm">
+    <h2 slot="heading">New task</h2>
+    <form>
+      <bb-input name="title" label="What is to do?" required></bb-input>
+      <bb-select name="who" label="Who does it?" value="Maya Chen">
+        <bb-option value="Maya Chen">Maya Chen</bb-option>
+        <bb-option value="Ada Park">Ada Park</bb-option>
+        <bb-option value="Leo Novak">Leo Novak</bb-option>
+      </bb-select>
+      <bb-checkbox name="urgent" value="yes">It cannot wait</bb-checkbox>
+      <bb-button type="submit">Add it</bb-button>
+    </form>
+  </bb-dialog>
+</section>

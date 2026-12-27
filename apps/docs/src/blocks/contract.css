@@ -1,0 +1,82 @@
+.contract {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-5);
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding: var(--bb-space-6) var(--bb-space-5);
+}
+.contract header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bb-space-3);
+}
+.contract h1 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.1;
+}
+.contract-text {
+  max-block-size: 16rem;
+  padding: var(--bb-space-5);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-surface);
+  box-shadow: var(--bb-shadow-rest);
+  line-height: 1.6;
+  overflow-y: auto;
+}
+.contract-text:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: 3px;
+}
+.contract h2 {
+  margin: 0;
+  font: var(--bb-text-title);
+  font-size: 1.15rem;
+}
+.contract p {
+  margin: var(--bb-space-1) 0 var(--bb-space-4);
+}
+.contract-text > :last-child {
+  margin-block-end: 0;
+}
+.contract form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+}
+.contract form[hidden] {
+  display: none;
+}
+.contract bb-signature {
+  --bb-signature-max-inline-size: none;
+}
+.contract-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--bb-space-3);
+}
+.contract figure {
+  margin: 0;
+}
+.contract figure:focus {
+  outline: none;
+}
+/* The signature is dark ink, so its paper stays light. */
+.contract img {
+  display: block;
+  box-sizing: border-box;
+  inline-size: min(100%, 24rem);
+  block-size: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-butter);
+}
+.contract figcaption {
+  margin-block-start: var(--bb-space-3);
+}
