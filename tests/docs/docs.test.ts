@@ -142,6 +142,7 @@ describe('every token is documented', () => {
     for (const path of [
       'editor/src/editor',
       'cropper/src/cropper',
+      'annotate/src/annotate',
       ...['bar-chart', 'line-chart', 'donut-chart', 'sparkline'].map(
         (name) => `charts/src/${name}`,
       ),

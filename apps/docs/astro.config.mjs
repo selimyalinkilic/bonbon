@@ -74,6 +74,7 @@ export default defineConfig({
             { slug: 'lightbox' },
             { slug: 'video' },
             { slug: 'cropper' },
+            { slug: 'annotate' },
             { slug: 'charts' },
             { slug: 'editor' },
             { slug: 'icons' },

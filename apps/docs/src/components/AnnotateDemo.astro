@@ -1,0 +1,22 @@
+---
+/** One demo of the annotator with its code. The script is only on this page. */
+import { Code } from '@astrojs/starlight/components';
+
+import { annotateDemos } from '../demos/annotate.ts';
+
+interface Props {
+  name: keyof typeof annotateDemos;
+}
+
+const html = annotateDemos[Astro.props.name];
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack annotate-demo not-content" set:html={html} />
+  <Code code={html} lang="html" title="Markup" />
+</div>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/annotate';
+</script>

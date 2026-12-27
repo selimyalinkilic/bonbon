@@ -72,6 +72,7 @@ Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https
 | [`@bonbon-ui/lightbox`](packages/lightbox) | Pictures and videos large over the page                |
 | [`@bonbon-ui/video`](packages/video)       | Video player around your own video element             |
 | [`@bonbon-ui/cropper`](packages/cropper)   | Cuts out a part of a picture                           |
+| [`@bonbon-ui/annotate`](packages/annotate) | Arrows, text and hidden parts on a picture             |
 | [`@bonbon-ui/email`](packages/email)       | Email components, templates and a renderer             |
 
 **Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
