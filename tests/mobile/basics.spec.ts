@@ -88,6 +88,7 @@ test.describe('simple components fit a phone', () => {
     'field-group',
     'empty-state',
     'tour',
+    'board',
     'timeline',
     'stat',
     'chat-bubble',

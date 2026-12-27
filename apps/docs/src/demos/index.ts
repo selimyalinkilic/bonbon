@@ -754,6 +754,21 @@ export const demos: Record<string, DemoDef> = {
   <bb-tour-step target="#demo-tour-new" heading="Start one" placement="right">It is saved while you type.</bb-tour-step>
 </bb-tour>`,
   },
+  'bb-board': {
+    stack: true,
+    html: `<bb-board label="Roastery">
+  <bb-board-column heading="To do" value="todo">
+    <div>Order beans from Huila</div>
+    <div>Fix the grinder<br><bb-badge size="sm" variant="error">Urgent</bb-badge></div>
+    <div>Call the baker</div>
+  </bb-board-column>
+  <bb-board-column heading="Doing" value="doing" limit="2" data-accent="mint">
+    <div>Roast batch 12</div>
+    <div>Print the labels</div>
+  </bb-board-column>
+  <bb-board-column heading="Done" value="done" data-accent="sky"></bb-board-column>
+</bb-board>`,
+  },
   'bb-timeline': {
     stack: true,
     html: `<bb-timeline label="Order" style="inline-size:min(100%,28rem)">

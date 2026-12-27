@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-board</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Board</h1>
+      <bb-board data-testid="work" label="Roastery">
+        <bb-board-column heading="To do" value="todo" data-testid="todo">
+          <div data-testid="beans">Order beans</div>
+          <div>Fix the grinder<br />It rattles<br />since Monday</div>
+          <div>Call the baker <button type="button" data-testid="call">Call</button></div>
+        </bb-board-column>
+        <bb-board-column
+          heading="Doing"
+          value="doing"
+          limit="2"
+          data-accent="mint"
+          data-testid="doing"
+        >
+          <div>Roast batch 12</div>
+          <div>Print labels</div>
+        </bb-board-column>
+        <bb-board-column heading="Done" value="done" data-accent="sky" data-testid="done">
+          <bb-button slot="footer" variant="ghost" size="sm">Add a card</bb-button>
+        </bb-board-column>
+      </bb-board>
+      <bb-board data-testid="fixed" label="Last week" disabled>
+        <bb-board-column heading="Sent"><div>24 parcels</div></bb-board-column>
+      </bb-board>
+    </main>
+  </body>
+</html>

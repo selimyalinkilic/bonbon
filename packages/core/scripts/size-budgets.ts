@@ -71,6 +71,7 @@ const COMPONENTS = [
   'alert',
   'avatar',
   'badge',
+  'board',
   'breadcrumbs',
   'button',
   'calendar',
@@ -145,6 +146,8 @@ const COMPONENTS = [
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   // bb-button is inside
   tour: 12 * KB,
+  // pointer, keyboard and announcements
+  board: 9 * KB,
   // bb-input is inside
   'time-picker': 12 * KB,
   // bb-drawer is inside
