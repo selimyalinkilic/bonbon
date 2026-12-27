@@ -44,7 +44,7 @@ export function Tasks() {
   const of = (state: string) => tasks.filter((task) => task.state === state);
   const cards = (state: string) =>
     of(state).map(({ id, title, who, tag }) => (
-      <div key={id} className="tasks-card">
+      <div key={id} className="tasks-card" role="group" aria-label={title}>
         <span>{title}</span>
         <div>
           {tag && (

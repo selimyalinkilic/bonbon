@@ -27,6 +27,10 @@ const pages = existsSync(root)
       .sort()
   : [];
 
+const templates = pages.flatMap(
+  (page) => /^\/templates\/preview\/([^/]+)\/$/.exec(page)?.[1] ?? [],
+);
+
 let server: Server;
 let base = '';
 test.beforeAll(async () => {
@@ -214,7 +218,7 @@ test('blocks: every one has its code for React and Vue', async ({ page }) => {
   const links = await page
     .locator('.blk-list a')
     .evaluateAll((all) => [...new Set(all.map((one) => one.getAttribute('href')!))]);
-  expect(links.length).toBeGreaterThan(25);
+  expect(links.length).toBeGreaterThan(33);
   for (const link of links) {
     await page.goto(`${base}${link}`, { waitUntil: 'commit' });
     await expect(page.locator('pre[data-language="tsx"]')).toContainText('export function');
@@ -305,7 +309,7 @@ const problems = async (page: Page): Promise<string[]> => {
 };
 
 test('templates: the code to copy is whole and one script', async ({ page }) => {
-  for (const name of ['landing', 'store', 'admin', 'blog', 'portfolio', 'chat']) {
+  for (const name of templates) {
     await page.goto(`${base}/templates/${name}/`);
     const code = (type: string) =>
       page
@@ -332,7 +336,7 @@ test('templates: the code to copy is whole and one script', async ({ page }) => 
 });
 
 test('templates: everything is inside a landmark', async ({ page }) => {
-  for (const name of ['landing', 'store', 'admin', 'blog', 'portfolio', 'chat']) {
+  for (const name of templates) {
     await page.goto(`${base}/templates/preview/${name}/`, { waitUntil: 'networkidle' });
     const { violations } = await new AxeBuilder({ page }).withRules(['region']).analyze();
     expect(
@@ -535,6 +539,168 @@ test('template admin: search, pages, sorting, packing and every part of the menu
     await expect(page.locator('h1:visible')).toBeFocused();
     expect(await problems(page), name).toEqual([]);
   }
+});
+
+test('template restaurant: the menu without meat, the Thursday and a table', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // A Monday: nobody is there.
+  await page.clock.setFixedTime('2027-01-04T12:00:00');
+  await page.goto(`${base}/templates/preview/restaurant/`, { waitUntil: 'networkidle' });
+  await expect(page.getByText('Closed now, see you tomorrow')).toBeVisible();
+  await expect(page.getByRole('row', { name: 'Monday, today Closed' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Mains' }).click();
+  await expect(page.getByText('Sea bream', { exact: true })).toBeVisible();
+  await page.getByRole('switch').click();
+  await expect(page.getByText('Sea bream', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Pasta of the day')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Book a Thursday' }).click();
+  await expect(page.locator('.booking bb-date-picker')).toHaveJSProperty('value', '2027-01-07');
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+  await page.keyboard.type('Maya Chen');
+  await page.getByRole('textbox', { name: 'Phone' }).fill('7400123456');
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Book the table' }).click();
+  await expect(page.getByText('Thursday, January 7 at 19:00, for 2.')).toBeVisible();
+
+  await page.locator('.resto-pictures a').last().click();
+  await expect(page.locator('.resto-pictures').getByRole('dialog')).toContainText('Lemon tart');
+  await page.keyboard.press('Escape');
+
+  // An hour before it opens, and a Sunday after it closed.
+  await page.clock.setFixedTime('2027-01-08T16:00:00');
+  await page.reload();
+  await expect(page.getByText('Opens today at 17:00')).toBeVisible();
+  await page.clock.setFixedTime('2027-01-10T21:30:00');
+  await page.reload();
+  await expect(page.getByText('Closed now, see you on Tuesday')).toBeVisible();
+});
+
+test('template event: my day, a speaker and a ticket', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.setFixedTime('2027-01-04T12:00:00');
+  await page.goto(`${base}/templates/preview/event/`, { waitUntil: 'networkidle' });
+  await expect(page.getByText('Saturday, February 6, from nine to five')).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveAccessibleName(/32 days/);
+
+  const rows = page.locator('.fest-programme li');
+  await expect(rows).toHaveCount(8);
+  await page.getByRole('radio', { name: 'My day' }).click();
+  await expect(page.getByText('Your day is still empty')).toBeVisible();
+  await page.getByRole('radio', { name: 'Garden' }).click();
+  await expect(rows).toHaveCount(4);
+  const heart = page.getByRole('button', { name: 'Put Lunch and a swim into my day' });
+  await heart.click();
+  await expect(heart).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('radio', { name: 'My day' }).click();
+  await expect(rows).toHaveCount(1);
+  await heart.click();
+  await expect(page.getByText('Your day is still empty')).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'My day' })).toBeFocused();
+
+  await page.getByRole('button', { name: 'More about Leo Novak' }).click();
+  await expect(page.locator('.fest-person')).toContainText('14:30, Draw your own label (Garden)');
+  expect(await problems(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('radio', { name: /breakfast/ }).click();
+  await page.getByRole('textbox', { name: 'Name on the ticket' }).fill('Ada Park');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com');
+  await page.getByRole('button', { name: 'Pay $36' }).click();
+  const ticket = page.locator('.ticket');
+  await expect(ticket).toContainText('With breakfast');
+  await expect(ticket).toContainText('Saturday, February 6');
+  await expect(ticket).toContainText('Ada Park');
+  const code = await ticket.locator('code').textContent();
+  await expect(ticket.locator('bb-qr-code')).toHaveJSProperty(
+    'value',
+    `https://example.com/ticket/${code}`,
+  );
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Get another one' }).click();
+  await expect(page.getByRole('button', { name: 'Pay $24' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Name on the ticket' })).toHaveValue('');
+});
+
+test('template project: move, search, change, add and delete a task', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.setFixedTime('2027-01-13T12:00:00');
+  await page.goto(`${base}/templates/preview/project/`, { waitUntil: 'networkidle' });
+  const column = (value: string) => page.locator(`[value="${value}"] .proj-card`);
+  await expect(column('todo')).toHaveCount(3);
+  await expect(page.getByText('Jan 12, late')).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+
+  // Moved while the search hides the others: they keep their places.
+  await page.getByRole('searchbox').fill('label');
+  await expect(page.getByText('1 of 8 tasks')).toBeVisible();
+  await page.locator('[value="todo"] [part~="handle"]').focus();
+  for (const key of ['Space', 'ArrowRight', 'Space']) await page.keyboard.press(key);
+  await expect(column('doing')).toHaveText(/Write the label/);
+  await expect(page.locator('[value="doing"] [part~="handle"]')).toBeFocused();
+  await page.getByRole('searchbox').fill('');
+  await expect(column('todo')).toHaveCount(2);
+  await expect(column('doing')).toHaveCount(3);
+
+  await expect(
+    page.getByRole('button', { name: 'Move Price for the big bag', exact: true }),
+  ).toBeVisible();
+
+  // A drag with the mouse does not open the task, a click does.
+  const card = (await column('check').boundingBox())!;
+  const goal = (await column('done').first().boundingBox())!;
+  await page.mouse.move(card.x + 60, card.y + card.height - 8);
+  await page.mouse.down();
+  await page.mouse.move(goal.x + 60, goal.y + 10, { steps: 8 });
+  await page.mouse.up();
+  await expect(column('done')).toHaveCount(3);
+  const task = page.locator('.proj-task');
+  await expect(task).toHaveJSProperty('open', false);
+
+  await page.getByRole('button', { name: 'Order beans from Huila', exact: true }).click();
+  await expect(task).toContainText('Last year they were late.');
+  await task.getByRole('checkbox').nth(1).click();
+  await expect(task.locator('bb-progress')).toHaveJSProperty('value', 2);
+  await page.getByRole('textbox', { name: 'Write a note' }).fill('Done, on Friday.');
+  await task.getByRole('button', { name: 'Send' }).click();
+  await expect(task.locator('.proj-notes li')).toHaveCount(2);
+  await page.getByRole('combobox', { name: 'Where it stands' }).click();
+  await page.getByRole('option', { name: 'To check' }).click();
+  await expect(column('check')).toContainText('2/3');
+  expect(await problems(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'New task' }).click();
+  await page.getByRole('textbox', { name: 'What is to do?' }).fill('Call the baker');
+  await page.getByRole('textbox', { name: 'Until when?' }).fill('1/20/2027');
+  await page.getByRole('button', { name: 'Add it' }).click();
+  await expect(column('todo').last()).toContainText('Call the baker');
+
+  await page.getByRole('link', { name: 'Calendar' }).click();
+  await expect(page.getByRole('heading', { name: 'Calendar' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'January 2027' })).toBeVisible();
+  const day = page.locator('.proj-days li:not([data-other])');
+  await expect(day).toHaveCount(31);
+  await expect(day.nth(19)).toContainText('Call the baker');
+  await expect(day.nth(12)).toHaveAttribute('data-today');
+  expect(await problems(page)).toEqual([]);
+  await day.nth(19).getByRole('button').click();
+  await page.getByRole('button', { name: 'Delete the task' }).click();
+  await expect(page.getByText('Call the baker is deleted').first()).toBeVisible();
+  await expect(day.nth(19).getByRole('button')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Month after' }).click();
+  await expect(page.getByRole('heading', { name: 'February 2027' })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.getByText('Nothing is due this month.')).toBeVisible();
+  await page.getByRole('button', { name: 'Today' }).click();
+  await expect(day.filter({ visible: true }).first()).toContainText('7 January, Thursday');
+
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: 'Team' }).click();
+  await expect(page.locator('.proj-team li')).toHaveCount(4);
+  expect(await problems(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Show on the board: Omar Haddad' }).click();
+  await expect(page.getByText('2 of 8 tasks')).toBeVisible();
 });
 
 test('templates: a page scrolls inside its frame', async ({ page }) => {

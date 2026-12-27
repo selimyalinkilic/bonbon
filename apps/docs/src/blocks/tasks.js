@@ -20,6 +20,9 @@ const form = tasks.querySelector('form');
 const add = ({ state, title, who, tag }) => {
   const card = document.createElement('div');
   card.className = 'tasks-card';
+  // The handle that moves the card is named after it.
+  card.role = 'group';
+  card.ariaLabel = title;
   const name = document.createElement('span');
   name.textContent = title;
   const line = document.createElement('div');

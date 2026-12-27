@@ -1,0 +1,321 @@
+body {
+  margin: 0;
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font: var(--bb-text-body);
+}
+.proj {
+  display: flex;
+  min-block-size: 100dvh;
+}
+/* The menu stays while the page beside it scrolls. */
+.proj > bb-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  block-size: 100dvh;
+}
+.proj-brand {
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.proj-page {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--bb-space-5);
+}
+.proj-page > header {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-4);
+}
+.proj-page > header bb-progress {
+  flex: 1;
+  max-inline-size: 22rem;
+  min-inline-size: 0;
+}
+.proj-new {
+  margin-inline-start: auto;
+}
+.proj :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.proj h1 {
+  margin-block: var(--bb-space-5) var(--bb-space-4);
+  font: var(--bb-text-title);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.15;
+}
+.proj h1:focus {
+  outline: none;
+}
+.proj h3 {
+  font: var(--bb-text-title);
+  font-size: 1.15rem;
+}
+.proj-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--bb-space-4);
+}
+.proj-tools > * {
+  flex: 1 1 14rem;
+}
+/* The shadow of the search counts, that of the choice does not. */
+.proj-tools bb-select {
+  margin-block-end: var(--bb-space-1);
+}
+@media (width >= 48rem) {
+  .proj-tools > * {
+    max-inline-size: 18rem;
+  }
+}
+.proj .proj-found {
+  margin-block: var(--bb-space-3);
+  color: var(--bb-ink-2);
+}
+.proj bb-board {
+  --bb-board-column-size: 14rem;
+}
+.proj-card {
+  display: grid;
+  gap: var(--bb-space-3);
+}
+/* The title is a button that looks like text; a press anywhere on the card does the same. */
+.proj-card button {
+  padding: 0;
+  border: 0;
+  border-radius: var(--bb-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.proj button:focus-visible {
+  outline: 3px solid var(--bb-ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .proj-card button:hover {
+    text-decoration: underline;
+  }
+}
+.proj-card div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bb-space-2);
+}
+.proj-card small {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-1);
+}
+.proj-card bb-avatar {
+  margin-inline-start: auto;
+}
+.proj-month {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-2);
+  margin-block-end: var(--bb-space-4);
+}
+.proj-month h2 {
+  margin-inline-end: auto;
+  font: var(--bb-text-title);
+  font-size: 1.35rem;
+}
+.proj-week,
+.proj-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.proj-week {
+  padding-block-end: var(--bb-space-2);
+  color: var(--bb-ink-2);
+  text-align: center;
+}
+.proj-days {
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-lg);
+  background: var(--bb-surface);
+  box-shadow: var(--bb-shadow-rest);
+  list-style: none;
+  overflow: hidden;
+}
+.proj-days li {
+  display: grid;
+  align-content: start;
+  gap: var(--bb-space-1);
+  min-block-size: 6.5rem;
+  padding: var(--bb-space-2);
+  border-block-start: 1px solid color-mix(in srgb, var(--bb-line) 25%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--bb-line) 25%, transparent);
+}
+.proj-days li:nth-child(-n + 7) {
+  border-block-start: 0;
+}
+.proj-days li:nth-child(7n + 1) {
+  border-inline-start: 0;
+}
+.proj-days li[data-other] {
+  background: var(--bb-bg);
+  color: var(--bb-ink-2);
+}
+.proj-days time {
+  justify-self: start;
+  min-inline-size: 1.75em;
+  border-radius: var(--bb-radius-pill);
+  line-height: 1.75;
+  text-align: center;
+}
+.proj-days [data-today] time {
+  background: var(--bb-ink);
+  color: var(--bb-bg);
+  font-weight: 700;
+}
+.proj-days time span {
+  display: none;
+}
+.proj-days button {
+  padding: var(--bb-space-1) var(--bb-space-2);
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-butter);
+  color: var(--bb-on-pastel);
+  font: var(--bb-text-label);
+  font-size: 0.8125rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.proj-days button[data-state='doing'] {
+  background: var(--bb-sky);
+}
+.proj-days button[data-state='check'] {
+  background: var(--bb-peach);
+}
+.proj-days button[data-state='done'] {
+  background: var(--bb-mint);
+}
+.proj-free {
+  display: none;
+}
+/* On a narrow screen the month is a list of the days that have something. */
+@media (width < 56rem) {
+  .proj-week,
+  .proj-days li:not([data-full]),
+  .proj-days li[data-other] {
+    display: none;
+  }
+  .proj-days {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-days li {
+    min-block-size: 0;
+    padding: var(--bb-space-3) var(--bb-space-4);
+    border-inline-start: 0;
+  }
+  .proj-days li:nth-child(n) {
+    border-block-start: 1px solid color-mix(in srgb, var(--bb-line) 25%, transparent);
+  }
+  .proj-days time {
+    padding-inline: var(--bb-space-2);
+  }
+  .proj-days time span {
+    display: inline;
+  }
+  .proj-days button {
+    min-block-size: 2.75rem;
+    font-size: 1rem;
+  }
+  .proj-days:not([data-full]) {
+    display: none;
+  }
+  .proj-days:not([data-full]) + .proj-free {
+    display: block;
+  }
+}
+.proj-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--bb-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proj-team > li,
+.proj-team bb-card {
+  display: grid;
+}
+.proj-who {
+  display: flex;
+  align-items: center;
+  gap: var(--bb-space-3);
+  margin-block-end: var(--bb-space-4);
+}
+.proj-who h2 {
+  color: var(--bb-ink);
+  font: var(--bb-text-title);
+  font-size: 1.25rem;
+}
+.proj-team bb-button {
+  margin-block-start: var(--bb-space-4);
+}
+.proj-detail,
+.proj-add form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bb-space-4);
+}
+:is(.proj-detail, .proj-add form) > :is(bb-select, bb-input, bb-textarea, bb-date-picker) {
+  inline-size: 100%;
+}
+.proj-add bb-button {
+  justify-self: start;
+}
+.proj-steps,
+.proj-steps > div {
+  display: grid;
+  gap: var(--bb-space-3);
+}
+.proj-steps[hidden] {
+  display: none;
+}
+.proj-notes {
+  display: grid;
+  gap: var(--bb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proj-notes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--bb-space-3);
+}
+.proj-notes p {
+  overflow-wrap: anywhere;
+}
+.proj-detail form {
+  display: flex;
+  align-items: end;
+  gap: var(--bb-space-3);
+}
+.proj-detail form bb-textarea {
+  flex: 1;
+  min-inline-size: 0;
+}
+.proj-detail form bb-button {
+  margin-block-end: var(--bb-space-2);
+}
+/* The sidebar is a drawer on small screens; this button opens it. */
+@media (width >= 48rem) {
+  .proj-menu {
+    display: none;
+  }
+}

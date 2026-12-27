@@ -106,7 +106,13 @@ const submit = (event: Event) => {
         :limit="limit"
         :data-accent="accent"
       >
-        <div v-for="{ id, title, who, tag } in tasks" :key="id" class="tasks-card">
+        <div
+          v-for="{ id, title, who, tag } in tasks"
+          :key="id"
+          class="tasks-card"
+          role="group"
+          :aria-label="title"
+        >
           <span>{{ title }}</span>
           <div>
             <BbBadge v-if="tag" size="sm" :variant="tag === 'Urgent' ? 'error' : 'neutral'">
