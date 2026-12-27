@@ -109,14 +109,14 @@ export const styles = css`
     outline-offset: 6px;
   }
   .mark[data-chosen] {
-    outline: 2px dashed var(--bb-on-pastel);
+    outline: 2px solid white;
   }
-  /* White between the dashes, so that they are seen on a dark picture. */
+  /* Dark dashes over the white line: one of them is seen on every picture. */
   .mark[data-chosen]::before {
     content: '';
     position: absolute;
     inset: -8px;
-    border: 2px solid white;
+    border: 2px dashed var(--bb-on-pastel);
     border-radius: inherit;
   }
   .mark:focus-visible {
