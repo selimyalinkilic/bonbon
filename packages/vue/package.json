@@ -25,6 +25,7 @@
     "./dist/editor/*",
     "./dist/lightbox/*",
     "./dist/video/*",
+    "./dist/cropper/*",
     "./dist/charts/*"
   ],
   "main": "./dist/index.js",
@@ -45,6 +46,10 @@
     "./video": {
       "types": "./dist/video/index.d.ts",
       "default": "./dist/video/index.js"
+    },
+    "./cropper": {
+      "types": "./dist/cropper/index.d.ts",
+      "default": "./dist/cropper/index.js"
     },
     "./charts": {
       "types": "./dist/charts/index.d.ts",
@@ -70,6 +75,7 @@
   },
   "peerDependencies": {
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -78,6 +84,7 @@
   },
   "devDependencies": {
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
@@ -91,6 +98,9 @@
   },
   "peerDependenciesMeta": {
     "@bonbon-ui/charts": {
+      "optional": true
+    },
+    "@bonbon-ui/cropper": {
       "optional": true
     },
     "@bonbon-ui/editor": {

@@ -12,7 +12,7 @@ import { compile } from 'svelte/compiler';
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
 
-const folders = ['generated', 'editor', 'lightbox', 'video', 'charts'].map((name) => {
+const folders = ['generated', 'editor', 'lightbox', 'video', 'cropper', 'charts'].map((name) => {
   const from = join(root, 'src', name);
   const components = readdirSync(from).filter((f) => f.endsWith('.svelte'));
   if (components.length === 0) throw new Error(`No .svelte files in ${name}; run codegen first.`);

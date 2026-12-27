@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/tokens": "workspace:*",

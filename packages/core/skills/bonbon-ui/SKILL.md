@@ -148,6 +148,7 @@ Per framework:
 - `bb-rich-text` (`@bonbon-ui/editor/rich-text`): Viewer for the JSON of bb-editor that never writes foreign HTML.
 - `bb-lightbox` (`@bonbon-ui/lightbox`): Opens the pictures and videos behind its links in a modal viewer, with slideshow, zoom, thumbnails and full screen; without script the links still work.
 - `bb-video` (`@bonbon-ui/video`): Gives a native video the same controls in every browser: position, volume, captions, speed, full screen; without script the browser shows its own.
+- `bb-cropper` (`@bonbon-ui/cropper`): Cuts out a part of the picture inside it, with a frame to drag, zoom, turning and flipping; `toBlob()` gives the result as a file.
 - `bb-bar-chart` (`@bonbon-ui/charts/bar-chart`): Bar chart from a table or from data, standing or lying, grouped or stacked.
 - `bb-donut-chart` (`@bonbon-ui/charts/donut-chart`): Donut or pie chart from a table or from data, with the parts and their shares beside it.
 - `bb-line-chart` (`@bonbon-ui/charts/line-chart`): Line chart from a table or from data, straight or smooth, with or without an area.
@@ -267,6 +268,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-rich-text`       | `idle`, `invalid`                           |
 | `bb-lightbox`        | `open`, `closed`                            |
 | `bb-video`           | `idle`, `active`, `complete`, `invalid`     |
+| `bb-cropper`         | `loading`, `idle`, `active`, `invalid`      |
 | `bb-bar-chart`       | `idle`                                      |
 | `bb-donut-chart`     | `idle`                                      |
 | `bb-line-chart`      | `idle`                                      |

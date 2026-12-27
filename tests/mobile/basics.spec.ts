@@ -83,6 +83,7 @@ test.describe('simple components fit a phone', () => {
     'theme-toggle',
     'editor',
     'video',
+    'cropper',
     'time-picker',
     'sidebar',
     'field-group',

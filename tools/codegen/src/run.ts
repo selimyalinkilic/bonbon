@@ -28,7 +28,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..', '..');
 
 /** Packages beside the core, each with elements of its own. */
-export const EXTRAS = ['editor', 'lightbox', 'video', 'charts'] as const;
+export const EXTRAS = ['editor', 'lightbox', 'video', 'cropper', 'charts'] as const;
 export type Extra = (typeof EXTRAS)[number];
 
 export function emitTarget(target: Target, elements: ElementModel[], extra?: Extra): Files {

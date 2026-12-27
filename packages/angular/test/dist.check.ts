@@ -11,6 +11,7 @@ for (const [folder, least] of [
   ['editor', 1],
   ['lightbox', 0],
   ['video', 0],
+  ['cropper', 0],
   ['charts', 0],
 ] as const) {
   const dir = new URL(`../dist/${folder}/`, import.meta.url);
