@@ -150,6 +150,8 @@ Per framework:
 - `bb-video` (`@bonbon-ui/video`): Gives a native video the same controls in every browser: position, volume, captions, speed, full screen; without script the browser shows its own.
 - `bb-cropper` (`@bonbon-ui/cropper`): Cuts out a part of the picture inside it, with a frame to drag, zoom, turning and flipping; `toBlob()` gives the result as a file.
 - `bb-annotate` (`@bonbon-ui/annotate`): Marks up the picture inside it with arrows, boxes, circles, a pen, text and numbers, and hides parts of it; `toBlob()` gives the result as a file, `marks` keeps it editable.
+- `bb-form-builder` (`@bonbon-ui/form-builder`): Editor in which people build a form from fields by clicking or dragging; its value is JSON that `bb-form-view` shows.
+- `bb-form-view` (`@bonbon-ui/form-builder/form-view`): Shows the form that `bb-form-builder` made; `bb-submit` brings the answers once they are valid.
 - `bb-bar-chart` (`@bonbon-ui/charts/bar-chart`): Bar chart from a table or from data, standing or lying, grouped or stacked.
 - `bb-donut-chart` (`@bonbon-ui/charts/donut-chart`): Donut or pie chart from a table or from data, with the parts and their shares beside it.
 - `bb-line-chart` (`@bonbon-ui/charts/line-chart`): Line chart from a table or from data, straight or smooth, with or without an area.
@@ -271,6 +273,8 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-video`           | `idle`, `active`, `complete`, `invalid`     |
 | `bb-cropper`         | `loading`, `idle`, `active`, `invalid`      |
 | `bb-annotate`        | `loading`, `idle`, `active`, `invalid`      |
+| `bb-form-builder`    | `idle`, `active`                            |
+| `bb-form-view`       | `idle`, `loading`, `invalid`                |
 | `bb-bar-chart`       | `idle`                                      |
 | `bb-donut-chart`     | `idle`                                      |
 | `bb-line-chart`      | `idle`                                      |

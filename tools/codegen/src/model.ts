@@ -169,6 +169,8 @@ const PACKAGES: Record<string, string> = {
   video: '@bonbon-ui/video',
   cropper: '@bonbon-ui/cropper',
   annotate: '@bonbon-ui/annotate',
+  'form-builder': '@bonbon-ui/form-builder',
+  'form-view': '@bonbon-ui/form-builder/form-view',
   'bar-chart': '@bonbon-ui/charts/bar-chart',
   'line-chart': '@bonbon-ui/charts/line-chart',
   'donut-chart': '@bonbon-ui/charts/donut-chart',

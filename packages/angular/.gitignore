@@ -3,6 +3,7 @@ src/editor/
 src/lightbox/
 src/video/
 src/annotate/
+src/form-builder/
 src/cropper/
 ide/
 src/charts/

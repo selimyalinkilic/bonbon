@@ -1,0 +1,42 @@
+---
+/** The builder, and below it the form that comes out with the answers it gives. */
+import { eventForm } from '../demos/form-builder.ts';
+
+const value = JSON.stringify(eventForm);
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack not-content form-try">
+    <bb-form-builder label="Your form" value={value}></bb-form-builder>
+  </div>
+  <div class="bb-demo bb-demo--stack not-content form-out">
+    <bb-form-view value={value}></bb-form-view>
+    <pre role="status" tabindex="0" hidden></pre>
+  </div>
+</div>
+
+<style is:global>
+  .form-out pre {
+    max-inline-size: 100%;
+    margin: 0;
+    overflow: auto;
+    font: var(--bb-text-code);
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/form-builder';
+
+  const builder = document.querySelector('.form-try bb-form-builder')!;
+  const view = document.querySelector('.form-out bb-form-view')!;
+  const out = document.querySelector<HTMLElement>('.form-out pre')!;
+  builder.addEventListener('change', () => {
+    view.value = builder.value;
+    out.hidden = true;
+  });
+  view.addEventListener('bb-submit', (event) => {
+    out.hidden = false;
+    out.textContent = JSON.stringify((event as CustomEvent).detail.answers, null, 2);
+  });
+</script>

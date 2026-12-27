@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-form-builder</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/form-builder.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px">
+      <h1>Form builder</h1>
+      <form id="page">
+        <bb-form-builder data-testid="builder" name="form"></bb-form-builder>
+      </form>
+      <bb-form-view
+        data-testid="view"
+        value='{"title":"Order","submit":"Order now","fields":[{"name":"who","type":"text","label":"Your name","required":true},{"name":"how","type":"radio","label":"How do you get it?","help":"Both are free.","options":["Pick up","Deliver"],"required":true},{"name":"street","type":"text","label":"Street","required":true,"showIf":{"field":"how","is":"Deliver"}},{"name":"extras","type":"checks","label":"Extras","options":["Paper","Bow"],"required":true},{"name":"count","type":"number","label":"How many?","min":1,"max":9},{"name":"color","type":"select","label":"Color","options":["Red","Blue"],"required":true},{"name":"terms","type":"checkbox","label":"I agree","required":true}]}'
+      ></bb-form-view>
+    </main>
+  </body>
+</html>

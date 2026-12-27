@@ -65,15 +65,16 @@ Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https
 
 **Add when you need it**
 
-| Package                                    | What it is                                             |
-| ------------------------------------------ | ------------------------------------------------------ |
-| [`@bonbon-ui/editor`](packages/editor)     | Rich text editor and viewer; JSON content, no raw HTML |
-| [`@bonbon-ui/charts`](packages/charts)     | Bar, line, donut and spark charts                      |
-| [`@bonbon-ui/lightbox`](packages/lightbox) | Pictures and videos large over the page                |
-| [`@bonbon-ui/video`](packages/video)       | Video player around your own video element             |
-| [`@bonbon-ui/cropper`](packages/cropper)   | Cuts out a part of a picture                           |
-| [`@bonbon-ui/annotate`](packages/annotate) | Arrows, text and hidden parts on a picture             |
-| [`@bonbon-ui/email`](packages/email)       | Email components, templates and a renderer             |
+| Package                                            | What it is                                             |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| [`@bonbon-ui/editor`](packages/editor)             | Rich text editor and viewer; JSON content, no raw HTML |
+| [`@bonbon-ui/charts`](packages/charts)             | Bar, line, donut and spark charts                      |
+| [`@bonbon-ui/lightbox`](packages/lightbox)         | Pictures and videos large over the page                |
+| [`@bonbon-ui/video`](packages/video)               | Video player around your own video element             |
+| [`@bonbon-ui/cropper`](packages/cropper)           | Cuts out a part of a picture                           |
+| [`@bonbon-ui/annotate`](packages/annotate)         | Arrows, text and hidden parts on a picture             |
+| [`@bonbon-ui/form-builder`](packages/form-builder) | People build a form; you show it and check the answers |
+| [`@bonbon-ui/email`](packages/email)               | Email components, templates and a renderer             |
 
 **Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
 
