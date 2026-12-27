@@ -105,6 +105,11 @@ export const flows: Record<string, Flow> = {
       await expect(title).toHaveCount(0);
       await page.getByRole('link', { name: 'All stories' }).click();
       await expect(cards.first()).toBeInViewport();
+      // The button of the bar works in a story as well.
+      await cards.first().getByRole('link').click();
+      await expect(list).toBeHidden();
+      await page.getByRole('link', { name: 'Subscribe' }).click();
+      await expect(page.getByRole('heading', { name: 'One letter a month' })).toBeInViewport();
     },
   },
   portfolio: {

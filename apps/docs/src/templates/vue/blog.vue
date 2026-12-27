@@ -229,7 +229,7 @@ const read = async (story: Story) => {
 };
 // The links of the bar and of the footer lead to the first page.
 const back = async (event: MouseEvent) => {
-  const link = (event.target as Element).closest('a[href^="#"]');
+  const link = (event.target as Element).closest('[href^="#"]');
   const id = link?.getAttribute('href')?.slice(1);
   const place = id && list.value?.querySelector(`[id="${id}"]`);
   if (!place || !open.value) return;
