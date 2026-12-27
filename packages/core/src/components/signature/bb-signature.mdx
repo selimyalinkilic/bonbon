@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-signature.stories';
+
+<Meta of={Stories} />
+
+# Signature
+
+A box to sign in with a finger, a pen or the mouse, or by typing the name.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** keep the field for the name: it is the way to sign for people who cannot draw.
+**Don't:** take the picture for proof of who signed.
+
+The value is the address of an SVG picture, so it fits into `<img src>` and is sharp in every size. `toBlob()` gives a PNG. A value that is set is drawn again; only its lines and the name are read, never markup.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute              | Values                 |
+| ---------------------- | ---------------------- |
+| `value`                | address of the picture |
+| `label`                | text                   |
+| `no-typing`            | boolean                |
+| `name`                 | text                   |
+| `required`, `disabled` | boolean                |
+
+Events: `input`, `change`. Methods: `clear()`, `toBlob(scale)`. `data-state` is `idle`, `active` while drawing, `complete` or `invalid`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__label`, `x__pad`, `x__undo`, `x__clear`, `x__name`, `x__error`.
+
+## Accessibility
+
+The box is an image that says whether it is signed. Undo and clear keep the focus when there is nothing left to do.
+
+## Motion
+
+None; the ink follows the pointer.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

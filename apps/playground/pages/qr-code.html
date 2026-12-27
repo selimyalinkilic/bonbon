@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-qr-code</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>QR code</h1>
+      <bb-qr-code data-testid="code" value="https://example.com"></bb-qr-code>
+      <bb-qr-code data-testid="logo" value="https://example.com" label="Menu" look="round" framed
+        ><img
+          alt=""
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Ccircle cx='4.5' cy='4.5' r='4.5'/%3E%3C/svg%3E"
+      /></bb-qr-code>
+    </main>
+  </body>
+</html>

@@ -792,6 +792,40 @@ export const demos: Record<string, DemoDef> = {
       },
     ],
   },
+  'bb-hover-card': {
+    html: `<div>Roasted by
+  <bb-hover-card>
+    <a slot="trigger" href="#live-demo">Maya Lin</a>
+    <div style="display:flex;gap:12px;align-items:center">
+      <bb-avatar name="Maya Lin"></bb-avatar>
+      <div><strong>Maya Lin</strong><br>Head roaster since 2019</div>
+    </div>
+    <p style="margin:12px 0">Likes light roasts and answers questions about grinders.</p>
+    <bb-button size="sm">Follow</bb-button>
+  </bb-hover-card> in small batches.</div>`,
+  },
+  'bb-countdown': {
+    html: `<bb-countdown label="Sale ends in" seconds="273906"></bb-countdown>`,
+    more: [
+      {
+        title: 'Something at the end',
+        html: `<bb-countdown seconds="10" units="minutes seconds" size="lg" data-accent="peach">
+  <strong>The shop is open!</strong>
+</bb-countdown>`,
+      },
+    ],
+  },
+  'bb-signature': {
+    stack: true,
+    html: `<bb-signature label="Your signature" name="signature" required></bb-signature>`,
+  },
+  'bb-qr-code': {
+    html: `<bb-qr-code value="https://example.com/menu" label="QR code: the menu" framed></bb-qr-code>
+<bb-qr-code value="https://example.com/menu" label="QR code: the menu" look="round" framed></bb-qr-code>
+<bb-qr-code value="https://example.com/menu" label="QR code: the menu" look="round" framed>
+  <img src="/demo/work-moon.svg" alt="">
+</bb-qr-code>`,
+  },
   'bb-timeline': {
     stack: true,
     html: `<bb-timeline label="Order" style="inline-size:min(100%,28rem)">

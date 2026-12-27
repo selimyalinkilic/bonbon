@@ -88,6 +88,7 @@ const COMPONENTS = [
   'compare',
   'context-menu',
   'copy-button',
+  'countdown',
   'country-select',
   'date-picker',
   'dialog',
@@ -98,6 +99,7 @@ const COMPONENTS = [
   'field-group',
   'file-drop',
   'footer',
+  'hover-card',
   'icon',
   'indicator',
   'input',
@@ -115,6 +117,7 @@ const COMPONENTS = [
   'pin-input',
   'popover',
   'progress',
+  'qr-code',
   'radio',
   'range-slider',
   'rating',
@@ -122,6 +125,7 @@ const COMPONENTS = [
   'segmented',
   'select',
   'sidebar',
+  'signature',
   'skeleton',
   'slider',
   'sortable',
@@ -151,6 +155,8 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   board: 9 * KB,
   // position, volume, speed and the waveform
   audio: 8 * KB,
+  // drawing, a typed name and the form
+  signature: 7 * KB,
   // bb-input is inside
   'time-picker': 12 * KB,
   // bb-drawer is inside

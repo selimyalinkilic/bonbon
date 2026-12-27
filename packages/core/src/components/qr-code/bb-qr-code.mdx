@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-qr-code.stories';
+
+<Meta of={Stories} />
+
+# QR code
+
+A QR code, drawn in the page.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** show the link beside it too, for who reads the page on the phone itself.
+**Don't:** make the color light or the background dark: many cameras do not read that.
+
+The code is made in the page, nothing is sent anywhere. A picture inside the element stands in the middle; the code then corrects more errors, so it stays readable. Test a code with your colors before you print it.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                               |
+| --------- | ------------------------------------ |
+| `value`   | link or text                         |
+| `label`   | text; what the code holds when empty |
+| `level`   | `low`, `medium`, `quartile`, `high`  |
+| `look`    | `square`, `round`                    |
+| `framed`  | boolean                              |
+
+No events. `data-state` is `idle`, or `invalid` for a text that is too long.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`, `x__code`.
+
+## Accessibility
+
+It is an image named by `label`. It is dark on light in both themes, and in high contrast.
+
+## Motion
+
+None.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

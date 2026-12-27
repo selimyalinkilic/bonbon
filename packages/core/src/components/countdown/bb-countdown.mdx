@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-countdown.stories';
+
+<Meta of={Stories} />
+
+# Countdown
+
+Counts down to a moment.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** give `until` a time zone, as in `2027-06-01T09:00:00Z`, so it ends at the same moment for everybody.
+**Don't:** use it for a time that starts again on every visit; people notice.
+
+With `seconds` it runs from when it is on the page. `units` chooses what is shown, and the largest unit takes what is above it: 26 hours, not 2. What is inside the element is shown when the time is up.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                               |
+| --------- | ------------------------------------ |
+| `until`   | date with time                       |
+| `seconds` | number, without `until`              |
+| `units`   | some of `days hours minutes seconds` |
+| `label`   | text                                 |
+| `size`    | `sm`, `md`, `lg`                     |
+
+Event: `bb-complete`. Method: `restart()`. `data-state` is `idle`, `active` or `complete`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__base`.
+
+## Accessibility
+
+It is a timer: its time is read when somebody goes there and not every second. The end is announced once.
+
+## Motion
+
+A digit that changes drops in.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />
