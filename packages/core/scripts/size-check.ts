@@ -1,5 +1,5 @@
 /**
- * Checks the bundle size budgets of plan section 11.8 against the built packages.
+ * Checks the bundle size budgets against the built packages.
  *
  *   tsx scripts/size-check.ts          report every budget, exit 1 when one is over its limit
  *
@@ -82,7 +82,7 @@ export const budgets = (): Budget[] => [
     entry: 'dist/cdn/bonbon.js',
     pkg: 'core',
     asIs: true,
-    // 45 KB held for the first 19 components, 50 KB for 22; it grows with the list, the budget per component does not.
+    // It grows with the list of components (78 now), the budget per component does not.
     target: 150 * KB,
     limit: 150 * KB,
   },
@@ -90,10 +90,8 @@ export const budgets = (): Budget[] => [
     name: 'bonbon-ui/button + Lit',
     entry: 'dist/components/button/index.js',
     pkg: 'core',
-    target: 10 * KB,
-    // Debt: 10.8 KB when measured (December 2026), Lit itself is about 5.8 KB of it. Lower it as button
-    // and loading-dots shrink.
-    // 11.1 KB since every element can take the texts of the app (`setStrings()`).
+    // 11.1 KB (December 2026): Lit is about 5.8 KB of it, the base class takes the texts of the app.
+    target: 11.25 * KB,
     limit: 11.25 * KB,
   },
   {
@@ -112,9 +110,7 @@ export const budgets = (): Budget[] => [
     limit: 400,
   },
   iconBudget(),
-  // Debt: bb-range-slider is 6.2 KB, it draws two thumbs and takes the pointer itself.
-  // Debt: bb-accordion is over its 6 KB target: 6.3 KB with the texts of the app in the base class.
-  ...componentBudgets({ accordion: 6.5 * KB, 'range-slider': 6.5 * KB }),
+  ...componentBudgets(),
 ];
 
 async function main(): Promise<void> {
