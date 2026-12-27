@@ -53,6 +53,8 @@ Per framework:
 - `bb-avatar` (`bonbon-ui/avatar`): Round or square picture of a person with initials as the fallback and an optional status.
 - `bb-avatar-group` (`bonbon-ui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbon-ui/badge`): Static status pill with optional dot, pulse and live announcement.
+- `bb-board` (`bonbon-ui/board`): Kanban board: cards are dragged between columns with mouse, touch or keyboard.
+- `bb-board-column` (`bonbon-ui/board`): Column with a heading, the number of its cards and an optional limit.
 - `bb-breadcrumbs` (`bonbon-ui/breadcrumbs`): Breadcrumb navigation around your own links, with a button for the pages between when the way is long.
 - `bb-button` (`bonbon-ui/button`): Button, link-button or toggle with solid, ghost and danger looks.
 - `bb-calendar` (`bonbon-ui/calendar`): Month grid for one day or a range, with quick month and year choice, limits and full keyboard use.
@@ -165,6 +167,8 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-avatar`          | `idle`, `loading`, `ready`, `missing`       |
 | `bb-avatar-group`    | `idle`                                      |
 | `bb-badge`           | `idle`                                      |
+| `bb-board`           | `idle`, `active`                            |
+| `bb-board-column`    | `idle`, `invalid`                           |
 | `bb-breadcrumbs`     | `idle`                                      |
 | `bb-button`          | `idle`, `loading`                           |
 | `bb-calendar`        | `idle`, `active`                            |

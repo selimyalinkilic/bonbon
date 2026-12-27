@@ -57,6 +57,21 @@ const toggles =
     await expectProp(page, id, name, to);
   };
 
+const cardAt = (page: Page, column: string, index: number) =>
+  expect
+    .poll(() =>
+      page.evaluate(
+        (id) => [...document.getElementById(id)!.children].findIndex((c) => c.id === 'two'),
+        column,
+      ),
+    )
+    .toBe(index);
+/** Name of the focused button inside a column. */
+const boardFocus = (page: Page) =>
+  page.evaluate(() =>
+    document.activeElement?.shadowRoot?.activeElement?.getAttribute('aria-label'),
+  );
+
 const radios = `<bb-radio-group id="g" value="b"><span slot="label">Size</span>
   <bb-radio id="a" value="a">A</bb-radio><bb-radio id="b" value="b">B</bb-radio><bb-radio id="c" value="c">C</bb-radio></bb-radio-group>`;
 const segments = `<bb-segmented id="g" value="b" aria-label="View">
@@ -800,6 +815,67 @@ const matrix: Record<string, Matrix> = {
         }
       },
     },
+  },
+  board: {
+    html: `<bb-board id="x" label="Work"><bb-board-column id="a" heading="A"><p>One</p><p id="two">Two</p><p>Three</p></bb-board-column><bb-board-column id="b" heading="B"><p>Four</p><p>Five</p></bb-board-column></bb-board>`,
+    start: '',
+    keys: Object.fromEntries(
+      Object.entries({
+        Tab: async (page) => {
+          await press(page, 'Tab');
+          await expect.poll(() => boardFocus(page)).toBe('Move Three');
+        },
+        Space: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowDown');
+          await press(page, 'Space');
+          await cardAt(page, 'a', 2);
+        },
+        Enter: async (page) => {
+          await press(page, 'Enter');
+          await press(page, 'ArrowDown');
+          await press(page, 'Enter');
+          await cardAt(page, 'a', 2);
+        },
+        ArrowDown: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowDown');
+          await press(page, 'Space');
+          await cardAt(page, 'a', 2);
+        },
+        ArrowUp: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowUp');
+          await press(page, 'Space');
+          await cardAt(page, 'a', 0);
+        },
+        ArrowRight: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowRight');
+          await press(page, 'Space');
+          await cardAt(page, 'b', 1);
+        },
+        ArrowLeft: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowRight');
+          await press(page, 'ArrowLeft');
+          await press(page, 'Space');
+          await cardAt(page, 'a', 1);
+        },
+        Escape: async (page) => {
+          await press(page, 'Space');
+          await press(page, 'ArrowRight');
+          await press(page, 'Escape');
+          await cardAt(page, 'a', 1);
+        },
+      } as Matrix['keys']).map(([key, check]) => [
+        key,
+        async (page: Page) => {
+          await page.getByRole('button', { name: 'Move Two' }).focus();
+          await check(page);
+        },
+      ]),
+    ),
   },
   timeline: {
     html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,

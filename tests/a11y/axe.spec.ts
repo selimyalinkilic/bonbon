@@ -31,6 +31,7 @@ const pages = [
   'field-group',
   'empty-state',
   'tour',
+  'board',
   'timeline',
   'stat',
   'chat-bubble',

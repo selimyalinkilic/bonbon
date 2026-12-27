@@ -19,6 +19,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** Gzip budget in KB of the components that may be larger than 6 KB. */
 const BIG: Readonly<Record<string, number>> = {
   tour: 12,
+  board: 9,
   'time-picker': 12,
   sidebar: 12,
   'context-menu': 11,

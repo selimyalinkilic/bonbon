@@ -51,6 +51,7 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-download-button`: "Download, button"; the status says "Downloading", then "Downloaded".
 - `bb-context-menu`: the menu key opens "File, menu" with the first entry; after Escape the focus is on the area.
 - `bb-tour`: "Welcome, dialog, Four stops, one minute", then "Next, button"; Next reads the heading and text of the next step; closing returns focus.
+- `bb-board`: "Roastery, group", "To do, list, 3 items", "Move Order beans, button"; picking up, moving and dropping say the column and the place.
 - `bb-timeline`: "Order, list, 3 items"; the second heading says "On its way, now".
 - `bb-stat`: "Orders, 1,284, Up 12%".
 - `bb-chat-bubble`: "Maya, The parcel is here!, 09:41"; with `typing` "Writing".

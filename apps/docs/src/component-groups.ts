@@ -79,6 +79,7 @@ export const groups: { label: string; items: string[] }[] = [
       'chat-bubble',
       'tree',
       'sortable',
+      'board',
       'accordion',
       'carousel',
       'compare',
@@ -101,6 +102,10 @@ export const groups: { label: string; items: string[] }[] = [
  */
 export const parts: Record<string, { of: string; what: string }> = {
   'tour-step': { of: 'tour', what: 'One stop: the part it is about, a heading and a text.' },
+  'board-column': {
+    of: 'board',
+    what: 'One column: a heading, the number of cards and the cards.',
+  },
   'timeline-item': { of: 'timeline', what: 'One event: its marker, time, heading and text.' },
   'list-item': {
     of: 'list',
