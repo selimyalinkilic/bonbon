@@ -1,8 +1,8 @@
 /**
- * Bundle size budgets (plan section 11.8) and the pure logic that checks them.
+ * Bundle size budgets and the pure logic that checks them.
  * Sizes are gzip bytes of the code a page loads first: lazy (dynamic import) chunks are not counted.
  *
- * Each budget has a `target` (what the plan asks for) and a `limit` (what is enforced). A limit
+ * Each budget has a `target` (what we aim for) and a `limit` (what is enforced). A limit
  * above the target is recorded debt: it keeps the size from growing while the target stays visible.
  * Lower it as the code shrinks; never raise it without saying why.
  */
@@ -18,7 +18,7 @@ export interface Budget {
   external?: readonly (string | RegExp)[];
   /** Measure the file as it is (already one bundle) instead of bundling it first. */
   asIs?: boolean;
-  /** Plan target in bytes. */
+  /** Target in bytes. */
   target: number;
   /** Enforced ceiling in bytes (`>= target`). */
   limit: number;
@@ -147,10 +147,17 @@ const COMPONENTS = [
   'tree',
 ] as const;
 
-/** Overrides for components the plan allows more room (9 KB) or that are over today. */
-const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+/**
+ * Components that need more than 6 KB, set close to what they measure (December 2026), so growth
+ * shows. One above 9 KB is also listed in `tests/perf/budgets.perf.ts`.
+ */
+export const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // the texts of the app in the base class took it over 6 KB
+  accordion: 6.5 * KB,
+  // two thumbs, and it takes the pointer itself
+  'range-slider': 6.5 * KB,
   // bb-button is inside
-  tour: 12 * KB,
+  tour: 10 * KB,
   // pointer, keyboard and announcements
   board: 9 * KB,
   // position, volume, speed and the waveform
@@ -160,37 +167,37 @@ const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   // bb-input is inside
   'time-picker': 12 * KB,
   // bb-drawer is inside
-  sidebar: 12 * KB,
+  sidebar: 9 * KB,
   // bb-menu is inside
-  'context-menu': 11 * KB,
+  'context-menu': 9 * KB,
   // pointer, keyboard and announcements
   sortable: 7 * KB,
   // sorting and selection
   table: 8 * KB,
   // bb-dialog and bb-kbd are inside
-  command: 13 * KB,
+  command: 9 * KB,
   // scrolling, dots and arrows
   carousel: 7 * KB,
   // bb-input is inside
   'color-picker': 12 * KB,
   // bb-input and bb-calendar are inside
-  'date-picker': 17 * KB,
+  'date-picker': 15 * KB,
   // month grid, date arithmetic and three views
   calendar: 9 * KB,
   // Built on bb-input and bb-chip.
-  'tag-input': 12 * KB,
+  'tag-input': 9 * KB,
   // Contains bb-combobox and bb-select.
   'country-select': 16 * KB,
   // Built on bb-input, with the dial codes of all countries and a list of its own.
-  'phone-input': 14 * KB,
+  'phone-input': 13 * KB,
   // Built on bb-input, whose code it carries.
   'pin-input': 9 * KB,
   // Built on bb-input, whose code it carries.
-  'password-input': 10 * KB,
+  'password-input': 9 * KB,
   // Built on bb-input, whose code it carries.
-  'masked-input': 10 * KB,
+  'masked-input': 9 * KB,
   // Shares the module of bb-select for bb-option, the bb-input styles and bb-chip.
-  combobox: 15 * KB,
+  combobox: 14 * KB,
   dialog: 9 * KB,
   drawer: 9 * KB,
   // Carries the bb-input styles.

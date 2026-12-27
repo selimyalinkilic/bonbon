@@ -13,41 +13,10 @@ import { fileURLToPath } from 'node:url';
 
 import { gzipBytes } from '../cem/size.ts';
 import { bonbonRules } from '../cem/validate.ts';
+import { COMPONENT_TARGET, KB } from '../../packages/core/scripts/size-budgets.ts';
 import { assertDsd, renderComponent } from '../../tests/ssr/harness.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** Gzip budget in KB of the components that may be larger than 6 KB. */
-const BIG: Readonly<Record<string, number>> = {
-  tour: 12,
-  board: 9,
-  audio: 8,
-  signature: 7,
-  'time-picker': 12,
-  sidebar: 12,
-  'context-menu': 11,
-  sortable: 7,
-  table: 8,
-  command: 13,
-  carousel: 7,
-  'color-picker': 12,
-  'date-picker': 17,
-  calendar: 9,
-  'tag-input': 12,
-  'country-select': 16,
-  'phone-input': 14,
-  'pin-input': 9,
-  'password-input': 10,
-  'masked-input': 10,
-  combobox: 12,
-  dialog: 9,
-  drawer: 9,
-  'file-drop': 9,
-  input: 7,
-  menu: 9,
-  select: 9,
-  toast: 9,
-};
-
 interface Check {
   name: string;
   ok: boolean;
@@ -136,7 +105,7 @@ export async function verify(name: string): Promise<Check[]> {
     add('ssr smoke', false, error instanceof Error ? error.message : String(error));
   }
 
-  const budget = (BIG[name] ?? 6) * 1024;
+  const budget = COMPONENT_TARGET[name] ?? 6 * KB;
   try {
     const size = await gzipBytes(join(dir, 'index.ts'));
     add('size', size <= budget, `${size} B gzip (budget ${budget} B)`);
