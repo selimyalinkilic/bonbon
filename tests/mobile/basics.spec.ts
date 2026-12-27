@@ -84,6 +84,7 @@ test.describe('simple components fit a phone', () => {
     'editor',
     'video',
     'cropper',
+    'annotate',
     'time-picker',
     'sidebar',
     'field-group',

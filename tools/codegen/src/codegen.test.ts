@@ -226,6 +226,18 @@ test('the cropper has wrappers of its own as well', { skip: !existsSync(cropperC
   );
 });
 
+const annotateCem = join(
+  import.meta.dirname,
+  '../../../packages/annotate/dist/custom-elements.json',
+);
+test('the annotator has wrappers of its own as well', { skip: !existsSync(annotateCem) }, () => {
+  const annotate = buildModel(JSON.parse(readFileSync(annotateCem, 'utf8')) as Cem);
+  assert.deepEqual(
+    annotate.map((e) => [e.tag, e.module]),
+    [['bb-annotate', '@bonbon-ui/annotate']],
+  );
+});
+
 const lightboxCem = join(
   import.meta.dirname,
   '../../../packages/lightbox/dist/custom-elements.json',

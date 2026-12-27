@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="system-ui, sans-serif">
+  <rect width="960" height="560" fill="#fff8ef"/>
+  <rect width="960" height="64" fill="#2b2640"/>
+  <circle cx="40" cy="32" r="12" fill="#ffb8a3"/>
+  <text x="64" y="39" font-size="20" font-weight="700" fill="#ffffff">Paper Boat</text>
+  <text x="800" y="39" font-size="16" fill="#ffffff">Orders</text>
+  <text x="880" y="39" font-size="16" fill="#ffffff">Help</text>
+  <text x="48" y="122" font-size="30" font-weight="700" fill="#2b2640">Order 1042</text>
+  <rect x="48" y="150" width="540" height="350" rx="16" fill="#ffffff" stroke="#2b2640" stroke-width="2"/>
+  <g font-size="18" fill="#2b2640">
+    <text x="76" y="196">Ceramic mug</text><text x="500" y="196">$18.00</text>
+    <text x="76" y="246">Filter papers</text><text x="508" y="246">$6.50</text>
+    <text x="76" y="296">Shipping</text><text x="508" y="296">$4.00</text>
+    <path d="M76 330h484" stroke="#2b2640" stroke-width="2"/>
+    <text x="76" y="374" font-weight="700">Total</text><text x="500" y="374" font-weight="700">$82.50</text>
+  </g>
+  <rect x="76" y="420" width="170" height="48" rx="24" fill="#b9e4c9" stroke="#2b2640" stroke-width="2"/>
+  <text x="161" y="450" font-size="18" font-weight="700" text-anchor="middle" fill="#2b2640">Pay now</text>
+  <rect x="620" y="150" width="292" height="350" rx="16" fill="#e3dcfb" stroke="#2b2640" stroke-width="2"/>
+  <g font-size="18" fill="#2b2640">
+    <text x="648" y="196" font-weight="700">Card</text>
+    <text x="648" y="236">4242 4242 4242 4242</text>
+    <text x="648" y="296" font-weight="700">Deliver to</text>
+    <text x="648" y="336">12 Harbor Street</text>
+    <text x="648" y="364">Port Example</text>
+  </g>
+</svg>

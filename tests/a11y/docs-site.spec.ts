@@ -109,7 +109,7 @@ for (const path of pages) {
 }
 
 for (const path of pages.filter((page) =>
-  /^\/(components\/[^/]+|lightbox|video|cropper|charts|editor)\/$/.test(page),
+  /^\/(components\/[^/]+|lightbox|video|cropper|annotate|charts|editor)\/$/.test(page),
 )) {
   test(`docs ${path}: nothing in the live demo collapsed`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

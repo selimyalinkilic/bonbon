@@ -414,6 +414,9 @@ importers:
       '@astrojs/starlight':
         specifier: 'catalog:'
         version: 0.43.2(astro@7.4.14(@types/node@24.19.2)(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(supports-color@7.2.0)(typescript@7.0.2)
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../../packages/annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
@@ -520,6 +523,9 @@ importers:
 
   apps/playground:
     dependencies:
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../../packages/annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
@@ -914,6 +920,9 @@ importers:
       '@angular/platform-browser':
         specifier: ~22.3.0
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
@@ -944,6 +953,34 @@ importers:
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
+
+  packages/annotate:
+    dependencies:
+      bonbon-ui:
+        specifier: workspace:*
+        version: link:../core
+      lit:
+        specifier: 'catalog:'
+        version: 3.3.3
+    devDependencies:
+      '@custom-elements-manifest/analyzer':
+        specifier: 'catalog:'
+        version: 0.11.0
+      '@lit-labs/ssr':
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.19.2)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/charts:
     dependencies:
@@ -1199,6 +1236,9 @@ importers:
 
   packages/react:
     devDependencies:
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
@@ -1247,6 +1287,9 @@ importers:
 
   packages/solid:
     devDependencies:
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
@@ -1283,6 +1326,9 @@ importers:
 
   packages/svelte:
     devDependencies:
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts
@@ -1380,6 +1426,9 @@ importers:
 
   packages/vue:
     devDependencies:
+      '@bonbon-ui/annotate':
+        specifier: workspace:*
+        version: link:../annotate
       '@bonbon-ui/charts':
         specifier: workspace:*
         version: link:../charts

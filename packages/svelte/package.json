@@ -25,6 +25,7 @@
     "./dist/editor/*",
     "./dist/lightbox/*",
     "./dist/video/*",
+    "./dist/annotate/*",
     "./dist/cropper/*",
     "./dist/charts/*"
   ],
@@ -57,6 +58,11 @@
       "svelte": "./dist/video/index.js",
       "default": "./dist/video/index.js"
     },
+    "./annotate": {
+      "types": "./dist/annotate/index.d.ts",
+      "svelte": "./dist/annotate/index.js",
+      "default": "./dist/annotate/index.js"
+    },
     "./cropper": {
       "types": "./dist/cropper/index.d.ts",
       "svelte": "./dist/cropper/index.js",
@@ -69,6 +75,9 @@
     },
     "./video/elements": {
       "types": "./dist/video/elements.d.ts"
+    },
+    "./annotate/elements": {
+      "types": "./dist/annotate/elements.d.ts"
     },
     "./cropper/elements": {
       "types": "./dist/cropper/elements.d.ts"
@@ -99,6 +108,7 @@
   },
   "peerDependencies": {
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/annotate": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
@@ -108,6 +118,7 @@
   },
   "devDependencies": {
     "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/annotate": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
@@ -120,6 +131,9 @@
   },
   "peerDependenciesMeta": {
     "@bonbon-ui/charts": {
+      "optional": true
+    },
+    "@bonbon-ui/annotate": {
       "optional": true
     },
     "@bonbon-ui/cropper": {

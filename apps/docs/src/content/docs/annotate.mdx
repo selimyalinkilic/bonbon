@@ -1,0 +1,116 @@
+---
+title: 'Annotate'
+description: 'Marks up a picture with arrows, boxes, a pen, text and numbers, and hides parts of it; then take the result as a file.'
+---
+
+import AnnotateDemo from '../../components/AnnotateDemo.astro';
+import AnnotateTry from '../../components/AnnotateTry.astro';
+
+`@bonbon-ui/annotate` is a package of its own, so apps without it do not load it. It suits bug reports, feedback on a design and notes on a photo.
+
+<AnnotateTry />
+
+It stays in your browser: nothing is sent anywhere.
+
+```sh
+npm install @bonbon-ui/annotate bonbon-ui
+```
+
+```js
+import '@bonbon-ui/annotate'; // <bb-annotate>
+
+drop.addEventListener('change', () => annotate.load(drop.files[0]));
+
+button.addEventListener('click', async () => {
+  const form = new FormData();
+  form.append('picture', await annotate.toBlob(), 'problem.png');
+  await fetch('/report', { method: 'POST', body: form });
+});
+```
+
+## Only some tools
+
+`tools` lists the ones to offer: `arrow`, `box`, `circle`, `draw`, `text`, `number` and `hide`.
+
+<AnnotateDemo name="few" />
+
+## Hide something
+
+The tool Hide covers a part of the picture with blocks. Their pattern is always the same and takes only the average color of each quarter from the picture, so the text below cannot be worked out again from the file, as it sometimes can with a blur.
+
+:::caution
+Only the file from `toBlob()` is safe to share. The original picture and `marks` together still show everything.
+:::
+
+## Store it and go on later
+
+`marks` is plain JSON in pixels of the picture. With `readonly` people only look at it.
+
+<AnnotateDemo name="shown" />
+
+```js
+annotate.addEventListener('bb-annotate', (event) => save(event.detail.marks));
+
+annotate.marks = [
+  {
+    type: 'arrow',
+    points: [
+      [380, 452],
+      [476, 396],
+    ],
+    color: 'red',
+    size: 2,
+  },
+  { type: 'text', points: [[290, 440]], color: 'red', size: 1, text: 'Wrong total' },
+];
+```
+
+What is not a valid mark is left out, so stored data cannot break the page.
+
+## Attributes
+
+| Attribute  | What it does                                          |
+| ---------- | ----------------------------------------------------- |
+| `tools`    | the tools to offer, with spaces between; all at first |
+| `readonly` | only shows the marks                                  |
+| `label`    | the name for screen readers                           |
+
+`--bb-annotate-size` is the most height the picture gets.
+
+## Script
+
+| Name                               | What it does                                                      |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `load(file)`                       | shows a file that somebody chose, without marks                   |
+| `toBlob({ type, quality, width })` | the result as a file: PNG at first, JPEG or WebP when you say so  |
+| `toCanvas({ width })`              | the result on a canvas                                            |
+| `marks`                            | the marks: `{ type, points, color, size, text }`; can also be set |
+| `undo()`, `redo()`                 | one step back or forward                                          |
+| `bb-annotate`                      | event with the new `marks`, when people let go                    |
+
+A mark has two `points` for `arrow` (it points at the second), `box`, `circle` and `hide`, one for `text` and `number`, and many for `draw`. `color` is `red`, `yellow`, `green`, `blue`, `black` or `white`; `size` is `1`, `2` or `3`. Numbers count themselves. `data-state` is `loading`, `idle`, `active` or `invalid`.
+
+A picture from another domain can only be made into a file when that domain allows it with CORS and the `img` has `crossorigin`. Give `width` for photos: some phones cannot draw a very large canvas.
+
+## Frameworks
+
+| Package              | Import                                                                     |
+| -------------------- | -------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Annotate } from '@bonbon-ui/react/annotate'`                     |
+| `@bonbon-ui/vue`     | `import { BbAnnotate } from '@bonbon-ui/vue/annotate'`                     |
+| `@bonbon-ui/svelte`  | `import { Annotate } from '@bonbon-ui/svelte/annotate'`                    |
+| `@bonbon-ui/angular` | `import { BONBON_ANNOTATE } from '@bonbon-ui/angular/annotate'`            |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/annotate'` for the types of the tag |
+
+## Keyboard
+
+| Key            | What it does                                                              |
+| -------------- | ------------------------------------------------------------------------- |
+| Tab            | to a button that puts a mark in the middle, to each mark and to the tools |
+| Arrows         | move the mark; with Shift they change its size                            |
+| Enter          | on a text, to write it again                                              |
+| Delete         | deletes the mark                                                          |
+| Escape         | back to the tools                                                         |
+| Ctrl Z, Ctrl Y | one step back or forward (Cmd on a Mac)                                   |
+
+The pen needs a pointer; everything else works with the keyboard.

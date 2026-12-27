@@ -1,0 +1,61 @@
+---
+/** Choose a picture, mark it up and see the file that comes out; a second one only shows the marks. */
+import { annotateDemos } from '../demos/annotate.ts';
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack not-content annotate-try">
+    <bb-file-drop label="Your picture" accept="image/*">Drop a picture here or choose one</bb-file-drop>
+    <Fragment set:html={annotateDemos.everything} />
+    <div class="annotate-try-row">
+      <bb-button>Make the file</bb-button>
+      <span role="status"></span>
+    </div>
+    <img class="annotate-try-result" alt="" hidden />
+  </div>
+</div>
+
+<style is:global>
+  .annotate-try-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bb-space-4);
+  }
+  .annotate-try-result {
+    max-inline-size: 100%;
+    max-block-size: 20rem;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-sm);
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import type { BbFileDrop } from 'bonbon-ui/file-drop';
+  import type { BbAnnotate, Mark } from '@bonbon-ui/annotate';
+  import '@bonbon-ui/annotate';
+
+  import { annotateMarks } from '../demos/annotate.ts';
+
+  const box = document.querySelector('.annotate-try')!;
+  const drop = box.querySelector<BbFileDrop>('bb-file-drop')!;
+  const annotate = box.querySelector<BbAnnotate>('bb-annotate')!;
+  const result = box.querySelector<HTMLImageElement>('.annotate-try-result')!;
+  annotate.marks = annotateMarks as Mark[];
+  for (const shown of document.querySelectorAll<BbAnnotate>('bb-annotate[readonly]'))
+    shown.marks = annotateMarks as Mark[];
+  drop.addEventListener('change', () => {
+    const [file] = drop.files;
+    if (file) annotate.load(file);
+  });
+  box.querySelector('bb-button')!.addEventListener('click', async () => {
+    const file = await annotate.toBlob();
+    if (!file) return;
+    URL.revokeObjectURL(result.src);
+    result.src = URL.createObjectURL(file);
+    result.alt = 'Your picture with the marks';
+    result.hidden = false;
+    box.querySelector('[role=status]')!.textContent = `PNG, ${Math.ceil(file.size / 1024)} KB`;
+  });
+</script>
