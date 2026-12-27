@@ -1,0 +1,67 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-code.stories';
+
+<Meta of={Stories} />
+
+# Code
+
+Shows code to read and copy.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** use it for examples, commands and settings that people copy.
+**Don't:** use it as an editor; the code cannot be changed in it.
+
+Give it a `value`, or write the code into a `<pre>` in the element, with `&lt;` for `<`. Empty lines around it and the common indent are left out. It works without the `<pre>` as well, but tools that format HTML then join its lines. In a page made on a server, code in `value` has its colors at once; code in the element gets them with the script.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+It has none.
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+It is as wide as its place. Long lines scroll, or go on below with `wrap`. `--bb-code-max-block-size` makes long code scroll as well.
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute | Values                                                                              |
+| --------- | ----------------------------------------------------------------------------------- |
+| `value`   | the code                                                                            |
+| `syntax`  | `html`, `css`, `js`, `ts`, `json`, `sh`; also `vue`, `svelte`, `jsx`, `tsx`, `bash` |
+| `label`   | what stands above it, such as the name of the file                                  |
+| `mark`    | lines to mark, such as `2,4-6`                                                      |
+| `lines`   | boolean; line numbers                                                               |
+| `wrap`    | boolean; long lines go on below                                                     |
+| `no-copy` | boolean; without the button                                                         |
+
+Event: `bb-copy` with the code. `data-state` is `idle`.
+
+The colors follow the shape of the words, not the grammar of the language, which keeps it small. Code over 100,000 characters stays without colors.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__label`, `x__code`, `x__copy`.
+
+## Accessibility
+
+The code is a group with the label as its name; it takes the focus, so the arrow keys scroll it. Line numbers are neither read nor copied.
+
+## Motion
+
+That of the copy button.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

@@ -82,7 +82,7 @@ export const budgets = (): Budget[] => [
     entry: 'dist/cdn/bonbon.js',
     pkg: 'core',
     asIs: true,
-    // It grows with the list of components (78 now), the budget per component does not.
+    // It grows with the list of components (79 now), the budget per component does not.
     target: 150 * KB,
     limit: 150 * KB,
   },

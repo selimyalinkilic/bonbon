@@ -50,6 +50,7 @@ import '../../packages/core/dist/components/audio/index.js';
 import '../../packages/core/dist/components/hover-card/index.js';
 import '../../packages/core/dist/components/countdown/index.js';
 import '../../packages/core/dist/components/signature/index.js';
+import '../../packages/core/dist/components/code/index.js';
 import '../../packages/core/dist/components/qr-code/index.js';
 import '../../packages/core/dist/components/timeline/index.js';
 import '../../packages/core/dist/components/stat/index.js';

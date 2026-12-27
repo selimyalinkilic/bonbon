@@ -65,6 +65,7 @@ Per framework:
 - `bb-chat-bubble` (`bonbon-ui/chat-bubble`): Message with a tail, a name, a time and a picture; dots while somebody writes.
 - `bb-checkbox` (`bonbon-ui/checkbox`): Form-associated checkbox with an indeterminate state and an optional description.
 - `bb-chip` (`bonbon-ui/chip`): Pill with text, an optional icon and an optional remove button.
+- `bb-code` (`bonbon-ui/code`): Box with code in color, a button to copy it, line numbers and marked lines; for HTML, CSS, JavaScript, TypeScript, JSON and shell.
 - `bb-color-picker` (`bonbon-ui/color-picker`): Color input with a hex code, a color area, a hue slider, ready colors and the eyedropper of the browser.
 - `bb-combobox` (`bonbon-ui/combobox`): Form-associated combobox (APG list autocomplete): type to filter, then pick an option.
 - `bb-command` (`bonbon-ui/command`): Command palette (Ctrl+K) over your own buttons and links, with search, groups and shortcuts.
@@ -188,6 +189,7 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-chat-bubble`     | `idle`, `loading`                           |
 | `bb-checkbox`        | `checked`, `unchecked`, `indeterminate`     |
 | `bb-chip`            | `idle`                                      |
+| `bb-code`            | `idle`                                      |
 | `bb-color-picker`    | `valid`, `invalid`                          |
 | `bb-combobox`        | `open`, `closed`                            |
 | `bb-command`         | `open`, `closed`                            |

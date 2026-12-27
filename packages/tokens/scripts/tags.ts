@@ -75,6 +75,7 @@ export const TAGS: TagPlaceholder[] = [
   { tag: 'bb-hover-card', display: 'inline-block' },
   { tag: 'bb-countdown', display: 'inline-block', minBlock: '4.5rem' },
   { tag: 'bb-signature', display: 'block', minBlock: '14rem' },
+  { tag: 'bb-code', display: 'block', minBlock: '3.5rem' },
   { tag: 'bb-qr-code', display: 'inline-block', minInline: '12rem', minBlock: '12rem' },
   { tag: 'bb-timeline', display: 'block', minBlock: '8rem' },
   { tag: 'bb-stat', display: 'block', minBlock: '6rem' },

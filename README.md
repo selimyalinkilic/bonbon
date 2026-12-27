@@ -15,7 +15,7 @@
   <a href="https://bonbon.sylab.dev/themes/">Themes</a>
 </p>
 
-Bonbon is a library of 78 Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
+Bonbon is a library of 79 Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
 
 - **Looks after both themes.** Dark mode, six accents and three motion characters come from CSS variables.
 - **Made for everybody.** Checked against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are tested.
