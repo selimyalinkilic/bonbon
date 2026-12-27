@@ -63,7 +63,7 @@ export const groups: { label: string; items: string[] }[] = [
       'footer',
     ],
   },
-  { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip'] },
+  { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip', 'tour'] },
   {
     label: 'Feedback',
     items: ['alert', 'toast', 'progress', 'skeleton', 'loading-dots', 'empty-state'],
@@ -100,6 +100,7 @@ export const groups: { label: string; items: string[] }[] = [
  * are not in the menu; their own page holds the API only, a second copy of the demo says nothing.
  */
 export const parts: Record<string, { of: string; what: string }> = {
+  'tour-step': { of: 'tour', what: 'One stop: the part it is about, a heading and a text.' },
   'timeline-item': { of: 'timeline', what: 'One event: its marker, time, heading and text.' },
   'list-item': {
     of: 'list',

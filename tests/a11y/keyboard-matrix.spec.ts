@@ -755,6 +755,52 @@ const matrix: Record<string, Matrix> = {
       ]),
     ),
   },
+  tour: {
+    html: `<button id="opener">Open</button><p id="part">Part</p><bb-tour id="d"><bb-tour-step heading="One">First</bb-tour-step><bb-tour-step heading="Two" target="#part">Second</bb-tour-step></bb-tour>`,
+    start: 'opener',
+    keys: {
+      Enter: async (page) => {
+        await expectFocus(page, 'd');
+        await press(page, 'Enter');
+        await expectProp(page, 'd', 'step', 2);
+      },
+      Space: async (page) => {
+        await expectFocus(page, 'd');
+        await press(page, 'Space');
+        await expectProp(page, 'd', 'step', 2);
+      },
+      ArrowRight: async (page) => {
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'd', 'step', 2);
+        // The arrows stop at the last step instead of ending the tour.
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'd', 'open', true);
+      },
+      ArrowLeft: async (page) => {
+        await press(page, 'ArrowRight');
+        await expectProp(page, 'd', 'step', 2);
+        await press(page, 'ArrowLeft');
+        await expectProp(page, 'd', 'step', 1);
+      },
+      Escape: async (page) => {
+        await press(page, 'Escape');
+        await expectProp(page, 'd', 'open', false);
+        await expectFocus(page, 'opener');
+      },
+      Tab: async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+      'Shift+Tab': async (page) => {
+        for (let i = 0; i < 6; i++) {
+          await press(page, 'Shift+Tab');
+          expect(await focused(page)).not.toMatch(/^opener/);
+        }
+      },
+    },
+  },
   timeline: {
     html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,
     start: '',

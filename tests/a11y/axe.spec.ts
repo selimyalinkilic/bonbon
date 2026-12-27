@@ -30,6 +30,7 @@ const pages = [
   'sidebar',
   'field-group',
   'empty-state',
+  'tour',
   'timeline',
   'stat',
   'chat-bubble',

@@ -68,6 +68,7 @@ const SAMPLES: Record<string, string> = {
   'bb-copy-button': `<bb-copy-button data-testid="it" value="npm i bonbon-ui"></bb-copy-button>`,
   'bb-download-button': `<bb-download-button data-testid="it" href="/report.pdf"></bb-download-button>`,
   'bb-context-menu': `<bb-context-menu data-testid="it" label="File"><p slot="area">plan.pdf</p><bb-menu-item value="open">Open</bb-menu-item></bb-context-menu>`,
+  'bb-tour': `<bb-tour data-testid="it"><bb-tour-step heading="Welcome">Four stops, one minute.</bb-tour-step></bb-tour>`,
   'bb-timeline': `<bb-timeline data-testid="it" label="Order"><bb-timeline-item time="Monday, 09:12" heading="Order placed">Two cups and a bag of beans.</bb-timeline-item><bb-timeline-item time="Tuesday, 16:40" heading="On its way" status="current">The courier has your parcel.</bb-timeline-item><bb-timeline-item time="Thursday" heading="Delivered" status="upcoming"></bb-timeline-item></bb-timeline>`,
   'bb-stat': `<bb-stat data-testid="it" label="Orders" value="1,284" change="12%">Compared with last week</bb-stat>`,
   'bb-chat-bubble': `<bb-chat-bubble data-testid="it" name="Maya" time="09:41"><bb-avatar slot="avatar" name="Maya Chen" size="sm"></bb-avatar>The parcel is here!</bb-chat-bubble>`,

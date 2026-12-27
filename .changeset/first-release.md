@@ -16,4 +16,4 @@
 '@bonbon-ui/cli': minor
 ---
 
-First public release: 71 components as Web Components, a rich text editor, a lightbox for pictures and videos, a video player, charts, design tokens with dark mode and six accents, an icon set, typed packages for React, Vue, Svelte, Angular and Solid, email templates, Playwright helpers and the `bonbon` command line.
+First public release: 72 components as Web Components, a rich text editor, a lightbox for pictures and videos, a video player, charts, design tokens with dark mode and six accents, an icon set, typed packages for React, Vue, Svelte, Angular and Solid, email templates, Playwright helpers and the `bonbon` command line.

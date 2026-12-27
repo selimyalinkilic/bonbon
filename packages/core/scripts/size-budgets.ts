@@ -137,11 +137,14 @@ const COMPONENTS = [
   'toast',
   'toolbar',
   'tooltip',
+  'tour',
   'tree',
 ] as const;
 
 /** Overrides for components the plan allows more room (9 KB) or that are over today. */
 const COMPONENT_TARGET: Readonly<Record<string, number>> = {
+  // bb-button is inside
+  tour: 12 * KB,
   // bb-input is inside
   'time-picker': 12 * KB,
   // bb-drawer is inside

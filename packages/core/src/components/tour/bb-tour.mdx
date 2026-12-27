@@ -1,0 +1,54 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-tour.stories';
+
+<Meta of={Stories} />
+
+# Tour
+
+Shows somebody around a page, one part after the other.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** keep it to a handful of steps and start it from a button, or once for a new user.
+**Don't:** explain every control; a part that needs a tour to be found needs a better place.
+
+Every `bb-tour-step` names its part with a CSS selector in `target`. A step without one, or whose part is not shown right now, stands in the middle of the screen. The page scrolls to a part that is not in view.
+
+Start it with `show()`, with `open`, or without a script from a `<button commandfor="tour" command="--show">`. To show it once, keep a note when `bb-close` fires. Listen to `bb-step-change` to prepare the page for a step, for example to open a sidebar; `preventDefault()` stops the way there.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## API
+
+| Attribute   | Values                                         |
+| ----------- | ---------------------------------------------- |
+| `open`      | boolean                                        |
+| `step`      | current step, from 1                           |
+| `label`     | name of the tour; else the heading of the step |
+| `target`    | step: CSS selector of the part                 |
+| `heading`   | step: heading; the slot takes markup           |
+| `placement` | step: `bottom`, `top`, `left`, `right`         |
+
+Methods: `show()`, `close()`, `next()`, `back()`. Events: `bb-open`, `bb-close`, `bb-step-change` (cancelable), `bb-complete`. Settings: `--bb-tour-width`, `--bb-tour-dim`, `--bb-tour-spot-radius`.
+
+## Test contract
+
+Host `data-testid="x"`; `x__dialog`, `x__spot`, `x__card`, `x__body`, `x__footer`, `x__position`, `x__back`, `x__next`, `x__close`. `data-state`: `open`, `closed`.
+
+## Accessibility
+
+A native modal dialog: the focus starts on Next and stays in the card, and goes back to where it was. A new step is read without moving the focus. Escape ends the tour, the arrow keys go back and forth.
+
+## Motion
+
+The card pops in, then the frame and the card travel to the next part. With reduced motion they only change places quickly.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

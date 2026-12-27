@@ -741,6 +741,19 @@ export const demos: Record<string, DemoDef> = {
       },
     ],
   },
+  'bb-tour': {
+    stack: true,
+    html: `<div style="display:flex;flex-wrap:wrap;gap:var(--bb-space-4);align-items:end">
+  <bb-input id="demo-tour-search" label="Search orders"></bb-input>
+  <bb-button id="demo-tour-new" variant="ghost">New order</bb-button>
+</div>
+<bb-button data-demo-open="#demo-tour">Show me around</bb-button>
+<bb-tour id="demo-tour">
+  <bb-tour-step heading="Welcome">Two things to know, then you are on your own.</bb-tour-step>
+  <bb-tour-step target="#demo-tour-search" heading="Find an order">A name or a number is enough.</bb-tour-step>
+  <bb-tour-step target="#demo-tour-new" heading="Start one" placement="right">It is saved while you type.</bb-tour-step>
+</bb-tour>`,
+  },
   'bb-timeline': {
     stack: true,
     html: `<bb-timeline label="Order" style="inline-size:min(100%,28rem)">
