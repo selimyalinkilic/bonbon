@@ -87,6 +87,7 @@ test.describe('simple components fit a phone', () => {
     'sidebar',
     'field-group',
     'empty-state',
+    'tour',
     'timeline',
     'stat',
     'chat-bubble',

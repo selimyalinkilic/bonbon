@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-tour</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Tour</h1>
+      <button type="button" data-testid="start" commandfor="tour" command="--show">
+        Show me around
+      </button>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: start; padding: 40px 0">
+        <bb-input id="search" data-testid="search" label="Search"></bb-input>
+        <bb-button id="new" data-testid="new">New order</bb-button>
+      </div>
+      <div style="block-size: 1400px"></div>
+      <bb-card id="help" data-testid="help">Help is down here.</bb-card>
+      <div style="block-size: 600px"></div>
+      <bb-tour id="tour" data-testid="tour">
+        <bb-tour-step data-testid="one" heading="Welcome">Four stops, one minute.</bb-tour-step>
+        <bb-tour-step target="#search" heading="Find an order"
+          >A name or a number is enough.</bb-tour-step
+        >
+        <bb-tour-step target="#new" heading="Start an order" placement="right"
+          >It is saved while you type.</bb-tour-step
+        >
+        <bb-tour-step target="#help" heading="Ask us" placement="top"
+          >We answer within an hour.</bb-tour-step
+        >
+      </bb-tour>
+    </main>
+  </body>
+</html>

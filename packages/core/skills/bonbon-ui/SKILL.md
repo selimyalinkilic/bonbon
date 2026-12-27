@@ -133,6 +133,8 @@ Per framework:
 - `bb-toggle-group` (`bonbon-ui/toolbar`): Group of toggle buttons with a value of its own; one at a time or several.
 - `bb-toolbar` (`bonbon-ui/toolbar`): Toolbar around your own controls: Tab enters once, the arrows move inside.
 - `bb-tooltip` (`bonbon-ui/tooltip`): Hover and focus tooltip (popover hint) placed with CSS anchor positioning, with a lazy Floating UI fallback.
+- `bb-tour` (`bonbon-ui/tour`): Guided tour of a page that dims everything but the part a step is about.
+- `bb-tour-step` (`bonbon-ui/tour`): Heading and text about one part of the page, which `target` points at.
 - `bb-tree` (`bonbon-ui/tree`): Tree view with one chosen entry, full keyboard use and typing to find.
 - `bb-tree-item` (`bonbon-ui/tree`): Entry of a tree with a label, an icon and nested entries that fold.
 - `bb-editor` (`@bonbon-ui/editor`): Form-associated rich text editor whose value is JSON of a fixed schema, never HTML.
@@ -243,6 +245,8 @@ Forms: `bb-input`, `bb-number-field`, `bb-textarea`, `bb-checkbox`, `bb-radio-gr
 | `bb-toggle-group`    | `idle`                                      |
 | `bb-toolbar`         | `idle`                                      |
 | `bb-tooltip`         | `open`, `closed`                            |
+| `bb-tour`            | `open`, `closed`                            |
+| `bb-tour-step`       | `active`, `inactive`                        |
 | `bb-tree`            | `idle`                                      |
 | `bb-tree-item`       | `selected`, `unselected`                    |
 | `bb-editor`          | `valid`, `invalid`                          |
