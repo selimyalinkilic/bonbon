@@ -1,0 +1,98 @@
+{
+  "name": "@bonbon-ui/create",
+  "version": "0.0.0",
+  "description": "Starts a project with bonbonUI: npm create @bonbon-ui. Adds ready blocks to one that is there.",
+  "keywords": [
+    "bonbon",
+    "create",
+    "starter",
+    "template",
+    "web-components"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "Bonbon contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "directory": "packages/create"
+  },
+  "homepage": "https://bonbon.sylab.dev/create/",
+  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bin": {
+    "create-bonbon-ui": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/bin.js"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsx scripts/build-registry.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "try": "tsx scripts/try.ts"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/common": "~22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/core": "catalog:",
+    "@angular/forms": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@bonbon-ui/angular": "workspace:*",
+    "@bonbon-ui/charts": "workspace:*",
+    "@bonbon-ui/cropper": "workspace:*",
+    "@bonbon-ui/lightbox": "workspace:*",
+    "@bonbon-ui/react": "workspace:*",
+    "@bonbon-ui/solid": "workspace:*",
+    "@bonbon-ui/svelte": "workspace:*",
+    "@bonbon-ui/tokens": "workspace:*",
+    "@bonbon-ui/vue": "workspace:*",
+    "@fontsource/figtree": "catalog:",
+    "@fontsource/gabarito": "catalog:",
+    "@fontsource/jetbrains-mono": "catalog:",
+    "@playwright/test": "catalog:",
+    "@solidjs/web": "~2.0.5",
+    "@sveltejs/vite-plugin-svelte": "~7.3.3",
+    "@types/node": "catalog:",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "@vitejs/plugin-react": "~6.4.0",
+    "@vitejs/plugin-vue": "~6.1.1",
+    "bonbon-ui": "workspace:*",
+    "prettier": "catalog:",
+    "react": "catalog:",
+    "react-dom": "~19.3.1",
+    "rxjs": "~7.8.2",
+    "solid-js": "catalog:",
+    "svelte": "catalog:",
+    "svelte-check": "~4.7.9",
+    "tslib": "~2.8.1",
+    "tsx": "catalog:",
+    "typescript": "~6.0.3",
+    "vite": "catalog:",
+    "vite-plugin-solid": "3.0.0-next.27",
+    "vue": "catalog:",
+    "vue-tsc": "~3.4.1",
+    "yaml": "catalog:"
+  }
+}

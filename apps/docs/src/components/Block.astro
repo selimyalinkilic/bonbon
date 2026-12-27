@@ -15,6 +15,9 @@ const src = `/${kind}/preview/${name}/`;
 // A whole page scrolls in its frame, as it does in a window; a block is shown at its full height.
 const whole = kind === 'templates';
 const code = kind === 'blocks' ? await frameworks(name) : undefined;
+const command = whole
+  ? `npm create @bonbon-ui my-app -- --template ${name}`
+  : `npx @bonbon-ui/create add ${name}`;
 ---
 
 <div class="blk not-content">
@@ -30,6 +33,9 @@ const code = kind === 'blocks' ? await frameworks(name) : undefined;
     <iframe src={src} title={`${title}: live preview`} data-block-frame data-whole={whole}></iframe>
   </div>
 </div>
+
+<p>{whole ? 'Start a project with it' : 'Put it into your project'} (<a href="/create/">more about this</a>), or copy the code below.</p>
+<Code code={command} lang="sh" />
 
 <Tabs syncKey="block-code">
   <TabItem label="HTML"><Code code={html} lang="html" /></TabItem>

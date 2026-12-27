@@ -47,6 +47,7 @@ export default defineConfig({
           label: 'Getting started',
           items: [
             { slug: 'getting-started', label: 'Overview' },
+            { slug: 'create' },
             { slug: 'getting-started/vanilla' },
             { slug: 'getting-started/react' },
             { slug: 'getting-started/vue' },
