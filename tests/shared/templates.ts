@@ -6,8 +6,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 export const problems = async (page: Page): Promise<string[]> => {
+  const firefox = page.context().browser()?.browserType().name() === 'firefox';
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    // This rule crashes the tab of Firefox on some pages; the other browsers check it.
+    .disableRules(firefox ? ['button-name'] : [])
     .analyze();
   return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`));
 };

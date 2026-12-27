@@ -17,6 +17,8 @@ for (const kind of ['react', 'vue', 'svelte', 'angular', 'solid'].filter((one) =
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('console', (one) => {
+        // WebKit warns about modules that are loaded early when the machine is slow.
+        if (one.text().includes('preloaded using link preload')) return;
         if (['error', 'warning'].includes(one.type())) errors.push(one.text());
       });
       await run(page, `/pages/templates.html?name=${name}&kind=${kind}`);

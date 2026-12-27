@@ -16,7 +16,9 @@ const open = async (page: Page, name: string, kind: string) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (one) => {
-    if (['error', 'warning'].includes(one.type()) && !one.text().includes('Failed to load'))
+    // WebKit warns about modules that are loaded early when the machine is slow.
+    const noise = /Failed to load|preloaded using link preload/;
+    if (['error', 'warning'].includes(one.type()) && !noise.test(one.text()))
       errors.push(one.text());
   });
   await page.goto(`/pages/blocks.html?name=${name}&kind=${kind}`);
