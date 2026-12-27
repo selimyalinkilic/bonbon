@@ -29,8 +29,8 @@ const types: Record<string, string> = {
 };
 const exec = promisify(execFile);
 
-/** What a screen reader finds on the page without a framework. */
-const trees = new Map<string, string>();
+/** The page without a framework: what a screen reader finds, and where everything is. */
+const plain = new Map<string, { tree: string; boxes: string[] }>();
 
 let browser: Browser;
 before(async () => {
@@ -55,6 +55,8 @@ async function visit(dist: string) {
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   const page = await browser.newPage({ reducedMotion: 'reduce' });
+  // A countdown says the same in all of them only while the time stands still.
+  await page.clock.setFixedTime('2027-01-04T12:00:00');
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (one) => {
@@ -71,11 +73,18 @@ async function visit(dist: string) {
     pictures: string[];
     accent: string;
     margin: string;
+    boxes: string[];
   }>(`({
     unknown: [...new Set([...document.querySelectorAll(':not(:defined)')].map((one) => one.localName))].filter((name) => name.startsWith('bb-')),
     pictures: [...document.images].filter((one) => one.getAttribute('src') && one.loading !== 'lazy' && !one.naturalWidth).map((one) => one.src),
     accent: document.documentElement.dataset.accent,
     margin: getComputedStyle(document.body).margin,
+    boxes: [...document.querySelectorAll('body *')]
+      // Without what only holds the page: the root of a framework and the elements of Angular.
+      .filter((one) => one.checkVisibility() && one.id !== 'app' && !one.localName.startsWith('app-'))
+      .map((one) => [one, one.getBoundingClientRect()])
+      .filter(([, box]) => box.width > 0 && box.height > 0)
+      .map(([one, box]) => [one.localName, ...[box.x, box.y, box.width, box.height].map(Math.round)].join(' ')),
   })`);
   const tree = await page.locator('body').ariaSnapshot();
   await page.close();
@@ -128,8 +137,11 @@ for (const [title, kinds] of [
           assert.deepEqual([seen.accent, seen.margin], ['peach', '0px']);
           assert.match(seen.tree, /heading/);
           // The same page in every framework.
-          if (kind === 'html') trees.set(slug, seen.tree);
-          else assert.equal(seen.tree, trees.get(slug));
+          if (kind === 'html') plain.set(slug, seen);
+          else {
+            assert.equal(seen.tree, plain.get(slug)!.tree);
+            assert.deepEqual(seen.boxes, plain.get(slug)!.boxes);
+          }
         });
       }
   });

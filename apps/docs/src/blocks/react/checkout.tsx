@@ -9,12 +9,21 @@ import {
 } from '@bonbon-ui/react';
 import { useState, type FormEvent } from 'react';
 
-export function Checkout() {
+interface Props {
+  /** What is to pay, in dollars. */
+  total?: number;
+  /** Instead of the link to the basket. */
+  onBack?: () => void;
+  onDone?: () => void;
+}
+
+export function Checkout({ total = 60, onBack, onDone }: Props) {
   const [step, setStep] = useState(2);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // Card numbers belong to your payment provider: hand the form to its library here.
     setStep(4);
+    onDone?.();
   };
 
   return (
@@ -57,9 +66,18 @@ export function Checkout() {
           />
         </FieldGroup>
         <div className="checkout-actions">
-          <a href="#basket">Back to the basket</a>
+          <a
+            href="#basket"
+            onClick={(event) => {
+              if (!onBack) return;
+              event.preventDefault();
+              onBack();
+            }}
+          >
+            Back to the basket
+          </a>
           <Button type="submit" size="lg">
-            Pay $60
+            {`Pay $${total}`}
           </Button>
         </div>
       </form>

@@ -29,6 +29,10 @@ export const kinds = {
 } as const;
 export type Framework = keyof typeof kinds;
 
+/** A template finds its blocks in the folder beside it, as the setup tool writes them. */
+export const beside = (code: string): string =>
+  code.replace(/(['"])\.\.\/\.\.\/blocks\/\w+\//g, '$1./blocks/');
+
 const known = new Map<string, Map<string, Attribute>>();
 /** Where an element is imported from: `bonbon-ui/list` for a `bb-list-item`. */
 const home = new Map<string, string>();

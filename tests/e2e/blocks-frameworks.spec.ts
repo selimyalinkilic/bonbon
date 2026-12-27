@@ -223,6 +223,7 @@ const works: Record<string, (page: Page) => Promise<void>> = {
     for (const key of ['Space', 'ArrowRight', 'ArrowRight', 'Home', 'Space'])
       await page.keyboard.press(key);
     await expect(cards('done').first()).toContainText('Call the baker');
+    await expect(page.locator('[value="done"] [part~="handle"]').first()).toBeFocused();
     await expect(cards('todo')).toHaveCount(3);
     await expect(page.getByText('2 of 7 tasks are done')).toBeVisible();
     // And the first card of the second one goes one down.

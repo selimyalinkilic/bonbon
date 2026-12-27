@@ -14,7 +14,10 @@ import {
 import type { BbCelebrate } from 'bonbon-ui/celebrate';
 import type { BbDatePicker } from 'bonbon-ui/date-picker';
 import type { BbEmptyState } from 'bonbon-ui/empty-state';
-import { useRef, useState, type FormEvent } from 'react';
+import type { BbInput } from 'bonbon-ui/input';
+import type { BbTextarea } from 'bonbon-ui/textarea';
+import type { BbTimePicker } from 'bonbon-ui/time-picker';
+import { useImperativeHandle, useRef, useState, type FormEvent, type Ref } from 'react';
 import { flushSync } from 'react-dom';
 
 // Today as 2027-06-01; `sv` writes a day like this.
@@ -22,11 +25,28 @@ const today = new Date().toLocaleDateString('sv');
 // Closed on Mondays. Leave out the days without a free table here too.
 const isClosed = (date: string) => new Date(`${date}T12:00`).getDay() === 1;
 
-export function Reservation() {
+export interface ReservationHandle {
+  /** Fills the form in and goes to the name. */
+  suggest: (day: string, time: string, wish: string) => void;
+}
+
+export function Reservation({ ref }: { ref?: Ref<ReservationHandle> }) {
   const [booked, setBooked] = useState('');
   const day = useRef<BbDatePicker>(null);
+  const time = useRef<BbTimePicker>(null);
+  const wish = useRef<BbTextarea>(null);
+  const name = useRef<BbInput>(null);
   const done = useRef<BbEmptyState>(null);
   const party = useRef<BbCelebrate>(null);
+
+  useImperativeHandle(ref, () => ({
+    suggest: (date, hour, text) => {
+      if (day.current) day.current.value = date;
+      if (time.current) time.current.value = hour;
+      if (wish.current) wish.current.value = text;
+      name.current?.focus({ preventScroll: true });
+    },
+  }));
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,6 +82,7 @@ export function Reservation() {
               required
             />
             <TimePicker
+              ref={time}
               name="time"
               label="Time"
               placeholder="19:30"
@@ -72,9 +93,10 @@ export function Reservation() {
             />
             <NumberField name="guests" label="Guests" value={2} min={1} max={8} />
           </div>
-          <Input name="name" label="Name" autocomplete="name" required />
+          <Input ref={name} name="name" label="Name" autocomplete="name" required />
           <PhoneInput name="phone" label="Phone" country="GB" required />
           <Textarea
+            ref={wish}
             name="wish"
             label="Anything we should know?"
             description="An allergy, a birthday, a dog"

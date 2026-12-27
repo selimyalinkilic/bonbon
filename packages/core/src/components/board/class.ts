@@ -443,8 +443,10 @@ export class BbBoard extends BonbonElement {
         fromIndex: index,
         toIndex: place,
       };
+      const drawn = this.#drawn(columns);
       kept = emit(this, 'bb-move', detail, { cancelable: true });
-      if (kept) {
+      if (!kept) await drawn;
+      else {
         const others = target.cards.filter((card) => card !== element);
         const next = others[place];
         const last = others.at(-1);
@@ -454,12 +456,28 @@ export class BbBoard extends BonbonElement {
       }
     }
     for (const one of columns) one._sync();
-    // A framework renders the new order after the event, before the next frame is drawn.
-    if (!kept) await new Promise(requestAnimationFrame);
     await Promise.all(columns.map((one) => one.updateComplete));
-    this.#land(before, element);
+    // In another column a framework may draw a new card instead of moving this one.
+    const now = element.isConnected ? element : target?.cards[place];
+    if (!now) return;
+    const old = before.get(element);
+    if (old) before.set(now, old);
+    this.#land(before, now);
     // The handle goes with its card.
-    if (focused) this.#all().get(element)?.querySelector('button')?.focus({ preventScroll: true });
+    if (focused) this.#all().get(now)?.querySelector('button')?.focus({ preventScroll: true });
+  }
+
+  /** A framework renders the new order at once or a little later; two frames when nothing changes. */
+  #drawn(columns: BbBoardColumn[]): Promise<void> {
+    return new Promise((done) => {
+      const finish = (): void => {
+        observer.disconnect();
+        done();
+      };
+      const observer = new MutationObserver(finish);
+      for (const column of columns) observer.observe(column, { childList: true });
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+    });
   }
 
   /** From where each card was seen last to where it is now. */

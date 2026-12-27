@@ -9,7 +9,7 @@ import { format } from 'prettier';
 import { parse as parseYaml } from 'yaml';
 
 import { compose, mark, type Read } from '../../../apps/docs/src/blocks/compose.ts';
-import { kinds, make, type Framework } from '../../../apps/docs/src/blocks/frameworks.ts';
+import { beside, kinds, make, type Framework } from '../../../apps/docs/src/blocks/frameworks.ts';
 import { blockGroups } from '../../../apps/docs/src/blocks/index.ts';
 import { templates } from '../../../apps/docs/src/templates/index.ts';
 import core from 'bonbon-ui/custom-elements.json' with { type: 'json' };
@@ -118,7 +118,7 @@ for (const { slug, title, what } of [starter, ...templates]) {
   const code: Template['code'] = {};
   for (const kind of all) {
     const own = text(join(docs, 'src/templates', kind, `${slug}.${kinds[kind]}`));
-    if (own) code[kind] = own;
+    if (own) code[kind] = beside(own);
     else if (!js || parts.length > 0) {
       // One with a script of its own waits for somebody to write it for the framework.
       if (!read('templates', slug, 'js')) code[kind] = await page(kind, slug);

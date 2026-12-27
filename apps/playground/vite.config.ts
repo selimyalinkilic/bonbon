@@ -61,7 +61,7 @@ export default defineConfig({
   root,
   plugins: [
     pagesPlugin(),
-    blocksPlugin(resolve(root, '../docs/src/blocks')),
+    blocksPlugin(resolve(root, '../docs/src')),
     svelte({ configFile: false }),
     solid({ include: /\/blocks\/solid\/[\w-]+\.tsx$/ }),
   ],

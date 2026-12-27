@@ -1,6 +1,7 @@
 /**
- * The code of the blocks for the frameworks, as the docs show it, for `pages/blocks.html`. Code that
- * is made from the HTML has no file: its path is answered here. Svelte and Solid have Vite plugins
+ * The code of the blocks and templates for the frameworks, as the docs show it, for
+ * `pages/blocks.html` and `pages/templates.html`. Code of a block that is made from the HTML has no
+ * file: its path is answered here. Svelte and Solid have Vite plugins
  * of their own; Vue and Angular are compiled here.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -15,7 +16,10 @@ import { compileAngular } from './blocks-angular.ts';
 const VIRTUAL = 'virtual:bb-blocks';
 const RESOLVED = `\0${VIRTUAL}`;
 
-export function blocksPlugin(folder: string): Plugin {
+/** `folder` holds `blocks` and `templates`. */
+export function blocksPlugin(source: string): Plugin {
+  const folder = join(source, 'blocks');
+  const pages = join(source, 'templates');
   const slugs = readdirSync(folder)
     .filter((file) => file.endsWith('.html'))
     .map((file) => file.slice(0, -5));
@@ -23,7 +27,7 @@ export function blocksPlugin(folder: string): Plugin {
     join(folder, kind, `${slug}.${kinds[kind]}`);
   const kindOf = (id: string): Framework | undefined => {
     const kind = basename(dirname(id)) as Framework;
-    const ours = dirname(dirname(id)) === folder && id.endsWith(`.${kinds[kind]}`);
+    const ours = [folder, pages].includes(dirname(dirname(id))) && id.endsWith(`.${kinds[kind]}`);
     return ours ? kind : undefined;
   };
   const code = async (kind: Framework, slug: string): Promise<string> => {
@@ -52,8 +56,13 @@ export function blocksPlugin(folder: string): Plugin {
         const lists = (Object.keys(kinds) as Framework[]).map((kind) => {
           const lines = slugs.map(
             (slug) =>
-              `${JSON.stringify(slug)}: () => import(${JSON.stringify(fileOf(kind, slug))})`,
+              `${JSON.stringify(`blocks/${slug}`)}: () => import(${JSON.stringify(fileOf(kind, slug))})`,
           );
+          const own = join(pages, kind);
+          for (const file of existsSync(own) ? readdirSync(own) : [])
+            lines.push(
+              `${JSON.stringify(`templates/${file.replace(/\.\w+$/, '')}`)}: () => import(${JSON.stringify(join(own, file))})`,
+            );
           return `export const ${kind} = { ${lines.join(',\n')} };`;
         });
         return lists.join('\n');
@@ -61,7 +70,9 @@ export function blocksPlugin(folder: string): Plugin {
       const kind = kindOf(id);
       if (!kind) return undefined;
       if (kind === 'angular') return (await (angular ??= readAngular())).get(id);
-      const text = await code(kind, basename(id).replace(/\.\w+$/, ''));
+      const text = id.startsWith(pages)
+        ? readFileSync(id, 'utf8')
+        : await code(kind, basename(id).replace(/\.\w+$/, ''));
       if (kind === 'react') return { code: text, moduleType: 'tsx' };
       if (kind !== 'vue') return text;
       const { descriptor, errors } = parse(text, { filename: id });
