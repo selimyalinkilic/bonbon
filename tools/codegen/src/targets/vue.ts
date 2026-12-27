@@ -16,6 +16,8 @@ const runtimeType = (kind: string): string =>
 
 function propDef(type: string, kind: string): string {
   const rt = runtimeType(kind);
+  // Vue reads `PropType<unknown>` as the type of the default, so nothing would fit.
+  if (type === 'unknown') return `{ type: null, default: undefined }`;
   if (kind === 'other') return `{ type: null as unknown as PropType<${type}>, default: undefined }`;
   return `{ type: ${rt} as PropType<${type}>, default: undefined }`;
 }
