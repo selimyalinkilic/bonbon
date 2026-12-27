@@ -5,6 +5,8 @@ description: 'Install bonbonUI and render your first element.'
 
 bonbonUI ships as the `bonbon-ui` package (the elements) and `@bonbon-ui/tokens` (the stylesheets). Typed wrappers for each framework are optional packages on top.
 
+To start with a finished project, run `npm create @bonbon-ui` and choose a framework and a template: see [New project](/create/). For a project you have, go on here.
+
 ## 1. Install
 
 ```bash

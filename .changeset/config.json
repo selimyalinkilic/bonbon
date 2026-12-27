@@ -21,7 +21,8 @@
       "@bonbon-ui/svelte",
       "@bonbon-ui/angular",
       "@bonbon-ui/solid",
-      "@bonbon-ui/cli"
+      "@bonbon-ui/cli",
+      "@bonbon-ui/create"
     ]
   ],
   "linked": [],

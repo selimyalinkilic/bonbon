@@ -1,0 +1,12 @@
+.start {
+  display: grid;
+  gap: var(--bb-space-5);
+  place-content: center;
+  justify-items: center;
+  min-block-size: 100dvh;
+  padding: var(--bb-space-5);
+  box-sizing: border-box;
+}
+.start bb-card {
+  max-inline-size: 28rem;
+}

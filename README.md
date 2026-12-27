@@ -24,6 +24,14 @@ Bonbon is a library of 79 Web Components with pastel fills, dark borders and har
 
 ## Quick start
 
+A new project, with a template and your framework:
+
+```sh
+npm create @bonbon-ui
+```
+
+In a project you have:
+
 ```sh
 npm install bonbon-ui @bonbon-ui/tokens
 ```
@@ -76,7 +84,7 @@ Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https
 | [`@bonbon-ui/form-builder`](packages/form-builder) | People build a form; you show it and check the answers |
 | [`@bonbon-ui/email`](packages/email)               | Email components, templates and a renderer             |
 
-**Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
+**Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/create`](packages/create) (new projects and blocks), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
 
 ## Development
 
