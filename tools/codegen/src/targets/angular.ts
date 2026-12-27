@@ -12,7 +12,10 @@ function elementFile(el: ElementModel): string {
   const inputs = el.props
     .map((p) => `${jsdoc([p.description], '  ')}  readonly ${p.name} = input<${p.type}>();`)
     .join('\n');
-  const outputs = el.events
+  // `(change)` and `(input)` are events of the element itself: Angular listens to the element and to
+  // an output of the same name, so with an output each of them would arrive twice.
+  const events = el.events.filter((e) => e.name.includes('-'));
+  const outputs = events
     .map(
       (e) =>
         `${jsdoc([e.description], '  ')}  readonly ${outputName(e.name)} = output<${e.detail ? `CustomEvent<${e.detail}>` : 'Event'}>();`,
@@ -21,7 +24,7 @@ function elementFile(el: ElementModel): string {
   const effects = el.props
     .map((p) => `    syncProperty(this.#host, ${q(p.name)}, this.${p.name});`)
     .join('\n');
-  const listeners = el.events
+  const listeners = events
     .map(
       (e) =>
         `    listen(this.#host, ${q(e.name)}, (event) => this.${outputName(e.name)}.emit(event as never));`,
@@ -41,7 +44,7 @@ export class ${cls}ValueAccessor extends BonbonValueAccessor {
 `
     : '';
   /** Nothing to pass on and nothing to listen to: the class only names the element. */
-  const bare = el.props.length === 0 && el.events.length === 0;
+  const bare = el.props.length === 0 && events.length === 0;
   const coreImports = [
     'ChangeDetectionStrategy',
     'Component',
@@ -50,11 +53,11 @@ export class ${cls}ValueAccessor extends BonbonValueAccessor {
     ...(mp ? ['forwardRef'] : []),
     ...(bare ? [] : ['inject']),
     ...(el.props.length ? ['input'] : []),
-    ...(el.events.length ? ['output'] : []),
+    ...(events.length ? ['output'] : []),
   ];
   const glueImports = [
     ...(mp ? ['BonbonValueAccessor'] : []),
-    ...(el.events.length ? ['listen'] : []),
+    ...(events.length ? ['listen'] : []),
     ...(el.props.length ? ['syncProperty'] : []),
   ];
   return `${HEADER}/* eslint-disable no-restricted-syntax -- Angular metadata needs decorators */

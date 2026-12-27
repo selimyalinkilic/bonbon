@@ -1,5 +1,5 @@
 /**
- * The code of the blocks for React and Vue. Each one has to be the same as its HTML version, on the
+ * The code of the blocks for the frameworks. Each one has to be the same as its HTML version, on the
  * screen and for a screen reader, and has to do the same.
  */
 import { readdirSync } from 'node:fs';
@@ -9,6 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 const slugs = readdirSync('apps/docs/src/blocks')
   .filter((file) => file.endsWith('.html'))
   .map((file) => file.slice(0, -5));
+
+const kinds = ['react', 'vue', 'svelte', 'angular', 'solid'];
 
 const open = async (page: Page, name: string, kind: string) => {
   const errors: string[] = [];
@@ -23,7 +25,7 @@ const open = async (page: Page, name: string, kind: string) => {
 };
 
 for (const name of slugs)
-  test(`${name}: React and Vue show what the HTML shows`, async ({ page }) => {
+  test(`${name}: every framework shows what the HTML shows`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // A countdown says the same in all three only while the time stands still.
     if (name === 'coming-soon') await page.clock.setFixedTime('2027-01-04T09:00:00Z');
@@ -31,7 +33,8 @@ for (const name of slugs)
     const measure = () =>
       app.evaluate((root) =>
         [...root.querySelectorAll('*')]
-          .filter((one) => one.checkVisibility())
+          // Angular has an element around each block.
+          .filter((one) => one.checkVisibility() && !one.localName.startsWith('app-'))
           .map((one) => {
             const { x, y, width, height } = one.getBoundingClientRect();
             return `${one.localName} ${[x, y, width, height].map(Math.round).join(' ')}`;
@@ -42,7 +45,7 @@ for (const name of slugs)
     await page.waitForTimeout(300);
     const tree = await app.ariaSnapshot();
     const boxes = await measure();
-    for (const kind of ['react', 'vue']) {
+    for (const kind of kinds) {
       const errors = await open(page, name, kind);
       await expect.poll(() => app.ariaSnapshot(), { message: kind }).toBe(tree);
       await expect.poll(measure, { message: kind }).toEqual(boxes);
@@ -151,9 +154,18 @@ const works: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.getByText('Winter roast is in the basket: 2').first()).toBeVisible();
   },
   files: async (page) => {
+    // One choice is told once.
+    let told = 0;
+    page.on('console', (one) => (told += Number(one.text().startsWith('upload'))));
+    await page.locator('bb-file-drop input[type="file"]').setInputFiles({
+      name: 'list.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('list'),
+    });
+    await expect.poll(() => told).toBe(1);
     await page.getByRole('button', { name: 'More for Farm photos' }).click();
     await page.getByRole('menuitem', { name: 'Delete' }).click();
-    await expect(page.getByRole('listitem')).toHaveCount(2);
+    await expect(page.locator('bb-list-item')).toHaveCount(2);
     await expect(page.getByRole('button', { name: 'More for Orders of November' })).toBeFocused();
     await expect(page.getByText('Farm photos is deleted').first()).toBeVisible();
   },
@@ -312,7 +324,7 @@ const works: Record<string, (page: Page) => Promise<void>> = {
   },
 };
 for (const [name, work] of Object.entries(works))
-  for (const kind of ['html', 'react', 'vue'])
+  for (const kind of ['html', ...kinds])
     test(`${name}: works in ${kind}`, async ({ page }) => {
       if (name === 'code') await page.clock.install();
       if (name === 'reservation') await page.clock.setFixedTime('2027-01-04T09:00:00Z');

@@ -61,6 +61,21 @@ test('index exports one component per element file', () => {
   }
 });
 
+test('a prop without an attribute is assigned, not spread', () => {
+  const source = read('DatePicker.svelte');
+  assert.match(source, /\['isDisabled'\] = isDisabled/);
+  assert.doesNotMatch(source, /definedProps\(\{[^}]*isDisabled/);
+});
+
+test('no space inside an element: a slot shows its own content while it is empty', () => {
+  for (const file of files)
+    assert.doesNotMatch(
+      readFileSync(file, 'utf8'),
+      /<bb-[^>]*\.listeners\}>\s|\{\/if\}\s+[{<]/,
+      file,
+    );
+});
+
 test('definedProps drops undefined values, and false on the server', () => {
   assert.deepEqual(definedProps({ a: 1, b: undefined, c: false }), { a: 1 });
 });

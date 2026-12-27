@@ -2,7 +2,9 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, type Plugin } from 'vite';
+import solid from 'vite-plugin-solid';
 
 import { blocksPlugin } from './blocks-plugin.ts';
 
@@ -57,8 +59,15 @@ function pagesPlugin(): Plugin {
 
 export default defineConfig({
   root,
-  plugins: [pagesPlugin(), blocksPlugin(resolve(root, '../docs/src/blocks'))],
-  resolve: { dedupe: ['react', 'react-dom', 'vue'] },
+  plugins: [
+    pagesPlugin(),
+    blocksPlugin(resolve(root, '../docs/src/blocks')),
+    svelte({ configFile: false }),
+    solid({ include: /\/blocks\/solid\/[\w-]+\.tsx$/ }),
+  ],
+  resolve: {
+    dedupe: ['react', 'react-dom', 'vue', 'svelte', 'solid-js', '@solidjs/web', '@angular/core'],
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

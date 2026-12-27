@@ -15,7 +15,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json && tsc -p csp/tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json && tsc -p csp/tsconfig.json && svelte-check --tsconfig ../docs/src/blocks/svelte/tsconfig.json --threshold error"
   },
   "dependencies": {
     "@bonbon-ui/charts": "workspace:*",
@@ -27,16 +27,32 @@
     "bonbon-ui": "workspace:*"
   },
   "devDependencies": {
+    "@angular/common": "~22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/core": "catalog:",
+    "@angular/forms": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@bonbon-ui/angular": "workspace:*",
     "@bonbon-ui/react": "workspace:*",
+    "@bonbon-ui/solid": "workspace:*",
+    "@bonbon-ui/svelte": "workspace:*",
     "@bonbon-ui/vue": "workspace:*",
+    "@solidjs/web": "~2.0.5",
+    "@sveltejs/vite-plugin-svelte": "~7.3.3",
     "@types/node": "catalog:",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
     "prettier": "catalog:",
     "react": "catalog:",
     "react-dom": "~19.3.1",
-    "typescript": "catalog:",
+    "rxjs": "~7.8.2",
+    "solid-js": "catalog:",
+    "svelte": "catalog:",
+    "svelte-check": "~4.7.9",
+    "typescript": "~6.0.3",
     "vite": "catalog:",
+    "vite-plugin-solid": "3.0.0-next.27",
     "vue": "catalog:"
   }
 }

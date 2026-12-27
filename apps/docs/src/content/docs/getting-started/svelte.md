@@ -21,6 +21,24 @@ npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/svelte
 <Button variant="danger" onclick={() => console.log('deleted')}>Delete</Button>
 ```
 
+## Slots
+
+Put the content of a component into a `children` snippet when a part of it goes to a named slot. Outside a snippet, Svelte takes an element with a `slot` attribute out of the content.
+
+```svelte
+<Card>
+  {#snippet children()}
+    <h3 slot="heading">Winter roast</h3>
+    <p>Dark and round, with cocoa.</p>
+    <Button slot="footer">Buy it</Button>
+  {/snippet}
+</Card>
+```
+
+A snippet with the name of the slot (`{#snippet footer()}`) works too, with an element around it: use it for plain text.
+
+## Without the wrappers
+
 Svelte also renders the elements directly (`<bb-button>`); the package ships types for them so attributes and events type-check.
 
 ## SvelteKit

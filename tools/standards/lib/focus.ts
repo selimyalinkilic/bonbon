@@ -127,7 +127,7 @@ export interface FocusNotObscuredOptions {
   prepare?: (page: Page) => Promise<void>;
 }
 
-/** WCAG 2.4.11: tab through the page; the centre of every focused element must be hit-testable on it. */
+/** WCAG 2.4.11: tab through the page; the centre of what shows of every focused element must be hit-testable on it. */
 export async function focusNotObscured(
   page: Page,
   options: FocusNotObscuredOptions = {},
@@ -156,7 +156,9 @@ export async function focusNotObscured(
       if (!active || active === document.body) return { done: true as const };
       const rect = active.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
+      // Firefox and WebKit scroll until a part of the element shows, native ones too, and 2.4.11
+      // asks for no more: look at the middle of that part.
+      const y = (Math.max(rect.top, 0) + Math.min(rect.bottom, window.innerHeight)) / 2;
       const deepHits = (root: Document | ShadowRoot): Element[] => {
         const hits = root.elementsFromPoint(x, y);
         const first = hits[0];
@@ -172,7 +174,10 @@ export async function focusNotObscured(
         return false;
       };
       const name = `<${active.localName}${active.getAttribute('part') ? ` part="${active.getAttribute('part')}"` : ''}>`;
-      const ok = hit !== undefined && (hit === active || inside(active, hit));
+      // WebKit can answer with the host of the field instead of the field: that covers nothing.
+      const ok =
+        hit !== undefined &&
+        (hit === active || inside(active, hit) || (hit.shadowRoot !== null && inside(hit, active)));
       const covering = hit
         ? `<${hit.localName}${hit.id ? `#${hit.id}` : ''}>`
         : 'nothing (outside the viewport)';

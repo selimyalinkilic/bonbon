@@ -35,6 +35,13 @@ const colors = (page: Page, id: string) =>
       names[[...canvas.getContext('2d')!.getImageData(x, y, 1, 1).data.slice(0, 3)].join()] ?? '?';
     return at(3, 3) + at(width - 4, 3) + ' ' + at(3, height - 4) + at(width - 4, height - 4);
   });
+/** Firefox and WebKit give the place of the mouse in whole pixels, which can be one off in the file. */
+const near = (value: number): number =>
+  ({
+    $$typeof: Symbol.for('jest.asymmetricMatcher'),
+    asymmetricMatch: (other: number) => Math.abs(other - value) <= 1,
+    toString: () => `near ${value}`,
+  }) as unknown as number;
 const drag = async (page: Page, from: [number, number], by: [number, number]) => {
   await page.mouse.move(...from);
   await page.mouse.down();
@@ -67,17 +74,29 @@ test('the frame is moved and pulled, and says so once', async ({ page }) => {
   );
   const by = (await picture.boundingBox())!.width / 400;
   let box = (await frame.boundingBox())!;
-  await drag(page, [box.x + box.width / 2, box.y + box.height / 2], [20 * by, -500]);
-  expect(await cropOf(page, 'free')).toMatchObject({ x: 60, y: 0, width: 320, height: 160 });
+  await drag(page, [box.x + box.width / 2, box.y + box.height / 2], [20 * by, -100 * by]);
+  expect(await cropOf(page, 'free')).toMatchObject({
+    x: near(60),
+    y: 0,
+    width: 320,
+    height: 160,
+  });
   await expect(host).toHaveAttribute('data-times', '1');
   box = (await frame.boundingBox())!;
   await drag(page, [box.x + box.width, box.y + box.height], [-100 * by, -60 * by]);
-  expect(await cropOf(page, 'free')).toMatchObject({ x: 60, y: 0, width: 220, height: 100 });
+  expect(await cropOf(page, 'free')).toMatchObject({
+    x: near(60),
+    y: 0,
+    width: near(220),
+    height: near(100),
+  });
   // The frame on the screen is where the numbers say.
   const seen = (await frame.boundingBox())!;
   const whole = (await picture.boundingBox())!;
-  expect(seen.x - whole.x).toBeCloseTo(60 * by, 0);
-  expect(seen.width).toBeCloseTo(220 * by, 0);
+  const now = await cropOf(page, 'free');
+  // The numbers are whole pixels of the file, the frame can stand half of one beside them.
+  expect(Math.abs(seen.x - whole.x - now.x * by)).toBeLessThan(by / 2 + 0.5);
+  expect(Math.abs(seen.width - now.width * by)).toBeLessThan(by + 0.5);
 });
 
 test('a click beside the frame brings it there', async ({ page }) => {
@@ -85,7 +104,12 @@ test('a click beside the frame brings it there', async ({ page }) => {
   await host.evaluate((el) => ((el as Cropper).crop = { x: 0, y: 0, width: 100, height: 100 }));
   const whole = (await picture.boundingBox())!;
   await page.mouse.click(whole.x + whole.width * 0.75, whole.y + whole.height * 0.5);
-  expect(await cropOf(page, 'free')).toMatchObject({ x: 250, y: 50, width: 100, height: 100 });
+  expect(await cropOf(page, 'free')).toMatchObject({
+    x: near(250),
+    y: near(50),
+    width: 100,
+    height: 100,
+  });
 });
 
 test('turning and flipping do to the file what they do on the screen', async ({ page }) => {

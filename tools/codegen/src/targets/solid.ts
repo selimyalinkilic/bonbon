@@ -65,6 +65,10 @@ export interface BonbonBaseAttributes {
   class?: string;
   style?: string | Record<string, string | number | undefined>;
   slot?: string;
+  title?: string;
+  role?: string;
+  hidden?: boolean;
+  tabindex?: number | string;
   ref?: (element: HTMLElement) => void;
   onClick?: (event: MouseEvent) => void;
   children?: unknown;

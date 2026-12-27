@@ -37,9 +37,12 @@ const code = kind === 'blocks' ? await frameworks(name) : undefined;
   {js && <TabItem label="JavaScript"><Code code={js} lang="js" /></TabItem>}
   {code && <TabItem label="React"><Code code={code.react} lang="tsx" /></TabItem>}
   {code && <TabItem label="Vue"><Code code={code.vue} lang="vue" /></TabItem>}
+  {code && <TabItem label="Svelte"><Code code={code.svelte} lang="svelte" /></TabItem>}
+  {code && <TabItem label="Angular"><Code code={code.angular} lang="angular-ts" /></TabItem>}
+  {code && <TabItem label="Solid"><Code code={code.solid} lang="tsx" /></TabItem>}
 </Tabs>
 
-{code && <>React and Vue use the same CSS and need no other script. </>}The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
+{code && <>The frameworks use the same CSS and need no other script. </>}The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
 
 <style is:global>
   :root {
