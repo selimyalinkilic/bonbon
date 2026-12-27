@@ -117,7 +117,16 @@ for (const path of pages.filter((page) =>
         .filter((el) => el.localName.startsWith('bb-') && el.getClientRects().length > 0)
         // A gallery behind a button shows none of its links.
         .filter((el) => !el.matches('bb-lightbox:not(:has(a:not([hidden])))'))
-        .filter((el) => el.offsetWidth < 2 || el.offsetHeight < 2)
+        .filter((el) => {
+          // A frame can be left around nothing: what counts is the room inside it.
+          const base = el.shadowRoot?.querySelector<HTMLElement>('[part~="base"]');
+          const style = base && getComputedStyle(base);
+          const contained = style?.containerType === 'inline-size';
+          const inside = contained
+            ? base!.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+            : el.offsetWidth;
+          return inside < 2 || el.offsetWidth < 2 || el.offsetHeight < 2;
+        })
         .map((el) => el.outerHTML.slice(0, 80)),
     );
     expect(collapsed).toEqual([]);

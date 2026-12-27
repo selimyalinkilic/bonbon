@@ -110,3 +110,18 @@ test('fits a narrow place', async ({ page }) => {
   await expect(page.getByTestId('all__volume')).toBeHidden();
   expect((await page.getByTestId('all__seek').boundingBox())!.width).toBeGreaterThan(60);
 });
+
+test('keeps its width in a flex row, as the demos on the site have it', async ({ page }) => {
+  await page.evaluate(() => {
+    for (const direction of ['row', 'column']) {
+      const box = document.createElement('div');
+      box.style.cssText = `display:flex;flex-direction:${direction};align-items:flex-start;inline-size:600px`;
+      const player = document.querySelector('[data-testid="plain"]')!.cloneNode(true) as Element;
+      player.setAttribute('data-testid', `in-${direction}`);
+      box.append(player);
+      document.querySelector('main')!.append(box);
+    }
+  });
+  for (const id of ['in-row', 'in-column'])
+    expect((await page.getByTestId(id).boundingBox())!.width).toBe(600);
+});
