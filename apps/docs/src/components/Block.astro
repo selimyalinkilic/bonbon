@@ -2,7 +2,7 @@
 /** One block or template: it runs in a frame, so that its width can be changed, with its code below. */
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 
-import { frameworks, source, type Kind } from '../blocks/source.ts';
+import { frameworks, itemsOf, source, written, type Kind } from '../blocks/source.ts';
 
 interface Props {
   name: string;
@@ -10,11 +10,14 @@ interface Props {
 }
 
 const { name, kind = 'blocks' } = Astro.props;
-const { title, html, css, js } = source(kind, name);
+const { title, html, css, js, parts } = source(kind, name);
 const src = `/${kind}/preview/${name}/`;
 // A whole page scrolls in its frame, as it does in a window; a block is shown at its full height.
 const whole = kind === 'templates';
-const code = kind === 'blocks' ? await frameworks(name) : undefined;
+const code: Partial<Awaited<ReturnType<typeof frameworks>>> =
+  kind === 'blocks' ? await frameworks(name) : written(name);
+const some = Object.keys(code).length > 0;
+const inside = itemsOf('blocks').filter(({ slug }) => whole && parts.includes(slug));
 const command = whole
   ? `npm create @bonbon-ui my-app -- --template ${name}`
   : `npx @bonbon-ui/create add ${name}`;
@@ -41,14 +44,14 @@ const command = whole
   <TabItem label="HTML"><Code code={html} lang="html" /></TabItem>
   <TabItem label="CSS"><Code code={css} lang="css" /></TabItem>
   {js && <TabItem label="JavaScript"><Code code={js} lang="js" /></TabItem>}
-  {code && <TabItem label="React"><Code code={code.react} lang="tsx" /></TabItem>}
-  {code && <TabItem label="Vue"><Code code={code.vue} lang="vue" /></TabItem>}
-  {code && <TabItem label="Svelte"><Code code={code.svelte} lang="svelte" /></TabItem>}
-  {code && <TabItem label="Angular"><Code code={code.angular} lang="angular-ts" /></TabItem>}
-  {code && <TabItem label="Solid"><Code code={code.solid} lang="tsx" /></TabItem>}
+  {code.react && <TabItem label="React"><Code code={code.react} lang="tsx" /></TabItem>}
+  {code.vue && <TabItem label="Vue"><Code code={code.vue} lang="vue" /></TabItem>}
+  {code.svelte && <TabItem label="Svelte"><Code code={code.svelte} lang="svelte" /></TabItem>}
+  {code.angular && <TabItem label="Angular"><Code code={code.angular} lang="angular-ts" /></TabItem>}
+  {code.solid && <TabItem label="Solid"><Code code={code.solid} lang="tsx" /></TabItem>}
 </Tabs>
 
-{code && <>The frameworks use the same CSS and need no other script. </>}The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
+{some && <>The frameworks use the same CSS and need no other script. </>}{some && inside.map(({ slug, title }) => <>The import from <code>./blocks/{slug}</code> is the block <a href={`/blocks/${slug}/`}>{title}</a>. </>)}The page needs <a href="/getting-started/">bonbonUI and its tokens</a>. The names and pictures are samples.
 
 <style is:global>
   :root {

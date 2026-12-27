@@ -16,7 +16,9 @@ const open = async (page: Page, name: string, kind: string) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (one) => {
-    if (['error', 'warning'].includes(one.type()) && !one.text().includes('Failed to load'))
+    // WebKit warns about modules that are loaded early when the machine is slow.
+    const noise = /Failed to load|preloaded using link preload/;
+    if (['error', 'warning'].includes(one.type()) && !noise.test(one.text()))
       errors.push(one.text());
   });
   await page.goto(`/pages/blocks.html?name=${name}&kind=${kind}`);
@@ -223,6 +225,7 @@ const works: Record<string, (page: Page) => Promise<void>> = {
     for (const key of ['Space', 'ArrowRight', 'ArrowRight', 'Home', 'Space'])
       await page.keyboard.press(key);
     await expect(cards('done').first()).toContainText('Call the baker');
+    await expect(page.locator('[value="done"] [part~="handle"]').first()).toBeFocused();
     await expect(cards('todo')).toHaveCount(3);
     await expect(page.getByText('2 of 7 tasks are done')).toBeVisible();
     // And the first card of the second one goes one down.
