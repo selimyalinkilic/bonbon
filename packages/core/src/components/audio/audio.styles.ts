@@ -5,6 +5,8 @@ export const styles = css`
     /* Height of the round button, and of the drawing beside it. */
     --_size: var(--bb-hit, 2.75rem);
     display: block;
+    /* The container below has no width of its own, so a flex row would squeeze it to nothing. */
+    inline-size: 100%;
     min-inline-size: 0;
     font: var(--bb-text-body);
     color: var(--bb-ink);
@@ -226,6 +228,10 @@ export const styles = css`
   }
 
   @container (inline-size < 22rem) {
+    /* All of them in one line beside the picture on a phone. */
+    .tools {
+      gap: 0;
+    }
     slot[name='cover']::slotted(*) {
       align-self: flex-start;
       inline-size: calc(var(--bb-audio-cover-size, 5rem) * 0.7) !important;
