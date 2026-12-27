@@ -34,6 +34,9 @@ export async function focusAppearance(
         const css = getComputedStyle(node);
         return css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) > 0;
       };
+      // An item that takes the focus itself shows the ring on its box in the shadow root.
+      if (!hasOutline(active) && active.shadowRoot)
+        active = [...active.shadowRoot.querySelectorAll('*')].find(hasOutline) ?? active;
       if (!hasOutline(active))
         for (let box = active.parentElement; box; box = box.parentElement)
           if (hasOutline(box) && box.matches(':focus-within')) {

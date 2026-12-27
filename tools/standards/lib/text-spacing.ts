@@ -32,6 +32,9 @@ export async function textSpacing(page: Page): Promise<Result> {
       elements().forEach((el, index) => {
         const style = getComputedStyle(el);
         const clips = (v: string): boolean => v === 'hidden' || v === 'clip';
+        // A 1px box is the visually-hidden pattern (screen-reader text): nobody sees it overlap.
+        const box = el.getBoundingClientRect();
+        if (box.width <= 1 && box.height <= 1 && style.display !== 'contents') return;
         const hasText = [...el.childNodes].some(
           (n) => n.nodeType === 3 && (n.textContent ?? '').trim() !== '',
         );

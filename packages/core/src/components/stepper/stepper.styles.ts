@@ -151,7 +151,8 @@ export const stepStyles = css`
   [part~='line']:dir(rtl)::before {
     transform-origin: 100% 50%;
   }
-  :host([data-last]) [part~='line'] {
+  /* The last child also before the script runs, on a page from the server. */
+  :host(:is([data-last], :last-child)) [part~='line'] {
     display: none;
   }
 

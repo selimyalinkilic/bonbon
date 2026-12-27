@@ -75,10 +75,16 @@ export function defineGates(tag: string, contract: A11yContract): void {
       }
       errors.push(
         ...(await page.evaluate(() => {
+          // An active row in the system colors for it (Highlight, HighlightText) is what the mode asks for.
+          const probe = document.body.appendChild(document.createElement('span'));
+          probe.style.cssText = 'forced-color-adjust: none; color: HighlightText';
+          const chosen = getComputedStyle(probe).color;
+          probe.remove();
           const out: string[] = [];
           const walk = (rootNode: ParentNode): void => {
             for (const el of rootNode.querySelectorAll('*')) {
-              if (getComputedStyle(el).forcedColorAdjust === 'none')
+              const style = getComputedStyle(el);
+              if (style.forcedColorAdjust === 'none' && style.color !== chosen)
                 out.push(`<${el.localName}> sets forced-color-adjust: none`);
               if (el.shadowRoot) walk(el.shadowRoot);
             }
