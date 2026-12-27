@@ -132,8 +132,8 @@ export const styles = css`
     /* A reset such as "* { margin: 0 }" on the page would beat a plain rule for slotted content. */
     margin: var(--bb-space-2) !important;
     border: 0;
-    border-block-start: var(--bb-line-width, 2px) solid
-      color-mix(in srgb, var(--bb-line) 20%, transparent);
+    border-block-start: var(--bb-line-width, 2px) solid;
+    border-block-start-color: color-mix(in srgb, var(--bb-line) 20%, transparent);
   }
 
   @media (forced-colors: active) {

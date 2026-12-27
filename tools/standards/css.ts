@@ -85,7 +85,9 @@ export function extractCss(source: string): CssBlock[] {
       }
     }
     const startLine = source.slice(0, start).split('\n').length;
-    blocks.push({ startLine, css: out });
+    // Declarations to put into a rule (`${srOnly}`) are no style sheet: give them a rule.
+    const css = !out.includes('{') && out.includes(':') ? `x {${out}}` : out;
+    blocks.push({ startLine, css });
     tag.lastIndex = i + 1;
   }
   return blocks;
@@ -103,9 +105,20 @@ export const BASELINE_ALLOW = {
     'view-transition-name',
     // Only acts in forced colors, a mode that Safari (the engine without it) does not have.
     'forced-color-adjust',
+    // Finishing touches: without them the component works and reads the same.
+    'content-visibility',
+    'overflow-clip-margin',
+    'overscroll-behavior',
+    'overscroll-behavior-inline',
+    'resize',
+    'scrollbar-width',
+    // Works in the current engines; an older Safari only lets the text be marked.
+    'user-select',
   ],
+  allowPropertyValues: { 'text-wrap': ['balance'] },
   allowAtRules: ['starting-style', 'scope', 'position-try'],
-  allowSelectors: ['details-content', 'state', 'popover-open'],
+  // `:fullscreen`: an iPhone has no full screen for a page, the rules then never apply.
+  allowSelectors: ['details-content', 'state', 'popover-open', 'fullscreen'],
   allowFunctions: ['anchor', 'anchor-size'],
 } as const;
 

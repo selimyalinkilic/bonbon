@@ -11,8 +11,8 @@ export const styles = css`
   [part~='base'] {
     display: flex;
     flex-direction: column;
-    border-inline-start: var(--bb-line-width, 2px) solid
-      color-mix(in srgb, var(--bb-line) 25%, transparent);
+    border-inline-start: var(--bb-line-width, 2px) solid;
+    border-inline-start-color: color-mix(in srgb, var(--bb-line) 25%, transparent);
   }
   [part~='bar'] {
     --_top: 0px;

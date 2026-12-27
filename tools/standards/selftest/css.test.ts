@@ -14,6 +14,11 @@ test('extractCss keeps line numbers and neutralises expressions', () => {
   assert.match(block?.css ?? '', /\/\* expr \*\//);
 });
 
+test('declarations without a rule are linted as the inside of one', () => {
+  const [block] = extractCss('const hide = css`\n  position: absolute;\n`;');
+  assert.equal(block?.css, 'x {\n  position: absolute;\n}');
+});
+
 test('broken fixture fails, fixed fixture passes', async () => {
   const broken = await lintCssFiles([fixture('broken.js')]);
   assert.ok(
