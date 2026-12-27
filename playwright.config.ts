@@ -1,10 +1,10 @@
 /**
  * Playwright root config: e2e, visual and a11y suites run against the
  * playground app. Baselines live in tests/__screenshots__ and are produced in the official
- * Playwright container (see .github/workflows/visual-update.yml).
+ * Playwright container:
+ * `mcr.microsoft.com/playwright:v<version>-noble`, `playwright test --project=visual --update-snapshots`.
  *
- * BONBON_BROWSERS selects browsers (comma separated, default: chromium,firefox,webkit); pull
- * requests set it to `chromium`, the nightly run uses all three.
+ * BONBON_BROWSERS selects browsers (comma separated, default: chromium,firefox,webkit).
  */
 import { existsSync } from 'node:fs';
 
