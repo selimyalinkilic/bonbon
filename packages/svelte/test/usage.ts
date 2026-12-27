@@ -1,7 +1,7 @@
 /** Type-level usage checks: compiled by `tsc` (no emit) as part of `pnpm wrappers`. */
 import type { ComponentProps } from 'svelte';
 
-import type { Dialog, Switch, Tabs} from '../src/generated/index.js';
+import type { Dialog, Switch, Tabs } from '../src/generated/index.js';
 import { type StateOf } from '../src/generated/index.js';
 
 export const switchProps: ComponentProps<typeof Switch> = {

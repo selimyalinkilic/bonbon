@@ -1,0 +1,122 @@
+---
+title: 'Form builder'
+description: 'People put a form together by clicking and dragging; you store it as JSON, show it anywhere and check the answers on your server.'
+---
+
+import FormBuilderTry from '../../components/FormBuilderTry.astro';
+
+`@bonbon-ui/form-builder` has two elements: `bb-form-builder` for the person who makes the form and `bb-form-view` for the people who fill it in. The page of your visitors only needs the second one.
+
+Change the form in the upper box. The lower one is what your visitors get.
+
+<FormBuilderTry />
+
+```sh
+npm install @bonbon-ui/form-builder bonbon-ui
+```
+
+## Make a form
+
+```html
+<bb-form-builder label="Your form"></bb-form-builder>
+```
+
+```js
+import '@bonbon-ui/form-builder';
+
+builder.value = await load(); // JSON text, or empty
+builder.addEventListener('change', () => save(builder.value));
+```
+
+It is a form control as well: with a `name` the JSON is sent with the `form` around it. `types="text email checkbox"` offers only some of the fields.
+
+## Show it
+
+```html
+<bb-form-view value='{ "title": "Sign up", "fields": [ … ] }'></bb-form-view>
+```
+
+```js
+import '@bonbon-ui/form-builder/form-view';
+
+view.addEventListener('bb-submit', async (event) => {
+  view.busy = true;
+  await fetch('/answers', { method: 'POST', body: JSON.stringify(event.detail.answers) });
+  view.busy = false;
+});
+```
+
+`bb-submit` comes once every answer is valid; before that the first wrong field gets the focus. Fields that are hidden by a condition are neither checked nor sent.
+
+## Check it on the server
+
+A browser can send anything, so check again with the same rules. This file needs neither a browser nor Lit.
+
+```js
+import { checkAnswers, parseForm } from '@bonbon-ui/form-builder/schema';
+
+const form = parseForm(stored);
+const { answers, problems } = checkAnswers(form, await request.json());
+if (Object.keys(problems).length > 0) return Response.json(problems, { status: 422 });
+await database.insert(answers); // only what the form asks for
+```
+
+`problems` names what is wrong with each field: `required`, `type`, `option`, `email`, `date`, `min`, `max` or `length`.
+
+## Fields
+
+| Type                        | Answer                      | Settings of its own  |
+| --------------------------- | --------------------------- | -------------------- |
+| `text`, `textarea`, `email` | text                        | example in the field |
+| `number`                    | a number, `null` when empty | lowest and highest   |
+| `date`                      | `2026-02-28`                |                      |
+| `select`, `radio`           | the choice                  | the choices          |
+| `checks`                    | a list of choices           | the choices          |
+| `checkbox`                  | `true` or `false`           |                      |
+| `heading`                   | none                        |                      |
+
+Every field has a `name`, a `label`, a `help` text and `required`. `showIf: { field: 'how', is: 'Online' }` shows it only with that answer; for a checkbox `is` is `yes`.
+
+What is not part of a form is left out when stored JSON is read, and texts are never read as HTML.
+
+## Attributes
+
+| Attribute  | What it does                                       |
+| ---------- | -------------------------------------------------- |
+| `value`    | both: the form as JSON                             |
+| `label`    | both: the name for screen readers                  |
+| `disabled` | both: nothing can be changed                       |
+| `name`     | builder: the name in the form around it            |
+| `types`    | builder: the fields to offer                       |
+| `busy`     | view: the answers are being sent, the button waits |
+
+`--bb-form-view-size` is the most width of the form.
+
+## Script
+
+| Name               | What it does                                          |
+| ------------------ | ----------------------------------------------------- |
+| `undo()`, `redo()` | builder: one step back or forward                     |
+| `input`, `change`  | builder: the form changed                             |
+| `answers`          | view: what is filled in; set it to go on with a draft |
+| `reset()`          | view: empties all fields                              |
+| `bb-submit`        | view: event with the valid `answers`                  |
+
+## Frameworks
+
+| Package              | Import                                                                          |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { FormBuilder, FormView } from '@bonbon-ui/react/form-builder'`         |
+| `@bonbon-ui/vue`     | `import { BbFormBuilder, BbFormView } from '@bonbon-ui/vue/form-builder'`       |
+| `@bonbon-ui/svelte`  | `import { FormBuilder, FormView } from '@bonbon-ui/svelte/form-builder'`        |
+| `@bonbon-ui/angular` | `import { BONBON_FORM_BUILDER } from '@bonbon-ui/angular/form-builder'`         |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/form-builder'` for the types of the tags |
+
+## Keyboard
+
+| Key            | What it does                                                      |
+| -------------- | ----------------------------------------------------------------- |
+| Enter          | on a field to add it, on one in the form to change its settings   |
+| Delete         | deletes the field                                                 |
+| Space, arrows  | on the handle of a field: pick it up, move it, Space puts it down |
+| Ctrl Z, Ctrl Y | one step back or forward (Cmd on a Mac), outside of text fields   |

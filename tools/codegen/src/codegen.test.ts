@@ -214,10 +214,7 @@ test(
   },
 );
 
-const cropperCem = join(
-  import.meta.dirname,
-  '../../../packages/cropper/dist/custom-elements.json',
-);
+const cropperCem = join(import.meta.dirname, '../../../packages/cropper/dist/custom-elements.json');
 test('the cropper has wrappers of its own as well', { skip: !existsSync(cropperCem) }, () => {
   const cropper = buildModel(JSON.parse(readFileSync(cropperCem, 'utf8')) as Cem);
   assert.deepEqual(
@@ -235,6 +232,30 @@ test('the annotator has wrappers of its own as well', { skip: !existsSync(annota
   assert.deepEqual(
     annotate.map((e) => [e.tag, e.module]),
     [['bb-annotate', '@bonbon-ui/annotate']],
+  );
+});
+
+const formCem = join(
+  import.meta.dirname,
+  '../../../packages/form-builder/dist/custom-elements.json',
+);
+test('the form builder has wrappers of its own as well', { skip: !existsSync(formCem) }, () => {
+  const form = buildModel(JSON.parse(readFileSync(formCem, 'utf8')) as Cem);
+  assert.deepEqual(
+    form.map((e) => [e.tag, e.module]),
+    [
+      ['bb-form-builder', '@bonbon-ui/form-builder'],
+      ['bb-form-view', '@bonbon-ui/form-builder/form-view'],
+    ],
+  );
+  // A dash in the name of a package is not one in the name of a constant.
+  assert.match(
+    get(emitTarget('vue', form, 'form-builder'), 'index.ts'),
+    /const BonbonFormBuilderVue/,
+  );
+  assert.match(
+    get(emitTarget('angular', form, 'form-builder'), 'index.ts'),
+    /const BONBON_FORM_BUILDER = /,
   );
 });
 

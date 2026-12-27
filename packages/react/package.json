@@ -26,6 +26,7 @@
     "./dist/lightbox/*",
     "./dist/video/*",
     "./dist/annotate/*",
+    "./dist/form-builder/*",
     "./dist/cropper/*",
     "./dist/charts/*"
   ],
@@ -51,6 +52,10 @@
     "./annotate": {
       "types": "./dist/annotate/index.d.ts",
       "default": "./dist/annotate/index.js"
+    },
+    "./form-builder": {
+      "types": "./dist/form-builder/index.d.ts",
+      "default": "./dist/form-builder/index.js"
     },
     "./cropper": {
       "types": "./dist/cropper/index.d.ts",
@@ -79,20 +84,22 @@
     "test:smoke": "playwright test -c test-app/playwright.config.ts"
   },
   "peerDependencies": {
-    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/annotate": "workspace:*",
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/form-builder": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
     "bonbon-ui": "workspace:*",
     "react": "^19.0.0"
   },
   "devDependencies": {
-    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/annotate": "workspace:*",
+    "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
+    "@bonbon-ui/form-builder": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/video": "workspace:*",
     "@playwright/test": "catalog:",
@@ -107,16 +114,19 @@
     "vite": "catalog:"
   },
   "peerDependenciesMeta": {
-    "@bonbon-ui/charts": {
+    "@bonbon-ui/annotate": {
       "optional": true
     },
-    "@bonbon-ui/annotate": {
+    "@bonbon-ui/charts": {
       "optional": true
     },
     "@bonbon-ui/cropper": {
       "optional": true
     },
     "@bonbon-ui/editor": {
+      "optional": true
+    },
+    "@bonbon-ui/form-builder": {
       "optional": true
     },
     "@bonbon-ui/lightbox": {

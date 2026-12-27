@@ -20,6 +20,7 @@ import { emitSolid } from './targets/solid.ts';
 import { emitStates } from './targets/states.ts';
 import { emitSvelte } from './targets/svelte.ts';
 import { emitVue } from './targets/vue.ts';
+import { pascal } from './util.ts';
 
 export type Target = 'react' | 'vue' | 'svelte' | 'angular' | 'solid';
 export const TARGETS: Target[] = ['react', 'vue', 'svelte', 'angular', 'solid'];
@@ -28,11 +29,19 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..', '..');
 
 /** Packages beside the core, each with elements of its own. */
-export const EXTRAS = ['editor', 'lightbox', 'video', 'cropper', 'annotate', 'charts'] as const;
+export const EXTRAS = [
+  'editor',
+  'lightbox',
+  'video',
+  'cropper',
+  'annotate',
+  'form-builder',
+  'charts',
+] as const;
 export type Extra = (typeof EXTRAS)[number];
 
 export function emitTarget(target: Target, elements: ElementModel[], extra?: Extra): Files {
-  const title = extra && `${extra[0]!.toUpperCase()}${extra.slice(1)}`;
+  const title = extra && pascal(extra);
   const files =
     target === 'react'
       ? emitReact(elements)
@@ -41,7 +50,7 @@ export function emitTarget(target: Target, elements: ElementModel[], extra?: Ext
         : target === 'svelte'
           ? emitSvelte(elements)
           : target === 'angular'
-            ? emitAngular(elements, extra && `BONBON_${extra.toUpperCase()}`)
+            ? emitAngular(elements, extra && `BONBON_${extra.toUpperCase().replaceAll('-', '_')}`)
             : emitSolid(elements);
   // Every framework package ships the data-state types for @bonbon-ui/testing users.
   files.set('states.ts', emitStates(elements));

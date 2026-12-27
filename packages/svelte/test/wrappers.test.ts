@@ -13,11 +13,13 @@ const lightbox = join(dir, '..', 'lightbox');
 const video = join(dir, '..', 'video');
 const cropper = join(dir, '..', 'cropper');
 const annotate = join(dir, '..', 'annotate');
+const formBuilder = join(dir, '..', 'form-builder');
 const charts = join(dir, '..', 'charts');
-const files = [dir, editor, lightbox, video, cropper, annotate, charts].flatMap((from) =>
-  readdirSync(from)
-    .filter((f) => f.endsWith('.svelte'))
-    .map((f) => join(from, f)),
+const files = [dir, editor, lightbox, video, cropper, annotate, formBuilder, charts].flatMap(
+  (from) =>
+    readdirSync(from)
+      .filter((f) => f.endsWith('.svelte'))
+      .map((f) => join(from, f)),
 );
 const read = (name: string): string => readFileSync(join(dir, name), 'utf8');
 
@@ -55,7 +57,7 @@ test('a snippet that collides with a prop is suffixed', () => {
 });
 
 test('index exports one component per element file', () => {
-  for (const from of [dir, editor, lightbox, video, cropper, annotate, charts]) {
+  for (const from of [dir, editor, lightbox, video, cropper, annotate, formBuilder, charts]) {
     const index = readFileSync(join(from, 'index.js'), 'utf8');
     for (const file of readdirSync(from).filter((f) => f.endsWith('.svelte')))
       assert.ok(index.includes(file), file);

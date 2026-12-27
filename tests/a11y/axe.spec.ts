@@ -27,6 +27,7 @@ const pages = [
   'video',
   'cropper',
   'annotate',
+  'form-builder',
   'charts',
   'time-picker',
   'sidebar',

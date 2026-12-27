@@ -12,6 +12,7 @@ for (const [folder, least] of [
   ['lightbox', 0],
   ['video', 0],
   ['annotate', 0],
+  ['form-builder', 1],
   ['cropper', 0],
   ['charts', 0],
 ] as const) {
