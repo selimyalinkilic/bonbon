@@ -231,6 +231,13 @@ export const flows: Record<string, Flow> = {
       await expect(page.getByText('Sea bream', { exact: true })).toHaveCount(0);
       await expect(page.getByText('Pasta of the day')).toBeVisible();
 
+      // Not right before the page is loaded again: WebKit still loads the closing animation then.
+      await page.locator('.resto-pictures a').last().click();
+      const large = page.locator('.resto-pictures').getByRole('dialog');
+      await expect(large).toContainText('Lemon tart');
+      await page.keyboard.press('Escape');
+      await expect(large).toBeHidden();
+
       await page.getByRole('button', { name: 'Book a Thursday' }).click();
       await expect(page.locator('.booking bb-date-picker')).toHaveJSProperty('value', '2027-01-07');
       await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
@@ -239,10 +246,6 @@ export const flows: Record<string, Flow> = {
       expect(await problems(page)).toEqual([]);
       await page.getByRole('button', { name: 'Book the table' }).click();
       await expect(page.getByText('Thursday, January 7 at 19:00, for 2.')).toBeVisible();
-
-      await page.locator('.resto-pictures a').last().click();
-      await expect(page.locator('.resto-pictures').getByRole('dialog')).toContainText('Lemon tart');
-      await page.keyboard.press('Escape');
 
       // An hour before it opens, and a Sunday after it closed.
       await page.clock.setFixedTime('2027-01-08T16:00:00');
