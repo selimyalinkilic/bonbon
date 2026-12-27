@@ -1,15 +1,8 @@
 /** Type-level usage checks: compiled by `tsc` (no emit) as part of `pnpm wrappers`. */
 import { h } from 'vue';
 
-import {
-  BbButton,
-  BbDialog,
-  BbDownloadButton,
-  BbSwitch,
-  BbTable,
-  BonbonVue,
-  type StateOf,
-} from '../src/index.js';
+import type { BbDownloadButton, BbTable } from '../src/index.js';
+import { BbButton, BbDialog, BbSwitch, BonbonVue, type StateOf } from '../src/index.js';
 
 type Props<T extends abstract new (...args: never) => { $props: object }> =
   InstanceType<T>['$props'];
