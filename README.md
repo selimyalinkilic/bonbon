@@ -1,15 +1,26 @@
-# Bonbon
+<p align="center">
+  <a href="https://bonbon.sylab.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/bonbon-dark.png" />
+      <img src="assets/bonbon-light.png" alt="Bonbon components: switches, a calendar, a slider, buttons, an alert and chat bubbles" width="920" />
+    </picture>
+  </a>
+</p>
 
-Web Components with pastel fills, 2px dark borders, hard offset shadows that press down and spring motion. One set of elements for plain HTML, React, Vue, Svelte, Angular and Solid.
+<p align="center">
+  <a href="https://bonbon.sylab.dev"><b>Documentation</b></a> ·
+  <a href="https://bonbon.sylab.dev/components/">Components</a> ·
+  <a href="https://bonbon.sylab.dev/blocks/">Blocks</a> ·
+  <a href="https://bonbon.sylab.dev/templates/">Templates</a> ·
+  <a href="https://bonbon.sylab.dev/themes/">Themes</a>
+</p>
 
-[Documentation](https://bonbon.sylab.dev) · [Themes](https://bonbon.sylab.dev/themes/)
+Bonbon is a library of 78 Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
 
-- 78 components: buttons, form controls, dialog, drawer, menu, popover, toast, select, tabs and more
-- [Blocks](https://bonbon.sylab.dev/blocks/) and [whole pages](https://bonbon.sylab.dev/templates/) to copy: landing page, store, admin panel
-- Dark mode, six accents, three motion characters
-- Tested against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are covered by tests
-- Server rendering with Declarative Shadow DOM, and strict Content Security Policy support
-- Email templates in the same style
+- **Looks after both themes.** Dark mode, six accents and three motion characters come from CSS variables.
+- **Made for everybody.** Checked against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are tested.
+- **Renders on the server.** Declarative Shadow DOM, and it works with a strict Content Security Policy.
+- **Gives you a start.** 34 blocks with code for every framework, and nine whole pages to copy.
 
 ## Quick start
 
@@ -29,24 +40,41 @@ import 'bonbon-ui/button';
 <bb-button>Save</bb-button>
 ```
 
+> [!NOTE]
+> The first release is not on npm yet. Bonbon is in `0.x`: a minor version may contain breaking changes.
+
+Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https://bonbon.sylab.dev/getting-started/vue/), [Svelte](https://bonbon.sylab.dev/getting-started/svelte/), [Angular](https://bonbon.sylab.dev/getting-started/angular/) and [Solid](https://bonbon.sylab.dev/getting-started/solid/).
+
+## Templates
+
+| [Landing](https://bonbon.sylab.dev/templates/landing/)           | [Store](https://bonbon.sylab.dev/templates/store/)                 | [Project](https://bonbon.sylab.dev/templates/project/)          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
+| ![Landing page of a coffee roaster](assets/template-landing.png) | ![Store with filters and product cards](assets/template-store.png) | ![Project board with four columns](assets/template-project.png) |
+
 ## Packages
 
-| Package                                                                                                                                                     | What it is                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [`bonbon-ui`](packages/core)                                                                                                                                | The elements                                                         |
-| [`@bonbon-ui/tokens`](packages/tokens)                                                                                                                      | CSS variables and themes                                             |
-| [`@bonbon-ui/icons`](packages/icons)                                                                                                                        | Line icons                                                           |
-| [`react`](packages/react), [`vue`](packages/vue), [`svelte`](packages/svelte), [`angular`](packages/angular), [`solid`](packages/solid) under `@bonbon-ui/` | Typed framework packages                                             |
-| [`@bonbon-ui/email`](packages/email)                                                                                                                        | Email components, templates and a renderer                           |
-| [`@bonbon-ui/editor`](packages/editor)                                                                                                                      | Rich text editor and viewer; JSON content, no raw HTML               |
-| [`@bonbon-ui/video`](packages/video)                                                                                                                        | Video player around your own video element                           |
-| [`@bonbon-ui/cropper`](packages/cropper)                                                                                                                    | Cuts out a part of a picture: drag, zoom, turn, flip                 |
-| [`@bonbon-ui/charts`](packages/charts)                                                                                                                      | Bar, line, donut and spark charts                                    |
-| [`@bonbon-ui/lightbox`](packages/lightbox)                                                                                                                  | Pictures and videos large over the page: slideshow, zoom, thumbnails |
-| [`@bonbon-ui/testing`](packages/testing)                                                                                                                    | Playwright helpers                                                   |
-| [`@bonbon-ui/cli`](packages/cli)                                                                                                                            | Setup, eject, theme and doctor                                       |
+**Core**
 
-Bonbon is in `0.x`: a minor version may contain breaking changes.
+| Package                                | What it is               |
+| -------------------------------------- | ------------------------ |
+| [`bonbon-ui`](packages/core)           | The elements             |
+| [`@bonbon-ui/tokens`](packages/tokens) | CSS variables and themes |
+| [`@bonbon-ui/icons`](packages/icons)   | Line icons               |
+
+**Frameworks**, with types: [`@bonbon-ui/react`](packages/react), [`@bonbon-ui/vue`](packages/vue), [`@bonbon-ui/svelte`](packages/svelte), [`@bonbon-ui/angular`](packages/angular), [`@bonbon-ui/solid`](packages/solid)
+
+**Add when you need it**
+
+| Package                                    | What it is                                             |
+| ------------------------------------------ | ------------------------------------------------------ |
+| [`@bonbon-ui/editor`](packages/editor)     | Rich text editor and viewer; JSON content, no raw HTML |
+| [`@bonbon-ui/charts`](packages/charts)     | Bar, line, donut and spark charts                      |
+| [`@bonbon-ui/lightbox`](packages/lightbox) | Pictures and videos large over the page                |
+| [`@bonbon-ui/video`](packages/video)       | Video player around your own video element             |
+| [`@bonbon-ui/cropper`](packages/cropper)   | Cuts out a part of a picture                           |
+| [`@bonbon-ui/email`](packages/email)       | Email components, templates and a renderer             |
+
+**Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
 
 ## Development
 
@@ -54,11 +82,12 @@ Requires Node 24 and pnpm 12.
 
 ```sh
 pnpm install
-pnpm build && pnpm lint && pnpm typecheck && pnpm test
+pnpm build
+pnpm test
 ```
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and conventions.
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE).
+[MIT](LICENSE)

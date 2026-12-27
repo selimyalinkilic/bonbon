@@ -11,9 +11,10 @@ pnpm build && pnpm lint && pnpm typecheck && pnpm test
 
 ## Workflow
 
-- Work on a branch named `wp-XX-short-name` (or `t-XX-short-name` for test packages).
-  `pnpm check-ownership` fails when a branch changes files outside the paths its work package
-  owns (it reads the map named in `BONBON_OWNERSHIP_FILE` and is skipped when that is unset).
+- Work on a branch (`feat/short-name`, `fix/short-name`) and open a pull request to `main`.
+- Run the tests of what you changed: `cd packages/core && pnpm test <file>`. Before a pull request
+  run `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm test`, one after the other.
+- `pnpm test:e2e` runs the browser tests; `BONBON_BROWSERS=chromium` keeps it to one browser.
 - TypeScript, strict, ESM only, `.js` extensions in relative imports, no default exports, no
   decorators. Styles use tokens only; literal durations in `css` templates are a lint error.
 - Commits follow Conventional Commits (`feat(switch): add indeterminate state`).
@@ -23,7 +24,7 @@ pnpm build && pnpm lint && pnpm typecheck && pnpm test
 
 No tracked file may contain personal data, employer or customer names, absolute local paths,
 credentials or internal hostnames. Use neutral example content (`example.com`, "Robin").
-`pnpm guard:privacy` runs in the pre-commit hook and in CI. To add your own private patterns,
+`pnpm guard:privacy` runs in the git hooks. To add your own private patterns,
 copy `.guard-patterns.example` to `.guard-patterns` (untracked) and edit it. The guard reports
 only "private pattern #n", never the pattern.
 

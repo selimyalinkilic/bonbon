@@ -5,7 +5,7 @@
  * The built Storybook (`apps/storybook/storybook-static`, from `pnpm build`) is served by this
  * file itself, so the playground web server of the root config is not involved.
  *
- * Baselines come only from the official Playwright container (see visual-update.yml). Never run
+ * Baselines come only from the official Playwright container (see playwright.config.ts). Never run
  * `--update-snapshots` locally; a missing baseline fails the run on purpose.
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
