@@ -53,6 +53,10 @@ Run `pnpm build && pnpm site`, serve `_site`, and open the page of each element 
 - `bb-tour`: "Welcome, dialog, Four stops, one minute", then "Next, button"; Next reads the heading and text of the next step; closing returns focus.
 - `bb-board`: "Roastery, group", "To do, list, 3 items", "Move Order beans, button"; picking up, moving and dropping say the column and the place.
 - `bb-audio`: "Music box, group", "Play, button", "Position, slider, 0 seconds of 12 seconds".
+- `bb-hover-card`: "Maya Lin, link"; the next Tab goes into the card: "Maya Lin, group".
+- `bb-countdown`: "Time left: 0 days 0 hours 1 minute 30 seconds, timer"; the end is announced once.
+- `bb-signature`: "Signature, group", "Signature: empty, image", "Or type your name, edit text", "Undo, button, dimmed".
+- `bb-qr-code`: "QR code: https://example.com, image".
 - `bb-timeline`: "Order, list, 3 items"; the second heading says "On its way, now".
 - `bb-stat`: "Orders, 1,284, Up 12%".
 - `bb-chat-bubble`: "Maya, The parcel is here!, 09:41"; with `typing` "Writing".

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-hover-card</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Hover card</h1>
+      <p>
+        By
+        <bb-hover-card data-testid="card" delay="50" hide-delay="150"
+          ><a slot="trigger" href="#maya">Maya Lin</a><strong>Head roaster</strong>
+          <button type="button">Follow</button></bb-hover-card
+        >
+        and others.
+      </p>
+      <button type="button">After</button>
+    </main>
+  </body>
+</html>

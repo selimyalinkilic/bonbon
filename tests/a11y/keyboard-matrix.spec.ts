@@ -953,6 +953,66 @@ const matrix: Record<string, Matrix> = {
       },
     },
   },
+  'hover-card': {
+    html: around(
+      `<bb-hover-card id="h"><a id="t" slot="trigger" href="#there">Maya</a><button id="a">Follow</button></bb-hover-card>`,
+    ),
+    start: 'before',
+    keys: {
+      Tab: async (page) => {
+        await press(page, 'Tab');
+        await expectProp(page, 'h', 'open', true);
+        await press(page, 'Tab');
+        await expectFocus(page, 'a');
+        await expectProp(page, 'h', 'open', true);
+        await press(page, 'Tab');
+        await expectFocus(page, 'after');
+        await expectProp(page, 'h', 'open', false);
+      },
+      Escape: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Tab');
+        await expectFocus(page, 'a');
+        await press(page, 'Escape');
+        await expectProp(page, 'h', 'open', false);
+        await expectFocus(page, 't');
+      },
+      Enter: async (page) => {
+        await press(page, 'Tab');
+        await press(page, 'Enter');
+        await expect(page).toHaveURL(/#there$/);
+      },
+    },
+  },
+  signature: {
+    html: '<bb-signature id="x"></bb-signature>',
+    start: 'x',
+    keys: {
+      Tab: async (page) => {
+        await page.locator('#x').getByRole('textbox').focus();
+        await press(page, 'Tab');
+        await expect(page.getByRole('button', { name: 'Undo' })).toBeFocused();
+        await press(page, 'Tab');
+        await expect(page.getByRole('button', { name: 'Clear' })).toBeFocused();
+      },
+      Enter: async (page) => {
+        await page.locator('#x').getByRole('textbox').fill('Maya');
+        await page.getByRole('button', { name: 'Clear' }).focus();
+        await press(page, 'Enter');
+        await expectProp(page, 'x', 'value', '');
+        await expect(page.getByRole('button', { name: 'Clear' })).toBeFocused();
+      },
+      Space: async (page) => {
+        await page.locator('#x').getByRole('textbox').fill('Maya');
+        await page.getByRole('button', { name: 'Clear' }).focus();
+        await press(page, 'Space');
+        await expectProp(page, 'x', 'value', '');
+        await expect(page.getByRole('button', { name: 'Clear' })).toBeFocused();
+      },
+    },
+  },
+  countdown: { html: `<bb-countdown id="x" seconds="90"></bb-countdown>`, start: '', keys: {} },
+  'qr-code': { html: `<bb-qr-code id="x" value="a"></bb-qr-code>`, start: '', keys: {} },
   timeline: {
     html: `<bb-timeline id="x" label="Order"><bb-timeline-item heading="Placed"></bb-timeline-item></bb-timeline>`,
     start: '',

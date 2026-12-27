@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-countdown</title>
+    <script type="module" src="/src/setup.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+      <h1>Countdown</h1>
+      <bb-countdown data-testid="time" label="Sale ends in" seconds="93784"></bb-countdown>
+      <bb-countdown data-testid="short" seconds="5" units="minutes seconds"
+        ><strong>We are open!</strong></bb-countdown
+      >
+      <bb-countdown data-testid="past" until="2020-01-01T00:00:00Z"></bb-countdown>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './bb-hover-card.stories';
+
+<Meta of={Stories} />
+
+# Hover card
+
+Shows a look at what is behind a link while the pointer or the focus rests on it.
+
+<Canvas of={Stories.Default} />
+
+## Usage
+
+**Do:** put it around a link or a button that works without it: with a finger there is no card.
+**Don't:** hide something in it that people need; that is `bb-popover`. For a word or two use `bb-tooltip`.
+
+The card opens after a short rest and stays while the pointer is on it, so its links and buttons can be used. Load what it shows in `bb-open`. HTML ends a `<p>` at the first `<div>` or `<p>` inside it, so around a card with such content use a `<div>`.
+
+<Canvas of={Stories.Variants} />
+
+## Accent colors
+
+<Canvas of={Stories.Accents} />
+
+## States
+
+<Canvas of={Stories.States} />
+
+## Sizes
+
+<Canvas of={Stories.Sizes} />
+
+## API
+
+| Attribute             | Values                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `open`                | boolean                                                                                |
+| `placement`           | `bottom-start`, `bottom`, `bottom-end`, `top-start`, `top`, `top-end`, `left`, `right` |
+| `label`               | text; that of the trigger when empty                                                   |
+| `delay`, `hide-delay` | milliseconds                                                                           |
+| `disabled`            | boolean                                                                                |
+
+Events: `bb-open`, `bb-close`. Methods: `show()`, `close()`. `data-state` is `open` or `closed`.
+
+## Test contract
+
+Host `data-testid="x"`; internals `x__anchor`, `x__popover`.
+
+## Accessibility
+
+The card opens on keyboard focus too, the next Tab goes into it and Escape closes it. It is a group with the name of the trigger.
+
+## Motion
+
+That of the popover: it pops from the side of the trigger and fades out.
+
+<Canvas of={Stories.Motion} />
+
+<Canvas of={Stories.DarkMode} />

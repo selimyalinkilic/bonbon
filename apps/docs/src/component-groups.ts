@@ -48,7 +48,7 @@ export const groups: { label: string; items: string[] }[] = [
   },
   {
     label: 'Pickers',
-    items: ['calendar', 'date-picker', 'time-picker', 'color-picker', 'file-drop'],
+    items: ['calendar', 'date-picker', 'time-picker', 'color-picker', 'file-drop', 'signature'],
   },
   {
     label: 'Navigation',
@@ -63,7 +63,7 @@ export const groups: { label: string; items: string[] }[] = [
       'footer',
     ],
   },
-  { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'tooltip', 'tour'] },
+  { label: 'Overlays', items: ['dialog', 'drawer', 'popover', 'hover-card', 'tooltip', 'tour'] },
   {
     label: 'Feedback',
     items: ['alert', 'toast', 'progress', 'skeleton', 'loading-dots', 'empty-state'],
@@ -83,6 +83,8 @@ export const groups: { label: string; items: string[] }[] = [
       'accordion',
       'carousel',
       'audio',
+      'countdown',
+      'qr-code',
       'compare',
       'avatar',
       'avatar-group',

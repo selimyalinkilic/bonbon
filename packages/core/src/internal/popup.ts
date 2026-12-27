@@ -15,9 +15,10 @@ export interface PopupHost extends HTMLElement {
 export interface PopupOptions {
   /** Part name of the popover surface; the trigger sits in the part `anchor`. */
   surface: string;
-  haspopup: 'menu' | 'dialog';
+  /** What the trigger says it opens; without it the clicks and the ARIA of the trigger stay alone. */
+  haspopup?: 'menu' | 'dialog';
   /** The trigger was clicked while the popup is closed. */
-  onTrigger: (event: MouseEvent) => void;
+  onTrigger?: (event: MouseEvent) => void;
   /** Move the focus into the open popup. */
   focusInside: () => void;
   /** Where the focus goes back to when there is no trigger. */
@@ -75,9 +76,11 @@ export class Popup {
   connect(): void {
     if (!supportsAnchorPositioning()) this.#host.setAttribute('data-anchor', 'js');
     // The control in the slot brings the keyboard; these only follow its clicks.
-    const anchor = this.#part('anchor');
-    anchor?.addEventListener('pointerdown', this.#onPointerDown);
-    anchor?.addEventListener('click', this.#onClick);
+    if (this.#options.haspopup) {
+      const anchor = this.#part('anchor');
+      anchor?.addEventListener('pointerdown', this.#onPointerDown);
+      anchor?.addEventListener('click', this.#onClick);
+    }
     this.surface?.addEventListener('toggle', this.#onToggle);
   }
 
@@ -90,9 +93,10 @@ export class Popup {
   /** ARIA on the control that takes the focus. */
   async syncTrigger(): Promise<void> {
     const { trigger } = this;
-    if (!trigger) return;
+    const { haspopup } = this.#options;
+    if (!trigger || !haspopup) return;
     const target = await focusTarget(trigger);
-    target.setAttribute('aria-haspopup', this.#options.haspopup);
+    target.setAttribute('aria-haspopup', haspopup);
     target.setAttribute('aria-expanded', String(this.#host.open));
   }
 
@@ -209,7 +213,7 @@ export class Popup {
     this.#suppressClick = false;
     if (event.defaultPrevented && !suppressed) return;
     if (suppressed || this.#host.open) this.close();
-    else this.#options.onTrigger(event);
+    else this.#options.onTrigger?.(event);
   };
 
   readonly #onToggle = (event: Event): void => {
