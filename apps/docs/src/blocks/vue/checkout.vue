@@ -10,10 +10,21 @@ import {
 } from '@bonbon-ui/vue';
 import { ref } from 'vue';
 
+withDefaults(
+  defineProps<{
+    /** What is to pay, in dollars. */
+    total?: number;
+  }>(),
+  { total: 60 },
+);
+/** `back`: somebody wants to see the basket again. */
+const emit = defineEmits<{ back: [event: MouseEvent]; done: [] }>();
+
 const step = ref(2);
 const submit = () => {
   // Card numbers belong to your payment provider: hand the form to its library here.
   step.value = 4;
+  emit('done');
 };
 </script>
 
@@ -57,8 +68,8 @@ const submit = () => {
         />
       </BbFieldGroup>
       <div class="checkout-actions">
-        <a href="#basket">Back to the basket</a>
-        <BbButton type="submit" size="lg">Pay $60</BbButton>
+        <a href="#basket" @click="emit('back', $event)">Back to the basket</a>
+        <BbButton type="submit" size="lg">Pay ${{ total }}</BbButton>
       </div>
     </form>
   </section>

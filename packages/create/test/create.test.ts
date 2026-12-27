@@ -115,7 +115,7 @@ describe('create', () => {
       [['-f', 'ember'], /can be: html, react/],
       [['-a', 'black'], /can be: lilac/],
       [['-t', 'shop'], /can be: blank, landing/],
-      [['-f', 'vue', '-t', 'store'], /not there for Vue yet\. Take blank or landing/],
+      [['-f', 'svelte', '-t', 'store'], /not there for Svelte yet\. Take blank or landing/],
       [['--colour'], /--help shows the options/],
       [['one', 'two'], /One folder at a time/],
     ] as const) {

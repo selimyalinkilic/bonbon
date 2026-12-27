@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,10 +57,34 @@ function pagesPlugin(): Plugin {
   };
 }
 
+/** The pictures of the blocks and templates, at the address they have on the site. */
+function demoPlugin(): Plugin {
+  const folder = resolve(root, '../docs/public/demo');
+  return {
+    name: 'bb-playground-demo',
+    configureServer(server) {
+      server.middlewares.use((request, _, next) => {
+        if (request.url?.startsWith('/demo/'))
+          request.url = `/@fs${folder}${request.url.slice('/demo'.length)}`;
+        next();
+      });
+    },
+    generateBundle() {
+      for (const file of readdirSync(folder))
+        this.emitFile({
+          type: 'asset',
+          fileName: `demo/${file}`,
+          source: readFileSync(join(folder, file)),
+        });
+    },
+  };
+}
+
 export default defineConfig({
   root,
   plugins: [
     pagesPlugin(),
+    demoPlugin(),
     blocksPlugin(resolve(root, '../docs/src')),
     svelte({ configFile: false }),
     solid({ include: /\/blocks\/solid\/[\w-]+\.tsx$/ }),

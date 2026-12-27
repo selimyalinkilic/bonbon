@@ -271,7 +271,7 @@ blog.addEventListener('click', (event) => {
     return;
   }
   // The links of the bar and of the footer lead to the first page.
-  const link = event.target.closest('a[href^="#"]');
+  const link = event.target.closest('[href^="#"]');
   const place = link && list.querySelector(`[id="${link.getAttribute('href').slice(1)}"]`);
   if (!place || page.hidden) return;
   event.preventDefault();
