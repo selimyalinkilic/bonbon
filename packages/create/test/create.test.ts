@@ -109,13 +109,22 @@ describe('create', () => {
     assert.doesNotMatch(out, /cd /);
   });
 
+  it('has every template for every framework', () => {
+    const { templates } = loadRegistry();
+    for (const [slug, { code }] of Object.entries(templates))
+      assert.deepEqual(
+        frameworks.filter((kind) => kind !== 'html' && !code[kind]),
+        [],
+        slug,
+      );
+  });
+
   it('says what an option can be, and writes nothing', async (t) => {
     const cwd = folder(t);
     for (const [args, message] of [
       [['-f', 'ember'], /can be: html, react/],
       [['-a', 'black'], /can be: lilac/],
       [['-t', 'shop'], /can be: blank, landing/],
-      [['-f', 'solid', '-t', 'store'], /not there for Solid yet\. Take blank or landing/],
       [['--colour'], /--help shows the options/],
       [['one', 'two'], /One folder at a time/],
     ] as const) {

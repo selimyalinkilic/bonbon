@@ -4,5 +4,5 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web"
   },
-  "include": ["*.tsx"]
+  "include": ["*.tsx", "../../templates/solid/*.tsx"]
 }

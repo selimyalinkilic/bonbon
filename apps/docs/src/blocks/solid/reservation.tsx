@@ -13,18 +13,41 @@ import 'bonbon-ui/time-picker';
 import type { BbCelebrate } from 'bonbon-ui/celebrate';
 import type { BbDatePicker } from 'bonbon-ui/date-picker';
 import type { BbEmptyState } from 'bonbon-ui/empty-state';
-import { createSignal, flush } from 'solid-js';
+import type { BbInput } from 'bonbon-ui/input';
+import type { BbTextarea } from 'bonbon-ui/textarea';
+import type { BbTimePicker } from 'bonbon-ui/time-picker';
+import { createSignal, flush, onSettled } from 'solid-js';
 
 // Today as 2027-06-01; `sv` writes a day like this.
 const today = new Date().toLocaleDateString('sv');
 // Closed on Mondays. Leave out the days without a free table here too.
 const isClosed = (date: string) => new Date(`${date}T12:00`).getDay() === 1;
 
-export function Reservation() {
+/** What the page around it can do. */
+export interface Booking {
+  /** Fills the form in and goes to the name. */
+  suggest: (day: string, time: string, text: string) => void;
+}
+
+export function Reservation(props: { ref?: (booking: Booking) => void }) {
   let first!: BbDatePicker;
+  let hour!: BbTimePicker;
+  let name!: BbInput;
+  let wish!: BbTextarea;
   let done!: BbEmptyState;
   let party!: BbCelebrate;
   const [booked, setBooked] = createSignal('');
+
+  onSettled(() => {
+    props.ref?.({
+      suggest: (day, time, text) => {
+        first.value = day;
+        hour.value = time;
+        wish.value = text;
+        name.focus({ preventScroll: true });
+      },
+    });
+  });
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();
@@ -63,6 +86,7 @@ export function Reservation() {
               required
             />
             <bb-time-picker
+              ref={(el) => (hour = el as BbTimePicker)}
               name="time"
               label="Time"
               placeholder="19:30"
@@ -73,9 +97,16 @@ export function Reservation() {
             />
             <bb-number-field name="guests" label="Guests" value={2} min={1} max={8} />
           </div>
-          <bb-input name="name" label="Name" autocomplete="name" required />
+          <bb-input
+            ref={(el) => (name = el as BbInput)}
+            name="name"
+            label="Name"
+            autocomplete="name"
+            required
+          />
           <bb-phone-input name="phone" label="Phone" country="GB" required />
           <bb-textarea
+            ref={(el) => (wish = el as BbTextarea)}
             name="wish"
             label="Anything we should know?"
             description="An allergy, a birthday, a dog"

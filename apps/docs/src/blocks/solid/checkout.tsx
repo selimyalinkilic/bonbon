@@ -7,12 +7,26 @@ import 'bonbon-ui/phone-input';
 import 'bonbon-ui/stepper';
 import { createSignal } from 'solid-js';
 
-export function Checkout() {
+interface Props {
+  /** What is to pay, in dollars. */
+  total?: number;
+  /** Somebody wants to see the basket again. */
+  onBack?: () => void;
+  onDone?: () => void;
+}
+
+export function Checkout(props: Props) {
   const [step, setStep] = createSignal(2);
+  const back = (event: MouseEvent) => {
+    if (!props.onBack) return;
+    event.preventDefault();
+    props.onBack();
+  };
   const submit = (event: SubmitEvent) => {
     event.preventDefault();
     // Card numbers belong to your payment provider: hand the form to its library here.
     setStep(4);
+    props.onDone?.();
   };
 
   return (
@@ -60,9 +74,11 @@ export function Checkout() {
           />
         </bb-field-group>
         <div class="checkout-actions">
-          <a href="#basket">Back to the basket</a>
+          <a href="#basket" onClick={back}>
+            Back to the basket
+          </a>
           <bb-button type="submit" size="lg">
-            Pay $60
+            Pay ${props.total ?? 60}
           </bb-button>
         </div>
       </form>
