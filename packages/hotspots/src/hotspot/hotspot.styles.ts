@@ -14,10 +14,9 @@ export const styles = css`
   }
   [part~='anchor'] {
     /* All of the button stays on the picture: beyond it, it would make a phone scroll sideways. */
-    --_half: calc(var(--bb-hit, 2.75rem) / 2);
     position: absolute;
-    left: clamp(var(--_half), var(--_left), 100% - var(--_half));
-    top: clamp(var(--_half), var(--_top), 100% - var(--_half));
+    left: clamp(var(--bb-hit, 2.75rem) / 2, var(--_left, 50%), 100% - var(--bb-hit, 2.75rem) / 2);
+    top: clamp(var(--bb-hit, 2.75rem) / 2, var(--_top, 50%), 100% - var(--bb-hit, 2.75rem) / 2);
     display: block;
     translate: -50% -50%;
     pointer-events: auto;
