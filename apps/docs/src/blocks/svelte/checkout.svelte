@@ -9,12 +9,26 @@
     Stepper,
   } from '@bonbon-ui/svelte';
 
+  interface Props {
+    /** What is to pay, in dollars. */
+    total?: number;
+    /** Somebody wants to see the basket again. */
+    onback?: () => void;
+    ondone?: () => void;
+  }
+  let { total = 60, onback, ondone }: Props = $props();
   let step = $state(2);
 
+  const back = (event: MouseEvent) => {
+    if (!onback) return;
+    event.preventDefault();
+    onback();
+  };
   const submit = (event: SubmitEvent) => {
     event.preventDefault();
     // Card numbers belong to your payment provider: hand the form to its library here.
     step = 4;
+    ondone?.();
   };
 </script>
 
@@ -51,8 +65,8 @@
       <MaskedInput name="cvc" format="cvc" label="Security code" autocomplete="cc-csc" required />
     </FieldGroup>
     <div class="checkout-actions">
-      <a href="#basket">Back to the basket</a>
-      <Button type="submit" size="lg">Pay $60</Button>
+      <a href="#basket" onclick={back}>Back to the basket</a>
+      <Button type="submit" size="lg">Pay ${total}</Button>
     </div>
   </form>
 </section>
