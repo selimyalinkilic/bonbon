@@ -57,6 +57,7 @@ const isClosed = (date: string) => new Date(`${date}T12:00`).getDay() === 1;
               [required]="true"
             />
             <bb-time-picker
+              #hour
               name="time"
               label="Time"
               placeholder="19:30"
@@ -67,9 +68,10 @@ const isClosed = (date: string) => new Date(`${date}T12:00`).getDay() === 1;
             />
             <bb-number-field name="guests" label="Guests" [value]="2" [min]="1" [max]="8" />
           </div>
-          <bb-input name="name" label="Name" autocomplete="name" [required]="true" />
+          <bb-input #name name="name" label="Name" autocomplete="name" [required]="true" />
           <bb-phone-input name="phone" label="Phone" country="GB" [required]="true" />
           <bb-textarea
+            #wish
             name="wish"
             label="Anything we should know?"
             description="An allergy, a birthday, a dog"
@@ -95,8 +97,19 @@ export class Reservation {
   readonly isClosed = isClosed;
   readonly booked = signal('');
   readonly first = viewChild.required('first', { read: ElementRef });
+  readonly hour = viewChild.required('hour', { read: ElementRef });
+  readonly name = viewChild.required('name', { read: ElementRef });
+  readonly wish = viewChild.required('wish', { read: ElementRef });
   readonly done = viewChild.required('done', { read: ElementRef });
   readonly party = viewChild.required('party', { read: ElementRef });
+
+  /** Fills the form in and goes to the name. */
+  suggest(day: string, time: string, text: string) {
+    this.first().nativeElement.value = day;
+    this.hour().nativeElement.value = time;
+    this.wish().nativeElement.value = text;
+    this.name().nativeElement.focus({ preventScroll: true });
+  }
 
   submit(event: Event) {
     event.preventDefault();

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import {
   BbButton,
   BbFieldGroup,
@@ -62,19 +62,25 @@ import {
           />
         </bb-field-group>
         <div class="checkout-actions">
-          <a href="#basket">Back to the basket</a>
-          <bb-button type="submit" size="lg">Pay $60</bb-button>
+          <a href="#basket" (click)="back.emit($event)">Back to the basket</a>
+          <bb-button type="submit" size="lg">Pay {{ '$' + total() }}</bb-button>
         </div>
       </form>
     </section>
   `,
 })
 export class Checkout {
+  /** What is to pay, in dollars. */
+  readonly total = input(60);
+  /** Somebody wants to see the basket again. The event stops the link. */
+  readonly back = output<Event>();
+  readonly done = output();
   readonly step = signal(2);
 
   submit(event: Event) {
     event.preventDefault();
     // Card numbers belong to your payment provider: hand the form to its library here.
     this.step.set(4);
+    this.done.emit();
   }
 }
