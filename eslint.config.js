@@ -56,7 +56,7 @@ export default tseslint.config(
   },
   {
     // Code to copy into an Angular project.
-    files: ['apps/docs/src/blocks/angular/*.ts'],
+    files: ['apps/docs/src/{blocks,templates}/angular/*.ts'],
     rules: { 'no-restricted-syntax': 'off' },
   },
   {

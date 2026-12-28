@@ -42,7 +42,12 @@ export function blocksPlugin(source: string): Plugin {
       const file = fileOf('angular', slug);
       return [file, await code('angular', slug)] as const;
     });
-    return compileAngular(new Map(await Promise.all(files)));
+    const own = join(pages, 'angular');
+    const whole = readdirSync(own).map((name) => {
+      const file = join(own, name);
+      return [file, readFileSync(file, 'utf8')] as const;
+    });
+    return compileAngular(new Map([...(await Promise.all(files)), ...whole]), source);
   };
   return {
     name: 'bb-playground-blocks',

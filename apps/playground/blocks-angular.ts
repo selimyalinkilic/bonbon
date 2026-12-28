@@ -1,10 +1,9 @@
 /** Compiles Angular components in memory, with the checks of their templates. */
-import { dirname } from 'node:path';
-
 import * as ng from '@angular/compiler-cli';
 import ts from 'typescript';
 
-export function compileAngular(files: Map<string, string>): Map<string, string> {
+/** `rootDir` holds all of the files. */
+export function compileAngular(files: Map<string, string>, rootDir: string): Map<string, string> {
   const options: ng.CompilerOptions = {
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.ESNext,
@@ -15,8 +14,7 @@ export function compileAngular(files: Map<string, string>): Map<string, string> 
     strictTemplates: true,
     noUncheckedIndexedAccess: true,
     skipLibCheck: true,
-    // Where the emitted names begin.
-    rootDir: dirname([...files.keys()][0]!),
+    rootDir,
     outDir: '/',
   };
   const host = ng.createCompilerHost({ options });

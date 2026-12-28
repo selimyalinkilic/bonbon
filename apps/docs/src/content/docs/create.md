@@ -14,7 +14,7 @@ It asks for a name, a framework, a template and an accent color, then writes the
 | None: HTML, CSS and JavaScript | Vite        | Blank and all [templates](/templates/) |
 | React, Vue, Svelte (typed)     | Vite        | Blank and all [templates](/templates/) |
 | Solid (typed)                  | Vite        | Blank, landing page                    |
-| Angular                        | Angular CLI | Blank, landing page                    |
+| Angular                        | Angular CLI | Blank and all [templates](/templates/) |
 
 The project holds plain code that is yours: the page, the [blocks](/blocks/) it is made of with their stylesheets, and the sample pictures. Nothing in it needs this tool again.
 
