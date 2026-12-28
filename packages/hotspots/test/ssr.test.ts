@@ -20,8 +20,8 @@ it('puts the points in their place before the script is there', async () => {
   );
   assert.match(markup, /shadowrootmode="open"/);
   assert.match(markup, /role="group"\s+aria-label="The room"/);
-  assert.match(markup, /left:27.5%;top:100%/);
-  assert.match(markup, /aria-label="Lamp"/);
+  assert.match(markup, /--_left:27.5%;--_top:100%/);
+  assert.match(markup, /class="name">(<!--.*?-->)?Lamp/);
   assert.match(markup, /aria-expanded="false"/);
   assert.doesNotMatch(markup, /role="status"/);
 });

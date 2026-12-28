@@ -132,13 +132,13 @@ export class BbHotspot extends HostLabelMixin(BonbonElement) {
   override render() {
     const testid = (part: string) => ifDefined(this.testIdFor(part));
     const name = this.label || this.ariaLabel || this.t('label');
+    // The name of the button is its content, so that a number in the marker is part of it.
     // Left and top in every direction of writing: a picture is not mirrored.
-    const place = styleMap({ left: percent(this.x), top: percent(this.y) });
+    const place = styleMap({ '--_left': percent(this.x), '--_top': percent(this.y) });
     return html`<span part="anchor" style=${place}
         ><button
           part="point"
           type="button"
-          aria-label=${name}
           aria-haspopup="dialog"
           aria-expanded=${this.open ? 'true' : 'false'}
           data-testid=${testid('point')}
@@ -146,8 +146,10 @@ export class BbHotspot extends HostLabelMixin(BonbonElement) {
           <span part="dot"
             ><slot name="marker"
               ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></slot
-          ></span></button
-      ></span>
+          ></span>
+          <span class="name">${name}</span>
+        </button></span
+      >
       <div
         part="popover"
         popover="auto"

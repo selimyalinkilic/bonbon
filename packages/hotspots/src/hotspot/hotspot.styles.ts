@@ -13,7 +13,11 @@ export const styles = css`
     z-index: 1;
   }
   [part~='anchor'] {
+    /* All of the button stays on the picture: beyond it, it would make a phone scroll sideways. */
+    --_half: calc(var(--bb-hit, 2.75rem) / 2);
     position: absolute;
+    left: clamp(var(--_half), var(--_left), 100% - var(--_half));
+    top: clamp(var(--_half), var(--_top), 100% - var(--_half));
     display: block;
     translate: -50% -50%;
     pointer-events: auto;
@@ -63,6 +67,14 @@ export const styles = css`
     outline: 3px solid var(--bb-on-pastel);
     outline-offset: 3px;
     box-shadow: 0 0 0 9px white;
+  }
+  .name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   svg {
     display: block;

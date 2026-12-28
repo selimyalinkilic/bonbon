@@ -107,6 +107,18 @@ test('the box stays on the screen', async ({ page }) => {
   await expect.poll(right).toBeLessThanOrEqual(360);
 });
 
+test('a point at the edge stays whole and the page does not scroll sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 700 });
+  const box = await area(page, 'shop');
+  const point = (await hotspot(page, 'edge').point.boundingBox())!;
+  expect(point.x + point.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+  expect(point.y).toBeGreaterThanOrEqual(box.y - 0.5);
+});
+
+test('the number in a point is part of its name', async ({ page }) => {
+  await expect(page.getByRole('button', { name: '2 Armchair, $320', exact: true })).toBeVisible();
+});
+
 test('without placing, a click on the picture does nothing and arrows move no point', async ({
   page,
 }) => {
