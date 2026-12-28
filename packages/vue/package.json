@@ -43,6 +43,10 @@
       "types": "./dist/annotate/index.d.ts",
       "default": "./dist/annotate/index.js"
     },
+    "./hotspots": {
+      "types": "./dist/hotspots/index.d.ts",
+      "default": "./dist/hotspots/index.js"
+    },
     "./form-builder": {
       "types": "./dist/form-builder/index.d.ts",
       "default": "./dist/form-builder/index.js"
@@ -75,6 +79,7 @@
   },
   "peerDependencies": {
     "@bonbon-ui/annotate": "workspace:*",
+    "@bonbon-ui/hotspots": "workspace:*",
     "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
@@ -86,6 +91,7 @@
   },
   "devDependencies": {
     "@bonbon-ui/annotate": "workspace:*",
+    "@bonbon-ui/hotspots": "workspace:*",
     "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
     "@bonbon-ui/editor": "workspace:*",
@@ -102,6 +108,9 @@
   },
   "peerDependenciesMeta": {
     "@bonbon-ui/annotate": {
+      "optional": true
+    },
+    "@bonbon-ui/hotspots": {
       "optional": true
     },
     "@bonbon-ui/charts": {

@@ -146,6 +146,11 @@ export const blockGroups: { label: string; items: Block[] }[] = [
         what: 'Pictures that open large, sizes and the way into the basket.',
       },
       {
+        slug: 'look',
+        title: 'Shop the look',
+        what: 'A room with a point on each thing in it, and all of them in one go.',
+      },
+      {
         slug: 'reviews',
         title: 'Product reviews',
         what: 'The average, how the stars are spread and a dialog to write one.',

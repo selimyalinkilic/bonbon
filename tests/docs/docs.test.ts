@@ -143,6 +143,8 @@ describe('every token is documented', () => {
       'editor/src/editor',
       'cropper/src/cropper',
       'annotate/src/annotate',
+      'hotspots/src/hotspots',
+      'hotspots/src/hotspot',
       'form-builder/src/form-view',
       ...['bar-chart', 'line-chart', 'donut-chart', 'sparkline'].map(
         (name) => `charts/src/${name}`,

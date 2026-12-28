@@ -1,0 +1,129 @@
+---
+/** Choose a picture, put points on it and copy the markup. */
+---
+
+<div class="bb-sample hotspots-try">
+  <div class="bb-demo bb-demo--stack not-content">
+    <bb-file-drop label="Your picture" accept="image/*">Drop a picture here or choose one</bb-file-drop>
+    <bb-hotspots placing label="Your points">
+      <img src="/demo/room.svg" alt="The picture for your points" width="960" height="640" />
+    </bb-hotspots>
+    <div class="hotspots-try-row">
+      <bb-button variant="ghost" size="sm">Add a point in the middle</bb-button>
+      <bb-copy-button size="sm">Copy the code</bb-copy-button>
+      <span role="status"></span>
+    </div>
+  </div>
+  <pre class="hotspots-try-code not-content" tabindex="0" role="region" aria-label="Your code"><code></code></pre>
+</div>
+
+<style is:global>
+  .hotspots-try-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bb-space-3);
+  }
+  .hotspots-try bb-hotspot bb-input {
+    display: block;
+    margin-block-end: var(--bb-space-3);
+  }
+  .hotspots-try-code {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border: 2px solid var(--bb-line);
+    border-block-start: 0;
+    border-radius: 0 0 var(--bb-radius-md, 12px) var(--bb-radius-md, 12px);
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+    font: 0.875rem/1.6 var(--bb-font-mono);
+    white-space: pre-wrap;
+  }
+</style>
+
+<script>
+  import 'bonbon-ui';
+  import type { BbCopyButton } from 'bonbon-ui/copy-button';
+  import type { BbFileDrop } from 'bonbon-ui/file-drop';
+  import type { BbInput } from 'bonbon-ui/input';
+  import type { BbHotspot, BbHotspots } from '@bonbon-ui/hotspots';
+  import '@bonbon-ui/hotspots';
+
+  const box = document.querySelector('.hotspots-try')!;
+  const drop = box.querySelector<BbFileDrop>('bb-file-drop')!;
+  const spots = box.querySelector<BbHotspots>('bb-hotspots')!;
+  const picture = spots.querySelector('img')!;
+  const status = box.querySelector('[role=status]')!;
+  let file = 'room.jpg';
+  let made = 0;
+
+  const points = () => [...spots.querySelectorAll<BbHotspot>('bb-hotspot')];
+  const safe = (text: string) =>
+    text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  const show = () => {
+    const lines = points().map(
+      ({ x, y, label }) =>
+        `  <bb-hotspot x="${x}" y="${y}" label="${safe(label)}">\n    ${safe(label)}\n  </bb-hotspot>\n`,
+    );
+    const code = `<bb-hotspots>\n  <img src="/${safe(file)}" alt="What the picture shows" />\n${lines.join('')}</bb-hotspots>`;
+    box.querySelector('code')!.textContent = code;
+    box.querySelector<BbCopyButton>('bb-copy-button')!.value = code;
+  };
+  const add = (x: number, y: number) => {
+    const point = document.createElement('bb-hotspot');
+    const name = document.createElement('bb-input') as BbInput;
+    const remove = document.createElement('bb-button');
+    Object.assign(point, { x, y, label: `Point ${++made}` });
+    Object.assign(name, { label: 'Name', value: point.label });
+    name.addEventListener('input', () => {
+      point.label = name.value;
+      show();
+    });
+    remove.setAttribute('size', 'sm');
+    remove.setAttribute('variant', 'ghost');
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', () => {
+      point.close();
+      point.remove();
+      status.textContent = `${point.label} is gone`;
+      show();
+    });
+    point.append(name, remove);
+    spots.append(point);
+    status.textContent = `${point.label} is on the picture`;
+    show();
+    return point;
+  };
+
+  spots.addEventListener('bb-place', (event) => {
+    const { x, y, hotspot } = (event as CustomEvent<{ x: number; y: number; hotspot: unknown }>)
+      .detail;
+    if (hotspot) show();
+    else add(x, y);
+  });
+  box.querySelector('.hotspots-try-row bb-button')!.addEventListener('click', async () => {
+    const point = add(50, 50);
+    // From here the arrow keys move it.
+    await point.updateComplete;
+    point.focus();
+  });
+  drop.addEventListener('change', () => {
+    const [chosen] = drop.files;
+    if (!chosen) return;
+    URL.revokeObjectURL(picture.src);
+    picture.src = URL.createObjectURL(chosen);
+    // The shape of the new one, not of the sample.
+    picture.removeAttribute('width');
+    picture.removeAttribute('height');
+    file = chosen.name;
+    for (const point of points()) point.remove();
+    made = 0;
+    status.textContent = 'Click on the picture to put a point there';
+    show();
+  });
+  add(24, 32).label = 'Table lamp';
+  spots.querySelector<BbInput>('bb-input')!.value = 'Table lamp';
+  status.textContent = '';
+  show();
+</script>

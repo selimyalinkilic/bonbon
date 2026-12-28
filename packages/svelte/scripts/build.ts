@@ -19,6 +19,7 @@ const folders = [
   'video',
   'cropper',
   'annotate',
+  'hotspots',
   'form-builder',
   'charts',
 ].map((name) => {

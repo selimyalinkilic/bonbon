@@ -235,6 +235,18 @@ test('the annotator has wrappers of its own as well', { skip: !existsSync(annota
   );
 });
 
+const hotspotsCem = join(
+  import.meta.dirname,
+  '../../../packages/hotspots/dist/custom-elements.json',
+);
+test('the hotspots have wrappers of their own as well', { skip: !existsSync(hotspotsCem) }, () => {
+  const hotspots = buildModel(JSON.parse(readFileSync(hotspotsCem, 'utf8')) as Cem);
+  assert.deepEqual(hotspots.map((e) => [e.tag, e.module]).sort(), [
+    ['bb-hotspot', '@bonbon-ui/hotspots'],
+    ['bb-hotspots', '@bonbon-ui/hotspots'],
+  ]);
+});
+
 const formCem = join(
   import.meta.dirname,
   '../../../packages/form-builder/dist/custom-elements.json',

@@ -11,6 +11,7 @@ export * from './icon.js';
 export * from './id.js';
 export { toNumber } from './number.js';
 export * from './popover.js';
+export { Popup } from './popup.js';
 export * from './roving-focus.js';
 export * from './typeahead.js';
 export { isReduced } from '../motion/js/env.js';

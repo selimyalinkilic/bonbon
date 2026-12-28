@@ -1,0 +1,22 @@
+---
+/** One demo of the hotspots with its code. The script is only on this page. */
+import { Code } from '@astrojs/starlight/components';
+
+import { hotspotsDemos } from '../demos/hotspots.ts';
+
+interface Props {
+  name: keyof typeof hotspotsDemos;
+}
+
+const html = hotspotsDemos[Astro.props.name];
+---
+
+<div class="bb-sample">
+  <div class="bb-demo bb-demo--stack hotspots-demo not-content" set:html={html} />
+  <Code code={html} lang="html" title="Markup" />
+</div>
+
+<script>
+  import 'bonbon-ui';
+  import '@bonbon-ui/hotspots';
+</script>

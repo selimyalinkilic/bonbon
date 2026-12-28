@@ -20,7 +20,7 @@ Bonbon is a library of 79 Web Components with pastel fills, dark borders and har
 - **Looks after both themes.** Dark mode, six accents and three motion characters come from CSS variables.
 - **Made for everybody.** Checked against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are tested.
 - **Renders on the server.** Declarative Shadow DOM, and it works with a strict Content Security Policy.
-- **Gives you a start.** 34 blocks with code for every framework, and nine whole pages to copy.
+- **Gives you a start.** 35 blocks with code for every framework, and nine whole pages to copy.
 
 ## Quick start
 
@@ -81,6 +81,7 @@ Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https
 | [`@bonbon-ui/video`](packages/video)               | Video player around your own video element             |
 | [`@bonbon-ui/cropper`](packages/cropper)           | Cuts out a part of a picture                           |
 | [`@bonbon-ui/annotate`](packages/annotate)         | Arrows, text and hidden parts on a picture             |
+| [`@bonbon-ui/hotspots`](packages/hotspots)         | Points on a picture that open a small box              |
 | [`@bonbon-ui/form-builder`](packages/form-builder) | People build a form; you show it and check the answers |
 | [`@bonbon-ui/email`](packages/email)               | Email components, templates and a renderer             |
 

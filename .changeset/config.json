@@ -13,6 +13,7 @@
       "@bonbon-ui/lightbox",
       "@bonbon-ui/video",
       "@bonbon-ui/annotate",
+      "@bonbon-ui/hotspots",
       "@bonbon-ui/form-builder",
       "@bonbon-ui/cropper",
       "@bonbon-ui/charts",
