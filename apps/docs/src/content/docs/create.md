@@ -9,12 +9,13 @@ npm create @bonbon-ui
 
 It asks for a name, a framework, a template and an accent color, then writes the project and installs the packages. `npm run dev` shows the page.
 
-| Framework                      | Made with   | Templates                              |
-| ------------------------------ | ----------- | -------------------------------------- |
-| None: HTML, CSS and JavaScript | Vite        | Blank and all [templates](/templates/) |
-| React, Vue, Svelte (typed)     | Vite        | Blank and all [templates](/templates/) |
-| Solid (typed)                  | Vite        | Blank, landing page                    |
-| Angular                        | Angular CLI | Blank and all [templates](/templates/) |
+| Framework                         | Made with   |
+| --------------------------------- | ----------- |
+| None: HTML, CSS and JavaScript    | Vite        |
+| React, Vue, Svelte, Solid (typed) | Vite        |
+| Angular                           | Angular CLI |
+
+Each of them has a blank page and all [templates](/templates/).
 
 The project holds plain code that is yours: the page, the [blocks](/blocks/) it is made of with their stylesheets, and the sample pictures. Nothing in it needs this tool again.
 

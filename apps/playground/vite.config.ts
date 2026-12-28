@@ -87,7 +87,7 @@ export default defineConfig({
     demoPlugin(),
     blocksPlugin(resolve(root, '../docs/src')),
     svelte({ configFile: false }),
-    solid({ include: /\/blocks\/solid\/[\w-]+\.tsx$/ }),
+    solid({ include: /\/(?:blocks|templates)\/solid\/[\w-]+\.tsx$/ }),
   ],
   resolve: {
     dedupe: ['react', 'react-dom', 'vue', 'svelte', 'solid-js', '@solidjs/web', '@angular/core'],

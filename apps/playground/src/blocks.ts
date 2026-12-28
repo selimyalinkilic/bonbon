@@ -47,8 +47,9 @@ switch (query.get('kind')) {
   }
   case 'solid': {
     const { render } = await import('@solidjs/web');
-    const [block] = Object.values(await solid[key]!()) as Parameters<typeof render>[0][];
-    render(block!, app);
+    const { createComponent } = await import('solid-js');
+    const [Block] = Object.values(await solid[key]!()) as Parameters<typeof createComponent>[0][];
+    render(() => createComponent(Block!, {}), app);
     break;
   }
   case 'angular': {
