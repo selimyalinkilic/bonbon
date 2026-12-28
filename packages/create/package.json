@@ -61,6 +61,7 @@
     "@bonbon-ui/angular": "workspace:*",
     "@bonbon-ui/charts": "workspace:*",
     "@bonbon-ui/cropper": "workspace:*",
+    "@bonbon-ui/hotspots": "workspace:*",
     "@bonbon-ui/lightbox": "workspace:*",
     "@bonbon-ui/react": "workspace:*",
     "@bonbon-ui/solid": "workspace:*",

@@ -134,6 +134,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
         'video',
         'cropper',
         'annotate',
+        'hotspots',
         'form-builder',
         'charts',
       ].flatMap((name) => [
@@ -144,7 +145,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const files = new Map<string, string>();
   files.set(
     'llms.txt',
-    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*; the rich text editor is in @bonbon-ui/editor, the lightbox in @bonbon-ui/lightbox, the video player in @bonbon-ui/video, the picture cropper in @bonbon-ui/cropper, arrows, notes and hidden parts on a picture in @bonbon-ui/annotate, a form builder in @bonbon-ui/form-builder, bar, line, donut and spark charts in @bonbon-ui/charts). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
+    `# bonbonUI\n\n> Pastel Web Components library (package bonbon-ui, elements bb-*; the rich text editor is in @bonbon-ui/editor, the lightbox in @bonbon-ui/lightbox, the video player in @bonbon-ui/video, the picture cropper in @bonbon-ui/cropper, arrows, notes and hidden parts on a picture in @bonbon-ui/annotate, points on a picture that open a box in @bonbon-ui/hotspots, a form builder in @bonbon-ui/form-builder, bar, line, donut and spark charts in @bonbon-ui/charts). Complete API in llms-full.txt.\n\n## Elements\n\n${elements
       .map((el) => `- ${el.tag}: ${el.summary || firstLine(el.description)}`)
       .join(
         '\n',
@@ -154,7 +155,7 @@ export function emitLlms(elements: ElementModel[], options: LlmsOptions = {}): M
   const parts = [
     '# bonbonUI API',
     '',
-    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-. The rich text editor and viewer are in a package of their own, @bonbon-ui/editor; its text is JSON, and a server checks it with parseContent() from @bonbon-ui/editor/schema. The lightbox for pictures and videos is in @bonbon-ui/lightbox, the cropper that cuts out a part of a picture in @bonbon-ui/cropper, the one that draws arrows and notes on it in @bonbon-ui/annotate, the form builder in @bonbon-ui/form-builder (show its JSON with bb-form-view, check answers on a server with checkAnswers() from @bonbon-ui/form-builder/schema), the video player around your own video element in @bonbon-ui/video, bar, line, donut and spark charts in @bonbon-ui/charts.',
+    'bonbonUI is a framework-agnostic Web Components library. Package: bonbon-ui. Tag prefix: bb-. The rich text editor and viewer are in a package of their own, @bonbon-ui/editor; its text is JSON, and a server checks it with parseContent() from @bonbon-ui/editor/schema. The lightbox for pictures and videos is in @bonbon-ui/lightbox, the cropper that cuts out a part of a picture in @bonbon-ui/cropper, the one that draws arrows and notes on it in @bonbon-ui/annotate, points on a picture that open a box in @bonbon-ui/hotspots, the form builder in @bonbon-ui/form-builder (show its JSON with bb-form-view, check answers on a server with checkAnswers() from @bonbon-ui/form-builder/schema), the video player around your own video element in @bonbon-ui/video, bar, line, donut and spark charts in @bonbon-ui/charts.',
   ];
   if (usage) parts.push('', usage);
   if (guidelines) parts.push('', guidelines);

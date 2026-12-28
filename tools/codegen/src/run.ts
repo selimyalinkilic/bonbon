@@ -35,6 +35,7 @@ export const EXTRAS = [
   'video',
   'cropper',
   'annotate',
+  'hotspots',
   'form-builder',
   'charts',
 ] as const;

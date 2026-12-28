@@ -76,6 +76,7 @@ export default defineConfig({
             { slug: 'video' },
             { slug: 'cropper' },
             { slug: 'annotate' },
+            { slug: 'hotspots' },
             { slug: 'form-builder' },
             { slug: 'charts' },
             { slug: 'editor' },

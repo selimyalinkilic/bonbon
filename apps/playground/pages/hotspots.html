@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: bb-hotspots</title>
+    <script type="module" src="/src/setup.ts"></script>
+    <script type="module" src="/src/hotspots.ts"></script>
+  </head>
+  <body>
+    <main style="display: grid; grid-template-columns: minmax(0, 30rem); gap: 24px">
+      <h1>Hotspots</h1>
+      <bb-hotspots data-testid="shop" label="The room">
+        <img
+          alt="Dark and light"
+          width="400"
+          height="200"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cpath fill='%2323304d' d='M0 0h200v200H0z'/%3E%3Cpath fill='%23fff3d6' d='M200 0h200v200H200z'/%3E%3C/svg%3E"
+        />
+        <bb-hotspot data-testid="lamp" x="25" y="40" label="Table lamp, $48">
+          <strong>Table lamp</strong>
+          <p>$48</p>
+          <a href="#lamp">See the lamp</a>
+        </bb-hotspot>
+        <bb-hotspot data-testid="chair" x="75" y="60" label="Armchair, $320" placement="top">
+          <span slot="marker">2</span>
+          <strong>Armchair</strong>
+          <p>$320</p>
+        </bb-hotspot>
+        <bb-hotspot data-testid="edge" x="99" y="10" label="At the edge">
+          A box that has to stay on the screen
+        </bb-hotspot>
+      </bb-hotspots>
+      <bb-hotspots data-testid="tool" label="Place the points" placing>
+        <img
+          alt="Dark and light"
+          width="400"
+          height="200"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cpath fill='%2323304d' d='M0 0h200v200H0z'/%3E%3Cpath fill='%23fff3d6' d='M200 0h200v200H200z'/%3E%3C/svg%3E"
+        />
+        <bb-hotspot data-testid="one" x="50" y="50" label="Point 1">
+          <button type="button">Remove</button>
+        </bb-hotspot>
+      </bb-hotspots>
+    </main>
+  </body>
+</html>

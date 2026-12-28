@@ -1,0 +1,100 @@
+---
+title: 'Hotspots'
+description: 'Points on a picture that open a small box: shop the look, a tour of a product, a map.'
+---
+
+import HotspotsDemo from '../../components/HotspotsDemo.astro';
+import HotspotsTry from '../../components/HotspotsTry.astro';
+
+`@bonbon-ui/hotspots` is a package of its own, so apps without it do not load it. Press a point:
+
+<HotspotsDemo name="room" />
+
+```sh
+npm install @bonbon-ui/hotspots bonbon-ui
+```
+
+```js
+import '@bonbon-ui/hotspots'; // <bb-hotspots> and <bb-hotspot>
+```
+
+`x` and `y` are percent of the picture, so a point stays on its thing when the picture gets smaller. At the very edge it moves in a little, to stay whole. The [Shop the look](/blocks/look/) block is a whole section made with it.
+
+## Find the places
+
+Click on the picture to put a point there, drag it to move it, press it to name or remove it. Then copy the code. Your picture stays in your browser: nothing is sent anywhere.
+
+<HotspotsTry />
+
+## Numbers and icons
+
+What is in the slot `marker` takes the place of the plus.
+
+<HotspotsDemo name="marker" />
+
+## Attributes
+
+On `bb-hotspot`:
+
+| Attribute   | What it does                                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `x`, `y`    | percent from the left and from the top; the middle without them                                                          |
+| `label`     | the name of the point for screen readers, such as `Table lamp, $48`                                                      |
+| `placement` | `bottom` at first, or `top`, `left`, `right`, `bottom-start`, `bottom-end`, `top-start`, `top-end`; it flips when needed |
+| `open`      | whether the box is shown                                                                                                 |
+
+On `bb-hotspots`:
+
+| Attribute | What it does                                                    |
+| --------- | --------------------------------------------------------------- |
+| `label`   | the name of the group of points for screen readers              |
+| `placing` | a click on the picture gives its place, and points can be moved |
+
+Give every point a `label`: a plus alone says nothing. The picture fills the width of `bb-hotspots`, so set the width there.
+
+## Script
+
+| Name                  | What it does                                                             |
+| --------------------- | ------------------------------------------------------------------------ |
+| `show()`, `close()`   | open and close the box of a point                                        |
+| `bb-open`, `bb-close` | events of a point                                                        |
+| `bb-place`            | event of `bb-hotspots` with `{ x, y, hotspot }` while `placing` is there |
+
+With `placing` you can build the tool above into your own admin pages. `hotspot` is `null` for a click on the picture, and the point when one was moved:
+
+```js
+hotspots.addEventListener('bb-place', ({ detail: { x, y, hotspot } }) => {
+  if (hotspot) save(hotspot.id, x, y);
+  else create(x, y);
+});
+```
+
+## Look
+
+| Property                       | What it changes                      |
+| ------------------------------ | ------------------------------------ |
+| `--bb-hotspot-size`            | size of the point                    |
+| `--bb-hotspot-max-inline-size` | widest the box may grow              |
+| `--bb-hotspot-padding`         | inner padding of the box             |
+| `--bb-hotspots-radius`         | radius of the corners of the picture |
+
+The colors follow the accent.
+
+## Frameworks
+
+| Package              | Import                                                                      |
+| -------------------- | --------------------------------------------------------------------------- |
+| `@bonbon-ui/react`   | `import { Hotspot, Hotspots } from '@bonbon-ui/react/hotspots'`             |
+| `@bonbon-ui/vue`     | `import { BbHotspot, BbHotspots } from '@bonbon-ui/vue/hotspots'`           |
+| `@bonbon-ui/svelte`  | `import { Hotspot, Hotspots } from '@bonbon-ui/svelte/hotspots'`            |
+| `@bonbon-ui/angular` | `import { BONBON_HOTSPOTS } from '@bonbon-ui/angular/hotspots'`             |
+| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/hotspots'` for the types of the tags |
+
+## Keyboard
+
+| Key    | What it does                                                         |
+| ------ | -------------------------------------------------------------------- |
+| Tab    | from point to point, and through an open box                         |
+| Enter  | opens the box; the focus goes inside                                 |
+| Escape | closes it; the focus goes back to the point                          |
+| Arrows | move the point while `placing` is there; with Shift ten times as far |

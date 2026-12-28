@@ -233,6 +233,16 @@ const works: Record<string, (page: Page) => Promise<void>> = {
     for (const key of ['Space', 'ArrowDown', 'Space']) await page.keyboard.press(key);
     await expect(cards('doing').last()).toContainText('Taste batch 12');
   },
+  look: async (page) => {
+    await page.getByRole('button', { name: 'Armchair, $320' }).click();
+    const box = page.getByRole('dialog', { name: 'Armchair, $320' });
+    await page.getByRole('button', { name: 'Add Armchair' }).click();
+    await expect(page.getByText('Armchair is in the basket').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(box).toBeHidden();
+    await page.getByRole('button', { name: 'Add all four' }).click();
+    await expect(page.getByText('The reading corner is in the basket').first()).toBeVisible();
+  },
   profile: async (page) => {
     const picture = page.locator('.profile-picture img');
     await page.getByRole('button', { name: 'Change the picture' }).click();
