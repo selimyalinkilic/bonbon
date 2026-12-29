@@ -12,8 +12,8 @@ const ALLOWED = [
   /^tools\/scripts\/english-only\.test\.ts$/,
 ];
 const TEXT = /\.(astro|css|html|js|json|md|mdx|mjs|py|snapshot|svelte|svg|ts|tsx|txt|vue|ya?ml)$/;
-/** Names of places keep their spelling. */
-const NAMES = /Muğla|İstanbul|İzmir/g;
+/** Names of places and people keep their spelling. */
+const NAMES = /Muğla|İstanbul|İzmir|Selim Yalınkılıç/g;
 
 test('the repository is in English: no Turkish letters outside names of places', () => {
   const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n');
