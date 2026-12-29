@@ -17,11 +17,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/icons"
   },
   "homepage": "https://bonbonui.dev/icons/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -18,11 +18,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/form-builder"
   },
   "homepage": "https://bonbonui.dev/form-builder/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

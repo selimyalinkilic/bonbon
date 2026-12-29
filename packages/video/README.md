@@ -1,6 +1,6 @@
 # @bonbonui/video
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/video?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/video) [![MIT license](https://img.shields.io/npm/l/@bonbonui/video?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/video?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/video) [![MIT license](https://img.shields.io/npm/l/@bonbonui/video?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
 
 A video player around your own `<video>` element, with the same controls in every browser: captions, speed, picture in picture and full screen.
 
@@ -36,7 +36,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/video/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/lightbox`](https://www.npmjs.com/package/@bonbonui/lightbox)
-- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/video/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/video/CHANGELOG.md)
+- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

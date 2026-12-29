@@ -1,6 +1,6 @@
 # @bonbonui/hotspots
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/hotspots?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/hotspots) [![MIT license](https://img.shields.io/npm/l/@bonbonui/hotspots?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/hotspots?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/hotspots) [![MIT license](https://img.shields.io/npm/l/@bonbonui/hotspots?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
 
 Points on a picture that open a small box: shop the look, a tour of a product, a map.
 
@@ -39,7 +39,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/hotspots/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/lightbox`](https://www.npmjs.com/package/@bonbonui/lightbox), [`@bonbonui/annotate`](https://www.npmjs.com/package/@bonbonui/annotate)
-- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/hotspots/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/hotspots/CHANGELOG.md)
+- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

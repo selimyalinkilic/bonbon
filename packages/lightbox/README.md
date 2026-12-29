@@ -1,6 +1,6 @@
 # @bonbonui/lightbox
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/lightbox?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/lightbox) [![MIT license](https://img.shields.io/npm/l/@bonbonui/lightbox?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/lightbox?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/lightbox) [![MIT license](https://img.shields.io/npm/l/@bonbonui/lightbox?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
 
 Pictures and videos that open large over the page: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.
 
@@ -35,7 +35,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/lightbox/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/video`](https://www.npmjs.com/package/@bonbonui/video), [`@bonbonui/cropper`](https://www.npmjs.com/package/@bonbonui/cropper)
-- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/lightbox/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/lightbox/CHANGELOG.md)
+- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

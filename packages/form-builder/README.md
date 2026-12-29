@@ -1,6 +1,6 @@
 # @bonbonui/form-builder
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/form-builder?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/form-builder) [![MIT license](https://img.shields.io/npm/l/@bonbonui/form-builder?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/form-builder?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/form-builder) [![MIT license](https://img.shields.io/npm/l/@bonbonui/form-builder?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
 
 People put a form together by clicking and dragging. You store it as JSON, show it anywhere and check the answers on your server.
 
@@ -51,7 +51,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/form-builder/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/editor`](https://www.npmjs.com/package/@bonbonui/editor)
-- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/form-builder/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/form-builder/CHANGELOG.md)
+- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

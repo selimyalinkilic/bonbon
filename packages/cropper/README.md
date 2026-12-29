@@ -1,6 +1,6 @@
 # @bonbonui/cropper
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/cropper?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/cropper) [![MIT license](https://img.shields.io/npm/l/@bonbonui/cropper?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/cropper?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/cropper) [![MIT license](https://img.shields.io/npm/l/@bonbonui/cropper?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
 
 Cuts out a part of a picture: drag, zoom, turn and flip, then take the result as a file. Nothing is sent anywhere.
 
@@ -36,7 +36,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/cropper/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/annotate`](https://www.npmjs.com/package/@bonbonui/annotate), [`@bonbonui/lightbox`](https://www.npmjs.com/package/@bonbonui/lightbox)
-- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/cropper/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbon)
+- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/cropper/CHANGELOG.md)
+- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.
