@@ -784,6 +784,23 @@ header.header {
   font-size: 0.8rem;
 }
 
+.bb-footer__privacy {
+  display: flex;
+  gap: 1rem;
+}
+.bb-footer__privacy button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sl-color-gray-2);
+  font: inherit;
+  cursor: pointer;
+}
+.bb-footer__privacy button:hover {
+  color: var(--sl-color-white);
+  text-decoration: underline;
+}
+
 /* The theme builder and its own heading (Themes.astro). */
 .main-pane .content-panel:has(+ .content-panel .pg) {
   display: none;
