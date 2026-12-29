@@ -38,4 +38,4 @@ Automated and keyboard checks run in Chromium. The screen reader pass and the ch
 
 ## Report a problem
 
-Open an issue in the [GitHub repository](https://github.com/selimyalinkilic/bonbonui/issues) with the component, the browser and the assistive technology you use. Accessibility problems are treated as bugs.
+Open an issue in the [GitHub repository](https://github.com/sylabhq/bonbonui/issues) with the component, the browser and the assistive technology you use. Accessibility problems are treated as bugs.
