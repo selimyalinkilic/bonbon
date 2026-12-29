@@ -8,7 +8,7 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git"
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git"
   },
   "packageManager": "pnpm@12.21.0",
   "engines": {

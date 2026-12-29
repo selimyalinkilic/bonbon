@@ -1,13 +1,18 @@
 {
   "name": "@bonbonui/lightbox",
-  "version": "0.1.0",
-  "description": "Pictures and videos that open large over the page: slideshow, zoom, thumbnails, full screen.",
+  "version": "0.2.0",
+  "description": "Lightbox for pictures and videos as a Web Component: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "lightbox",
     "gallery",
+    "image-gallery",
+    "photo-gallery",
     "slideshow",
+    "zoom",
     "video",
+    "youtube",
+    "vimeo",
     "web-components"
   ],
   "type": "module",
@@ -15,11 +20,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/lightbox"
   },
   "homepage": "https://bonbonui.dev/lightbox/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

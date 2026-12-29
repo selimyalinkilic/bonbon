@@ -10,6 +10,7 @@ export const a11y = {
     { key: 'Escape', expect: 'puts it back' },
   ],
   roles: ['list', 'listitem', 'button'],
+  /** Without dragging: a click on the handle picks the entry up, a click on another entry puts it there. */
   aria: [
     'every step is announced in a live region',
     'aria-pressed on the handle while its entry is picked up',

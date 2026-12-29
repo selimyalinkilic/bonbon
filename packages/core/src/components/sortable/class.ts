@@ -2,16 +2,17 @@ import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { awaitChoice } from '../../internal/choice.js';
 import { emit } from '../../internal/events.js';
 
 import { strings } from './sortable.strings.js';
 import { styles } from './sortable.styles.js';
 
 /**
- * A list whose entries can be put in another order, with the pointer or the keyboard.
+ * A list whose entries can be put in another order: by dragging, with two clicks or the keyboard.
  *
  * @tag bb-sortable
- * @summary List with a drag handle on every entry; works with mouse, touch and keyboard.
+ * @summary List with a drag handle on every entry; works by dragging, with single clicks and with the keyboard.
  * @state idle | active
  * @testid-part list
  * @motion the entry tilts and follows the pointer, the others make room
@@ -32,6 +33,7 @@ export class BbSortable extends BonbonElement {
     _from: { state: true },
     _to: { state: true },
     _said: { state: true },
+    _choosing: { state: true },
   };
 
   /** Accessible name of the list. */
@@ -44,12 +46,15 @@ export class BbSortable extends BonbonElement {
   /** Place where it would land. */
   declare _to: number;
   declare _said: string;
+  /** Picked up with a click: the next click says where it goes. */
+  declare _choosing: boolean;
 
   #observer: MutationObserver | undefined;
   /** Where every entry stood when one was picked up. */
   #boxes: DOMRect[] = [];
   #drag: AbortController | undefined;
   #dragged = false;
+  #choice: AbortController | undefined;
 
   constructor() {
     super();
@@ -59,6 +64,7 @@ export class BbSortable extends BonbonElement {
     this._from = -1;
     this._to = -1;
     this._said = '';
+    this._choosing = false;
   }
 
   override connectedCallback(): void {
@@ -70,6 +76,8 @@ export class BbSortable extends BonbonElement {
     super.disconnectedCallback();
     this.#observer?.disconnect();
     this.#drag?.abort();
+    this.#choice?.abort();
+    this._choosing = false;
     this._from = -1;
   }
 
@@ -140,8 +148,10 @@ export class BbSortable extends BonbonElement {
     if (from < 0) return;
     this.#say(drop ? 'dropped' : 'cancelled');
     this.#drag?.abort();
+    this.#choice?.abort();
     this.#dragged = false;
-    const focused = (this.shadowRoot?.activeElement as HTMLElement | null) !== null;
+    const focused = this._choosing || this.shadowRoot?.activeElement !== null;
+    this._choosing = false;
     this._from = -1;
     this._to = -1;
     for (const row of this.#rows) row.style.translate = '';
@@ -155,6 +165,44 @@ export class BbSortable extends BonbonElement {
     }
     // The handle goes with its entry.
     if (focused) this.#handle(to)?.focus();
+  }
+
+  /** The next click on an entry puts the one that is picked up there, one elsewhere puts it back. */
+  #choose(index: number): void {
+    this.#pick(index);
+    this._choosing = true;
+    this.#choice = new AbortController();
+    awaitChoice(
+      this.#choice.signal,
+      (event) => {
+        const path = event.composedPath();
+        const to = this.#rows.findIndex((row) => path.includes(row));
+        if (to >= 0) this.#dropAt(to);
+        else this.#end(false);
+        return to >= 0;
+      },
+      () => this.#end(false),
+    );
+  }
+
+  /** On its own entry it stays where the arrow keys have moved it. */
+  #dropAt(index: number): void {
+    if (index !== this._from) this._to = index;
+    this.#end(true);
+  }
+
+  #onClick(event: MouseEvent, index: number): void {
+    if (this._from >= 0) return this.#dropAt(index);
+    // Safari does not focus a button that is clicked, and the arrow keys need it.
+    (event.currentTarget as HTMLElement).focus({ preventScroll: true });
+    this.#choose(index);
+  }
+
+  #onBlur(event: FocusEvent): void {
+    if (this._from < 0 || this.#dragged) return;
+    const next = event.relatedTarget as Node | null;
+    if (this._choosing && (!next || this.contains(next) || this.renderRoot.contains(next))) return;
+    this.#end(false);
   }
 
   #handle(index: number): HTMLElement | null | undefined {
@@ -197,7 +245,19 @@ export class BbSortable extends BonbonElement {
       else if (moved.clientY > window.innerHeight - edge) window.scrollBy(0, 8);
     };
     handle.addEventListener('pointermove', move, { signal });
-    handle.addEventListener('pointerup', () => this.#stop(true), { signal });
+    handle.addEventListener(
+      'pointerup',
+      () => {
+        // The click that ends a drag picks nothing up.
+        if (this.#dragged) {
+          const swallow = (click: Event): void => click.stopPropagation();
+          this.renderRoot.addEventListener('click', swallow, { capture: true, once: true });
+          setTimeout(() => this.renderRoot.removeEventListener('click', swallow, true));
+        }
+        this.#stop(true);
+      },
+      { signal },
+    );
     handle.addEventListener('pointercancel', () => this.#stop(false), { signal });
   }
 
@@ -211,7 +271,7 @@ export class BbSortable extends BonbonElement {
     const held = this._from >= 0;
     if (key === ' ' || key === 'Enter') {
       if (event.repeat) event.preventDefault();
-      else if (held) this.#end(true);
+      else if (held) this.#dropAt(index);
       else this.#pick(index);
     } else if (!held) return;
     else if (key === 'Escape') this.#end(false);
@@ -233,7 +293,7 @@ export class BbSortable extends BonbonElement {
     const held = this._from;
     return html`<ul
         part="list"
-        class=${held < 0 ? '' : 'sorting'}
+        class="${held < 0 ? '' : 'sorting'} ${this._choosing ? 'choosing' : ''}"
         aria-label=${this.label || this.t('label')}
         data-testid=${ifDefined(this.testIdFor('list'))}
       >
@@ -254,10 +314,13 @@ export class BbSortable extends BonbonElement {
                       aria-describedby="help"
                       aria-pressed=${i === held ? 'true' : 'false'}
                       @pointerdown=${(event: PointerEvent) => this.#onPointerdown(event, i)}
+                      @click=${(event: MouseEvent) => this.#onClick(event, i)}
                       @keydown=${(event: KeyboardEvent) => this.#onKeydown(event, i)}
-                      @blur=${() => {
-                        if (this._from >= 0 && !this.#dragged) this.#end(false);
+                      @keyup=${(event: KeyboardEvent) => {
+                        // A button clicks itself when Space is let go; the key has done its work.
+                        if (event.key === ' ') event.preventDefault();
                       }}
+                      @blur=${(event: FocusEvent) => this.#onBlur(event)}
                     >
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path

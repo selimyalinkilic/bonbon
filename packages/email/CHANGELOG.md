@@ -1,5 +1,13 @@
 # @bonbonui/email
 
+## 0.2.0
+
+### Patch Changes
+
+- 108328f: New package descriptions and READMEs, with pictures, install commands and examples.
+- Updated dependencies [108328f]
+  - @bonbonui/tokens@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes

@@ -42,6 +42,16 @@ export const styles = css`
   .sorting [part~='item'].dragged {
     transition: rotate var(--bb-dur) var(--bb-ease);
   }
+  /* Picked up with a click: every other place is one to click on. */
+  .choosing [part~='item'],
+  .choosing [part~='handle'] {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .choosing [part~='item']:not(.held):hover {
+      background: color-mix(in srgb, var(--bb-accent) 30%, var(--bb-surface));
+    }
+  }
   [part~='handle'] {
     flex: none;
     display: grid;

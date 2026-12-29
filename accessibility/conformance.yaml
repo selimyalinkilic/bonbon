@@ -1,6 +1,6 @@
 # Source of the public conformance report (rendered by tools/conformance into the docs).
 # Review it before every minor release: the docs test fails while `version` is behind the packages.
-version: 0.1.0
+version: 0.2.0
 reviewed: 2026-12-29
 methods:
   - axe in Chromium on every component, in light and dark.
@@ -13,7 +13,6 @@ pending:
 issues:
   - Where `interpolate-size` is missing (Firefox, Safari), accordions open without a height animation.
   - There is no shortcut that jumps to the toast region; Tab reaches it.
-  - Entries of `bb-sortable` and `bb-board` cannot be moved with single clicks, only by dragging or with the keyboard.
 criteria:
   '1.1.1':
     result: supports
@@ -136,8 +135,8 @@ criteria:
     result: not applicable
     remarks: 'Nothing reacts to device motion.'
   '2.5.7':
-    result: partially supports
-    remarks: '`bb-sortable` and `bb-board` move entries by dragging or with the keyboard, but not with single clicks.'
+    result: supports
+    remarks: 'Entries of `bb-sortable` and cards of `bb-board` also move with two clicks: one on the handle, one on the new place.'
   '2.5.8':
     result: supports
     remarks: 'At least 24 by 24 CSS pixels, measured.'

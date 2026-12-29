@@ -1,13 +1,16 @@
 {
   "name": "@bonbonui/form-builder",
-  "version": "0.1.0",
-  "description": "People put a form together by clicking and dragging; it is stored as JSON, shown by a second element and checked on your server.",
+  "version": "0.2.0",
+  "description": "Drag-and-drop form builder as Web Components: forms are stored as JSON, shown by a second element and checked on your server.",
   "keywords": [
-    "bonbon",
-    "form",
+    "bonbonui",
     "form-builder",
+    "form-generator",
+    "forms",
+    "drag-and-drop",
     "survey",
     "json",
+    "validation",
     "web-components"
   ],
   "type": "module",
@@ -15,11 +18,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/form-builder"
   },
   "homepage": "https://bonbonui.dev/form-builder/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

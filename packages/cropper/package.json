@@ -1,13 +1,16 @@
 {
   "name": "@bonbonui/cropper",
-  "version": "0.1.0",
-  "description": "Cut out a part of a picture: drag, zoom, turn and flip, then take the result as a file.",
+  "version": "0.2.0",
+  "description": "Image cropper as a Web Component: drag, zoom, turn and flip, then take the result as a file.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
+    "image-cropper",
     "crop",
     "cropper",
-    "image",
+    "image-editor",
     "avatar",
+    "photo",
+    "upload",
     "web-components"
   ],
   "type": "module",
@@ -15,11 +18,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/cropper"
   },
   "homepage": "https://bonbonui.dev/cropper/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

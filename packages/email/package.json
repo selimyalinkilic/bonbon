@@ -1,23 +1,27 @@
 {
   "name": "@bonbonui/email",
-  "version": "0.1.0",
-  "description": "Email-safe components, templates and renderer.",
+  "version": "0.2.0",
+  "description": "Email components, templates and a renderer: HTML and plain text with tables and inline styles, for welcome, receipt and password mails.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "email",
     "html-email",
-    "email-templates"
+    "email-templates",
+    "transactional-email",
+    "responsive-email",
+    "newsletter",
+    "template"
   ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/email"
   },
   "homepage": "https://bonbonui.dev/email/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "bin": {
     "bonbon-email": "./dist/cli.js"
   },
