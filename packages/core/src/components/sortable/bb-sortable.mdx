@@ -5,7 +5,7 @@ import * as Stories from './bb-sortable.stories';
 
 # Sortable
 
-A list whose entries can be put in another order, with the pointer or the keyboard.
+A list whose entries can be put in another order: by dragging, with two clicks or the keyboard.
 
 <Canvas of={Stories.Default} />
 
@@ -45,7 +45,7 @@ Host `data-testid="x"`; internals `x__list`, `x__item`, `x__handle`.
 
 ## Accessibility
 
-Space on a handle picks the entry up, the arrows move it, Space drops it and Escape puts it back. Every step is announced.
+Space on a handle picks the entry up, the arrows move it, Space drops it and Escape puts it back. Nobody has to drag: a click on the handle picks the entry up, a click on another entry puts it there, and one outside the list puts it back. Every step is announced.
 
 ## Motion
 

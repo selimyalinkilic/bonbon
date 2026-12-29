@@ -131,6 +131,17 @@ export const columnStyles = css`
     cursor: grabbing;
     transition: rotate var(--bb-dur) var(--bb-ease);
   }
+  /* Picked up with a click: every other place is one to click on. */
+  :host([data-choosing]),
+  :host([data-choosing]) [part~='card'] {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    :host([data-choosing]) [part~='card']:not(.held):hover,
+    :host([data-choosing]) [part~='empty']:hover {
+      background: color-mix(in srgb, var(--bb-accent) 30%, var(--bb-surface));
+    }
+  }
   .content {
     flex: 1;
     min-inline-size: 0;
