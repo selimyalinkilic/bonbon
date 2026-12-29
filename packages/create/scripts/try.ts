@@ -1,7 +1,7 @@
 /**
  * The tool with the packages as they are here, as long as they are not on npm:
  *
- *   pnpm build && pnpm --filter @bonbon-ui/create try <folder> [options of the tool]
+ *   pnpm build && pnpm --filter @bonbonui/create try <folder> [options of the tool]
  *
  * Packs them, makes the project and installs it from the packed files.
  */
@@ -43,7 +43,7 @@ for (const dir of readdirSync(packages)) {
     name: string;
   };
   // These come with the elements; the others only when the project names them.
-  const always = name === '@bonbon-ui/icons';
+  const always = name === '@bonbonui/icons';
   if (!always && !manifest.dependencies[name]) continue;
   const out = execFileSync('pnpm', ['pack', '--json', '--pack-destination', packs], {
     cwd: join(packages, dir),

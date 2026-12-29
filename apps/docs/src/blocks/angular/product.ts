@@ -10,9 +10,9 @@ import {
   BbRadioGroup,
   BbRating,
   BbSelect,
-} from '@bonbon-ui/angular';
-import { BbLightbox } from '@bonbon-ui/angular/lightbox';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { BbLightbox } from '@bonbonui/angular/lightbox';
+import { toast } from 'bonbonui/toast';
 
 @Component({
   selector: 'app-product',

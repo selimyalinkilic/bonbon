@@ -18,7 +18,7 @@ import { loadElements, type DocElement } from '../../apps/docs/scripts/cem.ts';
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const docsDir = join(root, 'apps/docs/src/content/docs');
 const publicDir = join(root, 'apps/docs/public');
-const skillFile = join(root, 'packages/core/skills/bonbon-ui/SKILL.md');
+const skillFile = join(root, 'packages/core/skills/bonbonui/SKILL.md');
 const read = (path: string) => readFileSync(path, 'utf8');
 
 let out = '';
@@ -236,11 +236,11 @@ describe('links and imports resolve', () => {
   }
 
   /**
-   * Packages whose `exports` point at a build output that does not exist yet. @bonbon-ui/email still
+   * Packages whose `exports` point at a build output that does not exist yet. @bonbonui/email still
    * emits only the HTML templates; compiled JS and types are WP-33's job (release engineering).
    * For these the subpath must be declared in `exports`, but the file is not required on disk.
    */
-  const UNBUILT = new Set(['@bonbon-ui/email']);
+  const UNBUILT = new Set(['@bonbonui/email']);
 
   it('shows consumers only import paths that a package exports and that exist on disk', () => {
     const packages = workspacePackages();
@@ -252,7 +252,7 @@ describe('links and imports resolve', () => {
     ];
     for (const [where, text] of sources)
       for (const m of text.matchAll(
-        /(?:from|import)\s+['"]((?:bonbon-ui|@bonbon-ui\/[a-z-]+)(?:\/[^'"\s]*)?)['"]/g,
+        /(?:from|import)\s+['"]((?:bonbonui|@bonbonui\/[a-z-]+)(?:\/[^'"\s]*)?)['"]/g,
       )) {
         const spec = m[1] ?? '';
         const name = spec.startsWith('@')

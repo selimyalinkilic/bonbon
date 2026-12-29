@@ -13,7 +13,7 @@ export interface Item {
   js: string;
   /** The same as a component of each framework. */
   code: Partial<Record<Kit, string>>;
-  /** What the HTML and the script use: `card` for `bonbon-ui/card`. */
+  /** What the HTML and the script use: `card` for `bonbonui/card`. */
   elements: string[];
   /** The files in `public/demo`. */
   images: string[];

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbAlert, BbButton, BbCard, BbInput } from '@bonbon-ui/vue';
+import { BbAlert, BbButton, BbCard, BbInput } from '@bonbonui/vue';
 import { nextTick, ref, useTemplateRef } from 'vue';
 
 const email = ref('');

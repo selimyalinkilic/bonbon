@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import { toast } from 'bonbonui/toast';
 import { For, Show } from 'solid-js';
 
 const goods = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbBadge, BbButton, BbCheckbox, BbSignature } from '@bonbon-ui/vue';
+import { BbBadge, BbButton, BbCheckbox, BbSignature } from '@bonbonui/vue';
 import { nextTick, ref, useTemplateRef } from 'vue';
 
 const signed = ref<{ picture: string; when: string }>();

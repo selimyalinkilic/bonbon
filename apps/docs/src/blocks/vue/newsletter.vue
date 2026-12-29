@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbButton, BbInput } from '@bonbon-ui/vue';
+import { BbButton, BbInput } from '@bonbonui/vue';
 import { ref } from 'vue';
 
 const email = ref('');

@@ -1,4 +1,4 @@
-import emailTokens from '@bonbon-ui/tokens/email.json' with { type: 'json' };
+import emailTokens from '@bonbonui/tokens/email.json' with { type: 'json' };
 
 /** Languages with their own copy. A new one needs its texts in `templates/strings.ts`. */
 export type Locale = 'en';

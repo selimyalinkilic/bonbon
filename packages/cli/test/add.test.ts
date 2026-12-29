@@ -36,7 +36,7 @@ describe('bonbon add', () => {
     try {
       const r = bonbon(p.dir, 'add', 'switch', 'button');
       assert.equal(r.code, 0, r.err);
-      assert.equal(r.out, "import 'bonbon-ui/switch';\nimport 'bonbon-ui/button';\n");
+      assert.equal(r.out, "import 'bonbonui/switch';\nimport 'bonbonui/button';\n");
       assert.equal(existsSync(join(p.dir, 'src/bonbon')), false);
     } finally {
       p.cleanup();

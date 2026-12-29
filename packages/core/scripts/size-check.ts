@@ -78,7 +78,7 @@ const LITE = ['lit', /^lit\//, /^@lit\//, /^@lit-labs\//] as const;
 
 export const budgets = (): Budget[] => [
   {
-    name: 'bonbon-ui: all elements + Lit (CDN bundle)',
+    name: 'bonbonui: all elements + Lit (CDN bundle)',
     entry: 'dist/cdn/bonbon.js',
     pkg: 'core',
     asIs: true,
@@ -87,7 +87,7 @@ export const budgets = (): Budget[] => [
     limit: 150 * KB,
   },
   {
-    name: 'bonbon-ui/button + Lit',
+    name: 'bonbonui/button + Lit',
     entry: 'dist/components/button/index.js',
     pkg: 'core',
     // 11.1 KB (December 2026): Lit is about 5.8 KB of it, the base class takes the texts of the app.
@@ -95,7 +95,7 @@ export const budgets = (): Budget[] => [
     limit: 11.25 * KB,
   },
   {
-    name: 'bonbon-ui/motion',
+    name: 'bonbonui/motion',
     entry: 'dist/motion/index.js',
     pkg: 'core',
     external: LITE,
@@ -103,7 +103,7 @@ export const budgets = (): Budget[] => [
     limit: 3 * KB,
   },
   {
-    name: 'bonbon-ui/theme-init',
+    name: 'bonbonui/theme-init',
     entry: 'dist/theme/theme-init.js',
     pkg: 'core',
     target: 400,

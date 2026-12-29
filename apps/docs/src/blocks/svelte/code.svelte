@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button, Card, PinInput } from '@bonbon-ui/svelte';
-  import type { BbPinInput } from 'bonbon-ui/pin-input';
+  import { Button, Card, PinInput } from '@bonbonui/svelte';
+  import type { BbPinInput } from 'bonbonui/pin-input';
   import { onMount } from 'svelte';
 
   let pin = $state<BbPinInput | null>(null);

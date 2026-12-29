@@ -8,9 +8,9 @@
     Menu,
     MenuItem,
     Progress,
-  } from '@bonbon-ui/svelte';
-  import type { BbFileDrop } from 'bonbon-ui/file-drop';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import type { BbFileDrop } from 'bonbonui/file-drop';
+  import { toast } from 'bonbonui/toast';
   import { tick } from 'svelte';
 
   let files = $state([

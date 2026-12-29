@@ -1,13 +1,13 @@
-import 'bonbon-ui';
+import 'bonbonui';
 
 // Ready-made HTML from the package. On a server, renderEmail() fills in your own data.
 const templates = {
-  welcome: () => import('@bonbon-ui/email/templates/welcome.en.html?raw'),
-  'verify-email': () => import('@bonbon-ui/email/templates/verify-email.en.html?raw'),
-  'password-reset': () => import('@bonbon-ui/email/templates/password-reset.en.html?raw'),
-  receipt: () => import('@bonbon-ui/email/templates/receipt.en.html?raw'),
-  'weekly-digest': () => import('@bonbon-ui/email/templates/weekly-digest.en.html?raw'),
-  notification: () => import('@bonbon-ui/email/templates/notification.en.html?raw'),
+  welcome: () => import('@bonbonui/email/templates/welcome.en.html?raw'),
+  'verify-email': () => import('@bonbonui/email/templates/verify-email.en.html?raw'),
+  'password-reset': () => import('@bonbonui/email/templates/password-reset.en.html?raw'),
+  receipt: () => import('@bonbonui/email/templates/receipt.en.html?raw'),
+  'weekly-digest': () => import('@bonbonui/email/templates/weekly-digest.en.html?raw'),
+  notification: () => import('@bonbonui/email/templates/notification.en.html?raw'),
 };
 
 const root = document.querySelector('#email');

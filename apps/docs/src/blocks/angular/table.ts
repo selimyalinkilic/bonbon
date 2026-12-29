@@ -7,7 +7,7 @@ import {
   BbPagination,
   BbSelect,
   BbTable,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 // Load these from your own server.
 const customers = [

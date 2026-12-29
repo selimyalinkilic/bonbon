@@ -1,5 +1,5 @@
 /**
- * Builds an import map for the unbundled `bonbon-ui` dist modules so a strict-CSP page can load
+ * Builds an import map for the unbundled `bonbonui` dist modules so a strict-CSP page can load
  * them (and the hydration support) without a bundler. Files are exposed under `/fs/<path from the
  * repository root>`, so relative imports inside packages keep working.
  */

@@ -1,9 +1,9 @@
-# @bonbon-ui/cropper
+# @bonbonui/cropper
 
-Cuts out a part of a picture, in the look of `bonbon-ui`: drag, zoom, turn, flip.
+Cuts out a part of a picture, in the look of `bonbonui`: drag, zoom, turn, flip.
 
 ```js
-import '@bonbon-ui/cropper'; // <bb-cropper>
+import '@bonbonui/cropper'; // <bb-cropper>
 ```
 
 ```html

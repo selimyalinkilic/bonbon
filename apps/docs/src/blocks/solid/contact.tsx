@@ -1,10 +1,10 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/input';
-import 'bonbon-ui/select';
-import 'bonbon-ui/textarea';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/icon';
+import 'bonbonui/input';
+import 'bonbonui/select';
+import 'bonbonui/textarea';
 import { createSignal } from 'solid-js';
 
 export function Contact() {

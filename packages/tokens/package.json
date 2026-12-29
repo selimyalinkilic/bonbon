@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/tokens",
+  "name": "@bonbonui/tokens",
   "version": "0.0.0",
   "description": "Design tokens: CSS variables, themes, TypeScript types.",
   "keywords": [

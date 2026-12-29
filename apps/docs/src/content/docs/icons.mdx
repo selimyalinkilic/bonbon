@@ -3,7 +3,7 @@ title: 'Icons'
 description: 'Line icons, three ways to load them, and how to label them.'
 ---
 
-`@bonbon-ui/icons` ships plain line icons (24 by 24, 2.5 px stroke, round caps) that always draw in `currentColor`. Use them through `bb-icon`.
+`@bonbonui/icons` ships plain line icons (24 by 24, 2.5 px stroke, round caps) that always draw in `currentColor`. Use them through `bb-icon`.
 
 import Demo from '../../components/Demo.astro';
 
@@ -16,8 +16,8 @@ Pick one of three ways.
 **1. Register what you use** (recommended: explicit, tree-shaken, SSR-safe):
 
 ```js
-import { registerIcons } from 'bonbon-ui';
-import { iconCheck, iconClose } from '@bonbon-ui/icons';
+import { registerIcons } from 'bonbonui';
+import { iconCheck, iconClose } from '@bonbonui/icons';
 
 registerIcons({ iconCheck, iconClose });
 ```
@@ -25,13 +25,13 @@ registerIcons({ iconCheck, iconClose });
 **2. Lazy resolver**: unknown names are fetched on demand, and your bundler emits one small chunk per icon.
 
 ```js
-import 'bonbon-ui/icon/lazy';
+import 'bonbonui/icon/lazy';
 ```
 
 **3. Sprite** for CDN or no-bundler pages:
 
 ```js
-import { setIconSprite } from 'bonbon-ui';
+import { setIconSprite } from 'bonbonui';
 setIconSprite('/assets/sprite.svg');
 ```
 

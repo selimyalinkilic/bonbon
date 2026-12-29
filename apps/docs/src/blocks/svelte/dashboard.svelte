@@ -11,8 +11,8 @@
     Table,
     Timeline,
     TimelineItem,
-  } from '@bonbon-ui/svelte';
-  import type { BbSidebar } from 'bonbon-ui/sidebar';
+  } from '@bonbonui/svelte';
+  import type { BbSidebar } from 'bonbonui/sidebar';
 
   const columns = [
     { key: 'who', label: 'Customer', sortable: true },

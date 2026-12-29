@@ -20,11 +20,11 @@
     SidebarItem,
     Textarea,
     ToastRegion,
-  } from '@bonbon-ui/svelte';
-  import type { BbDialog } from 'bonbon-ui/dialog';
-  import type { BbDrawer } from 'bonbon-ui/drawer';
-  import type { BbSidebar } from 'bonbon-ui/sidebar';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import type { BbDialog } from 'bonbonui/dialog';
+  import type { BbDrawer } from 'bonbonui/drawer';
+  import type { BbSidebar } from 'bonbonui/sidebar';
+  import { toast } from 'bonbonui/toast';
   import { tick } from 'svelte';
 
   interface Person {

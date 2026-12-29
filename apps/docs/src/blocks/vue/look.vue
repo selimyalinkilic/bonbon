@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { BbButton } from '@bonbon-ui/vue';
-import { BbHotspot, BbHotspots } from '@bonbon-ui/vue/hotspots';
-import { toast } from 'bonbon-ui/toast';
+import { BbButton } from '@bonbonui/vue';
+import { BbHotspot, BbHotspots } from '@bonbonui/vue/hotspots';
+import { toast } from 'bonbonui/toast';
 
 const things = [
   {

@@ -1,4 +1,4 @@
-import { BonbonElement, FormControlMixin } from 'bonbon-ui/internal';
+import { BonbonElement, FormControlMixin } from 'bonbonui/internal';
 import { html, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { EditorState, NodeSelection, Selection, TextSelection } from 'prosemirror-state';

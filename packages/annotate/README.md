@@ -1,9 +1,9 @@
-# @bonbon-ui/annotate
+# @bonbonui/annotate
 
-Marks up a picture, in the look of `bonbon-ui`: arrows, boxes, circles, a pen, text, numbers and hidden parts.
+Marks up a picture, in the look of `bonbonui`: arrows, boxes, circles, a pen, text, numbers and hidden parts.
 
 ```js
-import '@bonbon-ui/annotate'; // <bb-annotate>
+import '@bonbonui/annotate'; // <bb-annotate>
 ```
 
 ```html

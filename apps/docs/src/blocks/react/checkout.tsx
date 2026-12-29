@@ -1,12 +1,4 @@
-import {
-  Button,
-  FieldGroup,
-  Input,
-  MaskedInput,
-  PhoneInput,
-  Step,
-  Stepper,
-} from '@bonbon-ui/react';
+import { Button, FieldGroup, Input, MaskedInput, PhoneInput, Step, Stepper } from '@bonbonui/react';
 import { useState, type FormEvent } from 'react';
 
 interface Props {

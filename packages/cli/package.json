@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/cli",
+  "name": "@bonbonui/cli",
   "version": "0.0.0",
   "description": "The bonbon command line: init, add, eject, theme, doctor.",
   "keywords": [

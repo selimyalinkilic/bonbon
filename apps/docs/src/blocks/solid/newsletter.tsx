@@ -1,6 +1,6 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/input';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/input';
 import { createSignal } from 'solid-js';
 
 export function Newsletter() {

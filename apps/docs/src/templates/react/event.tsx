@@ -19,11 +19,11 @@ import {
   Segment,
   Segmented,
   Sticker,
-} from '@bonbon-ui/react';
-import type { BbCelebrate } from 'bonbon-ui/celebrate';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSegment, BbSegmented } from 'bonbon-ui/segmented';
+} from '@bonbonui/react';
+import type { BbCelebrate } from 'bonbonui/celebrate';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSegment, BbSegmented } from 'bonbonui/segmented';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 

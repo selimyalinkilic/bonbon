@@ -20,11 +20,11 @@
     Segment,
     Segmented,
     Sticker,
-  } from '@bonbon-ui/svelte';
-  import type { BbCelebrate } from 'bonbon-ui/celebrate';
-  import type { BbDialog } from 'bonbon-ui/dialog';
-  import type { BbInput } from 'bonbon-ui/input';
-  import type { BbSegment } from 'bonbon-ui/segmented';
+  } from '@bonbonui/svelte';
+  import type { BbCelebrate } from 'bonbonui/celebrate';
+  import type { BbDialog } from 'bonbonui/dialog';
+  import type { BbInput } from 'bonbonui/input';
+  import type { BbSegment } from 'bonbonui/segmented';
   import { tick } from 'svelte';
 
   import Ticket from '../../blocks/svelte/ticket.svelte';

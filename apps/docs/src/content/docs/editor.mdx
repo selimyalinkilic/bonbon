@@ -3,19 +3,19 @@ title: 'Editor'
 description: 'A rich text editor and a viewer. The content is JSON, never HTML.'
 ---
 
-`@bonbon-ui/editor` is a package of its own, so apps without an editor do not load it. It is built on [ProseMirror](https://prosemirror.net).
+`@bonbonui/editor` is a package of its own, so apps without an editor do not load it. It is built on [ProseMirror](https://prosemirror.net).
 
 import EditorDemo from '../../components/EditorDemo.astro';
 
 <EditorDemo />
 
 ```sh
-npm install @bonbon-ui/editor bonbon-ui
+npm install @bonbonui/editor bonbonui
 ```
 
 ```js
-import '@bonbon-ui/editor'; // <bb-editor> and <bb-rich-text>
-import '@bonbon-ui/editor/rich-text'; // the viewer alone, much smaller
+import '@bonbonui/editor'; // <bb-editor> and <bb-rich-text>
+import '@bonbonui/editor/rich-text'; // the viewer alone, much smaller
 ```
 
 ## Write
@@ -56,19 +56,19 @@ Check the type and the size of the file on your server. SVG files can hold scrip
 
 ## Frameworks
 
-The typed packages have the editor behind a path of its own, so nobody loads it by accident. Install `@bonbon-ui/editor` next to them.
+The typed packages have the editor behind a path of its own, so nobody loads it by accident. Install `@bonbonui/editor` next to them.
 
-| Package              | Import                                                                           |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `@bonbon-ui/react`   | `import { Editor, RichText } from '@bonbon-ui/react/editor'`                     |
-| `@bonbon-ui/vue`     | `import { BbEditor, BbRichText } from '@bonbon-ui/vue/editor'`, with `v-model`   |
-| `@bonbon-ui/svelte`  | `import { Editor, RichText } from '@bonbon-ui/svelte/editor'`, with `bind:value` |
-| `@bonbon-ui/angular` | `import { BONBON_EDITOR } from '@bonbon-ui/angular/editor'`, also for forms      |
-| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/editor'` for the types of the tags        |
+| Package             | Import                                                                          |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `@bonbonui/react`   | `import { Editor, RichText } from '@bonbonui/react/editor'`                     |
+| `@bonbonui/vue`     | `import { BbEditor, BbRichText } from '@bonbonui/vue/editor'`, with `v-model`   |
+| `@bonbonui/svelte`  | `import { Editor, RichText } from '@bonbonui/svelte/editor'`, with `bind:value` |
+| `@bonbonui/angular` | `import { BONBON_EDITOR } from '@bonbonui/angular/editor'`, also for forms      |
+| `@bonbonui/solid`   | `import type {} from '@bonbonui/solid/editor'` for the types of the tags        |
 
 ```tsx
-import type { BbEditor } from '@bonbon-ui/editor';
-import { Editor } from '@bonbon-ui/react/editor';
+import type { BbEditor } from '@bonbonui/editor';
+import { Editor } from '@bonbonui/react/editor';
 
 <Editor
   label="Message"
@@ -99,7 +99,7 @@ Rich text is where foreign markup likes to get in, so there is no way to put HTM
 **Check the text on your server too.** A request can come from anywhere, not only from this editor:
 
 ```js
-import { parseContent } from '@bonbon-ui/editor/schema';
+import { parseContent } from '@bonbonui/editor/schema';
 
 const body = parseContent(request.body);
 if (!body) throw new Error('Not a text of the editor');

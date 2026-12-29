@@ -11,7 +11,7 @@ import {
   BbSticker,
   BbTextarea,
   BbTimePicker,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { nextTick, ref, useTemplateRef } from 'vue';
 
 // Today as 2027-06-01; `sv` writes a day like this.

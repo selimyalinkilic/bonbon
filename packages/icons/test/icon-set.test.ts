@@ -1,6 +1,6 @@
 /**
- * Icon set contract for `@bonbon-ui/icons` (built output in `dist/`).
- * Run: `pnpm --filter @bonbon-ui/icons build && tsx --test test/*.test.ts` from `packages/icons`.
+ * Icon set contract for `@bonbonui/icons` (built output in `dist/`).
+ * Run: `pnpm --filter @bonbonui/icons build && tsx --test test/*.test.ts` from `packages/icons`.
  *
  * Aliases (`success`, `warning`, `error`) are temporary names; they are covered in their own
  * `temporary alias` block and are excluded from every per-icon check below.

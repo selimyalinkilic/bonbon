@@ -1,9 +1,9 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/list';
-import 'bonbon-ui/number-field';
-import type { BbNumberField } from 'bonbon-ui/number-field';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/list';
+import 'bonbonui/number-field';
+import type { BbNumberField } from 'bonbonui/number-field';
 import { For, createMemo, createSignal } from 'solid-js';
 
 const start = [

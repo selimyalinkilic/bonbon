@@ -1,6 +1,6 @@
-import { BbDialog } from 'bonbon-ui/dialog';
-import { emit, isReduced, isRtl, logicalStep, toNumber } from 'bonbon-ui/internal';
-import 'bonbon-ui/loading-dots';
+import { BbDialog } from 'bonbonui/dialog';
+import { emit, isReduced, isRtl, logicalStep, toNumber } from 'bonbonui/internal';
+import 'bonbonui/loading-dots';
 import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { keyed } from 'lit/directives/keyed.js';

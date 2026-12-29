@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import * as icons from '@bonbon-ui/icons';
-import spriteUrl from '@bonbon-ui/icons/sprite.svg?url';
-import tokensCss from '@bonbon-ui/tokens/tokens.css?inline';
-import themesCss from '@bonbon-ui/tokens/themes.css?inline';
-import check from '@bonbon-ui/icons/icons/check.js';
+import * as icons from '@bonbonui/icons';
+import spriteUrl from '@bonbonui/icons/sprite.svg?url';
+import tokensCss from '@bonbonui/tokens/tokens.css?inline';
+import themesCss from '@bonbonui/tokens/themes.css?inline';
+import check from '@bonbonui/icons/icons/check.js';
 
 import { registerIcons, setIconSprite } from '../../../internal/icon.js';
 import { setIconResolver } from '../resolver.js';

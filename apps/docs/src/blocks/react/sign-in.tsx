@@ -1,4 +1,4 @@
-import { Button, Card, Checkbox, Divider, Icon, Input, PasswordInput } from '@bonbon-ui/react';
+import { Button, Card, Checkbox, Divider, Icon, Input, PasswordInput } from '@bonbonui/react';
 import type { FormEvent } from 'react';
 
 export function SignIn() {

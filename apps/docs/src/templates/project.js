@@ -1,4 +1,4 @@
-import { toast } from 'bonbon-ui';
+import { toast } from 'bonbonui';
 
 const people = [
   { name: 'Maya Chen', picture: '/demo/person-1.svg', what: 'Roastery', status: 'online' },

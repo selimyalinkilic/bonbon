@@ -1,15 +1,15 @@
-import '@bonbon-ui/solid';
-import '@bonbon-ui/solid/lightbox';
-import '@bonbon-ui/lightbox';
-import 'bonbon-ui/accordion';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/number-field';
-import 'bonbon-ui/radio';
-import 'bonbon-ui/rating';
-import 'bonbon-ui/select';
-import type { BbRadio } from 'bonbon-ui/radio';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import '@bonbonui/solid/lightbox';
+import '@bonbonui/lightbox';
+import 'bonbonui/accordion';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/number-field';
+import 'bonbonui/radio';
+import 'bonbonui/rating';
+import 'bonbonui/select';
+import type { BbRadio } from 'bonbonui/radio';
+import { toast } from 'bonbonui/toast';
 import { createSignal } from 'solid-js';
 
 const prices: Record<string, number> = { 250: 10, 500: 18, 1000: 32 };

@@ -80,7 +80,7 @@ export function linkNodeModules(dir: string): void {
 /** `tsc --noEmit` over `src/` of a fixture. Returns the compiler output ('' when it compiles). */
 export function typecheck(dir: string): string {
   linkNodeModules(dir);
-  // The icon types come from @bonbon-ui/icons, which a consumer installs; stub them here.
+  // The icon types come from @bonbonui/icons, which a consumer installs; stub them here.
   write(dir, 'stubs/icons-types.d.ts', 'export type IconName = string;\n');
   write(
     dir,
@@ -101,7 +101,7 @@ export function typecheck(dir: string): string {
         skipLibCheck: true,
         noEmit: true,
         types: [],
-        paths: { '@bonbon-ui/icons/types': ['./stubs/icons-types.d.ts'] },
+        paths: { '@bonbonui/icons/types': ['./stubs/icons-types.d.ts'] },
       },
       include: ['src', 'stubs'],
     }),

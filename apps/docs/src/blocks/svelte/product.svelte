@@ -10,9 +10,9 @@
     RadioGroup,
     Rating,
     Select,
-  } from '@bonbon-ui/svelte';
-  import { Lightbox } from '@bonbon-ui/svelte/lightbox';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import { Lightbox } from '@bonbonui/svelte/lightbox';
+  import { toast } from 'bonbonui/toast';
 
   const prices: Record<string, number> = { 250: 10, 500: 18, 1000: 32 };
   let size = $state('500');

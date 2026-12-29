@@ -19,7 +19,7 @@ import {
   BbSticker,
   BbTextarea,
   BbTimePicker,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 // Today as 2027-06-01; `sv` writes a day like this.
 const today = new Date().toLocaleDateString('sv');

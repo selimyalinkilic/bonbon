@@ -1,4 +1,4 @@
-import { Badge, Button, Icon, QrCode } from '@bonbon-ui/react';
+import { Badge, Button, Icon, QrCode } from '@bonbonui/react';
 
 interface Props {
   kind?: string;

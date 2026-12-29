@@ -4,16 +4,16 @@ description: 'Typed React wrappers over the bb-* elements.'
 ---
 
 ```bash
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/react
+npm install bonbonui @bonbonui/tokens @bonbonui/react
 ```
 
 The wrappers are generated from the Custom Elements Manifest, so props, events and slots stay in sync with the elements. React 19 is required.
 
 ```tsx
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
-import { Button, Switch } from '@bonbon-ui/react';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
+import { Button, Switch } from '@bonbonui/react';
 
 export function Settings() {
   return (
@@ -36,7 +36,7 @@ export function Settings() {
 
 ## Without the wrappers
 
-React 19 supports custom elements natively, so you can use `<bb-button>` directly after importing `bonbon-ui/button`. The wrappers add typing and ergonomic event props.
+React 19 supports custom elements natively, so you can use `<bb-button>` directly after importing `bonbonui/button`. The wrappers add typing and ergonomic event props.
 
 ## Server rendering
 
@@ -44,4 +44,4 @@ See [Server rendering](/getting-started/ssr/) for Next.js.
 
 ## Editor
 
-The rich text editor is behind a path of its own: `@bonbon-ui/react/editor`. See [Editor](/editor/#frameworks).
+The rich text editor is behind a path of its own: `@bonbonui/react/editor`. See [Editor](/editor/#frameworks).

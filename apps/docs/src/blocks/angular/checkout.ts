@@ -7,7 +7,7 @@ import {
   BbPhoneInput,
   BbStep,
   BbStepper,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 @Component({
   selector: 'app-checkout',

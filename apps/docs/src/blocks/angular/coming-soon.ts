@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { BbBadge, BbButton, BbCountdown, BbInput } from '@bonbon-ui/angular';
+import { BbBadge, BbButton, BbCountdown, BbInput } from '@bonbonui/angular';
 
 // Your own day here, with its time zone: '2027-06-01T09:00:00Z'.
 const opens = new Date(Date.now() + 12.4 * 86_400_000).toISOString();

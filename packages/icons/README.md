@@ -1,18 +1,18 @@
-# @bonbon-ui/icons
+# @bonbonui/icons
 
-Line icons for [Bonbon](https://www.npmjs.com/package/bonbon-ui): 24 by 24, 2.5px stroke, always drawn in `currentColor`.
+Line icons for [Bonbon](https://www.npmjs.com/package/bonbonui): 24 by 24, 2.5px stroke, always drawn in `currentColor`.
 
 ## Install
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/icons
+npm install bonbonui @bonbonui/tokens @bonbonui/icons
 ```
 
 ## Use
 
 ```js
-import { registerIcons } from 'bonbon-ui';
-import { iconCheck, iconClose } from '@bonbon-ui/icons';
+import { registerIcons } from 'bonbonui';
+import { iconCheck, iconClose } from '@bonbonui/icons';
 
 registerIcons({ iconCheck, iconClose });
 ```
@@ -21,7 +21,7 @@ registerIcons({ iconCheck, iconClose });
 <bb-icon name="check" label="Done"></bb-icon>
 ```
 
-`@bonbon-ui/icons/sprite.svg` holds every icon in one file, and `@bonbon-ui/icons/svg/*` has the plain SVG files.
+`@bonbonui/icons/sprite.svg` holds every icon in one file, and `@bonbonui/icons/svg/*` has the plain SVG files.
 
 ## Links
 

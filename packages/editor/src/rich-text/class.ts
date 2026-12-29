@@ -1,4 +1,4 @@
-import { BonbonElement } from 'bonbon-ui/internal';
+import { BonbonElement } from 'bonbonui/internal';
 import { css, html, nothing, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import type { Mark, Node } from 'prosemirror-model';

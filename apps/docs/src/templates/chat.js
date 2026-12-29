@@ -1,4 +1,4 @@
-import { toast } from 'bonbon-ui';
+import { toast } from 'bonbonui';
 
 // People, rooms and messages: load them from your own server.
 const me = 'maya';

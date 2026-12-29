@@ -1,4 +1,4 @@
-import { toast } from 'bonbon-ui';
+import { toast } from 'bonbonui';
 
 document.querySelector('.goods').addEventListener('click', (event) => {
   const button = event.target.closest('bb-button');

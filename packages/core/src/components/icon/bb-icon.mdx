@@ -5,7 +5,7 @@ import * as Stories from './bb-icon.stories';
 
 # Icon
 
-`bb-icon` draws one line icon from `@bonbon-ui/icons` in `currentColor`: 24-unit grid, 2.5px
+`bb-icon` draws one line icon from `@bonbonui/icons` in `currentColor`: 24-unit grid, 2.5px
 stroke, round caps and joins. Set `color` on the icon or a parent; nothing else is themed.
 
 <Canvas of={Stories.Default} />
@@ -15,7 +15,7 @@ stroke, round caps and joins. Set `color` on the icon or a parent; nothing else 
 
 1. **Registered (recommended).** `registerIcons({ iconCheck, iconClose })` imports exactly the icons
    you use, so bundlers tree-shake the rest. Works on the server.
-2. **Lazy.** `import 'bonbon-ui/icon/lazy'` loads unknown names on demand, one small chunk each.
+2. **Lazy.** `import 'bonbonui/icon/lazy'` loads unknown names on demand, one small chunk each.
 3. **Sprite.** `setIconSprite('/assets/sprite.svg')` renders `<use href="...#bb-name">`, for CDN use
    without a bundler.
 

@@ -76,11 +76,11 @@ describe('size budgets', () => {
 
   it('has the five headline budgets with their targets', () => {
     const expected: [string, number][] = [
-      ['bonbon-ui: all elements + Lit', 150 * KB],
+      ['bonbonui: all elements + Lit', 150 * KB],
       // 11.25 KB, the report has one decimal.
-      ['bonbon-ui/button + Lit', 11.3 * KB],
-      ['bonbon-ui/motion', 3 * KB],
-      ['bonbon-ui/theme-init', 400],
+      ['bonbonui/button + Lit', 11.3 * KB],
+      ['bonbonui/motion', 3 * KB],
+      ['bonbonui/theme-init', 400],
       ['icon modules', 600],
     ];
     for (const [name, target] of expected) {

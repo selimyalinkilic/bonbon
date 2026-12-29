@@ -1,14 +1,5 @@
-import {
-  Avatar,
-  Badge,
-  Button,
-  ChatBubble,
-  Icon,
-  List,
-  ListItem,
-  Textarea,
-} from '@bonbon-ui/react';
-import type { BbTextarea } from 'bonbon-ui/textarea';
+import { Avatar, Badge, Button, ChatBubble, Icon, List, ListItem, Textarea } from '@bonbonui/react';
+import type { BbTextarea } from 'bonbonui/textarea';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 
 interface Message {

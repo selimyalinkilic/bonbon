@@ -1,5 +1,5 @@
 /** Story helper (not part of the library build output): defines `bb-icon` and registers every icon. */
-import * as icons from '@bonbon-ui/icons';
+import * as icons from '@bonbonui/icons';
 
 import { define } from '../../internal/define.js';
 import { registerIcons } from '../../internal/icon.js';

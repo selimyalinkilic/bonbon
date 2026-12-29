@@ -1,10 +1,10 @@
 ---
 title: 'New project'
-description: 'npm create @bonbon-ui makes a working project from a template and adds ready blocks to one you have.'
+description: 'npm create @bonbonui makes a working project from a template and adds ready blocks to one you have.'
 ---
 
 ```bash
-npm create @bonbon-ui
+npm create @bonbonui
 ```
 
 It asks for a name, a framework, a template and an accent color, then writes the project and installs the packages. `npm run dev` shows the page.
@@ -24,7 +24,7 @@ The project holds plain code that is yours: the page, the [blocks](/blocks/) it 
 Give everything as options, for a script or an agent. With npm they come after `--`:
 
 ```bash
-npm create @bonbon-ui my-shop -- --framework html --template store --accent mint
+npm create @bonbonui my-shop -- --framework html --template store --accent mint
 ```
 
 | Option              | Values                                                 |
@@ -42,10 +42,10 @@ A folder that has something in it is left alone.
 In the folder of a project, new or not:
 
 ```bash
-npx @bonbon-ui/create add pricing
+npx @bonbonui/create add pricing
 ```
 
-It sees the framework in `package.json`, writes the component and its stylesheet to `src/blocks`, brings the sample pictures, installs the packages that are missing and prints the import line. `npx @bonbon-ui/create list` shows the names.
+It sees the framework in `package.json`, writes the component and its stylesheet to `src/blocks`, brings the sample pictures, installs the packages that are missing and prints the import line. `npx @bonbonui/create list` shows the names.
 
 | Option              | Effect                                           |
 | ------------------- | ------------------------------------------------ |

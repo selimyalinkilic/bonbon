@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, Countdown, Input } from '@bonbon-ui/svelte';
+  import { Badge, Button, Countdown, Input } from '@bonbonui/svelte';
 
   // Your own day here, with its time zone: '2027-06-01T09:00:00Z'.
   const opens = new Date(Date.now() + 12.4 * 86_400_000).toISOString();

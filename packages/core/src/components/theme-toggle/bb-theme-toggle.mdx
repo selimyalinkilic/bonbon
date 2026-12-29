@@ -17,7 +17,7 @@ The button sets `data-theme` on the element given by `target` (default `:root`).
 
 ### Preventing a flash
 
-The stored choice has to be applied before the page paints. Put the `bonbon-ui/theme-init` script (or the `themeInitScript` string) in `<head>`, before the CSS. It reads the `bb-theme` key; write your own script if you use another `storage-key`. You can also read the cookie on the server and write `<html data-theme="...">`.
+The stored choice has to be applied before the page paints. Put the `bonbonui/theme-init` script (or the `themeInitScript` string) in `<head>`, before the CSS. It reads the `bb-theme` key; write your own script if you use another `storage-key`. You can also read the cookie on the server and write `<html data-theme="...">`.
 
 **Do:** put `theme-init` in `<head>` and add `meta name="color-scheme"`.
 **Don't:** branch on the theme with JS in a component; the colors come from `light-dark()` tokens.

@@ -29,8 +29,8 @@ import {
   BbStat,
   BbSticker,
   BbTextarea,
-} from '@bonbon-ui/angular';
-import { BbLightbox } from '@bonbon-ui/angular/lightbox';
+} from '@bonbonui/angular';
+import { BbLightbox } from '@bonbonui/angular/lightbox';
 
 // The pictures in their order; width and height keep their place while they load.
 const works = [

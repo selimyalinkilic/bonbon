@@ -12,8 +12,8 @@ import { compose, mark, type Read } from '../../../apps/docs/src/blocks/compose.
 import { beside, kinds, make, type Framework } from '../../../apps/docs/src/blocks/frameworks.ts';
 import { blockGroups } from '../../../apps/docs/src/blocks/index.ts';
 import { templates } from '../../../apps/docs/src/templates/index.ts';
-import core from 'bonbon-ui/custom-elements.json' with { type: 'json' };
-import { themeInitScript } from 'bonbon-ui/theme-init';
+import core from 'bonbonui/custom-elements.json' with { type: 'json' };
+import { themeInitScript } from 'bonbonui/theme-init';
 import type { Item, Registry, Template } from '../src/registry.ts';
 
 const here = resolve(import.meta.dirname, '..');

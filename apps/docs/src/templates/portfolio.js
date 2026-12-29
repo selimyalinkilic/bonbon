@@ -1,4 +1,4 @@
-import '@bonbon-ui/lightbox';
+import '@bonbonui/lightbox';
 
 // The pictures in their order; width and height keep their place while they load.
 const works = [

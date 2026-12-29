@@ -1,9 +1,9 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/alert';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/input';
-import type { BbInput } from 'bonbon-ui/input';
+import '@bonbonui/solid';
+import 'bonbonui/alert';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/input';
+import type { BbInput } from 'bonbonui/input';
 import { createSignal, flush } from 'solid-js';
 
 export function Password() {

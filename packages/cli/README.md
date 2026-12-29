@@ -1,17 +1,17 @@
-# @bonbon-ui/cli
+# @bonbonui/cli
 
-The `bonbon` command line: sets [Bonbon](https://www.npmjs.com/package/bonbon-ui) up in a project, copies components you want to own and checks the setup. Requires Node 24.
+The `bonbon` command line: sets [Bonbon](https://www.npmjs.com/package/bonbonui) up in a project, copies components you want to own and checks the setup. Requires Node 24.
 
 ## Use
 
 ```sh
-npx @bonbon-ui/cli init
+npx @bonbonui/cli init
 ```
 
 The npm package called `bonbon` is unrelated. To use the short command, install the CLI first:
 
 ```sh
-npm install -D @bonbon-ui/cli
+npm install -D @bonbonui/cli
 npx bonbon add switch --eject
 npx bonbon theme --accent mint
 npx bonbon doctor

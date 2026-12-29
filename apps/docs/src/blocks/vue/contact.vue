@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbButton, BbCard, BbIcon, BbInput, BbOption, BbSelect, BbTextarea } from '@bonbon-ui/vue';
+import { BbButton, BbCard, BbIcon, BbInput, BbOption, BbSelect, BbTextarea } from '@bonbonui/vue';
 import { ref } from 'vue';
 
 const sent = ref(false);

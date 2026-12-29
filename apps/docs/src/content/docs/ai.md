@@ -15,13 +15,13 @@ Point your assistant at `llms-full.txt`, or add it as context.
 
 ## Consumer skill for Claude Code
 
-The `bonbon-ui` package ships a skill at `skills/bonbon-ui`. It teaches an assistant how to install and theme the library, which elements exist, the test contract and the do and don't list.
+The `bonbonui` package ships a skill at `skills/bonbonui`. It teaches an assistant how to install and theme the library, which elements exist, the test contract and the do and don't list.
 
 To use it, copy the folder into your project:
 
 ```bash
 mkdir -p .claude/skills
-cp -r node_modules/bonbon-ui/skills/bonbon-ui .claude/skills/
+cp -r node_modules/bonbonui/skills/bonbonui .claude/skills/
 ```
 
 The skill's component list and `data-state` table are generated from the manifest, so reinstalling after an upgrade refreshes them.

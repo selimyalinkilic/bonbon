@@ -6,7 +6,7 @@
 import { format, type Plugin } from 'prettier';
 import * as svelte from 'prettier-plugin-svelte';
 
-import core from 'bonbon-ui/custom-elements.json' with { type: 'json' };
+import core from 'bonbonui/custom-elements.json' with { type: 'json' };
 
 interface Attribute {
   name: string;
@@ -34,7 +34,7 @@ export const beside = (code: string): string =>
   code.replace(/(['"])\.\.\/\.\.\/blocks\/\w+\//g, '$1./blocks/');
 
 const known = new Map<string, Map<string, Attribute>>();
-/** Where an element is imported from: `bonbon-ui/list` for a `bb-list-item`. */
+/** Where an element is imported from: `bonbonui/list` for a `bb-list-item`. */
 const home = new Map<string, string>();
 for (const { path, declarations = [] } of core.modules as unknown as {
   path: string;
@@ -43,7 +43,7 @@ for (const { path, declarations = [] } of core.modules as unknown as {
   for (const { tagName, attributes = [] } of declarations)
     if (tagName) {
       known.set(tagName, new Map(attributes.map((one) => [one.name, one])));
-      home.set(tagName, `bonbon-ui/${path.split('/').at(-2)}`);
+      home.set(tagName, `bonbonui/${path.split('/').at(-2)}`);
     }
 
 const alone = new Set(['img', 'input', 'br', 'hr']);
@@ -173,7 +173,7 @@ export async function toReact(slug: string, html: string): Promise<string> {
   const nodes = parse(html).map(write('react', used));
   const markup = nodes.length > 1 ? `<>${nodes.join('')}</>` : nodes[0];
   const imports = used.size
-    ? `import { ${[...used].sort().join(', ')} } from '@bonbon-ui/react';\n\n`
+    ? `import { ${[...used].sort().join(', ')} } from '@bonbonui/react';\n\n`
     : '';
   return format(`${imports}export function ${pascal(slug)}() {\n  return (${markup});\n}`, {
     ...style,
@@ -185,7 +185,7 @@ export async function toVue(html: string): Promise<string> {
   const used = new Set<string>();
   const markup = parse(html).map(write('vue', used)).join('');
   const script = used.size
-    ? `<script setup lang="ts">\nimport { ${[...used].sort().join(', ')} } from '@bonbon-ui/vue';\n</script>\n\n`
+    ? `<script setup lang="ts">\nimport { ${[...used].sort().join(', ')} } from '@bonbonui/vue';\n</script>\n\n`
     : '';
   return format(`${script}<template>${markup}</template>\n`, {
     ...style,
@@ -198,7 +198,7 @@ export async function toSvelte(html: string): Promise<string> {
   const used = new Set<string>();
   const markup = lines(parse(html).map(write('svelte', used)));
   const script = used.size
-    ? `<script lang="ts">\nimport { ${[...used].sort().join(', ')} } from '@bonbon-ui/svelte';\n</script>\n\n`
+    ? `<script lang="ts">\nimport { ${[...used].sort().join(', ')} } from '@bonbonui/svelte';\n</script>\n\n`
     : '';
   return format(`${script}${markup}\n`, {
     ...style,
@@ -212,7 +212,7 @@ export async function toAngular(slug: string, html: string): Promise<string> {
   const used = new Set<string>();
   const markup = parse(html).map(write('angular', used)).join('');
   const names = [...used].sort().join(', ');
-  const imports = names ? `import { ${names} } from '@bonbon-ui/angular';\n` : '';
+  const imports = names ? `import { ${names} } from '@bonbonui/angular';\n` : '';
   return format(
     `import { Component } from '@angular/core';\n${imports}
 @Component({
@@ -231,7 +231,7 @@ export async function toSolid(slug: string, html: string): Promise<string> {
   const nodes = parse(html).map(write('solid', used));
   const markup = nodes.length > 1 ? `<>${nodes.join('')}</>` : nodes[0];
   const modules = [...new Set([...used].map((tag) => home.get(tag)!))].sort();
-  const imports = ['@bonbon-ui/solid', ...modules].map((from) => `import '${from}';\n`).join('');
+  const imports = ['@bonbonui/solid', ...modules].map((from) => `import '${from}';\n`).join('');
   return format(
     `${used.size ? `${imports}\n` : ''}export function ${pascal(slug)}() {\n  return (${markup});\n}`,
     { ...style, parser: 'babel-ts' },

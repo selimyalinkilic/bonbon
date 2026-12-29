@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Badge, Button, Card } from '@bonbon-ui/svelte';
-  import { toast } from 'bonbon-ui/toast';
+  import { Badge, Button, Card } from '@bonbonui/svelte';
+  import { toast } from 'bonbonui/toast';
 
   const goods = [
     {

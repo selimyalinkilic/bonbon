@@ -9,12 +9,12 @@
     Switch,
     TagInput,
     Textarea,
-  } from '@bonbon-ui/svelte';
-  import { Cropper } from '@bonbon-ui/svelte/cropper';
-  import type { BbCropper } from '@bonbon-ui/cropper';
-  import type { BbDialog } from 'bonbon-ui/dialog';
-  import type { BbFileDrop } from 'bonbon-ui/file-drop';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import { Cropper } from '@bonbonui/svelte/cropper';
+  import type { BbCropper } from '@bonbonui/cropper';
+  import type { BbDialog } from 'bonbonui/dialog';
+  import type { BbFileDrop } from 'bonbonui/file-drop';
+  import { toast } from 'bonbonui/toast';
 
   let picture = $state('/demo/person-1.svg');
   let dialog = $state<BbDialog | null>(null);

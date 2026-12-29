@@ -7,7 +7,7 @@ import {
   BbPasswordInput,
   BbTimeline,
   BbTimelineItem,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 
 const submit = (event: Event) => {
   const form = event.target as HTMLFormElement;

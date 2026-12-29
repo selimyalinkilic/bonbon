@@ -15,8 +15,8 @@
     Tabs,
     ThemeToggle,
     ToastRegion,
-  } from '@bonbon-ui/svelte';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import { toast } from 'bonbonui/toast';
 
   let name = $state('Robin');
   let language = $state('en');

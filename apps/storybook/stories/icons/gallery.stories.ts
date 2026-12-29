@@ -96,8 +96,8 @@ const importSnippet = (entry: IconEntry): string => {
   const source = entry.of ?? entry.name;
   const id = exportName(source);
   return [
-    `import { ${id} } from '@bonbon-ui/icons/icons/${source}.js';`,
-    `import { registerIcons } from 'bonbon-ui/internal';`,
+    `import { ${id} } from '@bonbonui/icons/icons/${source}.js';`,
+    `import { registerIcons } from 'bonbonui/internal';`,
     '',
     `registerIcons({ ${id} });`,
   ].join('\n');

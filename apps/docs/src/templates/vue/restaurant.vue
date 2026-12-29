@@ -9,8 +9,8 @@ import {
   BbTab,
   BbTabPanel,
   BbTabs,
-} from '@bonbon-ui/vue';
-import { BbLightbox } from '@bonbon-ui/vue/lightbox';
+} from '@bonbonui/vue';
+import { BbLightbox } from '@bonbonui/vue/lightbox';
 import { ref, useTemplateRef } from 'vue';
 
 import Reservation from '../../blocks/vue/reservation.vue';

@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/vue",
+  "name": "@bonbonui/vue",
   "version": "0.0.0",
   "description": "Vue wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "keywords": [
@@ -78,57 +78,57 @@
     "test:smoke": "playwright test -c test-app/playwright.config.ts"
   },
   "peerDependencies": {
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
-    "bonbon-ui": "workspace:*",
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
+    "bonbonui": "workspace:*",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vue": "catalog:"
   },
   "peerDependenciesMeta": {
-    "@bonbon-ui/annotate": {
+    "@bonbonui/annotate": {
       "optional": true
     },
-    "@bonbon-ui/hotspots": {
+    "@bonbonui/hotspots": {
       "optional": true
     },
-    "@bonbon-ui/charts": {
+    "@bonbonui/charts": {
       "optional": true
     },
-    "@bonbon-ui/cropper": {
+    "@bonbonui/cropper": {
       "optional": true
     },
-    "@bonbon-ui/editor": {
+    "@bonbonui/editor": {
       "optional": true
     },
-    "@bonbon-ui/form-builder": {
+    "@bonbonui/form-builder": {
       "optional": true
     },
-    "@bonbon-ui/lightbox": {
+    "@bonbonui/lightbox": {
       "optional": true
     },
-    "@bonbon-ui/video": {
+    "@bonbonui/video": {
       "optional": true
     }
   }

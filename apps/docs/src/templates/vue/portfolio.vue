@@ -20,8 +20,8 @@ import {
   BbStat,
   BbSticker,
   BbTextarea,
-} from '@bonbon-ui/vue';
-import { BbLightbox } from '@bonbon-ui/vue/lightbox';
+} from '@bonbonui/vue';
+import { BbLightbox } from '@bonbonui/vue/lightbox';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 // The pictures in their order; width and height keep their place while they load.

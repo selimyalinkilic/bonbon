@@ -34,7 +34,7 @@ export const Variants = {
     html`<div style="display:grid;gap:var(--bb-space-5)">
       <bb-code syntax="html" .value=${page}></bb-code>
       <bb-code syntax="css" lines mark="3-4" label="card.css" .value=${css}></bb-code>
-      <bb-code syntax="sh" no-copy value="npm install bonbon-ui --save"></bb-code>
+      <bb-code syntax="sh" no-copy value="npm install bonbonui --save"></bb-code>
     </div>`,
 };
 
@@ -68,7 +68,7 @@ export const Sizes = {
 };
 
 export const Motion = {
-  render: () => html`<bb-code syntax="sh" value="npm install bonbon-ui"></bb-code>`,
+  render: () => html`<bb-code syntax="sh" value="npm install bonbonui"></bb-code>`,
 };
 
 export const DarkMode = {

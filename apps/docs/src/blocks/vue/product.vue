@@ -10,9 +10,9 @@ import {
   BbRadioGroup,
   BbRating,
   BbSelect,
-} from '@bonbon-ui/vue';
-import { BbLightbox } from '@bonbon-ui/vue/lightbox';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { BbLightbox } from '@bonbonui/vue/lightbox';
+import { toast } from 'bonbonui/toast';
 import { ref } from 'vue';
 
 const prices: Record<string, number> = { 250: 10, 500: 18, 1000: 32 };

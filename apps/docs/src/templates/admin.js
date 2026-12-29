@@ -1,5 +1,5 @@
-import '@bonbon-ui/charts';
-import { toast } from 'bonbon-ui';
+import '@bonbonui/charts';
+import { toast } from 'bonbonui';
 
 // The orders: load them from your own server.
 const orders = [

@@ -1,4 +1,4 @@
-import { Button, Card, Icon, Input, Option, Select, Textarea } from '@bonbon-ui/react';
+import { Button, Card, Icon, Input, Option, Select, Textarea } from '@bonbonui/react';
 import { useState, type FormEvent } from 'react';
 
 export function Contact() {

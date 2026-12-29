@@ -5,16 +5,16 @@ description: 'Email-safe components and templates in the bonbonUI style.'
 
 import EmailPreview from '../../components/EmailPreview.astro';
 
-`@bonbon-ui/email` renders email-safe HTML (tables, inline styles, no shadows or scripts) that keeps the pastel, hard-shadow look. Everything is a pure function that returns a string.
+`@bonbonui/email` renders email-safe HTML (tables, inline styles, no shadows or scripts) that keeps the pastel, hard-shadow look. Everything is a pure function that returns a string.
 
 ```bash
-npm install @bonbon-ui/email
+npm install @bonbonui/email
 ```
 
 ## Render a template
 
 ```ts
-import { renderEmail, welcome } from '@bonbon-ui/email';
+import { renderEmail, welcome } from '@bonbonui/email';
 
 const { html, text, warnings } = renderEmail(
   welcome,
@@ -40,7 +40,7 @@ const { html, text, warnings } = renderEmail(
 Compose the building blocks: `emailDocument`, `container`, `section`, `header`, `heading`, `text`, `button`, `buttonGroup`, `card`, `badge`, `divider`, `spacer`, `summaryRow`, `receipt`, `keyValue`, `digestList`, `codeBlock`, `footer` and `socialRow`. Use the `html` tag for templates: interpolations are escaped by default, `raw()` opts out.
 
 ```ts
-import { button, defineTemplate, heading, html, text } from '@bonbon-ui/email';
+import { button, defineTemplate, heading, html, text } from '@bonbonui/email';
 ```
 
 ## How the look survives email

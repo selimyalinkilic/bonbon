@@ -30,7 +30,7 @@ test('model: sorted elements, public props only, model event cleaned', () => {
     ['pressed', 'tone'],
   );
   assert.deepEqual(toggle?.model, { prop: 'pressed', event: 'change' });
-  assert.equal(toggle?.module, 'bonbon-ui/toggle');
+  assert.equal(toggle?.module, 'bonbonui/toggle');
   const panel = model.find((e) => e.tag === 'bb-panel');
   assert.equal(panel?.props.find((p) => p.name === 'maxItems')?.attr, 'max-items');
   assert.equal(panel?.events.find((e) => e.name === 'bb-open')?.detail, '{ id: string }');
@@ -196,8 +196,8 @@ test(
     assert.deepEqual(
       editor.map((e) => [e.tag, e.module]),
       [
-        ['bb-editor', '@bonbon-ui/editor'],
-        ['bb-rich-text', '@bonbon-ui/editor/rich-text'],
+        ['bb-editor', '@bonbonui/editor'],
+        ['bb-rich-text', '@bonbonui/editor/rich-text'],
       ],
     );
     const upload = editor[0]?.props.find((p) => p.name === 'upload');
@@ -206,7 +206,7 @@ test(
     // The viewer alone must not bring the editor with it.
     assert.doesNotMatch(
       get(emitTarget('react', editor, 'editor'), 'rich-text.ts'),
-      /from '@bonbon-ui\/editor';/,
+      /from '@bonbonui\/editor';/,
     );
     assert.match(get(emitTarget('vue', editor, 'editor'), 'index.ts'), /const BonbonEditorVue/);
     assert.match(get(emitTarget('angular', editor, 'editor'), 'index.ts'), /const BONBON_EDITOR/);
@@ -219,7 +219,7 @@ test('the cropper has wrappers of its own as well', { skip: !existsSync(cropperC
   const cropper = buildModel(JSON.parse(readFileSync(cropperCem, 'utf8')) as Cem);
   assert.deepEqual(
     cropper.map((e) => [e.tag, e.module]),
-    [['bb-cropper', '@bonbon-ui/cropper']],
+    [['bb-cropper', '@bonbonui/cropper']],
   );
 });
 
@@ -231,7 +231,7 @@ test('the annotator has wrappers of its own as well', { skip: !existsSync(annota
   const annotate = buildModel(JSON.parse(readFileSync(annotateCem, 'utf8')) as Cem);
   assert.deepEqual(
     annotate.map((e) => [e.tag, e.module]),
-    [['bb-annotate', '@bonbon-ui/annotate']],
+    [['bb-annotate', '@bonbonui/annotate']],
   );
 });
 
@@ -242,8 +242,8 @@ const hotspotsCem = join(
 test('the hotspots have wrappers of their own as well', { skip: !existsSync(hotspotsCem) }, () => {
   const hotspots = buildModel(JSON.parse(readFileSync(hotspotsCem, 'utf8')) as Cem);
   assert.deepEqual(hotspots.map((e) => [e.tag, e.module]).sort(), [
-    ['bb-hotspot', '@bonbon-ui/hotspots'],
-    ['bb-hotspots', '@bonbon-ui/hotspots'],
+    ['bb-hotspot', '@bonbonui/hotspots'],
+    ['bb-hotspots', '@bonbonui/hotspots'],
   ]);
 });
 
@@ -256,8 +256,8 @@ test('the form builder has wrappers of its own as well', { skip: !existsSync(for
   assert.deepEqual(
     form.map((e) => [e.tag, e.module]),
     [
-      ['bb-form-builder', '@bonbon-ui/form-builder'],
-      ['bb-form-view', '@bonbon-ui/form-builder/form-view'],
+      ['bb-form-builder', '@bonbonui/form-builder'],
+      ['bb-form-view', '@bonbonui/form-builder/form-view'],
     ],
   );
   // A dash in the name of a package is not one in the name of a constant.
@@ -279,7 +279,7 @@ test('the lightbox has wrappers of its own as well', { skip: !existsSync(lightbo
   const lightbox = buildModel(JSON.parse(readFileSync(lightboxCem, 'utf8')) as Cem);
   assert.deepEqual(
     lightbox.map((e) => [e.tag, e.module]),
-    [['bb-lightbox', '@bonbon-ui/lightbox']],
+    [['bb-lightbox', '@bonbonui/lightbox']],
   );
   // What it takes from the dialog is there, too.
   for (const name of ['open', 'label', 'index', 'autoplay', 'thumbnails'])

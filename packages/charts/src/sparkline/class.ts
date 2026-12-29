@@ -1,4 +1,4 @@
-import { BonbonElement } from 'bonbon-ui/internal';
+import { BonbonElement } from 'bonbonui/internal';
 import { css, html, nothing, svg } from 'lit';
 
 import { strings } from '../charts.strings.js';

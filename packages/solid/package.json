@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/solid",
+  "name": "@bonbonui/solid",
   "version": "0.0.0",
   "description": "Solid JSX types for Bonbon (generated from the Custom Elements Manifest).",
   "keywords": [
@@ -115,57 +115,57 @@
     "test": "pnpm gen && node --import tsx --test \"test/*.test.ts\""
   },
   "peerDependencies": {
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
     "@solidjs/web": "^2.0.0",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "solid-js": "^2.0.0"
   },
   "devDependencies": {
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
     "@solidjs/web": "~2.0.5",
     "@types/node": "catalog:",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "solid-js": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependenciesMeta": {
-    "@bonbon-ui/annotate": {
+    "@bonbonui/annotate": {
       "optional": true
     },
-    "@bonbon-ui/hotspots": {
+    "@bonbonui/hotspots": {
       "optional": true
     },
-    "@bonbon-ui/charts": {
+    "@bonbonui/charts": {
       "optional": true
     },
-    "@bonbon-ui/cropper": {
+    "@bonbonui/cropper": {
       "optional": true
     },
-    "@bonbon-ui/editor": {
+    "@bonbonui/editor": {
       "optional": true
     },
-    "@bonbon-ui/form-builder": {
+    "@bonbonui/form-builder": {
       "optional": true
     },
-    "@bonbon-ui/lightbox": {
+    "@bonbonui/lightbox": {
       "optional": true
     },
-    "@bonbon-ui/video": {
+    "@bonbonui/video": {
       "optional": true
     }
   }

@@ -22,10 +22,10 @@ description: 'Use bonbonUI with a bundler, or straight from a script tag.'
 
 ```js
 // main.js
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
-import 'bonbon-ui/button';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
+import 'bonbonui/button';
 
 document.querySelector('#save').addEventListener('click', () => {
   console.log('saved');
@@ -36,7 +36,7 @@ Properties and attributes both work. Booleans are attributes: `<bb-button loadin
 
 ## Without a bundler
 
-The CDN build registers every element from one file. Serve it from your own origin (copy it out of `bonbon-ui/cdn`); the library does not depend on any third-party host.
+The CDN build registers every element from one file. Serve it from your own origin (copy it out of `bonbonui/cdn`); the library does not depend on any third-party host.
 
 ```html
 <link rel="stylesheet" href="/assets/tokens.css" />

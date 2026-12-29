@@ -7,7 +7,7 @@
  *                     `styleHashes(html)`, `script-src` lists `themeInitScriptHash` (inlined
  *                     theme-init) and the import map hash
  *
- * Both policies are built with `contentSecurityPolicy()` from `bonbon-ui` (dist/ssr/csp.js); the
+ * Both policies are built with `contentSecurityPolicy()` from `bonbonui` (dist/ssr/csp.js); the
  * SSR page uses the *committed* `themeInitScriptHash`, so a changed `theme-init` fails the page
  * until `packages/core/scripts/csp-hashes.ts` regenerates the hash.
  *

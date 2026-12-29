@@ -1,6 +1,6 @@
-import { Button } from '@bonbon-ui/react';
-import { Hotspot, Hotspots } from '@bonbon-ui/react/hotspots';
-import { toast } from 'bonbon-ui/toast';
+import { Button } from '@bonbonui/react';
+import { Hotspot, Hotspots } from '@bonbonui/react/hotspots';
+import { toast } from 'bonbonui/toast';
 
 const things = [
   {

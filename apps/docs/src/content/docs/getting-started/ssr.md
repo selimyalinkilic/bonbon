@@ -15,8 +15,8 @@ Every element renders meaningful HTML on the server through Declarative Shadow D
 ## Node and Astro
 
 ```ts
-import 'bonbon-ui/button';
-import { renderToString } from 'bonbon-ui/ssr';
+import 'bonbonui/button';
+import { renderToString } from 'bonbonui/ssr';
 
 const html = await renderToString('<bb-button>Save</bb-button>', { lang: 'en' });
 ```
@@ -26,8 +26,8 @@ Pass the language of the page as `lang`: dates and numbers are written the way o
 On the client, load the hydration support **before** any component:
 
 ```js
-import 'bonbon-ui/ssr/hydrate-support';
-import 'bonbon-ui/button';
+import 'bonbonui/ssr/hydrate-support';
+import 'bonbonui/button';
 ```
 
 ## Next.js
@@ -36,10 +36,10 @@ Use the wrappers together with the Lit SSR integration for React, and import the
 
 ## Content Security Policy
 
-`bonbon-ui/ssr/csp` exports helpers that compute hash sources so you do not need `unsafe-inline`:
+`bonbonui/ssr/csp` exports helpers that compute hash sources so you do not need `unsafe-inline`:
 
 ```ts
-import { styleHashes, themeInitScriptHash } from 'bonbon-ui/ssr/csp';
+import { styleHashes, themeInitScriptHash } from 'bonbonui/ssr/csp';
 
 const styleSrc = styleHashes(html); // sha256 sources of every style element, including shadow templates
 const scriptSrc = [themeInitScriptHash]; // the inline theme-init snippet

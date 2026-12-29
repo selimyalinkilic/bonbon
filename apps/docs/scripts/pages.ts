@@ -73,7 +73,7 @@ export function renderComponentPage(el: DocElement, a11y: A11y | undefined): str
     '## Usage',
     '',
     '```js',
-    `import 'bonbon-ui/${el.dir}'; // registers <${el.tag}>`,
+    `import 'bonbonui/${el.dir}'; // registers <${el.tag}>`,
     '```',
     '',
   );
@@ -265,7 +265,7 @@ Every bb element is testable without reaching into its shadow DOM or relying on 
 ## Playwright
 
 \`\`\`ts
-import { bb, waitForMotionIdle, setTheme, setMotion } from '@bonbon-ui/testing';
+import { bb, waitForMotionIdle, setTheme, setMotion } from '@bonbonui/testing';
 
 await setMotion(page, 'reduced');
 await setTheme(page, 'dark');

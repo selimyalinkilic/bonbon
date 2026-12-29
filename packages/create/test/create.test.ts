@@ -192,7 +192,7 @@ describe('the list to choose from', () => {
 });
 
 it('has the same accents as the tokens', () => {
-  const css = read(import.meta.dirname, '../node_modules/@bonbon-ui/tokens/dist/themes.css');
+  const css = read(import.meta.dirname, '../node_modules/@bonbonui/tokens/dist/themes.css');
   const known = [...css.matchAll(/^ *\[data-accent="(\w+)"\] \{/gm)].map(([, name]) => name);
   assert.deepEqual([...accents].sort(), [...new Set(known)].sort());
 });

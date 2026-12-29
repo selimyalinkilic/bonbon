@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/example-sveltekit",
+  "name": "@bonbonui/example-sveltekit",
   "version": "0.0.0",
   "private": true,
   "description": "SvelteKit example: bonbonUI Svelte wrappers with client-side upgrade and a cookie theme.",
@@ -12,9 +12,9 @@
     "test": "vite build && node --import tsx --test \"tests/*.test.ts\""
   },
   "dependencies": {
-    "@bonbon-ui/svelte": "workspace:*",
-    "@bonbon-ui/tokens": "workspace:*",
-    "bonbon-ui": "workspace:*"
+    "@bonbonui/svelte": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
+    "bonbonui": "workspace:*"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",

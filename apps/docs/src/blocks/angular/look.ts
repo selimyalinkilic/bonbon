@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { BbButton } from '@bonbon-ui/angular';
-import { BbHotspot, BbHotspots } from '@bonbon-ui/angular/hotspots';
-import { toast } from 'bonbon-ui/toast';
+import { BbButton } from '@bonbonui/angular';
+import { BbHotspot, BbHotspots } from '@bonbonui/angular/hotspots';
+import { toast } from 'bonbonui/toast';
 
 const things = [
   {

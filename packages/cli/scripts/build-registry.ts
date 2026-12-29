@@ -27,7 +27,7 @@ interface ComponentEntry {
   deps: string[];
   /** Bare package names the files import (for example `lit`). */
   packages: string[];
-  /** Icon names imported as `@bonbon-ui/icons/icons/<name>.js`. */
+  /** Icon names imported as `@bonbonui/icons/icons/<name>.js`. */
   icons: string[];
 }
 
@@ -83,7 +83,7 @@ for (const name of names) {
         }
         if (!SKIP_FILE.test(target)) queue.push(target);
       } else if (!spec.startsWith('node:')) {
-        const icon = /^@bonbon-ui\/icons\/icons\/(.+)\.js$/.exec(spec)?.[1];
+        const icon = /^@bonbonui\/icons\/icons\/(.+)\.js$/.exec(spec)?.[1];
         if (icon !== undefined) icons.add(icon);
         else packages.add(packageName(spec));
       }

@@ -6,7 +6,7 @@ import {
   PasswordInput,
   Timeline,
   TimelineItem,
-} from '@bonbon-ui/react';
+} from '@bonbonui/react';
 import type { FormEvent } from 'react';
 
 export function SignUp() {

@@ -1,9 +1,9 @@
-# @bonbon-ui/video
+# @bonbonui/video
 
-A video player in the look of `bonbon-ui`, around your own `<video>` element.
+A video player in the look of `bonbonui`, around your own `<video>` element.
 
 ```js
-import '@bonbon-ui/video'; // <bb-video>
+import '@bonbonui/video'; // <bb-video>
 ```
 
 ```html

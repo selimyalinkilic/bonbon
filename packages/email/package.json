@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/email",
+  "name": "@bonbonui/email",
   "version": "0.0.0",
   "description": "Email-safe components, templates and renderer.",
   "keywords": [
@@ -46,7 +46,7 @@
     "test:email": "tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
-    "@bonbon-ui/tokens": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
     "caniemail": "catalog:",
     "html-validate": "catalog:",
     "juice": "catalog:"

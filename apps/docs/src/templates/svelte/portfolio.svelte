@@ -20,11 +20,11 @@
     Stat,
     Sticker,
     Textarea,
-  } from '@bonbon-ui/svelte';
-  import { Lightbox } from '@bonbon-ui/svelte/lightbox';
-  import type { BbCelebrate } from 'bonbon-ui/celebrate';
-  import type { BbEmptyState } from 'bonbon-ui/empty-state';
-  import type { BbInput } from 'bonbon-ui/input';
+  } from '@bonbonui/svelte';
+  import { Lightbox } from '@bonbonui/svelte/lightbox';
+  import type { BbCelebrate } from 'bonbonui/celebrate';
+  import type { BbEmptyState } from 'bonbonui/empty-state';
+  import type { BbInput } from 'bonbonui/input';
   import { tick } from 'svelte';
 
   // The pictures in their order; width and height keep their place while they load.

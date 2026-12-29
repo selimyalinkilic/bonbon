@@ -1,5 +1,5 @@
-import { Button, Card, PinInput } from '@bonbon-ui/react';
-import type { BbPinInput } from 'bonbon-ui/pin-input';
+import { Button, Card, PinInput } from '@bonbonui/react';
+import type { BbPinInput } from 'bonbonui/pin-input';
 import { useEffect, useRef, useState } from 'react';
 
 export function Code() {

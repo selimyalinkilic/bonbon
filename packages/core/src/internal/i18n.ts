@@ -10,7 +10,7 @@ export const live = new Set<{ requestUpdate(): void }>();
 
 /**
  * Gives the elements their built-in texts in another language, or other English ones. An element
- * takes those of its closest `lang`. `bonbon-ui/strings.json` has every key.
+ * takes those of its closest `lang`. `bonbonui/strings.json` has every key.
  */
 export function setStrings(lang: string, strings: AppStrings): void {
   const key = lang.toLowerCase();

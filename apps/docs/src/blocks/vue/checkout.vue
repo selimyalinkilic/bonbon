@@ -7,7 +7,7 @@ import {
   BbPhoneInput,
   BbStep,
   BbStepper,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { ref } from 'vue';
 
 withDefaults(

@@ -44,7 +44,7 @@ function findRegion(options: ToastOptions): BbToastRegion {
   return region;
 }
 
-/** Show a toast. Needs `import 'bonbon-ui/components/toast'` (registers both elements). */
+/** Show a toast. Needs `import 'bonbonui/components/toast'` (registers both elements). */
 export function toast(input: string | ToastOptions): ToastHandle {
   const options: ToastOptions = typeof input === 'string' ? { message: input } : input;
   if (isServer || typeof document === 'undefined') {

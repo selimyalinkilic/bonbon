@@ -1,4 +1,4 @@
-import { define } from 'bonbon-ui/internal';
+import { define } from 'bonbonui/internal';
 
 import { BbLineChart } from './class.js';
 

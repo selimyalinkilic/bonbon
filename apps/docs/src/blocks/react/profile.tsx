@@ -8,12 +8,12 @@ import {
   Switch,
   TagInput,
   Textarea,
-} from '@bonbon-ui/react';
-import { Cropper } from '@bonbon-ui/react/cropper';
-import type { BbCropper } from '@bonbon-ui/cropper';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbFileDrop } from 'bonbon-ui/file-drop';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import { Cropper } from '@bonbonui/react/cropper';
+import type { BbCropper } from '@bonbonui/cropper';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbFileDrop } from 'bonbonui/file-drop';
+import { toast } from 'bonbonui/toast';
 import { useRef, useState, type FormEvent } from 'react';
 
 export function Profile() {

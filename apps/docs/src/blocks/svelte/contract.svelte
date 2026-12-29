@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, Checkbox, Signature } from '@bonbon-ui/svelte';
+  import { Badge, Button, Checkbox, Signature } from '@bonbonui/svelte';
   import { tick } from 'svelte';
 
   let signed = $state<{ picture: string; when: string }>();

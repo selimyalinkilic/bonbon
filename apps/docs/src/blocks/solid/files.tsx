@@ -1,12 +1,12 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/file-drop';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/list';
-import 'bonbon-ui/menu';
-import 'bonbon-ui/progress';
-import type { BbFileDrop } from 'bonbon-ui/file-drop';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/file-drop';
+import 'bonbonui/icon';
+import 'bonbonui/list';
+import 'bonbonui/menu';
+import 'bonbonui/progress';
+import type { BbFileDrop } from 'bonbonui/file-drop';
+import { toast } from 'bonbonui/toast';
 import { For, createSignal, flush } from 'solid-js';
 
 const start = [

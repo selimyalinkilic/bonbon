@@ -15,10 +15,10 @@ import {
   Segment,
   Segmented,
   Textarea,
-} from '@bonbon-ui/react';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbProgress } from 'bonbon-ui/progress';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+} from '@bonbonui/react';
+import type { BbInput } from 'bonbonui/input';
+import type { BbProgress } from 'bonbonui/progress';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { Fragment, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 

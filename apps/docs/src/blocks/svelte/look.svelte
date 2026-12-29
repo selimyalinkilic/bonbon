@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button } from '@bonbon-ui/svelte';
-  import { Hotspot, Hotspots } from '@bonbon-ui/svelte/hotspots';
-  import { toast } from 'bonbon-ui/toast';
+  import { Button } from '@bonbonui/svelte';
+  import { Hotspot, Hotspots } from '@bonbonui/svelte/hotspots';
+  import { toast } from 'bonbonui/toast';
 
   const things = [
     {

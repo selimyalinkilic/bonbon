@@ -49,11 +49,11 @@ Inline it in the head, before your CSS:
 SSR frameworks can inject the exact string instead of copying it:
 
 ```ts
-import { themeInitScript } from 'bonbon-ui/theme-init';
+import { themeInitScript } from 'bonbonui/theme-init';
 // <script>{themeInitScript}</script> in the document head, before stylesheets
 ```
 
-In a bundled client app you can also `import 'bonbon-ui/theme-init'`, which applies the stored theme when the module runs. Prefer the inline script for server-rendered pages, because it runs earlier. With a Content Security Policy, allow the script using `themeInitScriptHash` from `bonbon-ui/ssr/csp`.
+In a bundled client app you can also `import 'bonbonui/theme-init'`, which applies the stored theme when the module runs. Prefer the inline script for server-rendered pages, because it runs earlier. With a Content Security Policy, allow the script using `themeInitScriptHash` from `bonbonui/ssr/csp`.
 
 ### Cookie alternative
 

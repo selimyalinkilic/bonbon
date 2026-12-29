@@ -1,7 +1,7 @@
 import { svg, type TemplateResult } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 
-/** Shape of an icon module from `@bonbon-ui/icons`: `{ name, body }`. */
+/** Shape of an icon module from `@bonbonui/icons`: `{ name, body }`. */
 export interface IconDefinition {
   readonly name: string;
   readonly body: string;

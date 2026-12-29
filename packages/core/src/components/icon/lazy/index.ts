@@ -1,11 +1,11 @@
-import { loaders } from '@bonbon-ui/icons/loaders.js';
+import { loaders } from '@bonbonui/icons/loaders.js';
 
 import { registerIcons } from '../../../internal/icon.js';
 import { setIconResolver } from '../resolver.js';
 
 /**
- * Lazy mode: unknown icon names are loaded on demand from `@bonbon-ui/icons`. Bundlers emit one
- * small chunk per icon. Import once, for the side effect: `import 'bonbon-ui/icon/lazy'`.
+ * Lazy mode: unknown icon names are loaded on demand from `@bonbonui/icons`. Bundlers emit one
+ * small chunk per icon. Import once, for the side effect: `import 'bonbonui/icon/lazy'`.
  */
 setIconResolver(async (name) => {
   const load = Object.hasOwn(loaders, name) ? loaders[name] : undefined;

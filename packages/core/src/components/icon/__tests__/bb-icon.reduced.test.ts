@@ -1,12 +1,12 @@
 // Runs in the reduced-motion browser project (see packages/core/vitest.config.ts).
 import { afterEach, describe, expect, it } from 'vitest';
-import bell from '@bonbon-ui/icons/icons/bell.js';
-import check from '@bonbon-ui/icons/icons/check.js';
+import bell from '@bonbonui/icons/icons/bell.js';
+import check from '@bonbonui/icons/icons/check.js';
 
 import { registerIcons } from '../../../internal/icon.js';
 import '../index.js';
-import tokensCss from '@bonbon-ui/tokens/tokens.css?inline';
-import themesCss from '@bonbon-ui/tokens/themes.css?inline';
+import tokensCss from '@bonbonui/tokens/tokens.css?inline';
+import themesCss from '@bonbonui/tokens/themes.css?inline';
 
 import type { BbIcon } from '../class.js';
 

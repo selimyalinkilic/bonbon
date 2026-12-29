@@ -1,18 +1,18 @@
-# @bonbon-ui/testing
+# @bonbonui/testing
 
-Playwright helpers for the [Bonbon](https://www.npmjs.com/package/bonbon-ui) test contract: stable test ids, a fixed `data-state` vocabulary and a way to wait for motion.
+Playwright helpers for the [Bonbon](https://www.npmjs.com/package/bonbonui) test contract: stable test ids, a fixed `data-state` vocabulary and a way to wait for motion.
 
 ## Install
 
 ```sh
-npm install -D @bonbon-ui/testing @playwright/test
+npm install -D @bonbonui/testing @playwright/test
 ```
 
 ## Use
 
 ```ts
 import { expect, test } from '@playwright/test';
-import { bb, setMotion } from '@bonbon-ui/testing';
+import { bb, setMotion } from '@bonbonui/testing';
 
 test('the confirm dialog opens', async ({ page }) => {
   await page.goto('/settings');

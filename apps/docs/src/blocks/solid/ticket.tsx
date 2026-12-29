@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/qr-code';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/icon';
+import 'bonbonui/qr-code';
 
 interface Props {
   kind?: string;

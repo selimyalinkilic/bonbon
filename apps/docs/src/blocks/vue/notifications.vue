@@ -10,7 +10,7 @@ import {
   BbListItem,
   BbSegment,
   BbSegmented,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, ref } from 'vue';
 
 const items = ref([

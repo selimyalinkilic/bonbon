@@ -1,12 +1,12 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/avatar';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/chat-bubble';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/list';
-import 'bonbon-ui/textarea';
-import type { BbTextarea } from 'bonbon-ui/textarea';
+import '@bonbonui/solid';
+import 'bonbonui/avatar';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/chat-bubble';
+import 'bonbonui/icon';
+import 'bonbonui/list';
+import 'bonbonui/textarea';
+import type { BbTextarea } from 'bonbonui/textarea';
 import { For, createSignal, flush } from 'solid-js';
 
 interface Message {

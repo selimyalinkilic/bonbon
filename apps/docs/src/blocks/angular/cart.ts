@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { BbButton, BbCard, BbList, BbListItem, BbNumberField } from '@bonbon-ui/angular';
+import { BbButton, BbCard, BbList, BbListItem, BbNumberField } from '@bonbonui/angular';
 
 const start = [
   {

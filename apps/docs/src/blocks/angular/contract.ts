@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BbBadge, BbButton, BbCheckbox, BbSignature } from '@bonbon-ui/angular';
+import { BbBadge, BbButton, BbCheckbox, BbSignature } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-contract',

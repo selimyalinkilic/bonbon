@@ -1,4 +1,4 @@
-import { BonbonElement, HostLabelMixin, Popup, toNumber } from 'bonbon-ui/internal';
+import { BonbonElement, HostLabelMixin, Popup, toNumber } from 'bonbonui/internal';
 import { html, isServer, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';

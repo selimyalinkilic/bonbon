@@ -1,20 +1,20 @@
-# @bonbon-ui/react
+# @bonbonui/react
 
-React 19 wrappers for [Bonbon](https://www.npmjs.com/package/bonbon-ui), with typed props and events. Generated from the Custom Elements Manifest.
+React 19 wrappers for [Bonbon](https://www.npmjs.com/package/bonbonui), with typed props and events. Generated from the Custom Elements Manifest.
 
 ## Install
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/react
+npm install bonbonui @bonbonui/tokens @bonbonui/react
 ```
 
 ## Use
 
 ```tsx
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
-import { Button, Switch } from '@bonbon-ui/react';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
+import { Button, Switch } from '@bonbonui/react';
 
 export function Settings() {
   return (
