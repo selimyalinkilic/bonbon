@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "79 accessible Vue 3 UI components with dark mode, v-model and typed props.",
   "keywords": [
     "bonbonui",

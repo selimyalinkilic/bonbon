@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/svelte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "79 accessible Svelte 5 UI components with dark mode, bind: and typed props.",
   "keywords": [
     "bonbonui",

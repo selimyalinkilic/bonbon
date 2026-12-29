@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/testing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Playwright helpers and matchers for bonbonUI: stable test ids, component states and a way to wait for motion.",
   "keywords": [
     "bonbonui",

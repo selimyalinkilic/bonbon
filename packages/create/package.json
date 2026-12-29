@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/create",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Starts a project with bonbonUI (npm create @bonbonui) for HTML, React, Vue, Svelte, Angular or Solid, and adds ready blocks.",
   "keywords": [
     "bonbonui",

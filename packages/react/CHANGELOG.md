@@ -1,5 +1,22 @@
 # @bonbonui/react
 
+## 0.2.0
+
+### Patch Changes
+
+- 108328f: New package descriptions and READMEs, with pictures, install commands and examples.
+- Updated dependencies [108328f]
+- Updated dependencies [108328f]
+  - bonbonui@0.2.0
+  - @bonbonui/editor@0.2.0
+  - @bonbonui/lightbox@0.2.0
+  - @bonbonui/video@0.2.0
+  - @bonbonui/annotate@0.2.0
+  - @bonbonui/hotspots@0.2.0
+  - @bonbonui/form-builder@0.2.0
+  - @bonbonui/cropper@0.2.0
+  - @bonbonui/charts@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
