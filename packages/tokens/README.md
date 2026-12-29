@@ -12,16 +12,17 @@ npm install @bonbonui/tokens
 
 ## Outputs
 
-| File                     | Content                                                                                                                                 |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokens.css`             | `--bb-*` custom properties on `:root, :host`. Colors use `light-dark()`.                                                                |
-| `themes.css`             | `color-scheme` and `data-theme`, `data-accent`, `data-motion`, `data-radius`, `data-depth`, reduced motion, shadows rebuilt from depth. |
-| `undefined.css`          | `:not(:defined)` size placeholders for `bb-*` tags.                                                                                     |
-| `index.js`, `index.d.ts` | Typed `tokens` object, `Accent`, `MotionCharacter`, `ThemeName`, `ColorToken`, `TokenName`, `cssVar()`.                                 |
-| `email.json`             | Flat light/dark hex values and pixel values for the email package.                                                                      |
-| `tailwind.css`           | Optional Tailwind v4 `@theme inline` mapping.                                                                                           |
-| `fonts.css`              | Optional `@fontsource` imports (install the packages in your app).                                                                      |
-| `tokens.md`              | Generated token table.                                                                                                                  |
+| File                           | Content                                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens.css`                   | `--bb-*` custom properties on `:root, :host`. Colors use `light-dark()`.                                                                |
+| `themes.css`                   | `color-scheme` and `data-theme`, `data-accent`, `data-motion`, `data-radius`, `data-depth`, reduced motion, shadows rebuilt from depth. |
+| `presets.css`, `presets/*.css` | Ready themes for `data-preset`: `mono`, `forest`, `ocean`, `sunset`, `neon`.                                                            |
+| `undefined.css`                | `:not(:defined)` size placeholders for `bb-*` tags.                                                                                     |
+| `index.js`, `index.d.ts`       | Typed `tokens` object, `Accent`, `MotionCharacter`, `ThemeName`, `ColorToken`, `TokenName`, `cssVar()`.                                 |
+| `email.json`                   | Flat light/dark hex values and pixel values for the email package.                                                                      |
+| `tailwind.css`                 | Optional Tailwind v4 `@theme inline` mapping.                                                                                           |
+| `fonts.css`                    | Optional `@fontsource` imports (install the packages in your app).                                                                      |
+| `tokens.md`                    | Generated token table.                                                                                                                  |
 
 ## Use
 
@@ -30,6 +31,15 @@ npm install @bonbonui/tokens
 <link rel="stylesheet" href="@bonbonui/tokens/themes.css" />
 <div data-theme="dark" data-accent="mint" data-motion="soft">...</div>
 ```
+
+A ready theme is one more stylesheet and one attribute:
+
+```html
+<link rel="stylesheet" href="@bonbonui/tokens/presets/ocean.css" />
+<html data-preset="ocean"></html>
+```
+
+[See all themes](https://bonbonui.dev/themes/)
 
 ```ts
 import { tokens, cssVar, type Accent } from '@bonbonui/tokens';

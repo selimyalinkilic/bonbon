@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/cropper",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Image cropper as a Web Component: drag, zoom, turn and flip, then take the result as a file.",
   "keywords": [
     "bonbonui",

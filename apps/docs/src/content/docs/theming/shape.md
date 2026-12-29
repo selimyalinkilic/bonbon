@@ -30,7 +30,7 @@ Tokens `--bb-radius-sm`, `--bb-radius-md`, `--bb-radius-lg` and `--bb-radius-pil
 | `base` (default) | 4 px  |
 | `deep`           | 6 px  |
 
-Shadows are rebuilt from the depth: rest uses the full depth, hover adds 1 px, pressed is 0. The shadow color is always `--bb-line`, which is why it turns light on dark surfaces.
+Shadows are rebuilt from the depth: rest uses the full depth, hover adds 1 px, pressed is 0. The shadow has the color of `--bb-line`, which is why it turns light on dark surfaces. Set `--bb-shadow-color` for another one and `--bb-shadow-blur` for a soft shadow.
 
 ```html
 <section data-radius="square" data-depth="deep">

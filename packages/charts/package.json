@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/charts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Bar, line, donut and sparkline charts as Web Components. They read an HTML table and stay readable without color.",
   "keywords": [
     "bonbonui",

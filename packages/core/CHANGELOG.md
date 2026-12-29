@@ -1,5 +1,14 @@
 # bonbonui
 
+## 0.3.0
+
+### Patch Changes
+
+- ad8d0bf: Five ready themes: `mono`, `forest`, `ocean`, `sunset` and `neon`. Load `@bonbonui/tokens/presets/<name>.css` and set `data-preset="<name>"` on the page or on a part of it. New variables `--bb-shadow-blur` and `--bb-shadow-color`, new exports `presetNames` and `PresetName`.
+- Updated dependencies [ad8d0bf]
+  - @bonbonui/tokens@0.3.0
+  - @bonbonui/icons@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

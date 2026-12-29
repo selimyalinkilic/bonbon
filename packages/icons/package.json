@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Line icons as SVG files, a sprite and tree-shakable ES modules, drawn in the color of the text.",
   "keywords": [
     "bonbonui",

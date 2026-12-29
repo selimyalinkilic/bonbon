@@ -415,6 +415,29 @@ test('themes: the choices change the page in the frame, the code and the address
   expect(new URL(page.url()).search).toBe('');
 });
 
+test('themes: a ready theme dresses the frame and is where the other choices start', async ({
+  page,
+}) => {
+  await page.goto(`${base}/themes/`, { waitUntil: 'networkidle' });
+  const code = page.locator('#pg-code');
+  const inner = page.frameLocator('.pg-frame').locator('html');
+  const card = page.getByRole('button', { name: /^Sunset/ });
+  await card.click();
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(code).toHaveText(
+    /^import '@bonbonui\/tokens\/presets\/sunset\.css';\s+<html data-preset="sunset">$/,
+  );
+  const ink = () => inner.evaluate((root) => getComputedStyle(root).getPropertyValue('--bb-ink'));
+  await expect.poll(ink).toContain('#43182b');
+  await page.getByText('Soft', { exact: true }).first().click();
+  await expect(code).toContainText('<html data-preset="sunset" data-radius="soft">');
+  await page.reload();
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(code).toContainText('data-radius="soft"');
+  await page.getByRole('button', { name: /^Bonbon/ }).click();
+  await expect(code).toHaveText('<html>');
+});
+
 test('themes: an address cannot bring in anything but known values', async ({ page }) => {
   const bad = encodeURIComponent('red;}</style><script>');
   await page.goto(`${base}/themes/?accent=${bad}&color=${bad}&depth=deep`);

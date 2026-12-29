@@ -1,4 +1,8 @@
 ---
+import '@bonbonui/tokens/presets.css';
+
+import { ready } from '../themes/theme.ts';
+
 /** The theme builder: the choices change a real page in the frame, and the code to copy. */
 const picks = [
   { key: 'theme', label: 'Mode', values: ['system', 'light', 'dark'] },
@@ -19,8 +23,22 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
 <div class="pg not-content">
   <header class="pg-head">
     <h1 id="_top">Themes</h1>
-    <p>Choose how bonbonUI looks on your site. The page beside the choices follows, and so does the code.</p>
+    <p>Start with a ready theme, then change what you like. The page beside the choices follows, and so does the code.</p>
   </header>
+
+  <div class="pg-ready" role="group" aria-label="Ready themes">
+    {
+      ready.map(({ name, label, usage }) => (
+        <button type="button" class="pg-card" data-preset={name} data-preset-pick={name} aria-pressed="false">
+          <span class="pg-card__name">{label}</span>
+          <span class="pg-card__dots" aria-hidden="true">
+            {accents.map((accent) => <i style={`background: var(--bb-${accent})`} />)}
+          </span>
+          <span class="pg-card__usage">{usage}</span>
+        </button>
+      ))
+    }
+  </div>
 
   <div class="pg-columns">
     <div class="pg-side" role="region" aria-label="Choices">
@@ -96,6 +114,75 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
     color: var(--sl-color-gray-2);
     font-size: 1.05rem;
     line-height: 1.55;
+  }
+  .pg-ready {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.25rem;
+    margin-block-end: 2.5rem;
+  }
+  .pg-card {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1rem;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+    background: var(--bb-bg);
+    box-shadow: var(--bb-shadow-rest);
+    color: var(--bb-ink);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      translate var(--bb-dur-press) var(--bb-ease-calm),
+      box-shadow var(--bb-dur-press) var(--bb-ease-calm);
+  }
+  .pg-card:focus-visible {
+    outline: 3px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+  .pg-card[aria-pressed='true'] {
+    translate: var(--bb-depth) var(--bb-depth);
+    background: var(--bb-accent);
+    box-shadow: var(--bb-shadow-pressed);
+    color: var(--bb-on-accent);
+  }
+  .pg-card__name {
+    font: var(--bb-text-title);
+    font-size: 1.35rem;
+  }
+  .pg-card__name::after {
+    content: '';
+  }
+  .pg-card[aria-pressed='true'] .pg-card__name::after {
+    content: ' ✓';
+    content: ' ✓' / '';
+  }
+  .pg-card__dots {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .pg-card__dots i {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border: 2px solid var(--bb-line);
+    border-radius: calc(50% * min(var(--bb-radius-scale), 1));
+  }
+  .pg-card[aria-pressed='true'] .pg-card__dots i {
+    border-color: var(--bb-on-accent);
+  }
+  .pg-card__usage {
+    font: var(--bb-text-body);
+    font-size: 0.875rem;
+  }
+  @media (max-width: 40rem) {
+    .pg-ready {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .pg-card__usage {
+      display: none;
+    }
   }
   .pg-columns {
     display: grid;
@@ -208,13 +295,16 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
 <script>
   import 'bonbonui';
 
-  import { codeOf, defaults, fromQuery, toQuery, inkOn, type Theme } from '../themes/theme.ts';
+  import presetsCss from '@bonbonui/tokens/presets.css?raw';
+
+  import { codeOf, defaultsOf, fromQuery, toQuery, inkOn, type Theme } from '../themes/theme.ts';
 
   type Field = HTMLElement & { value: string };
   const byId = <T extends HTMLElement = Field>(id: string) => document.getElementById(id) as T;
   const frame = document.querySelector<HTMLIFrameElement>('.pg-frame')!;
   const picks = [...document.querySelectorAll<Field>('[data-pick]')];
   const dots = [...document.querySelectorAll<HTMLButtonElement>('.pg-dot')];
+  const cards = [...document.querySelectorAll<HTMLButtonElement>('[data-preset-pick]')];
   const own = byId('pg-own');
   const view = byId('pg-view');
   let theme: Theme = fromQuery(location.search);
@@ -223,13 +313,20 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
   const dress = () => {
     const root = frame.contentDocument?.documentElement;
     if (!root) return;
-    for (const key of ['theme', 'accent', 'radius', 'depth', 'motion'] as const) {
+    // The pages in the frame do not have the ready themes.
+    if (!root.querySelector('#pg-presets')) {
+      const style = root.ownerDocument.createElement('style');
+      style.id = 'pg-presets';
+      style.textContent = presetsCss;
+      root.ownerDocument.head.append(style);
+    }
+    for (const key of ['preset', 'theme', 'accent', 'radius', 'depth', 'motion'] as const) {
       if (key === 'accent' && theme.own) delete root.dataset[key];
       else root.dataset[key] = theme[key];
     }
     if (theme.own) {
       root.style.setProperty('--bb-accent', theme.own);
-      root.style.setProperty('--bb-on-accent', inkOn(theme.own).color);
+      root.style.setProperty('--bb-on-accent', inkOn(theme.own, theme.preset).color);
     } else {
       root.style.removeProperty('--bb-accent');
       root.style.removeProperty('--bb-on-accent');
@@ -237,12 +334,16 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
   };
 
   const draw = () => {
+    for (const card of cards)
+      card.setAttribute('aria-pressed', String(card.dataset['presetPick'] === theme.preset));
+    // The colors to choose from are those of the theme.
+    document.querySelector<HTMLElement>('.pg-dots')!.dataset['preset'] = theme.preset;
     for (const pick of picks) pick.value = theme[pick.dataset['pick'] as keyof Theme];
     for (const dot of dots)
       dot.setAttribute('aria-pressed', String(!theme.own && dot.dataset['accentPick'] === theme.accent));
     if (own.value !== theme.own) own.value = theme.own;
     document.querySelector('.pg-warn')!.textContent =
-      theme.own && inkOn(theme.own).contrast < 4.5
+      theme.own && inkOn(theme.own, theme.preset).contrast < 4.5
         ? 'Text on this color is hard to read. Try a lighter or a darker one.'
         : '';
     const code = codeOf(theme);
@@ -260,6 +361,10 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
 
   for (const pick of picks)
     pick.addEventListener('change', () => set({ [pick.dataset['pick']!]: pick.value }));
+  for (const card of cards)
+    card.addEventListener('click', () =>
+      set({ ...defaultsOf(card.dataset['presetPick']!), theme: theme.theme }),
+    );
   for (const dot of dots)
     dot.addEventListener('click', () => set({ accent: dot.dataset['accentPick']!, own: '' }));
   const takeOwn = () => {
@@ -268,7 +373,7 @@ const word = (value: string) => value[0]?.toUpperCase() + value.slice(1);
   own.addEventListener('input', takeOwn);
   own.addEventListener('change', takeOwn);
   own.addEventListener('bb-clear', takeOwn);
-  byId('pg-reset').addEventListener('click', () => set(defaults));
+  byId('pg-reset').addEventListener('click', () => set(defaultsOf('')));
   view.addEventListener('change', () => {
     frame.src = view.value;
   });

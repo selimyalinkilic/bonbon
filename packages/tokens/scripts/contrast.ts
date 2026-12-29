@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { ACCENTS, TokenError, loadTokens, type Themed } from './model.ts';
+import { DEFAULT_PRESET, loadPresets } from './presets.ts';
 
 /** WCAG 2.x relative luminance and contrast ratio. */
 function luminance(hexColor: string): number {
@@ -15,6 +16,7 @@ export function contrast(a: string, b: string): number {
 }
 
 interface Row {
+  preset: string;
   theme: 'light' | 'dark';
   fg: string;
   bg: string;
@@ -28,15 +30,19 @@ interface Row {
 
 export function checkContrast(path?: string): Row[] {
   const t = loadTokens(path);
-  const c = Object.fromEntries(t.color.tokens.map((x) => [x.name, x.value])) as Record<
-    string,
-    Themed
-  >;
+  const own = Object.fromEntries(t.color.tokens.map((x) => [x.name, x.value]));
+  return [
+    ...checkColors(DEFAULT_PRESET, own),
+    ...loadPresets(t).flatMap((p) => checkColors(p.name, p.color)),
+  ];
+}
+
+function checkColors(preset: string, c: Record<string, Themed>): Row[] {
   const rows: Row[] = [];
   for (const theme of ['light', 'dark'] as const) {
     const check = (fg: string, bg: string, min: number, kind: string, advisory = false) => {
       const ratio = contrast(c[fg]![theme], c[bg]![theme]);
-      rows.push({ theme, fg, bg, min, kind, ratio, pass: ratio >= min, advisory });
+      rows.push({ preset, theme, fg, bg, min, kind, ratio, pass: ratio >= min, advisory });
     };
     for (const text of ['ink', 'ink-2'])
       for (const ground of ['bg', 'surface']) check(text, ground, 4.5, 'text');
@@ -51,7 +57,7 @@ export function checkContrast(path?: string): Row[] {
 }
 
 export function formatTable(rows: Row[]): string {
-  const head = ['theme', 'foreground', 'background', 'kind', 'min', 'ratio', 'result'];
+  const head = ['theme', 'foreground', 'background', 'kind', 'min', 'ratio', 'result', 'preset'];
   const body = rows.map((r) => [
     r.theme,
     r.fg,
@@ -60,6 +66,7 @@ export function formatTable(rows: Row[]): string {
     `${r.min}:1`,
     `${r.ratio.toFixed(2)}:1`,
     r.pass ? 'PASS' : r.advisory ? 'WARN' : 'FAIL',
+    r.preset,
   ]);
   const widths = head.map((h, i) => Math.max(h.length, ...body.map((b) => b[i]!.length)));
   const line = (cells: string[]) => cells.map((cell, i) => cell.padEnd(widths[i]!)).join('  ');

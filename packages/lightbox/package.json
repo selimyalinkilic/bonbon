@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/lightbox",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Lightbox for pictures and videos as a Web Component: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.",
   "keywords": [
     "bonbonui",

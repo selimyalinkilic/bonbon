@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/hotspots",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Image hotspots as Web Components: points on a picture that open a small box, for shop the look, product tours and maps.",
   "keywords": [
     "bonbonui",

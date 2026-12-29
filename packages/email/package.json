@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/email",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Email components, templates and a renderer: HTML and plain text with tables and inline styles, for welcome, receipt and password mails.",
   "keywords": [
     "bonbonui",
