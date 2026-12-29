@@ -1,0 +1,11 @@
+{
+  // The public site (bonbonui.dev): Cloudflare builds `main` with `pnpm build:site` and serves `_site`.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bonbon",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

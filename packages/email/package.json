@@ -16,7 +16,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/email"
   },
-  "homepage": "https://bonbon.sylab.dev/email/",
+  "homepage": "https://bonbonui.dev/email/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "bin": {
     "bonbon-email": "./dist/cli.js"

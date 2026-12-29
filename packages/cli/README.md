@@ -26,7 +26,7 @@ npx bonbon doctor
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/cli/)
+- [Documentation](https://bonbonui.dev/cli/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

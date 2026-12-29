@@ -16,4 +16,4 @@ import '@bonbon-ui/annotate'; // <bb-annotate>
 const file = await document.querySelector('bb-annotate').toBlob();
 ```
 
-Nothing is sent anywhere. Documentation: https://bonbon.sylab.dev/annotate/
+Nothing is sent anywhere. Documentation: https://bonbonui.dev/annotate/

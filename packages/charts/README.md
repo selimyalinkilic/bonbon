@@ -30,4 +30,4 @@ import '@bonbon-ui/charts/sparkline'; // one of them
 </bb-bar-chart>
 ```
 
-Without script the table stays. Documentation: https://bonbon.sylab.dev/charts/
+Without script the table stays. Documentation: https://bonbonui.dev/charts/

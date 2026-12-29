@@ -16,7 +16,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/testing"
   },
-  "homepage": "https://bonbon.sylab.dev/testing/",
+  "homepage": "https://bonbonui.dev/testing/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "main": "./dist/main.js",
   "types": "./dist/main.d.ts",

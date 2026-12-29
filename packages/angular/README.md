@@ -32,7 +32,7 @@ export class SettingsComponent {
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/getting-started/angular/)
+- [Documentation](https://bonbonui.dev/getting-started/angular/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

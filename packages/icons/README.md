@@ -25,7 +25,7 @@ registerIcons({ iconCheck, iconClose });
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/icons/)
+- [Documentation](https://bonbonui.dev/icons/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

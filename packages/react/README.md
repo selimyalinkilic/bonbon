@@ -30,7 +30,7 @@ Component names drop the `bb-` prefix, and `bb-open` becomes the `onOpen` prop.
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/getting-started/react/)
+- [Documentation](https://bonbonui.dev/getting-started/react/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.
