@@ -57,10 +57,13 @@ export function pageProblems(elements: DocElement[], exists: (path: string) => b
   return problems;
 }
 
+/** The name on the privacy page keeps its spelling. */
+const NAMES = /Selim Yalınkılıç/g;
+
 /** The site is in English; no other language may leak in. */
 export function turkishText(page: string): string[] {
   const text = page.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').split(/<[^>]+>/);
-  return text.map((t) => t.trim()).filter((t) => /[ğışĞİŞ]/.test(t));
+  return text.map((t) => t.trim()).filter((t) => /[ğışĞİŞ]/.test(t.replace(NAMES, '')));
 }
 
 /** Every page of the docs has one heading and a preview picture that exists. */
