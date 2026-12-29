@@ -18,11 +18,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
+    "url": "git+https://github.com/sylabhq/bonbonui.git",
     "directory": "packages/cropper"
   },
   "homepage": "https://bonbonui.dev/cropper/",
-  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
+  "bugs": "https://github.com/sylabhq/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

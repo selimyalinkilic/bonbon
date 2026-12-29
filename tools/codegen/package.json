@@ -8,7 +8,7 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
+    "url": "git+https://github.com/sylabhq/bonbonui.git",
     "directory": "tools/codegen"
   },
   "scripts": {
