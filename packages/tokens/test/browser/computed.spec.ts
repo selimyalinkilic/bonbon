@@ -1,6 +1,8 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import presetsCss from '../../dist/presets.css?raw';
 import themesCss from '../../dist/themes.css?raw';
 import tokensCss from '../../dist/tokens.css?raw';
+import presets from '../../../../design/presets.json' with { type: 'json' };
 import source from '../../../../design/tokens.json' with { type: 'json' };
 
 interface Named {
@@ -23,7 +25,8 @@ const toMs = (time: string) =>
 
 beforeAll(() => {
   const style = document.createElement('style');
-  style.textContent = `${tokensCss}\n${themesCss}`;
+  // The order of the files does not matter, the layers decide.
+  style.textContent = `${presetsCss}\n${tokensCss}\n${themesCss}`;
   document.head.append(style);
 });
 
@@ -155,5 +158,86 @@ describe('nested data-theme flips its subtree in both directions', () => {
     expect(outerBg.color).toBe(hexToRgb(darkColors.ink!));
     expect(innerBg.backgroundColor).toBe(hexToRgb(colors.bg!));
     expect(innerBg.color).toBe(hexToRgb(colors.ink!));
+  });
+});
+
+describe('ready themes', () => {
+  const FILL = 'background-color: var(--bb-accent); box-shadow: var(--bb-shadow-rest)';
+  for (const preset of presets.presets) {
+    const color = (name: string) =>
+      (preset.color as Record<string, { light: string }>)[name]!.light;
+
+    it(`data-preset="${preset.name}" sets its colors, corners and motion`, () => {
+      const host = root({ 'data-theme': 'light', 'data-preset': preset.name });
+      const css = probe(
+        host,
+        `${FILL}; color: var(--bb-ink); border-radius: var(--bb-radius-md); transition-duration: var(--bb-dur)`,
+      );
+      expect(css.backgroundColor).toBe(hexToRgb(color(preset.accent)));
+      expect(css.color).toBe(hexToRgb(color('ink')));
+      const scale = { square: 0, soft: 1, round: 1.5 }[preset.radius]!;
+      expect(css.borderRadius).toBe(`${14 * scale}px`);
+      const ms = { mechanical: 420, soft: 750, calm: 300 }[preset.motion]!;
+      expect(toMs(css.transitionDuration)).toBe(ms);
+    });
+  }
+
+  it('an attribute on the same element wins over the theme', () => {
+    const host = root({
+      'data-theme': 'light',
+      'data-preset': 'sunset',
+      'data-accent': 'mint',
+      'data-radius': 'square',
+      'data-motion': 'mechanical',
+    });
+    const css = probe(
+      host,
+      `${FILL}; border-radius: var(--bb-radius-md); transition-duration: var(--bb-dur)`,
+    );
+    const sunset = presets.presets.find((p) => p.name === 'sunset')!;
+    expect(css.backgroundColor).toBe(hexToRgb(sunset.color.mint.light));
+    expect(css.borderRadius).toBe('0px');
+    expect(toMs(css.transitionDuration)).toBe(420);
+  });
+
+  it('a theme inside of another one takes nothing over', () => {
+    const outer = root({ 'data-theme': 'light', 'data-preset': 'forest' });
+    const plain = root({ 'data-theme': 'light' });
+    for (const name of ['bonbon', 'ocean']) {
+      const inner = root({ 'data-preset': name }, outer);
+      const alone = root({ 'data-preset': name }, plain);
+      const all = `${FILL}; font: var(--bb-text-title); border-radius: var(--bb-radius-lg)`;
+      const [a, b] = [probe(inner, all), probe(alone, all)];
+      for (const key of ['backgroundColor', 'boxShadow', 'fontFamily', 'borderRadius'] as const)
+        expect(a[key], `${name} ${key}`).toBe(b[key]);
+    }
+    expect(probe(root({ 'data-preset': 'bonbon' }, outer), FILL).boxShadow).toBe(
+      probe(plain, FILL).boxShadow,
+    );
+  });
+
+  it('the shadow follows a line color that the page changes', () => {
+    const host = root({ 'data-depth': 'base', 'style': '--bb-line: rgb(1, 2, 3)' });
+    expect(probe(host, FILL).boxShadow).toContain('rgb(1, 2, 3)');
+  });
+
+  it('reduced motion around a theme stays reduced', () => {
+    const calm = root({ 'data-motion': 'reduced' });
+    const css = probe(
+      root({ 'data-preset': 'sunset' }, calm),
+      'transition-duration: var(--bb-dur)',
+    );
+    expect(toMs(css.transitionDuration)).toBeLessThan(1);
+  });
+
+  it('the soft shadow is blurred and the neon one takes the accent in dark mode', () => {
+    const soft = probe(root({ 'data-theme': 'light', 'data-preset': 'forest' }), FILL);
+    expect(soft.boxShadow).toMatch(/4px 4px 12px 0px$/);
+    const neon = probe(
+      root({ 'data-theme': 'dark', 'data-preset': 'neon', 'data-accent': 'pink' }),
+      FILL,
+    );
+    const pink = presets.presets.find((p) => p.name === 'neon')!.color.pink.dark;
+    expect(neon.boxShadow).toContain(hexToRgb(pink));
   });
 });

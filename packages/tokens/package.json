@@ -37,6 +37,8 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./themes.css": "./dist/themes.css",
+    "./presets.css": "./dist/presets.css",
+    "./presets/*.css": "./dist/presets/*.css",
     "./undefined.css": "./dist/undefined.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./fonts.css": "./dist/fonts.css",

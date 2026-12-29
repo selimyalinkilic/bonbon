@@ -26,6 +26,8 @@ describe('token build', () => {
     for (const f of [
       'tokens.css',
       'themes.css',
+      'presets.css',
+      'presets/ocean.css',
       'undefined.css',
       'index.js',
       'index.d.ts',
@@ -41,7 +43,7 @@ describe('token build', () => {
     assert.match(css, /--bb-dur-base: 0\.42s/);
     assert.match(
       readFileSync(`${out}themes.css`, 'utf8'),
-      /--bb-shadow-rest: var\(--bb-depth\) var\(--bb-depth\) 0 var\(--bb-line\)/,
+      /--bb-shadow-rest: var\(--bb-depth\) var\(--bb-depth\) var\(--bb-shadow-blur\) var\(--bb-shadow-color, var\(--bb-line\)\)/,
     );
   });
 
