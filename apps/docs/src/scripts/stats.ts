@@ -5,7 +5,6 @@
 const ID = 'G-X3LCLSZP86';
 const HOSTS = ['bonbonui.dev', 'www.bonbonui.dev'];
 const KEY = 'bb-stats';
-const MONTHS_13 = 60 * 60 * 24 * 395;
 
 export type Answer = 'yes' | 'no';
 type Global = typeof globalThis & { dataLayer?: unknown[] } & Record<string, unknown>;
@@ -46,7 +45,6 @@ export function start(): void {
   gtag('config', ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    cookie_expires: MONTHS_13,
   });
   const script = document.createElement('script');
   script.async = true;
