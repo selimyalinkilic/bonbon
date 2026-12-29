@@ -63,6 +63,28 @@ export function turkishText(page: string): string[] {
   return text.map((t) => t.trim()).filter((t) => /[ğışĞİŞ]/.test(t));
 }
 
+/** Every page of the docs has one heading and a preview picture that exists. */
+export function headProblems(html: string, exists: (path: string) => boolean): string[] {
+  const problems: string[] = [];
+  // The code to copy sits in attributes; its headings are not on the page.
+  const headings = html.replace(/="[^"]*"/g, '=""').match(/<h1[\s>]/g)?.length ?? 0;
+  if (headings !== 1) problems.push(`${headings} h1 elements`);
+  const image = /property="og:image" content="[^"]*?(share\/[^"]+)"/.exec(html)?.[1];
+  if (!image) problems.push('no og:image');
+  else if (!exists(image)) problems.push(`missing ${image}`);
+  return problems;
+}
+
+function allHeadProblems(): string[] {
+  return readdirSync(dist, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('index.html') && !/(^|\/)(preview|demo)\//.test(file))
+    .map((file) => [file, readFileSync(join(dist, file), 'utf8')] as const)
+    .filter(([, html]) => !html.includes('http-equiv="refresh"'))
+    .flatMap(([file, html]) =>
+      headProblems(html, (p) => existsSync(join(dist, p))).map((p) => `${file}: ${p}`),
+    );
+}
+
 function languageProblems(): string[] {
   return readdirSync(dist, { recursive: true, encoding: 'utf8' })
     .filter((file) => /\.html$|^llms.*\.txt$|^api\.json$/.test(file))
@@ -77,6 +99,7 @@ function main(): void {
     ...pageProblems(elements, (p) => existsSync(join(dist, p))),
     ...skillProblems(readFileSync(skillFile, 'utf8'), elements),
     ...languageProblems(),
+    ...allHeadProblems(),
   ];
   if (problems.length) {
     console.error(`docs verify failed:\n- ${problems.join('\n- ')}`);

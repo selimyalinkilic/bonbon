@@ -1,14 +1,20 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { loadElements } from '../scripts/cem.ts';
 import { grouped, mdx, renderComponentPage, renderTestContractPage } from '../scripts/pages.ts';
-import { skillFrontMatter, skillProblems, turkishText } from '../scripts/verify-pages.ts';
+import {
+  headProblems,
+  skillFrontMatter,
+  skillProblems,
+  turkishText,
+} from '../scripts/verify-pages.ts';
 import { nameOf, parts } from '../src/component-groups.ts';
 import { demos } from '../src/demos/index.ts';
+import { pageTitle, shareImage, shareImages } from '../src/seo.ts';
 import { unknownAttributes } from './attributes.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -70,4 +76,43 @@ test('finds Turkish text on a page, but not in its scripts', () => {
 
 test('the site uses only attributes that the elements have', () => {
   assert.deepEqual(unknownAttributes(resolve(here, '../src')), []);
+});
+
+test('every preview picture exists, and a page takes the most exact one', () => {
+  for (const { name } of shareImages)
+    assert.ok(existsSync(resolve(here, `../public/share/${name}.png`)), name);
+  const picks = {
+    '': 'home',
+    'components/button': 'components',
+    'blocks/hero': 'blocks',
+    templates: 'templates',
+    'templates/store': 'template-store',
+    'getting-started/vue': 'vue',
+    'getting-started/ssr': 'docs',
+    motion: 'docs',
+  };
+  for (const [id, name] of Object.entries(picks)) assert.equal(shareImage(id).name, name, id);
+});
+
+test('page titles say what the page is about', () => {
+  assert.equal(pageTitle('components/button', 'Button'), 'Button web component | bonbonUI');
+  assert.equal(pageTitle('getting-started/react', 'React'), 'React UI components | bonbonUI');
+  assert.equal(pageTitle('getting-started/ssr', 'Server rendering'), 'Server rendering | bonbonUI');
+  assert.equal(pageTitle('', 'bonbonUI: a library'), 'bonbonUI: a library');
+});
+
+test('a page with two headings or without a preview picture is a problem', () => {
+  const image = '<meta property="og:image" content="https://example.com/share/docs.png"/>';
+  assert.deepEqual(
+    headProblems(`${image}<h1>One</h1><p data-code="<h1>Copy</h1>"></p>`, () => true),
+    [],
+  );
+  assert.deepEqual(
+    headProblems('<h1>One</h1><h1 id="two">Two</h1>', () => true),
+    ['2 h1 elements', 'no og:image'],
+  );
+  assert.deepEqual(
+    headProblems(`${image}<h1>One</h1>`, () => false),
+    ['missing share/docs.png'],
+  );
 });

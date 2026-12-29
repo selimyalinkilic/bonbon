@@ -32,6 +32,7 @@
     "size": "turbo run size",
     "site": "tsx tools/scripts/assemble-site.ts",
     "build:site": "turbo run build --filter=@bonbon-ui/docs --filter=@bonbon-ui/playground && pnpm site",
+    "share-images": "tsx tools/scripts/share-images.ts",
     "wrappers": "turbo run wrappers",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
