@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://bonbonui.dev/
+    about: Components, theming and guides for every framework.
+  - name: Report a vulnerability
+    url: https://github.com/sylabhq/bonbonui/security/advisories/new
+    about: Please report security problems privately.
