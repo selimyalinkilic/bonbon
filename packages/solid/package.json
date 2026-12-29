@@ -17,7 +17,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/solid"
   },
-  "homepage": "https://bonbon.sylab.dev/getting-started/solid/",
+  "homepage": "https://bonbonui.dev/getting-started/solid/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "./dist/index.js",

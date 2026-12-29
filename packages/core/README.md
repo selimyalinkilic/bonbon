@@ -45,7 +45,7 @@ Typed wrappers: `@bonbon-ui/react`, `@bonbon-ui/vue`, `@bonbon-ui/svelte`, `@bon
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/)
+- [Documentation](https://bonbonui.dev/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

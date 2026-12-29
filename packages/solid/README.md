@@ -32,7 +32,7 @@ export function Settings() {
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/getting-started/solid/)
+- [Documentation](https://bonbonui.dev/getting-started/solid/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

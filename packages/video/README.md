@@ -14,4 +14,4 @@ import '@bonbon-ui/video'; // <bb-video>
 </bb-video>
 ```
 
-Without script the controls of the browser stay. Documentation: https://bonbon.sylab.dev/video/
+Without script the controls of the browser stay. Documentation: https://bonbonui.dev/video/

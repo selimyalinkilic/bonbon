@@ -18,7 +18,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/editor"
   },
-  "homepage": "https://bonbon.sylab.dev/editor/",
+  "homepage": "https://bonbonui.dev/editor/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

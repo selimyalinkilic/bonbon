@@ -17,7 +17,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/angular"
   },
-  "homepage": "https://bonbon.sylab.dev/getting-started/angular/",
+  "homepage": "https://bonbonui.dev/getting-started/angular/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": false,
   "main": "./dist/index.js",

@@ -8,4 +8,4 @@ import '@bonbon-ui/form-builder/form-view'; // <bb-form-view>, for the page of y
 import { checkAnswers, parseForm } from '@bonbon-ui/form-builder/schema'; // for your server
 ```
 
-Documentation: https://bonbon.sylab.dev/form-builder/
+Documentation: https://bonbonui.dev/form-builder/

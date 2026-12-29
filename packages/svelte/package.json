@@ -17,7 +17,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/svelte"
   },
-  "homepage": "https://bonbon.sylab.dev/getting-started/svelte/",
+  "homepage": "https://bonbonui.dev/getting-started/svelte/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": false,
   "main": "./dist/index.js",

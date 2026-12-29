@@ -17,7 +17,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/create"
   },
-  "homepage": "https://bonbon.sylab.dev/create/",
+  "homepage": "https://bonbonui.dev/create/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "bin": {
     "create-bonbon-ui": "./dist/bin.js"

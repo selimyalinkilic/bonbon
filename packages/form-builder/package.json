@@ -18,7 +18,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/form-builder"
   },
-  "homepage": "https://bonbon.sylab.dev/form-builder/",
+  "homepage": "https://bonbonui.dev/form-builder/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

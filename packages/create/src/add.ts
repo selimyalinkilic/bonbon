@@ -117,6 +117,6 @@ export function add(args: string[], io: Io): number {
   if (kind !== 'html' && positionals.some((slug) => blocks[slug]!.icons))
     io.stdout(`  import 'bonbon-ui/icon/lazy'; once in your app, for the icons\n`);
   if (!has('@bonbon-ui/tokens'))
-    io.stdout('\nThe stylesheets are new here: https://bonbon.sylab.dev/getting-started/\n');
+    io.stdout('\nThe stylesheets are new here: https://bonbonui.dev/getting-started/\n');
   return failed ? 1 : 0;
 }

@@ -26,7 +26,7 @@ npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/svelte
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/getting-started/svelte/)
+- [Documentation](https://bonbonui.dev/getting-started/svelte/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

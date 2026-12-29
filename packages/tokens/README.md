@@ -52,7 +52,7 @@ Open `demo.html` after building to see the tokens in use, including nested theme
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/theming/)
+- [Documentation](https://bonbonui.dev/theming/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

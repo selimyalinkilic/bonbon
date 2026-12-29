@@ -17,4 +17,4 @@ import '@bonbon-ui/hotspots'; // <bb-hotspots> and <bb-hotspot>
 </bb-hotspots>
 ```
 
-`x` and `y` are percent of the picture. Find them by clicking on your own picture: https://bonbon.sylab.dev/hotspots/
+`x` and `y` are percent of the picture. Find them by clicking on your own picture: https://bonbonui.dev/hotspots/

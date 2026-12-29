@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://bonbon.sylab.dev">
+  <a href="https://bonbonui.dev">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/bonbon-dark.png" />
       <img src="assets/bonbon-light.png" alt="Bonbon components: switches, a calendar, a slider, buttons, an alert and chat bubbles" width="920" />
@@ -8,11 +8,11 @@
 </p>
 
 <p align="center">
-  <a href="https://bonbon.sylab.dev"><b>Documentation</b></a> ·
-  <a href="https://bonbon.sylab.dev/components/">Components</a> ·
-  <a href="https://bonbon.sylab.dev/blocks/">Blocks</a> ·
-  <a href="https://bonbon.sylab.dev/templates/">Templates</a> ·
-  <a href="https://bonbon.sylab.dev/themes/">Themes</a>
+  <a href="https://bonbonui.dev"><b>Documentation</b></a> ·
+  <a href="https://bonbonui.dev/components/">Components</a> ·
+  <a href="https://bonbonui.dev/blocks/">Blocks</a> ·
+  <a href="https://bonbonui.dev/templates/">Templates</a> ·
+  <a href="https://bonbonui.dev/themes/">Themes</a>
 </p>
 
 Bonbon is a library of 79 Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
@@ -51,11 +51,11 @@ import 'bonbon-ui/button';
 > [!NOTE]
 > The first release is not on npm yet. Bonbon is in `0.x`: a minor version may contain breaking changes.
 
-Guides for [React](https://bonbon.sylab.dev/getting-started/react/), [Vue](https://bonbon.sylab.dev/getting-started/vue/), [Svelte](https://bonbon.sylab.dev/getting-started/svelte/), [Angular](https://bonbon.sylab.dev/getting-started/angular/) and [Solid](https://bonbon.sylab.dev/getting-started/solid/).
+Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://bonbonui.dev/getting-started/vue/), [Svelte](https://bonbonui.dev/getting-started/svelte/), [Angular](https://bonbonui.dev/getting-started/angular/) and [Solid](https://bonbonui.dev/getting-started/solid/).
 
 ## Templates
 
-| [Landing](https://bonbon.sylab.dev/templates/landing/)           | [Store](https://bonbon.sylab.dev/templates/store/)                 | [Project](https://bonbon.sylab.dev/templates/project/)          |
+| [Landing](https://bonbonui.dev/templates/landing/)               | [Store](https://bonbonui.dev/templates/store/)                     | [Project](https://bonbonui.dev/templates/project/)              |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
 | ![Landing page of a coffee roaster](assets/template-landing.png) | ![Store with filters and product cards](assets/template-store.png) | ![Project board with four columns](assets/template-project.png) |
 

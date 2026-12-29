@@ -15,4 +15,4 @@ import { parseContent } from '@bonbon-ui/editor/schema'; // for the server
 
 The content is JSON, never HTML. **Check it on your server too:** a request can come from anywhere, so call `parseContent()` before you store it.
 
-Built on [ProseMirror](https://prosemirror.net) (MIT). Documentation: https://bonbon.sylab.dev/editor/
+Built on [ProseMirror](https://prosemirror.net) (MIT). Documentation: https://bonbonui.dev/editor/
