@@ -1,7 +1,12 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "stream",
-  "globalDependencies": ["design/tokens.json", "design/icons/**", "tools/codegen/{src,content}/**"],
+  "globalDependencies": [
+    "design/tokens.json",
+    "design/presets.json",
+    "design/icons/**",
+    "tools/codegen/{src,content}/**"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

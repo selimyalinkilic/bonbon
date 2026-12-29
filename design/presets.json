@@ -1,0 +1,323 @@
+{
+  "note": "Ready themes. Each one changes values of tokens.json; what it does not name stays. The pastels keep their meaning in every theme: mint is good, pink is wrong, butter warns, sky informs.",
+  "presets": [
+    {
+      "name": "mono",
+      "label": "Mono",
+      "usage": "Black and white with square corners and calm motion.",
+      "accent": "lilac",
+      "radius": "square",
+      "depth": "base",
+      "motion": "calm",
+      "families": {
+        "display": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "sans": "\"Helvetica Neue\", Helvetica, Arial, sans-serif"
+      },
+      "color": {
+        "bg": {
+          "light": "#f6f6f6",
+          "dark": "#0b0b0b"
+        },
+        "surface": {
+          "light": "#ffffff",
+          "dark": "#1a1a1a"
+        },
+        "ink": {
+          "light": "#111111",
+          "dark": "#f5f5f5"
+        },
+        "ink-2": {
+          "light": "#595959",
+          "dark": "#b0b0b0"
+        },
+        "line": {
+          "light": "#111111",
+          "dark": "#f5f5f5"
+        },
+        "on-pastel": {
+          "light": "#111111",
+          "dark": "#111111"
+        },
+        "lilac": {
+          "light": "#d6d6d6",
+          "dark": "#d6d6d6"
+        },
+        "mint": {
+          "light": "#c9e4d3",
+          "dark": "#c9e4d3"
+        },
+        "peach": {
+          "light": "#ecd9cc",
+          "dark": "#ecd9cc"
+        },
+        "sky": {
+          "light": "#cddfee",
+          "dark": "#cddfee"
+        },
+        "butter": {
+          "light": "#f1e6b8",
+          "dark": "#f1e6b8"
+        },
+        "pink": {
+          "light": "#f3ccd2",
+          "dark": "#f3ccd2"
+        }
+      }
+    },
+    {
+      "name": "forest",
+      "label": "Forest",
+      "usage": "Green and cream, headings with serifs and a soft shadow.",
+      "accent": "mint",
+      "radius": "soft",
+      "depth": "base",
+      "motion": "soft",
+      "shadow": {
+        "blur": "12px",
+        "light": "#1f2e2547",
+        "dark": "#00000099"
+      },
+      "families": {
+        "display": "Georgia, \"Times New Roman\", serif"
+      },
+      "color": {
+        "bg": {
+          "light": "#f4f1e6",
+          "dark": "#141c17"
+        },
+        "surface": {
+          "light": "#fffdf6",
+          "dark": "#1f2b23"
+        },
+        "ink": {
+          "light": "#1f2e25",
+          "dark": "#ecf2e6"
+        },
+        "ink-2": {
+          "light": "#51625a",
+          "dark": "#adbfae"
+        },
+        "line": {
+          "light": "#1f2e25",
+          "dark": "#ecf2e6"
+        },
+        "on-pastel": {
+          "light": "#1f2e25",
+          "dark": "#1f2e25"
+        },
+        "lilac": {
+          "light": "#d3c8e6",
+          "dark": "#d3c8e6"
+        },
+        "mint": {
+          "light": "#a8d5a2",
+          "dark": "#a8d5a2"
+        },
+        "peach": {
+          "light": "#f0c4a0",
+          "dark": "#f0c4a0"
+        },
+        "sky": {
+          "light": "#b5d6dc",
+          "dark": "#b5d6dc"
+        },
+        "butter": {
+          "light": "#eed98a",
+          "dark": "#eed98a"
+        },
+        "pink": {
+          "light": "#efb8b0",
+          "dark": "#efb8b0"
+        }
+      }
+    },
+    {
+      "name": "ocean",
+      "label": "Ocean",
+      "usage": "Navy and turquoise with the font of the system.",
+      "accent": "sky",
+      "radius": "soft",
+      "depth": "base",
+      "motion": "mechanical",
+      "families": {
+        "display": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "sans": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "color": {
+        "bg": {
+          "light": "#ecf6fa",
+          "dark": "#0b1730"
+        },
+        "surface": {
+          "light": "#ffffff",
+          "dark": "#14264d"
+        },
+        "ink": {
+          "light": "#10244a",
+          "dark": "#e6f2ff"
+        },
+        "ink-2": {
+          "light": "#4a5f82",
+          "dark": "#a9bddc"
+        },
+        "line": {
+          "light": "#10244a",
+          "dark": "#e6f2ff"
+        },
+        "on-pastel": {
+          "light": "#10244a",
+          "dark": "#10244a"
+        },
+        "lilac": {
+          "light": "#c3c9ff",
+          "dark": "#c3c9ff"
+        },
+        "mint": {
+          "light": "#a6ebc9",
+          "dark": "#a6ebc9"
+        },
+        "peach": {
+          "light": "#ffc9b0",
+          "dark": "#ffc9b0"
+        },
+        "sky": {
+          "light": "#7fdbe6",
+          "dark": "#7fdbe6"
+        },
+        "butter": {
+          "light": "#ffe394",
+          "dark": "#ffe394"
+        },
+        "pink": {
+          "light": "#ffb9cc",
+          "dark": "#ffb9cc"
+        }
+      }
+    },
+    {
+      "name": "sunset",
+      "label": "Sunset",
+      "usage": "Coral and orange, round corners and a deep shadow.",
+      "accent": "peach",
+      "radius": "round",
+      "depth": "deep",
+      "motion": "soft",
+      "color": {
+        "bg": {
+          "light": "#fff3ec",
+          "dark": "#2a1420"
+        },
+        "surface": {
+          "light": "#ffffff",
+          "dark": "#3d1f2e"
+        },
+        "ink": {
+          "light": "#43182b",
+          "dark": "#ffeae0"
+        },
+        "ink-2": {
+          "light": "#80505c",
+          "dark": "#dfb4b2"
+        },
+        "line": {
+          "light": "#43182b",
+          "dark": "#ffeae0"
+        },
+        "on-pastel": {
+          "light": "#43182b",
+          "dark": "#43182b"
+        },
+        "lilac": {
+          "light": "#dcb8f5",
+          "dark": "#dcb8f5"
+        },
+        "mint": {
+          "light": "#b5e3c0",
+          "dark": "#b5e3c0"
+        },
+        "peach": {
+          "light": "#ffab85",
+          "dark": "#ffab85"
+        },
+        "sky": {
+          "light": "#b9d5f7",
+          "dark": "#b9d5f7"
+        },
+        "butter": {
+          "light": "#ffd073",
+          "dark": "#ffd073"
+        },
+        "pink": {
+          "light": "#ff9fb2",
+          "dark": "#ff9fb2"
+        }
+      }
+    },
+    {
+      "name": "neon",
+      "label": "Neon",
+      "usage": "Loud colors and monospaced headings; in dark mode the shadow takes the accent color.",
+      "accent": "butter",
+      "radius": "soft",
+      "depth": "base",
+      "motion": "mechanical",
+      "shadow": {
+        "light": "line",
+        "dark": "accent"
+      },
+      "families": {
+        "display": "\"JetBrains Mono\", ui-monospace, Menlo, monospace"
+      },
+      "color": {
+        "bg": {
+          "light": "#f4f4ff",
+          "dark": "#0a0a12"
+        },
+        "surface": {
+          "light": "#ffffff",
+          "dark": "#171722"
+        },
+        "ink": {
+          "light": "#12121c",
+          "dark": "#f4f4ff"
+        },
+        "ink-2": {
+          "light": "#55556b",
+          "dark": "#acacc6"
+        },
+        "line": {
+          "light": "#12121c",
+          "dark": "#f4f4ff"
+        },
+        "on-pastel": {
+          "light": "#12121c",
+          "dark": "#12121c"
+        },
+        "lilac": {
+          "light": "#b799ff",
+          "dark": "#b799ff"
+        },
+        "mint": {
+          "light": "#3dffa2",
+          "dark": "#3dffa2"
+        },
+        "peach": {
+          "light": "#ff9d4d",
+          "dark": "#ff9d4d"
+        },
+        "sky": {
+          "light": "#4de1ff",
+          "dark": "#4de1ff"
+        },
+        "butter": {
+          "light": "#dcff3d",
+          "dark": "#dcff3d"
+        },
+        "pink": {
+          "light": "#ff7ac8",
+          "dark": "#ff7ac8"
+        }
+      }
+    }
+  ]
+}

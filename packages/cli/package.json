@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Command line for bonbonUI: sets a project up, copies component source, changes the theme and checks the setup.",
   "keywords": [
     "bonbonui",

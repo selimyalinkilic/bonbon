@@ -63,6 +63,7 @@ export default defineConfig({
           label: 'Theming',
           items: [
             { slug: 'theming', label: 'Overview' },
+            { slug: 'theming/presets' },
             { slug: 'theming/dark-mode' },
             { slug: 'theming/accents' },
             { slug: 'theming/shape' },

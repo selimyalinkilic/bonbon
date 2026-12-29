@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design tokens of bonbonUI: CSS variables, light and dark themes, accents, a Tailwind v4 mapping and TypeScript types.",
   "keywords": [
     "bonbonui",
@@ -37,6 +37,8 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./themes.css": "./dist/themes.css",
+    "./presets.css": "./dist/presets.css",
+    "./presets/*.css": "./dist/presets/*.css",
     "./undefined.css": "./dist/undefined.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./fonts.css": "./dist/fonts.css",

@@ -1,5 +1,9 @@
+import { presets } from '../../../../design/presets.json';
+
 /** The choices of the theme builder, the code they give and the address that holds them. */
 export interface Theme {
+  /** Ready theme; the other choices start with its values. */
+  preset: string;
   theme: string;
   accent: string;
   /** Own accent color as `#rrggbb`; it wins over `accent`. */
@@ -9,15 +13,28 @@ export interface Theme {
   motion: string;
 }
 
-export const defaults: Theme = {
+const plain: Theme = {
+  preset: 'bonbon',
   theme: 'system',
   accent: 'lilac',
   own: '',
   radius: 'soft',
   depth: 'base',
-  motion: 'soft',
+  motion: 'mechanical',
+};
+export const ready = [
+  { name: 'bonbon', label: 'Bonbon', usage: 'Pastels, dark borders and hard shadows.' },
+  ...presets,
+];
+/** What a ready theme starts with. */
+export const defaultsOf = (name: string): Theme => {
+  const found = presets.find((one) => one.name === name);
+  if (!found) return plain;
+  const { accent, radius, depth, motion } = found;
+  return { ...plain, preset: name, accent, radius, depth, motion };
 };
 const allowed: Record<Exclude<keyof Theme, 'own'>, string[]> = {
+  preset: ready.map(({ name }) => name),
   theme: ['system', 'light', 'dark'],
   accent: ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink'],
   radius: ['square', 'soft', 'round'],
@@ -29,7 +46,7 @@ const keys = Object.keys(allowed) as (keyof typeof allowed)[];
 /** Only known words and a color come out of an address; anything else is the default. */
 export const fromQuery = (query: string): Theme => {
   const params = new URLSearchParams(query);
-  const theme = { ...defaults };
+  const theme = { ...defaultsOf(params.get('preset') ?? '') };
   for (const key of keys) {
     const value = params.get(key);
     if (value && allowed[key].includes(value)) theme[key] = value;
@@ -40,7 +57,11 @@ export const fromQuery = (query: string): Theme => {
 };
 
 const changed = (theme: Theme) =>
-  keys.filter((key) => theme[key] !== defaults[key] && !(key === 'accent' && theme.own));
+  keys.filter((key) =>
+    key === 'preset'
+      ? theme.preset !== plain.preset
+      : theme[key] !== defaultsOf(theme.preset)[key] && !(key === 'accent' && theme.own),
+  );
 
 export const toQuery = (theme: Theme): string => {
   const params = new URLSearchParams(changed(theme).map((key) => [key, theme[key]]));
@@ -60,9 +81,10 @@ const contrast = (a: string, b: string): number => {
   return (high + 0.05) / (low + 0.05);
 };
 
-/** Text on a color: the dark ink of the pastels or white, whichever reads better. */
-export const inkOn = (color: string): { color: string; contrast: number } => {
-  const [dark, white] = [contrast(color, '#2b2640'), contrast(color, '#ffffff')];
+/** Text on a color: the dark ink of the theme's pastels or white, whichever reads better. */
+export const inkOn = (color: string, preset: string): { color: string; contrast: number } => {
+  const ink = presets.find((one) => one.name === preset)?.color['on-pastel'].light ?? '#2b2640';
+  const [dark, white] = [contrast(color, ink), contrast(color, '#ffffff')];
   return dark >= white
     ? { color: 'var(--bb-on-pastel)', contrast: dark }
     : { color: 'white', contrast: white };
@@ -70,14 +92,18 @@ export const inkOn = (color: string): { color: string; contrast: number } => {
 
 export const codeOf = (theme: Theme): string => {
   const attributes = changed(theme).map((key) => ` data-${key}="${theme[key]}"`);
-  const html = `<html${attributes.join('')}>`;
+  const file =
+    theme.preset === plain.preset
+      ? ''
+      : `import '@bonbonui/tokens/presets/${theme.preset}.css';\n\n`;
+  const html = `${file}<html${attributes.join('')}>`;
   if (!theme.own) return html;
   return `${html}
 
 <style>
   :root {
     --bb-accent: ${theme.own};
-    --bb-on-accent: ${inkOn(theme.own).color};
+    --bb-on-accent: ${inkOn(theme.own, theme.preset).color};
   }
 </style>`;
 };

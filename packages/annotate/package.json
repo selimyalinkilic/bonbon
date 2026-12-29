@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/annotate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Image annotation as a Web Component: arrows, boxes, a pen, text, numbers and hidden parts on a picture or screenshot.",
   "keywords": [
     "bonbonui",

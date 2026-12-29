@@ -1,6 +1,6 @@
 {
   "name": "bonbonui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "79 accessible Web Components with dark mode, spring motion and server rendering, for plain HTML, React, Vue, Svelte, Angular and Solid.",
   "keywords": [
     "bonbonui",

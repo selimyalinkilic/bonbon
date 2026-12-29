@@ -39,6 +39,7 @@ Per framework:
 - Accents: `data-accent` on an ancestor, or the `accent` attribute on one element. Values and meaning: lilac (default), mint (positive), sky (info), butter (warning), pink (error), peach (warm).
 - Motion character: `data-motion="soft|calm|reduced"` (none is mechanical). Reduced motion keeps meaning (short fades) and drops travel.
 - Shape: `data-radius="square|soft|round"`, `data-depth="flat|low|base|deep"`.
+- Ready themes: import `@bonbonui/tokens/presets/<name>.css` and set `data-preset="mono|forest|ocean|sunset|neon"` on the page or a part of it. The other attributes win over it.
 - Tune a single component with its `--bb-<component>-*` custom properties or documented `::part()` names. Override tokens on any selector; never edit component CSS.
 - No flash of the wrong theme: with no stored preference nothing flashes (pure CSS). With a stored preference, inline `themeInitScript` from `bonbonui/theme-init` in `<head>` before CSS (it reads `localStorage['bb-theme']` and sets `data-theme` on the root). Add `<meta name="color-scheme" content="light dark">`.
 - Fonts are never fetched by the library: opt in with `@bonbonui/tokens/fonts.css` or your own `<link>`.
