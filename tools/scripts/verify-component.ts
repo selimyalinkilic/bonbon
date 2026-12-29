@@ -1,6 +1,6 @@
 /**
  * Definition-of-done check for one component (PLAN section 11.5), as far as it can run without a
- * browser:  pnpm -F bonbon-ui verify:component <name>   (run after `pnpm -F bonbon-ui build`)
+ * browser:  pnpm -F bonbonui verify:component <name>   (run after `pnpm -F bonbonui build`)
  *
  * Checks: file set, token-only styles, ESLint with zero warnings, CEM entry and rules, SSR
  * smoke (Declarative Shadow DOM), gzip size budget, privacy guard. Stories/axe and unit tests

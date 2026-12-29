@@ -12,7 +12,7 @@ import {
   BbInput,
   BbOption,
   BbSelect,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 interface Task {
   id: number;

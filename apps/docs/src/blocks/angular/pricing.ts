@@ -6,7 +6,7 @@ import {
   BbSegment,
   BbSegmented,
   BbSegmentedValueAccessor,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 import { FormsModule } from '@angular/forms';
 
 const plans = [

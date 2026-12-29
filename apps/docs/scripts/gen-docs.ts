@@ -30,7 +30,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docsRoot = resolve(here, '..');
 const repoRoot = resolve(docsRoot, '..', '..');
 const docsDir = join(docsRoot, 'src/content/docs');
-const skillFile = join(repoRoot, 'packages/core/skills/bonbon-ui/SKILL.md');
+const skillFile = join(repoRoot, 'packages/core/skills/bonbonui/SKILL.md');
 
 async function loadA11y(dir: string): Promise<A11y | undefined> {
   const file = join(repoRoot, 'packages/core/src/components', dir, `${dir}.a11y.ts`);
@@ -92,7 +92,7 @@ async function main(): Promise<void> {
   if (check) {
     if (formattedSkill !== skill)
       throw new Error(
-        'The consumer skill generated sections are stale: run pnpm -F @bonbon-ui/docs gen',
+        'The consumer skill generated sections are stale: run pnpm -F @bonbonui/docs gen',
       );
     console.log('docs gen: skill is current');
     return;

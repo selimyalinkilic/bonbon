@@ -16,7 +16,7 @@ import {
   BbList,
   BbListItem,
   BbTextarea,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 interface Message {
   text: string;

@@ -1,9 +1,9 @@
-# @bonbon-ui/lightbox
+# @bonbonui/lightbox
 
-Pictures and videos that open large over the page, in the look of `bonbon-ui`: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.
+Pictures and videos that open large over the page, in the look of `bonbonui`: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.
 
 ```js
-import '@bonbon-ui/lightbox'; // <bb-lightbox>
+import '@bonbonui/lightbox'; // <bb-lightbox>
 ```
 
 ```html

@@ -1,12 +1,12 @@
 /** How each field looks; the form and the preview in the builder draw it with the same code. */
-import 'bonbon-ui/checkbox';
-import 'bonbon-ui/date-picker';
-import 'bonbon-ui/field-group';
-import 'bonbon-ui/input';
-import 'bonbon-ui/number-field';
-import 'bonbon-ui/radio';
-import 'bonbon-ui/select';
-import 'bonbon-ui/textarea';
+import 'bonbonui/checkbox';
+import 'bonbonui/date-picker';
+import 'bonbonui/field-group';
+import 'bonbonui/input';
+import 'bonbonui/number-field';
+import 'bonbonui/radio';
+import 'bonbonui/select';
+import 'bonbonui/textarea';
 import { html, nothing, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 

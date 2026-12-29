@@ -8,7 +8,7 @@ import {
   BbList,
   BbListItem,
   BbTextarea,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { nextTick, ref, useTemplateRef } from 'vue';
 
 interface Message {

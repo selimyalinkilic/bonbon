@@ -93,7 +93,7 @@ export function add(args: string[], io: Io): number {
   for (const name of [...Object.keys(files), ...pictures.map(([name]) => name)])
     io.stdout(`Wrote ${name}\n`);
 
-  const wanted = ['bonbon-ui', '@bonbon-ui/tokens', ...packagesOf(Object.values(files).join('\n'))];
+  const wanted = ['bonbonui', '@bonbonui/tokens', ...packagesOf(Object.values(files).join('\n'))];
   const missing = [...new Set(wanted)].filter((name) => !has(name));
   const manager = managerOf(manifest.packageManager, io.cwd, io.env);
   let failed = false;
@@ -115,8 +115,8 @@ export function add(args: string[], io: Io): number {
     else io.stdout(`  import { ${Name} } from '${from}/${slug}';\n`);
   }
   if (kind !== 'html' && positionals.some((slug) => blocks[slug]!.icons))
-    io.stdout(`  import 'bonbon-ui/icon/lazy'; once in your app, for the icons\n`);
-  if (!has('@bonbon-ui/tokens'))
+    io.stdout(`  import 'bonbonui/icon/lazy'; once in your app, for the icons\n`);
+  if (!has('@bonbonui/tokens'))
     io.stdout('\nThe stylesheets are new here: https://bonbonui.dev/getting-started/\n');
   return failed ? 1 : 0;
 }

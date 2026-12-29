@@ -47,16 +47,16 @@ export function withCss(kind: Kit, slug: string, code: string): string {
 /** The imports for a page without a framework: the elements it uses and nothing else. */
 export function elementImports(item: Item): string {
   return [
-    ...item.elements.map((name) => `import 'bonbon-ui/${name}';\n`),
-    ...(item.icons ? [`import 'bonbon-ui/icon/lazy';\n`] : []),
+    ...item.elements.map((name) => `import 'bonbonui/${name}';\n`),
+    ...(item.icons ? [`import 'bonbonui/icon/lazy';\n`] : []),
   ].join('');
 }
 
 /** `toast` from its own path: the whole library would come with it otherwise. */
 export const ownPaths = (js: string): string =>
-  js.replace(/import \{ toast \} from 'bonbon-ui';/, `import { toast } from 'bonbon-ui/toast';`);
+  js.replace(/import \{ toast \} from 'bonbonui';/, `import { toast } from 'bonbonui/toast';`);
 
-const wrapper = /^@bonbon-ui\/(?:react|vue|svelte|angular|solid)$/;
+const wrapper = /^@bonbonui\/(?:react|vue|svelte|angular|solid)$/;
 
 /** The packages code imports from. */
 export function packagesOf(code: string): string[] {
@@ -67,8 +67,8 @@ export function packagesOf(code: string): string[] {
     const parts = path!.split('/');
     const name = parts.slice(0, path!.startsWith('@') ? 2 : 1).join('/');
     found.add(name);
-    // `@bonbon-ui/react/charts` is a cover for `@bonbon-ui/charts`.
-    if (wrapper.test(name) && parts[2]) found.add(`@bonbon-ui/${parts[2]}`);
+    // `@bonbonui/react/charts` is a cover for `@bonbonui/charts`.
+    if (wrapper.test(name) && parts[2]) found.add(`@bonbonui/${parts[2]}`);
   }
   return [...found].sort();
 }

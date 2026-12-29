@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/cropper",
-  "version": "0.0.0",
+  "name": "@bonbonui/cropper",
+  "version": "0.1.0",
   "description": "Cut out a part of a picture: drag, zoom, turn and flip, then take the result as a file.",
   "keywords": [
     "bonbon",
@@ -50,7 +50,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

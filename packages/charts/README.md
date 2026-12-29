@@ -1,10 +1,10 @@
-# @bonbon-ui/charts
+# @bonbonui/charts
 
-Charts in the look of `bonbon-ui`: bars, lines, donuts and sparklines. They read a table that you write, or data that you set.
+Charts in the look of `bonbonui`: bars, lines, donuts and sparklines. They read a table that you write, or data that you set.
 
 ```js
-import '@bonbon-ui/charts'; // all four
-import '@bonbon-ui/charts/sparkline'; // one of them
+import '@bonbonui/charts'; // all four
+import '@bonbonui/charts/sparkline'; // one of them
 ```
 
 ```html

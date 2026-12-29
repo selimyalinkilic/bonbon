@@ -11,13 +11,13 @@
     Sticker,
     Textarea,
     TimePicker,
-  } from '@bonbon-ui/svelte';
-  import type { BbCelebrate } from 'bonbon-ui/celebrate';
-  import type { BbDatePicker } from 'bonbon-ui/date-picker';
-  import type { BbEmptyState } from 'bonbon-ui/empty-state';
-  import type { BbInput } from 'bonbon-ui/input';
-  import type { BbTextarea } from 'bonbon-ui/textarea';
-  import type { BbTimePicker } from 'bonbon-ui/time-picker';
+  } from '@bonbonui/svelte';
+  import type { BbCelebrate } from 'bonbonui/celebrate';
+  import type { BbDatePicker } from 'bonbonui/date-picker';
+  import type { BbEmptyState } from 'bonbonui/empty-state';
+  import type { BbInput } from 'bonbonui/input';
+  import type { BbTextarea } from 'bonbonui/textarea';
+  import type { BbTimePicker } from 'bonbonui/time-picker';
   import { tick } from 'svelte';
 
   // Today as 2027-06-01; `sv` writes a day like this.

@@ -4,13 +4,13 @@ description: 'The bonbon command line for setup, adding components and theming.'
 ---
 
 ```bash
-npx @bonbon-ui/cli init
+npx @bonbonui/cli init
 ```
 
-The package is `@bonbon-ui/cli`; `bonbon` on npm is an unrelated package. Install it as a dev dependency to use the short `bonbon` command shown below:
+The package is `@bonbonui/cli`; `bonbon` on npm is an unrelated package. Install it as a dev dependency to use the short `bonbon` command shown below:
 
 ```bash
-npm install -D @bonbon-ui/cli
+npm install -D @bonbonui/cli
 ```
 
 Run it in the root of an existing project. Every command accepts `--cwd <dir>` to work in another directory, `-v` for the version and `-h` for help. Run `bonbon <command> --help` for one command's options.
@@ -28,12 +28,12 @@ Run it in the root of an existing project. Every command accepts `--cwd <dir>` t
 bonbon init
 ```
 
-| Option           | Effect                                                                   |
-| ---------------- | ------------------------------------------------------------------------ |
-| `--skip-install` | Does not run the package manager; only writes files.                     |
-| `--no-wrapper`   | Does not install the framework wrapper (`@bonbon-ui/react`, `vue`, ...). |
-| `--fonts`        | Also imports the optional font CSS and installs the font packages.       |
-| `--force`        | Overwrites an existing `bonbon.theme.css`.                               |
+| Option           | Effect                                                                  |
+| ---------------- | ----------------------------------------------------------------------- |
+| `--skip-install` | Does not run the package manager; only writes files.                    |
+| `--no-wrapper`   | Does not install the framework wrapper (`@bonbonui/react`, `vue`, ...). |
+| `--fonts`        | Also imports the optional font CSS and installs the font packages.      |
+| `--force`        | Overwrites an existing `bonbon.theme.css`.                              |
 
 ## add
 

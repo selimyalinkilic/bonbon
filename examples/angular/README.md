@@ -1,12 +1,12 @@
 # Angular example
 
-bonbonUI in an Angular 22 app with the typed `@bonbon-ui/angular` wrappers. The settings page uses 15
+bonbonUI in an Angular 22 app with the typed `@bonbonui/angular` wrappers. The settings page uses 15
 elements with a toast and dialog flow, `[(ngModel)]` on the form elements, signal inputs, and a cookie
 theme. It is rendered on the server per request and hydrated in the browser.
 
 ```bash
-pnpm --filter @bonbon-ui/example-angular dev      # development (ng serve)
-pnpm --filter @bonbon-ui/example-angular test     # ng build, then the server HTML + browser smoke test
+pnpm --filter @bonbonui/example-angular dev      # development (ng serve)
+pnpm --filter @bonbonui/example-angular test     # ng build, then the server HTML + browser smoke test
 node examples/angular/dist/server/server.mjs      # run the built server (PORT, HOST)
 ```
 
@@ -14,7 +14,7 @@ node examples/angular/dist/server/server.mjs      # run the built server (PORT, 
 light DOM (no Declarative Shadow DOM) and they upgrade in the browser once the client loads.
 `undefined.css` (`:not(:defined)` size placeholders, imported in `src/styles.css`) reserves their size
 until then, so nothing shifts. Full DSD server rendering is available in the Next example and with
-`bonbon-ui/ssr` on Node and Astro.
+`bonbonui/ssr` on Node and Astro.
 
 What to look at:
 

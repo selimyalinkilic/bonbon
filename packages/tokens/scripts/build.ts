@@ -442,12 +442,10 @@ export function build(
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const written = build(process.env['BONBON_TOKENS_FILE']);
-    console.log(
-      `@bonbon-ui/tokens: wrote ${written.length} files to dist/ (${written.join(', ')})`,
-    );
+    console.log(`@bonbonui/tokens: wrote ${written.length} files to dist/ (${written.join(', ')})`);
   } catch (error) {
     if (error instanceof TokenError) {
-      console.error(`@bonbon-ui/tokens build failed: ${error.message}`);
+      console.error(`@bonbonui/tokens build failed: ${error.message}`);
       process.exit(1);
     }
     throw error;

@@ -1,4 +1,4 @@
-import { define } from 'bonbon-ui/internal';
+import { define } from 'bonbonui/internal';
 
 import { BbRichText } from './class.js';
 

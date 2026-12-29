@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/storybook",
+  "name": "@bonbonui/storybook",
   "version": "0.0.0",
   "private": true,
   "description": "Storybook app for Bonbon.",
@@ -22,8 +22,8 @@
     "lit": "catalog:"
   },
   "devDependencies": {
-    "@bonbon-ui/icons": "workspace:*",
-    "@bonbon-ui/tokens": "workspace:*",
+    "@bonbonui/icons": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
     "@playwright/test": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
@@ -31,7 +31,7 @@
     "@storybook/web-components-vite": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@wc-toolkit/storybook-helpers": "catalog:",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

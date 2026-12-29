@@ -59,9 +59,8 @@ interface RawCem {
 
 export function cemPath(): string {
   const require = createRequire(import.meta.url);
-  const path = require.resolve('bonbon-ui/custom-elements.json');
-  if (!existsSync(path))
-    throw new Error('Custom Elements Manifest missing: build bonbon-ui first.');
+  const path = require.resolve('bonbonui/custom-elements.json');
+  if (!existsSync(path)) throw new Error('Custom Elements Manifest missing: build bonbonui first.');
   return path;
 }
 

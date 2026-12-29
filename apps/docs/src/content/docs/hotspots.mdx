@@ -6,16 +6,16 @@ description: 'Points on a picture that open a small box: shop the look, a tour o
 import HotspotsDemo from '../../components/HotspotsDemo.astro';
 import HotspotsTry from '../../components/HotspotsTry.astro';
 
-`@bonbon-ui/hotspots` is a package of its own, so apps without it do not load it. Press a point:
+`@bonbonui/hotspots` is a package of its own, so apps without it do not load it. Press a point:
 
 <HotspotsDemo name="room" />
 
 ```sh
-npm install @bonbon-ui/hotspots bonbon-ui
+npm install @bonbonui/hotspots bonbonui
 ```
 
 ```js
-import '@bonbon-ui/hotspots'; // <bb-hotspots> and <bb-hotspot>
+import '@bonbonui/hotspots'; // <bb-hotspots> and <bb-hotspot>
 ```
 
 `x` and `y` are percent of the picture, so a point stays on its thing when the picture gets smaller. At the very edge it moves in a little, to stay whole. The [Shop the look](/blocks/look/) block is a whole section made with it.
@@ -82,13 +82,13 @@ The colors follow the accent.
 
 ## Frameworks
 
-| Package              | Import                                                                      |
-| -------------------- | --------------------------------------------------------------------------- |
-| `@bonbon-ui/react`   | `import { Hotspot, Hotspots } from '@bonbon-ui/react/hotspots'`             |
-| `@bonbon-ui/vue`     | `import { BbHotspot, BbHotspots } from '@bonbon-ui/vue/hotspots'`           |
-| `@bonbon-ui/svelte`  | `import { Hotspot, Hotspots } from '@bonbon-ui/svelte/hotspots'`            |
-| `@bonbon-ui/angular` | `import { BONBON_HOTSPOTS } from '@bonbon-ui/angular/hotspots'`             |
-| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/hotspots'` for the types of the tags |
+| Package             | Import                                                                     |
+| ------------------- | -------------------------------------------------------------------------- |
+| `@bonbonui/react`   | `import { Hotspot, Hotspots } from '@bonbonui/react/hotspots'`             |
+| `@bonbonui/vue`     | `import { BbHotspot, BbHotspots } from '@bonbonui/vue/hotspots'`           |
+| `@bonbonui/svelte`  | `import { Hotspot, Hotspots } from '@bonbonui/svelte/hotspots'`            |
+| `@bonbonui/angular` | `import { BONBON_HOTSPOTS } from '@bonbonui/angular/hotspots'`             |
+| `@bonbonui/solid`   | `import type {} from '@bonbonui/solid/hotspots'` for the types of the tags |
 
 ## Keyboard
 

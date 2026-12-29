@@ -9,8 +9,8 @@
     Segment,
     Segmented,
     Textarea,
-  } from '@bonbon-ui/svelte';
-  import type { BbDialog } from 'bonbon-ui/dialog';
+  } from '@bonbonui/svelte';
+  import type { BbDialog } from 'bonbonui/dialog';
 
   interface Review {
     name: string;

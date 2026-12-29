@@ -62,7 +62,7 @@ const SCRIPTS: Record<Framework, Record<string, string>> = {
 };
 
 const TOKENS = ['fonts', 'tokens', 'themes', 'undefined'].map(
-  (file) => `@bonbon-ui/tokens/${file}.css`,
+  (file) => `@bonbonui/tokens/${file}.css`,
 );
 
 const BASE_CSS = `body {
@@ -118,7 +118,7 @@ export default defineConfig({ plugins: [${name.replace(/[{} ]/g, '')}()] });
 function frame(kind: Kit, slug: string, name: string): Record<string, string> {
   const Page = pascal(slug);
   const css = `${TOKENS.map((file) => `import '${file}';\n`).join('')}import './style.css';\n`;
-  const icons = `import 'bonbon-ui/icon/lazy';\n`;
+  const icons = `import 'bonbonui/icon/lazy';\n`;
   const head = `${css}\n${icons}`;
   switch (kind) {
     case 'react':
@@ -265,7 +265,7 @@ ${run('dev')}
 Add a ready block, such as the price table:
 
 \`\`\`sh
-npx @bonbon-ui/create add pricing
+npx @bonbonui/create add pricing
 \`\`\`
 `;
 }
@@ -317,8 +317,8 @@ export function projectFiles(registry: Registry, plan: Plan): Record<string, str
     .map(([, text]) => text)
     .join('\n');
   const dependencies = new Set([
-    'bonbon-ui',
-    '@bonbon-ui/tokens',
+    'bonbonui',
+    '@bonbonui/tokens',
     ...FONTS,
     ...needs.dependencies,
     ...packagesOf(code),

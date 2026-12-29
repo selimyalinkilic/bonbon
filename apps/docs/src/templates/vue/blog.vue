@@ -16,7 +16,7 @@ import {
   BbSegment,
   BbSegmented,
   BbTextarea,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, nextTick, ref, shallowRef, useTemplateRef, watch } from 'vue';
 
 interface Story {

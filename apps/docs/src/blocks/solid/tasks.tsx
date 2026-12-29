@@ -1,14 +1,14 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/avatar';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/board';
-import 'bonbon-ui/button';
-import 'bonbon-ui/checkbox';
-import 'bonbon-ui/dialog';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/input';
-import 'bonbon-ui/select';
-import type { BbDialog } from 'bonbon-ui/dialog';
+import '@bonbonui/solid';
+import 'bonbonui/avatar';
+import 'bonbonui/badge';
+import 'bonbonui/board';
+import 'bonbonui/button';
+import 'bonbonui/checkbox';
+import 'bonbonui/dialog';
+import 'bonbonui/icon';
+import 'bonbonui/input';
+import 'bonbonui/select';
+import type { BbDialog } from 'bonbonui/dialog';
 import { For, Show, createSignal } from 'solid-js';
 
 interface Task {

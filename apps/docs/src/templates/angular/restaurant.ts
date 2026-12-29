@@ -10,8 +10,8 @@ import {
   BbTab,
   BbTabPanel,
   BbTabs,
-} from '@bonbon-ui/angular';
-import { BbLightbox } from '@bonbon-ui/angular/lightbox';
+} from '@bonbonui/angular';
+import { BbLightbox } from '@bonbonui/angular/lightbox';
 
 import { Reservation } from '../../blocks/angular/reservation';
 
@@ -237,7 +237,9 @@ const signOf = (now: Date) => {
               <a href="mailto:table@example.com">table@example.com</a>
             </address>
             <table>
-              <caption>Opening hours</caption>
+              <caption>
+                Opening hours
+              </caption>
               <tbody>
                 @for (one of week; track one.day) {
                   <tr [attr.data-today]="one === today ? '' : undefined">

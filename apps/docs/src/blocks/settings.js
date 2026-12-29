@@ -1,4 +1,4 @@
-import { toast } from 'bonbon-ui';
+import { toast } from 'bonbonui';
 
 const settings = document.querySelector('.settings form');
 

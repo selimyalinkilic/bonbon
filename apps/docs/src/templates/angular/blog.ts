@@ -25,7 +25,7 @@ import {
   BbSegment,
   BbSegmented,
   BbTextarea,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 interface Story {
   id: string;

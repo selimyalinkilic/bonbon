@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/lightbox",
-  "version": "0.0.0",
+  "name": "@bonbonui/lightbox",
+  "version": "0.1.0",
   "description": "Pictures and videos that open large over the page: slideshow, zoom, thumbnails, full screen.",
   "keywords": [
     "bonbon",
@@ -50,7 +50,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

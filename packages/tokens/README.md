@@ -1,11 +1,11 @@
-# @bonbon-ui/tokens
+# @bonbonui/tokens
 
-Design tokens for [Bonbon](https://www.npmjs.com/package/bonbon-ui): CSS variables, themes and TypeScript types. Colors use `light-dark()`, so dark mode follows the system unless you set `data-theme`.
+Design tokens for [Bonbon](https://www.npmjs.com/package/bonbonui): CSS variables, themes and TypeScript types. Colors use `light-dark()`, so dark mode follows the system unless you set `data-theme`.
 
 ## Install
 
 ```sh
-npm install @bonbon-ui/tokens
+npm install @bonbonui/tokens
 ```
 
 ## Outputs
@@ -24,20 +24,20 @@ npm install @bonbon-ui/tokens
 ## Use
 
 ```html
-<link rel="stylesheet" href="@bonbon-ui/tokens/tokens.css" />
-<link rel="stylesheet" href="@bonbon-ui/tokens/themes.css" />
+<link rel="stylesheet" href="@bonbonui/tokens/tokens.css" />
+<link rel="stylesheet" href="@bonbonui/tokens/themes.css" />
 <div data-theme="dark" data-accent="mint" data-motion="soft">...</div>
 ```
 
 ```ts
-import { tokens, cssVar, type Accent } from '@bonbon-ui/tokens';
+import { tokens, cssVar, type Accent } from '@bonbonui/tokens';
 ```
 
 `data-theme` works on any ancestor and flips only its subtree. Without it the OS decides. `data-motion="reduced"` is also applied by `prefers-reduced-motion`.
 
 ## Development
 
-`design/tokens.json` in the repository is the single source of truth; `pnpm -F @bonbon-ui/tokens build` turns it into `dist/`.
+`design/tokens.json` in the repository is the single source of truth; `pnpm -F @bonbonui/tokens build` turns it into `dist/`.
 
 - `build`: validates `tokens.json` against `schema/tokens.schema.json` (unknown or missing keys fail) and writes `dist/`. Set `BONBON_TOKENS_FILE` to build another file.
 - `contrast`: checks every documented pairing in both themes and prints the table. Exits 1 on a failure. Pairs marked WARN are advisory (see below).

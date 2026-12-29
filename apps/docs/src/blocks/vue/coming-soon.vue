@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbBadge, BbButton, BbCountdown, BbInput } from '@bonbon-ui/vue';
+import { BbBadge, BbButton, BbCountdown, BbInput } from '@bonbonui/vue';
 import { ref } from 'vue';
 
 // Your own day here, with its time zone: '2027-06-01T09:00:00Z'.

@@ -1,6 +1,6 @@
-import 'bonbon-ui/button';
-import { BonbonElement, emit, HostLabelMixin, toNumber } from 'bonbon-ui/internal';
-import 'bonbon-ui/slider';
+import 'bonbonui/button';
+import { BonbonElement, emit, HostLabelMixin, toNumber } from 'bonbonui/internal';
+import 'bonbonui/slider';
 import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';

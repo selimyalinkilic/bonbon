@@ -1,6 +1,6 @@
 /*
- * Global motion classes for light-DOM use (pairs with @bonbon-ui/tokens tokens.css + themes.css).
- * The same primitives exist as Lit fragments in `bonbon-ui/motion`.
+ * Global motion classes for light-DOM use (pairs with @bonbonui/tokens tokens.css + themes.css).
+ * The same primitives exist as Lit fragments in `bonbonui/motion`.
  */
 @layer bonbon.base {
   /* Decorative loops run once under reduced motion (attribute or OS setting). */

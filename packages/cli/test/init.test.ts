@@ -12,13 +12,13 @@ describe('bonbon init', () => {
       const r = bonbon(p.dir, 'init', '--skip-install');
       assert.equal(r.code, 0, r.err);
       assert.deepEqual(r.exec, [], 'no package manager call with --skip-install');
-      assert.match(r.out, /npm install bonbon-ui @bonbon-ui\/tokens @bonbon-ui\/vue/);
+      assert.match(r.out, /npm install bonbonui @bonbonui\/tokens @bonbonui\/vue/);
 
       const entry = readFileSync(join(p.dir, 'src/main.ts'), 'utf8');
       for (const line of [
-        "import '@bonbon-ui/tokens/tokens.css';",
-        "import '@bonbon-ui/tokens/themes.css';",
-        "import '@bonbon-ui/tokens/undefined.css';",
+        "import '@bonbonui/tokens/tokens.css';",
+        "import '@bonbonui/tokens/themes.css';",
+        "import '@bonbonui/tokens/undefined.css';",
         "import './bonbon.theme.css';",
       ]) {
         assert.ok(entry.includes(line), `entry has ${line}`);
@@ -64,7 +64,7 @@ describe('bonbon init', () => {
       const r = bonbon(p.dir, 'init');
       assert.equal(r.code, 0, r.err);
       assert.deepEqual(r.exec, [
-        ['pnpm', ['add', 'bonbon-ui', '@bonbon-ui/tokens', '@bonbon-ui/react']],
+        ['pnpm', ['add', 'bonbonui', '@bonbonui/tokens', '@bonbonui/react']],
       ]);
     } finally {
       p.cleanup();
@@ -85,7 +85,7 @@ describe('bonbon init', () => {
       const r = bonbon(p.dir, 'init', '--skip-install');
       assert.equal(r.code, 0, r.err);
       const entry = readFileSync(join(p.dir, 'src/main.ts'), 'utf8');
-      assert.ok(entry.startsWith("import 'bonbon-ui/ssr/hydrate-support';"), entry);
+      assert.ok(entry.startsWith("import 'bonbonui/ssr/hydrate-support';"), entry);
     } finally {
       p.cleanup();
     }

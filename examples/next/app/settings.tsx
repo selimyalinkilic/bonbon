@@ -16,8 +16,8 @@ import {
   Tabs,
   ThemeToggle,
   ToastRegion,
-} from '@bonbon-ui/react';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import { toast } from 'bonbonui/toast';
 import { useState } from 'react';
 
 export function Settings() {

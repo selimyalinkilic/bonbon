@@ -1,13 +1,13 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/indicator';
-import 'bonbon-ui/sidebar';
-import 'bonbon-ui/stat';
-import 'bonbon-ui/table';
-import 'bonbon-ui/timeline';
-import type { BbSidebar } from 'bonbon-ui/sidebar';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/icon';
+import 'bonbonui/indicator';
+import 'bonbonui/sidebar';
+import 'bonbonui/stat';
+import 'bonbonui/table';
+import 'bonbonui/timeline';
+import type { BbSidebar } from 'bonbonui/sidebar';
 
 const columns = [
   { key: 'who', label: 'Customer', sortable: true },

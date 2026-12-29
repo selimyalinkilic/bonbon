@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { BbButton, BbInput } from '@bonbon-ui/angular';
+import { BbButton, BbInput } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-newsletter',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbBadge, BbButton, BbIcon, BbQrCode } from '@bonbon-ui/vue';
+import { BbBadge, BbButton, BbIcon, BbQrCode } from '@bonbonui/vue';
 
 withDefaults(
   defineProps<{

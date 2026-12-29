@@ -44,7 +44,7 @@ function entries(group: unknown, prefix = ''): TokenEntry[] {
   );
 }
 
-/** Reads the `tokens` export of @bonbon-ui/tokens, or returns undefined when it is not built. */
+/** Reads the `tokens` export of @bonbonui/tokens, or returns undefined when it is not built. */
 export function loadTokens(): TokenSet | undefined {
   const mod = Object.values(modules)[0];
   if (!isRecord(mod) || !isRecord(mod['tokens'])) return undefined;

@@ -8,9 +8,9 @@ import {
   Tab,
   TabPanel,
   Tabs,
-} from '@bonbon-ui/react';
-import { Lightbox } from '@bonbon-ui/react/lightbox';
-import type { BbSwitch } from 'bonbon-ui/switch';
+} from '@bonbonui/react';
+import { Lightbox } from '@bonbonui/react/lightbox';
+import type { BbSwitch } from 'bonbonui/switch';
 import { useRef, useState } from 'react';
 
 import { Reservation, type ReservationHandle } from '../../blocks/react/reservation';

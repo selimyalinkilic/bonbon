@@ -21,14 +21,14 @@ import {
   Timeline,
   TimelineItem,
   ToastRegion,
-} from '@bonbon-ui/react';
-import { BarChart, Sparkline } from '@bonbon-ui/react/charts';
-import type { BbDrawer } from 'bonbon-ui/drawer';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSegmented } from 'bonbon-ui/segmented';
-import type { BbSidebar } from 'bonbon-ui/sidebar';
-import type { BbTable, TableColumn } from 'bonbon-ui/table';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import { BarChart, Sparkline } from '@bonbonui/react/charts';
+import type { BbDrawer } from 'bonbonui/drawer';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSegmented } from 'bonbonui/segmented';
+import type { BbSidebar } from 'bonbonui/sidebar';
+import type { BbTable, TableColumn } from 'bonbonui/table';
+import { toast } from 'bonbonui/toast';
 import { useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 

@@ -97,14 +97,14 @@ export function planEject(reg: Registry, requested: string[], prefix?: string): 
           .replace(/\.js$/, '.ts');
         return `${kw}${gap}${quote}${relativeSpec(dest, destOf(target))}${quote}`;
       }
-      const icon = /^@bonbon-ui\/icons\/icons\/(.+)\.js$/.exec(spec)?.[1];
+      const icon = /^@bonbonui\/icons\/icons\/(.+)\.js$/.exec(spec)?.[1];
       if (icon !== undefined) {
         if (reg.icons[icon] !== undefined) {
           iconsToCopy.add(icon);
           return `${kw}${gap}${quote}${relativeSpec(dest, `${SHARED_DIR}/icons/${icon}.ts`)}${quote}`;
         }
         warnings.push(
-          `Icon "${icon}" could not be copied; it is still imported from @bonbon-ui/icons.`,
+          `Icon "${icon}" could not be copied; it is still imported from @bonbonui/icons.`,
         );
       }
       return whole;

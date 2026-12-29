@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/annotate",
-  "version": "0.0.0",
+  "name": "@bonbonui/annotate",
+  "version": "0.1.0",
   "description": "Mark up a picture: arrows, boxes, pen, text, numbers and hidden parts, then take the result as a file.",
   "keywords": [
     "bonbon",
@@ -49,7 +49,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

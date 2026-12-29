@@ -12,7 +12,7 @@ import {
   BbInput,
   BbOption,
   BbSelect,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, ref, useTemplateRef } from 'vue';
 
 interface Task {

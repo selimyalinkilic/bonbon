@@ -1,20 +1,20 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/avatar';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/chat-bubble';
-import 'bonbon-ui/empty-state';
-import 'bonbon-ui/footer';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/input';
-import 'bonbon-ui/navbar';
-import 'bonbon-ui/progress';
-import 'bonbon-ui/scrollspy';
-import 'bonbon-ui/segmented';
-import 'bonbon-ui/textarea';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+import '@bonbonui/solid';
+import 'bonbonui/avatar';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/chat-bubble';
+import 'bonbonui/empty-state';
+import 'bonbonui/footer';
+import 'bonbonui/icon';
+import 'bonbonui/input';
+import 'bonbonui/navbar';
+import 'bonbonui/progress';
+import 'bonbonui/scrollspy';
+import 'bonbonui/segmented';
+import 'bonbonui/textarea';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { For, Show, createMemo, createSignal, flush, onSettled } from 'solid-js';
 
 interface Story {

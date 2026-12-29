@@ -1,4 +1,4 @@
-/** E2E tests for `@bonbon-ui/video` on the playground fixture page `/pages/video.html`. */
+/** E2E tests for `@bonbonui/video` on the playground fixture page `/pages/video.html`. */
 import { test, type Page } from '@playwright/test';
 
 import { expect, setMotion, video } from '../../packages/testing/src/main.js';

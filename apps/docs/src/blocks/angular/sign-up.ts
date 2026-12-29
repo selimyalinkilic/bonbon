@@ -7,7 +7,7 @@ import {
   BbPasswordInput,
   BbTimeline,
   BbTimelineItem,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 @Component({
   selector: 'app-sign-up',

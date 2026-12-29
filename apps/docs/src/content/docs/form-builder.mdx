@@ -5,14 +5,14 @@ description: 'People put a form together by clicking and dragging; you store it 
 
 import FormBuilderTry from '../../components/FormBuilderTry.astro';
 
-`@bonbon-ui/form-builder` has two elements: `bb-form-builder` for the person who makes the form and `bb-form-view` for the people who fill it in. The page of your visitors only needs the second one.
+`@bonbonui/form-builder` has two elements: `bb-form-builder` for the person who makes the form and `bb-form-view` for the people who fill it in. The page of your visitors only needs the second one.
 
 Change the form in the upper box. The lower one is what your visitors get.
 
 <FormBuilderTry />
 
 ```sh
-npm install @bonbon-ui/form-builder bonbon-ui
+npm install @bonbonui/form-builder bonbonui
 ```
 
 ## Make a form
@@ -22,7 +22,7 @@ npm install @bonbon-ui/form-builder bonbon-ui
 ```
 
 ```js
-import '@bonbon-ui/form-builder';
+import '@bonbonui/form-builder';
 
 builder.value = await load(); // JSON text, or empty
 builder.addEventListener('change', () => save(builder.value));
@@ -37,7 +37,7 @@ It is a form control as well: with a `name` the JSON is sent with the `form` aro
 ```
 
 ```js
-import '@bonbon-ui/form-builder/form-view';
+import '@bonbonui/form-builder/form-view';
 
 view.addEventListener('bb-submit', async (event) => {
   view.busy = true;
@@ -53,7 +53,7 @@ view.addEventListener('bb-submit', async (event) => {
 A browser can send anything, so check again with the same rules. This file needs neither a browser nor Lit.
 
 ```js
-import { checkAnswers, parseForm } from '@bonbon-ui/form-builder/schema';
+import { checkAnswers, parseForm } from '@bonbonui/form-builder/schema';
 
 const form = parseForm(stored);
 const { answers, problems } = checkAnswers(form, await request.json());
@@ -104,13 +104,13 @@ What is not part of a form is left out when stored JSON is read, and texts are n
 
 ## Frameworks
 
-| Package              | Import                                                                          |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `@bonbon-ui/react`   | `import { FormBuilder, FormView } from '@bonbon-ui/react/form-builder'`         |
-| `@bonbon-ui/vue`     | `import { BbFormBuilder, BbFormView } from '@bonbon-ui/vue/form-builder'`       |
-| `@bonbon-ui/svelte`  | `import { FormBuilder, FormView } from '@bonbon-ui/svelte/form-builder'`        |
-| `@bonbon-ui/angular` | `import { BONBON_FORM_BUILDER } from '@bonbon-ui/angular/form-builder'`         |
-| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/form-builder'` for the types of the tags |
+| Package             | Import                                                                         |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `@bonbonui/react`   | `import { FormBuilder, FormView } from '@bonbonui/react/form-builder'`         |
+| `@bonbonui/vue`     | `import { BbFormBuilder, BbFormView } from '@bonbonui/vue/form-builder'`       |
+| `@bonbonui/svelte`  | `import { FormBuilder, FormView } from '@bonbonui/svelte/form-builder'`        |
+| `@bonbonui/angular` | `import { BONBON_FORM_BUILDER } from '@bonbonui/angular/form-builder'`         |
+| `@bonbonui/solid`   | `import type {} from '@bonbonui/solid/form-builder'` for the types of the tags |
 
 ## Keyboard
 

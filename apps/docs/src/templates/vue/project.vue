@@ -20,8 +20,8 @@ import {
   BbSidebarItem,
   BbTextarea,
   BbToastRegion,
-} from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 interface Person {

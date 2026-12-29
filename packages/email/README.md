@@ -1,17 +1,17 @@
-# @bonbon-ui/email
+# @bonbonui/email
 
-Email-safe components, six templates and a renderer in the [Bonbon](https://www.npmjs.com/package/bonbon-ui) style. Tables and inline styles only: no SVG, no CSS variables, no scripts. For Node 24.
+Email-safe components, six templates and a renderer in the [Bonbon](https://www.npmjs.com/package/bonbonui) style. Tables and inline styles only: no SVG, no CSS variables, no scripts. For Node 24.
 
 ## Install
 
 ```sh
-npm install @bonbon-ui/email
+npm install @bonbonui/email
 ```
 
 ## Use
 
 ```ts
-import { renderEmail, welcome } from '@bonbon-ui/email';
+import { renderEmail, welcome } from '@bonbonui/email';
 
 const { html, text, warnings } = renderEmail(
   welcome,

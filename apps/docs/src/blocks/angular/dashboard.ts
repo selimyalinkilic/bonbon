@@ -11,7 +11,7 @@ import {
   BbTable,
   BbTimeline,
   BbTimelineItem,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 const columns = [
   { key: 'who', label: 'Customer', sortable: true },

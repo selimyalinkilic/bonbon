@@ -19,7 +19,7 @@ import {
   BbSegmented,
   BbSelect,
   BbSticker,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 import Checkout from '../../blocks/vue/checkout.vue';

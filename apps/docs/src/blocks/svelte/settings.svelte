@@ -8,8 +8,8 @@
     List,
     ListItem,
     Switch,
-  } from '@bonbon-ui/svelte';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import { toast } from 'bonbonui/toast';
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();

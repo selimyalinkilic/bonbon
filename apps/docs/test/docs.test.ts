@@ -19,7 +19,7 @@ import { unknownAttributes } from './attributes.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const skill = readFileSync(
-  resolve(here, '../../../packages/core/skills/bonbon-ui/SKILL.md'),
+  resolve(here, '../../../packages/core/skills/bonbonui/SKILL.md'),
   'utf8',
 );
 
@@ -64,7 +64,7 @@ test('the test contract page lists every element and state', () => {
 
 test('the consumer skill has valid front matter and covers every tag and state', () => {
   const fm = skillFrontMatter(skill);
-  assert.equal(fm?.name, 'bonbon-ui');
+  assert.equal(fm?.name, 'bonbonui');
   assert.match(fm?.description ?? '', /^Use when building UI with the Bonbon component library/);
   assert.deepEqual(skillProblems(skill, loadElements()), []);
 });

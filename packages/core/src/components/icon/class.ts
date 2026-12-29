@@ -1,6 +1,6 @@
 import { html, isServer, type PropertyValues, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import type { IconName } from '@bonbon-ui/icons/types';
+import type { IconName } from '@bonbonui/icons/types';
 
 import { BonbonElement } from '../../internal/base.js';
 import { emit } from '../../internal/events.js';
@@ -30,7 +30,7 @@ const isSprite = (result: TemplateResult): boolean =>
   result.strings[0]?.startsWith('<use') ?? false;
 
 /**
- * A line icon from `@bonbon-ui/icons`, drawn in `currentColor`. Decorative unless `label` is set.
+ * A line icon from `@bonbonui/icons`, drawn in `currentColor`. Decorative unless `label` is set.
  *
  * @tag bb-icon
  * @summary Line icon with optional draw, flip, shake, spin, pop and press animations.

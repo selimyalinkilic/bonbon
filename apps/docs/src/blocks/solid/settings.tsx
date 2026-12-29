@@ -1,12 +1,12 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/alert';
-import 'bonbon-ui/button';
-import 'bonbon-ui/country-select';
-import 'bonbon-ui/field-group';
-import 'bonbon-ui/input';
-import 'bonbon-ui/list';
-import 'bonbon-ui/switch';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import 'bonbonui/alert';
+import 'bonbonui/button';
+import 'bonbonui/country-select';
+import 'bonbonui/field-group';
+import 'bonbonui/input';
+import 'bonbonui/list';
+import 'bonbonui/switch';
+import { toast } from 'bonbonui/toast';
 
 export function Settings() {
   const submit = (event: SubmitEvent) => {

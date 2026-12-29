@@ -22,15 +22,15 @@
     Timeline,
     TimelineItem,
     ToastRegion,
-  } from '@bonbon-ui/svelte';
-  import { BarChart, Sparkline } from '@bonbon-ui/svelte/charts';
-  import 'bonbon-ui/badge';
-  import 'bonbon-ui/button';
-  import type { BbDrawer } from 'bonbon-ui/drawer';
-  import type { BbInput } from 'bonbon-ui/input';
-  import type { BbSidebar } from 'bonbon-ui/sidebar';
-  import type { BbTable, TableColumn } from 'bonbon-ui/table';
-  import { toast } from 'bonbon-ui/toast';
+  } from '@bonbonui/svelte';
+  import { BarChart, Sparkline } from '@bonbonui/svelte/charts';
+  import 'bonbonui/badge';
+  import 'bonbonui/button';
+  import type { BbDrawer } from 'bonbonui/drawer';
+  import type { BbInput } from 'bonbonui/input';
+  import type { BbSidebar } from 'bonbonui/sidebar';
+  import type { BbTable, TableColumn } from 'bonbonui/table';
+  import { toast } from 'bonbonui/toast';
   import { tick } from 'svelte';
 
   import Settings from '../../blocks/svelte/settings.svelte';

@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/testing",
-  "version": "0.0.0",
+  "name": "@bonbonui/testing",
+  "version": "0.1.0",
   "description": "Playwright helpers and matchers for the Bonbon test contract.",
   "keywords": [
     "bonbon",
@@ -44,7 +44,7 @@
     "@playwright/test": "catalog:"
   },
   "devDependencies": {
-    "@bonbon-ui/playground": "workspace:*",
+    "@bonbonui/playground": "workspace:*",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "tsx": "catalog:",

@@ -31,12 +31,12 @@ import {
   BbTimeline,
   BbTimelineItem,
   BbToastRegion,
-} from '@bonbon-ui/angular';
-import { BbBarChart, BbSparkline } from '@bonbon-ui/angular/charts';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import type { TableColumn } from 'bonbon-ui/table';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { BbBarChart, BbSparkline } from '@bonbonui/angular/charts';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import type { TableColumn } from 'bonbonui/table';
+import { toast } from 'bonbonui/toast';
 
 import { Settings } from '../../blocks/angular/settings';
 

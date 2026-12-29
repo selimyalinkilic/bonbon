@@ -53,7 +53,7 @@ export function emitTarget(target: Target, elements: ElementModel[], extra?: Ext
           : target === 'angular'
             ? emitAngular(elements, extra && `BONBON_${extra.toUpperCase().replaceAll('-', '_')}`)
             : emitSolid(elements);
-  // Every framework package ships the data-state types for @bonbon-ui/testing users.
+  // Every framework package ships the data-state types for @bonbonui/testing users.
   files.set('states.ts', emitStates(elements));
   return files;
 }

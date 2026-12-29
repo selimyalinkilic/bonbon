@@ -1,4 +1,4 @@
-import { BonbonElement, emit, isRtl, uniqueId } from 'bonbon-ui/internal';
+import { BonbonElement, emit, isRtl, uniqueId } from 'bonbonui/internal';
 import {
   html,
   isServer,

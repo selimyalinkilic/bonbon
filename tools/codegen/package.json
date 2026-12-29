@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/codegen",
+  "name": "@bonbonui/codegen",
   "version": "0.0.0",
   "private": true,
   "description": "Wrapper codegen: reads the Custom Elements Manifest and emits framework wrappers, IDE data and docs stubs.",

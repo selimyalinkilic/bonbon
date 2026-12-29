@@ -1,13 +1,13 @@
-import '@bonbon-ui/solid';
-import '@bonbon-ui/solid/lightbox';
-import '@bonbon-ui/lightbox';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/footer';
-import 'bonbon-ui/navbar';
-import 'bonbon-ui/switch';
-import 'bonbon-ui/tabs';
-import type { BbSwitch } from 'bonbon-ui/switch';
+import '@bonbonui/solid';
+import '@bonbonui/solid/lightbox';
+import '@bonbonui/lightbox';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/footer';
+import 'bonbonui/navbar';
+import 'bonbonui/switch';
+import 'bonbonui/tabs';
+import type { BbSwitch } from 'bonbonui/switch';
 import { For, Show, createSignal } from 'solid-js';
 
 import { Reservation, type Booking } from '../../blocks/solid/reservation';

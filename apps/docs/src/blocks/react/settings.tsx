@@ -7,8 +7,8 @@ import {
   List,
   ListItem,
   Switch,
-} from '@bonbon-ui/react';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import { toast } from 'bonbonui/toast';
 import type { FormEvent } from 'react';
 
 export function Settings() {

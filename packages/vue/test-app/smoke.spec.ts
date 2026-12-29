@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('@bonbon-ui/vue smoke', () => {
+test.describe('@bonbonui/vue smoke', () => {
   test('<BbButton @click> runs the handler', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('btn').click();

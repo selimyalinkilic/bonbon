@@ -7,9 +7,9 @@ import { frameworks, loadRegistry } from './registry.js';
 
 const HELP = `Start a project with bonbonUI, or add a ready block to one.
 
-  npm create @bonbon-ui [folder]          asks what you want and makes the project
-  npx @bonbon-ui/create add <block...>    puts blocks into the project you are in
-  npx @bonbon-ui/create list              shows all templates and blocks
+  npm create @bonbonui [folder]          asks what you want and makes the project
+  npx @bonbonui/create add <block...>    puts blocks into the project you are in
+  npx @bonbonui/create list              shows all templates and blocks
 
 To make a project without questions (with npm, put -- before the options):
   -f, --framework <name>  ${frameworks.join(', ')}

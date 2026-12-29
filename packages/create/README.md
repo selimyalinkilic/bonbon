@@ -1,24 +1,24 @@
-# @bonbon-ui/create
+# @bonbonui/create
 
-Starts a project with [bonbonUI](https://www.npmjs.com/package/bonbon-ui) and adds ready blocks to one that is there. Requires Node 24.
+Starts a project with [bonbonUI](https://www.npmjs.com/package/bonbonui) and adds ready blocks to one that is there. Requires Node 24.
 
 ## Start a project
 
 ```sh
-npm create @bonbon-ui
+npm create @bonbonui
 ```
 
 It asks for a name, a framework (none, React, Vue, Svelte, Angular, Solid), a template and an accent color. Without questions:
 
 ```sh
-npm create @bonbon-ui my-shop -- --framework html --template store --accent mint
+npm create @bonbonui my-shop -- --framework html --template store --accent mint
 ```
 
 ## Add a block
 
 ```sh
-npx @bonbon-ui/create add pricing
-npx @bonbon-ui/create list
+npx @bonbonui/create add pricing
+npx @bonbonui/create list
 ```
 
 The component and its stylesheet go to `src/blocks`, for the framework in your `package.json`.

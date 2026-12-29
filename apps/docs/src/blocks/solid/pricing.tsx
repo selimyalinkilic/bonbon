@@ -1,9 +1,9 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/segmented';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/segmented';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { For, Show, createSignal } from 'solid-js';
 
 const plans = [

@@ -1,5 +1,5 @@
-import '@bonbon-ui/hotspots';
-import { toast } from 'bonbon-ui';
+import '@bonbonui/hotspots';
+import { toast } from 'bonbonui';
 
 document.querySelector('.look').addEventListener('click', (event) => {
   const button = event.target.closest('bb-button');

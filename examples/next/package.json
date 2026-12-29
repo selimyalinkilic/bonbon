@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/example-next",
+  "name": "@bonbonui/example-next",
   "version": "0.0.0",
   "private": true,
   "description": "Next.js App Router example: server-rendered bonbonUI with Declarative Shadow DOM and a cookie theme.",
@@ -12,11 +12,11 @@
     "test": "next build && node --import tsx --test \"tests/*.test.ts\""
   },
   "dependencies": {
-    "@bonbon-ui/react": "workspace:*",
-    "@bonbon-ui/tokens": "workspace:*",
+    "@bonbonui/react": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
     "@lit-labs/nextjs": "catalog:",
     "@lit-labs/ssr-react": "catalog:",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "next": "~15.5.29",
     "react": "catalog:",
     "react-dom": "~19.3.0"

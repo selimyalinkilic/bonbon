@@ -7,7 +7,7 @@
     PhoneInput,
     Step,
     Stepper,
-  } from '@bonbon-ui/svelte';
+  } from '@bonbonui/svelte';
 
   interface Props {
     /** What is to pay, in dollars. */

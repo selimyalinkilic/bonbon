@@ -29,7 +29,7 @@ import {
   BbSegment,
   BbSegmented,
   BbSticker,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 import { Ticket } from '../../blocks/angular/ticket';
 
@@ -251,12 +251,7 @@ const part = () => Math.random().toString(36).slice(2, 6).toUpperCase();
           <div #done class="fest-done" tabindex="-1" [hidden]="!bought()">
             <bb-celebrate #party><h2>Here is your ticket</h2></bb-celebrate>
             @if (bought(); as one) {
-              <app-ticket
-                [kind]="one.kind"
-                [when]="date"
-                [owner]="one.owner"
-                [code]="one.code"
-              />
+              <app-ticket [kind]="one.kind" [when]="date" [owner]="one.owner" [code]="one.code" />
             }
             <bb-button variant="ghost" size="sm" (click)="again()">Get another one</bb-button>
           </div>

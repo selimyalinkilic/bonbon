@@ -1,7 +1,7 @@
-import { Button, FileDrop, Icon, List, ListItem, Menu, MenuItem, Progress } from '@bonbon-ui/react';
-import type { BbFileDrop } from 'bonbon-ui/file-drop';
-import type { BbList } from 'bonbon-ui/list';
-import { toast } from 'bonbon-ui/toast';
+import { Button, FileDrop, Icon, List, ListItem, Menu, MenuItem, Progress } from '@bonbonui/react';
+import type { BbFileDrop } from 'bonbonui/file-drop';
+import type { BbList } from 'bonbonui/list';
+import { toast } from 'bonbonui/toast';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 

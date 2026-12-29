@@ -1,9 +1,9 @@
-# @bonbon-ui/hotspots
+# @bonbonui/hotspots
 
-Points on a picture that open a small box, in the look of `bonbon-ui`: shop the look, a tour of a product, a map.
+Points on a picture that open a small box, in the look of `bonbonui`: shop the look, a tour of a product, a map.
 
 ```js
-import '@bonbon-ui/hotspots'; // <bb-hotspots> and <bb-hotspot>
+import '@bonbonui/hotspots'; // <bb-hotspots> and <bb-hotspot>
 ```
 
 ```html

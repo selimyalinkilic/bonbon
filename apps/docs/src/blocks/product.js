@@ -1,5 +1,5 @@
-import '@bonbon-ui/lightbox';
-import { toast } from 'bonbon-ui';
+import '@bonbonui/lightbox';
+import { toast } from 'bonbonui';
 
 const product = document.querySelector('.product form');
 const prices = { 250: 10, 500: 18, 1000: 32 };

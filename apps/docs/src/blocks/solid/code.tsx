@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/pin-input';
-import type { BbPinInput } from 'bonbon-ui/pin-input';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/pin-input';
+import type { BbPinInput } from 'bonbonui/pin-input';
 import { createSignal, onSettled } from 'solid-js';
 
 export function Code() {

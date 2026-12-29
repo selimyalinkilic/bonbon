@@ -1,4 +1,4 @@
-import { Badge, Button, Checkbox, Signature } from '@bonbon-ui/react';
+import { Badge, Button, Checkbox, Signature } from '@bonbonui/react';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 

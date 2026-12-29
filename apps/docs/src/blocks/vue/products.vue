@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { BbBadge, BbButton, BbCard } from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+import { BbBadge, BbButton, BbCard } from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 
 const goods = [
   {

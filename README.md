@@ -27,21 +27,21 @@ Bonbon is a library of 79 Web Components with pastel fills, dark borders and har
 A new project, with a template and your framework:
 
 ```sh
-npm create @bonbon-ui
+npm create @bonbonui
 ```
 
 In a project you have:
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens
+npm install bonbonui @bonbonui/tokens
 ```
 
 ```js
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
 
-import 'bonbon-ui/button';
+import 'bonbonui/button';
 ```
 
 ```html
@@ -49,7 +49,7 @@ import 'bonbon-ui/button';
 ```
 
 > [!NOTE]
-> The first release is not on npm yet. Bonbon is in `0.x`: a minor version may contain breaking changes.
+> Bonbon is in `0.x`: a minor version may contain breaking changes.
 
 Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://bonbonui.dev/getting-started/vue/), [Svelte](https://bonbonui.dev/getting-started/svelte/), [Angular](https://bonbonui.dev/getting-started/angular/) and [Solid](https://bonbonui.dev/getting-started/solid/).
 
@@ -63,29 +63,29 @@ Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://b
 
 **Core**
 
-| Package                                | What it is               |
-| -------------------------------------- | ------------------------ |
-| [`bonbon-ui`](packages/core)           | The elements             |
-| [`@bonbon-ui/tokens`](packages/tokens) | CSS variables and themes |
-| [`@bonbon-ui/icons`](packages/icons)   | Line icons               |
+| Package                               | What it is               |
+| ------------------------------------- | ------------------------ |
+| [`bonbonui`](packages/core)           | The elements             |
+| [`@bonbonui/tokens`](packages/tokens) | CSS variables and themes |
+| [`@bonbonui/icons`](packages/icons)   | Line icons               |
 
-**Frameworks**, with types: [`@bonbon-ui/react`](packages/react), [`@bonbon-ui/vue`](packages/vue), [`@bonbon-ui/svelte`](packages/svelte), [`@bonbon-ui/angular`](packages/angular), [`@bonbon-ui/solid`](packages/solid)
+**Frameworks**, with types: [`@bonbonui/react`](packages/react), [`@bonbonui/vue`](packages/vue), [`@bonbonui/svelte`](packages/svelte), [`@bonbonui/angular`](packages/angular), [`@bonbonui/solid`](packages/solid)
 
 **Add when you need it**
 
-| Package                                            | What it is                                             |
-| -------------------------------------------------- | ------------------------------------------------------ |
-| [`@bonbon-ui/editor`](packages/editor)             | Rich text editor and viewer; JSON content, no raw HTML |
-| [`@bonbon-ui/charts`](packages/charts)             | Bar, line, donut and spark charts                      |
-| [`@bonbon-ui/lightbox`](packages/lightbox)         | Pictures and videos large over the page                |
-| [`@bonbon-ui/video`](packages/video)               | Video player around your own video element             |
-| [`@bonbon-ui/cropper`](packages/cropper)           | Cuts out a part of a picture                           |
-| [`@bonbon-ui/annotate`](packages/annotate)         | Arrows, text and hidden parts on a picture             |
-| [`@bonbon-ui/hotspots`](packages/hotspots)         | Points on a picture that open a small box              |
-| [`@bonbon-ui/form-builder`](packages/form-builder) | People build a form; you show it and check the answers |
-| [`@bonbon-ui/email`](packages/email)               | Email components, templates and a renderer             |
+| Package                                           | What it is                                             |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| [`@bonbonui/editor`](packages/editor)             | Rich text editor and viewer; JSON content, no raw HTML |
+| [`@bonbonui/charts`](packages/charts)             | Bar, line, donut and spark charts                      |
+| [`@bonbonui/lightbox`](packages/lightbox)         | Pictures and videos large over the page                |
+| [`@bonbonui/video`](packages/video)               | Video player around your own video element             |
+| [`@bonbonui/cropper`](packages/cropper)           | Cuts out a part of a picture                           |
+| [`@bonbonui/annotate`](packages/annotate)         | Arrows, text and hidden parts on a picture             |
+| [`@bonbonui/hotspots`](packages/hotspots)         | Points on a picture that open a small box              |
+| [`@bonbonui/form-builder`](packages/form-builder) | People build a form; you show it and check the answers |
+| [`@bonbonui/email`](packages/email)               | Email components, templates and a renderer             |
 
-**Tools**: [`@bonbon-ui/testing`](packages/testing) (Playwright helpers), [`@bonbon-ui/create`](packages/create) (new projects and blocks), [`@bonbon-ui/cli`](packages/cli) (setup, eject, theme and doctor)
+**Tools**: [`@bonbonui/testing`](packages/testing) (Playwright helpers), [`@bonbonui/create`](packages/create) (new projects and blocks), [`@bonbonui/cli`](packages/cli) (setup, eject, theme and doctor)
 
 ## Development
 

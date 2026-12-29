@@ -22,10 +22,10 @@ committed hash is stale); until then the SSR page reports a `script-src` violati
 
 ```ts
 import express from 'express';
-import { renderToString } from 'bonbon-ui/ssr';
-import { contentSecurityPolicy, styleHashes, themeInitScriptHash } from 'bonbon-ui/ssr/csp';
-import { themeInitScript } from 'bonbon-ui/theme-init';
-import 'bonbon-ui/button';
+import { renderToString } from 'bonbonui/ssr';
+import { contentSecurityPolicy, styleHashes, themeInitScriptHash } from 'bonbonui/ssr/csp';
+import { themeInitScript } from 'bonbonui/theme-init';
+import 'bonbonui/button';
 
 const app = express();
 app.get('/', async (_req, res) => {
@@ -49,7 +49,7 @@ static part:
 
 ```js
 // next.config.js
-import { themeInitScriptHash } from 'bonbon-ui/ssr/csp';
+import { themeInitScriptHash } from 'bonbonui/ssr/csp';
 
 const csp = [
   "default-src 'self'",

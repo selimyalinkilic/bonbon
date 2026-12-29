@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, Card, Segment, Segmented } from '@bonbon-ui/svelte';
+  import { Badge, Button, Card, Segment, Segmented } from '@bonbonui/svelte';
 
   const plans = [
     {

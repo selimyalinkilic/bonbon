@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/angular",
-  "version": "0.0.0",
+  "name": "@bonbonui/angular",
+  "version": "0.1.0",
   "description": "Angular wrappers for Bonbon (generated from the Custom Elements Manifest).",
   "keywords": [
     "bonbon",
@@ -79,15 +79,15 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
-    "bonbon-ui": "workspace:*"
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
+    "bonbonui": "workspace:*"
   },
   "devDependencies": {
     "@angular/common": "~22.3.0",
@@ -96,43 +96,43 @@
     "@angular/core": "catalog:",
     "@angular/forms": "~22.3.0",
     "@angular/platform-browser": "~22.3.0",
-    "@bonbon-ui/annotate": "workspace:*",
-    "@bonbon-ui/hotspots": "workspace:*",
-    "@bonbon-ui/charts": "workspace:*",
-    "@bonbon-ui/cropper": "workspace:*",
-    "@bonbon-ui/editor": "workspace:*",
-    "@bonbon-ui/form-builder": "workspace:*",
-    "@bonbon-ui/lightbox": "workspace:*",
-    "@bonbon-ui/video": "workspace:*",
+    "@bonbonui/annotate": "workspace:*",
+    "@bonbonui/hotspots": "workspace:*",
+    "@bonbonui/charts": "workspace:*",
+    "@bonbonui/cropper": "workspace:*",
+    "@bonbonui/editor": "workspace:*",
+    "@bonbonui/form-builder": "workspace:*",
+    "@bonbonui/lightbox": "workspace:*",
+    "@bonbonui/video": "workspace:*",
     "@types/node": "catalog:",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "rxjs": "~7.8.2",
     "tsx": "catalog:",
     "typescript": "~6.0.3"
   },
   "peerDependenciesMeta": {
-    "@bonbon-ui/annotate": {
+    "@bonbonui/annotate": {
       "optional": true
     },
-    "@bonbon-ui/hotspots": {
+    "@bonbonui/hotspots": {
       "optional": true
     },
-    "@bonbon-ui/charts": {
+    "@bonbonui/charts": {
       "optional": true
     },
-    "@bonbon-ui/cropper": {
+    "@bonbonui/cropper": {
       "optional": true
     },
-    "@bonbon-ui/editor": {
+    "@bonbonui/editor": {
       "optional": true
     },
-    "@bonbon-ui/form-builder": {
+    "@bonbonui/form-builder": {
       "optional": true
     },
-    "@bonbon-ui/lightbox": {
+    "@bonbonui/lightbox": {
       "optional": true
     },
-    "@bonbon-ui/video": {
+    "@bonbonui/video": {
       "optional": true
     }
   }

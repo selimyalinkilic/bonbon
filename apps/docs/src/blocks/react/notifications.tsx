@@ -9,8 +9,8 @@ import {
   ListItem,
   Segment,
   Segmented,
-} from '@bonbon-ui/react';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+} from '@bonbonui/react';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { useState } from 'react';
 
 const start = [

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, List, ListItem, NumberField } from '@bonbon-ui/svelte';
+  import { Button, Card, List, ListItem, NumberField } from '@bonbonui/svelte';
 
   let lines = $state<
     {

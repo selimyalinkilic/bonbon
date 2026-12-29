@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbBadge, BbButton, BbCard, BbSegment, BbSegmented } from '@bonbon-ui/vue';
+import { BbBadge, BbButton, BbCard, BbSegment, BbSegmented } from '@bonbonui/vue';
 import { ref } from 'vue';
 
 const plans = [

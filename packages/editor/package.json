@@ -1,6 +1,6 @@
 {
-  "name": "@bonbon-ui/editor",
-  "version": "0.0.0",
+  "name": "@bonbonui/editor",
+  "version": "0.1.0",
   "description": "Rich text editor and viewer: JSON content, a fixed schema, no raw HTML.",
   "keywords": [
     "bonbon",
@@ -59,7 +59,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:",
     "prosemirror-commands": "catalog:",
     "prosemirror-history": "catalog:",

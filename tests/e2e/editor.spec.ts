@@ -1,4 +1,4 @@
-/** E2E tests for `@bonbon-ui/editor` on the playground fixture page `/pages/editor.html`. */
+/** E2E tests for `@bonbonui/editor` on the playground fixture page `/pages/editor.html`. */
 import { expect, test, type Page } from '@playwright/test';
 
 const box = (page: Page) => page.getByTestId('body').getByRole('textbox', { name: 'Message' });

@@ -12,12 +12,12 @@ Every element follows one [test contract](/testing/test-contract/):
 ## Playwright
 
 ```bash
-npm install -D @bonbon-ui/testing @playwright/test
+npm install -D @bonbonui/testing @playwright/test
 ```
 
 ```ts
 import { test, expect } from '@playwright/test';
-import { bb, setMotion, setTheme, waitForMotionIdle } from '@bonbon-ui/testing';
+import { bb, setMotion, setTheme, waitForMotionIdle } from '@bonbonui/testing';
 
 test('switch toggles', async ({ page }) => {
   await page.goto('/settings');

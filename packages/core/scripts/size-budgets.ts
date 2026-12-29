@@ -64,7 +64,7 @@ export function lintBudgets(budgets: readonly Budget[]): string[] {
 }
 
 /** Libraries every component shares; they are budgeted on their own, not per component. */
-const SHARED = ['lit', /^lit\//, /^@lit\//, /^@lit-labs\//, /^@bonbon-ui\/icons/] as const;
+const SHARED = ['lit', /^lit\//, /^@lit\//, /^@lit-labs\//, /^@bonbonui\/icons/] as const;
 
 const COMPONENTS = [
   'accordion',

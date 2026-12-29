@@ -4,15 +4,15 @@ description: 'Svelte 5 wrappers and typed custom elements.'
 ---
 
 ```bash
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/svelte
+npm install bonbonui @bonbonui/tokens @bonbonui/svelte
 ```
 
 ```svelte
 <script lang="ts">
-  import '@bonbon-ui/tokens/tokens.css';
-  import '@bonbon-ui/tokens/themes.css';
-  import '@bonbon-ui/tokens/undefined.css';
-  import { Button, Switch } from '@bonbon-ui/svelte';
+  import '@bonbonui/tokens/tokens.css';
+  import '@bonbonui/tokens/themes.css';
+  import '@bonbonui/tokens/undefined.css';
+  import { Button, Switch } from '@bonbonui/svelte';
 
   let on = $state(true);
 </script>
@@ -47,4 +47,4 @@ SvelteKit renders custom elements as plain placeholders on the server and upgrad
 
 ## Editor
 
-The rich text editor is behind a path of its own: `@bonbon-ui/svelte/editor`. See [Editor](/editor/#frameworks).
+The rich text editor is behind a path of its own: `@bonbonui/svelte/editor`. See [Editor](/editor/#frameworks).

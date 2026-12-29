@@ -16,7 +16,7 @@
     Segment,
     Segmented,
     Textarea,
-  } from '@bonbon-ui/svelte';
+  } from '@bonbonui/svelte';
   import { tick } from 'svelte';
 
   interface Story {

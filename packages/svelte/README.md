@@ -1,21 +1,21 @@
-# @bonbon-ui/svelte
+# @bonbonui/svelte
 
-Svelte 5 wrappers for [Bonbon](https://www.npmjs.com/package/bonbon-ui), with `bind:`. Generated from the Custom Elements Manifest.
+Svelte 5 wrappers for [Bonbon](https://www.npmjs.com/package/bonbonui), with `bind:`. Generated from the Custom Elements Manifest.
 
 ## Install
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/svelte
+npm install bonbonui @bonbonui/tokens @bonbonui/svelte
 ```
 
 ## Use
 
 ```svelte
 <script lang="ts">
-  import '@bonbon-ui/tokens/tokens.css';
-  import '@bonbon-ui/tokens/themes.css';
-  import '@bonbon-ui/tokens/undefined.css';
-  import { Button, Switch } from '@bonbon-ui/svelte';
+  import '@bonbonui/tokens/tokens.css';
+  import '@bonbonui/tokens/themes.css';
+  import '@bonbonui/tokens/undefined.css';
+  import { Button, Switch } from '@bonbonui/svelte';
 
   let on = $state(true);
 </script>

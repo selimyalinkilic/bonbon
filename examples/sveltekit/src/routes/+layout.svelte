@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '@bonbon-ui/tokens/tokens.css';
-  import '@bonbon-ui/tokens/themes.css';
-  import '@bonbon-ui/tokens/undefined.css';
+  import '@bonbonui/tokens/tokens.css';
+  import '@bonbonui/tokens/themes.css';
+  import '@bonbonui/tokens/undefined.css';
   import '../app.css';
 
   let { children } = $props();

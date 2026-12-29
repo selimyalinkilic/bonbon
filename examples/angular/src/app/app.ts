@@ -21,8 +21,8 @@ import {
   BbTabs,
   BbThemeToggle,
   BbToastRegion,
-} from '@bonbon-ui/angular';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { toast } from 'bonbonui/toast';
 
 @Component({
   selector: 'app-root',

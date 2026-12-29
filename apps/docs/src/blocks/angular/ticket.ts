@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { BbBadge, BbButton, BbIcon, BbQrCode } from '@bonbon-ui/angular';
+import { BbBadge, BbButton, BbIcon, BbQrCode } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-ticket',
