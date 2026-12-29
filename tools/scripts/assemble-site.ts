@@ -78,11 +78,16 @@ const fixtures = rewrite(
   ['.html', '.js', '.css'],
 );
 
-if (siteUrl !== publicUrl) {
-  rewrite(out, (text) => text.replace('<head>', '<head><meta name="robots" content="noindex">'), [
-    '.html',
-  ]);
-}
+// The frames of the docs are pages of their own, but nobody should land on them from a search.
+rewrite(out, (text) => text.replace(/<url><loc>[^<]*\/preview\/[^<]*<\/loc>.*?<\/url>/g, ''), [
+  '.xml',
+]);
+// Test pages are never indexed; the development site not at all.
+rewrite(
+  siteUrl === publicUrl ? join(out, 'fixtures') : out,
+  (text) => text.replace('<head>', '<head><meta name="robots" content="noindex">'),
+  ['.html'],
+);
 
 console.log(
   `site: ${out} (docs ${docs} files set to ${siteUrl}, fixtures ${fixtures} files rewritten)`,

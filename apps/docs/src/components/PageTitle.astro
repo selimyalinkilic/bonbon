@@ -1,0 +1,8 @@
+---
+/** The landing page and the theme builder bring their own heading; a page has only one. */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const own = Astro.locals.starlightRoute.entry.data.template === 'splash';
+---
+
+{!own && <Default />}

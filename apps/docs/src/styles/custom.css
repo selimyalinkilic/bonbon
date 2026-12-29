@@ -692,7 +692,7 @@ header.header {
 }
 
 /* The landing page brings its own heading: hide the page-title panel above it. */
-.main-pane .content-panel:has(> .sl-container > h1#_top):has(+ .content-panel .lp) {
+.main-pane .content-panel:has(+ .content-panel .lp) {
   display: none;
 }
 .lp-more a {
@@ -785,7 +785,7 @@ header.header {
 }
 
 /* The theme builder and its own heading (Themes.astro). */
-.main-pane .content-panel:has(> .sl-container > h1#_top):has(+ .content-panel .pg) {
+.main-pane .content-panel:has(+ .content-panel .pg) {
   display: none;
 }
 
