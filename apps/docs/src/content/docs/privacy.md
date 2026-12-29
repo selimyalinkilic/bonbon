@@ -15,7 +15,7 @@ If you accept, the site loads Google Analytics. It tells us how many people come
 
 | What            | Details                                                                              |
 | --------------- | ------------------------------------------------------------------------------------ |
-| Cookies         | `_ga` and `_ga_…`, for up to 13 months                                               |
+| Cookies         | `_ga` and `_ga_…`, for up to 2 years; some browsers delete them earlier              |
 | Data            | Pages, clicks, device and browser type, language, approximate place, a random number |
 | Receiver        | Google, also on servers outside your country. [How Google uses it][google]           |
 | Not switched on | Ads, ad profiles and Google signals                                                  |
