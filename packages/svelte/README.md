@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bonbonui/svelte?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/svelte) [![MIT license](https://img.shields.io/npm/l/@bonbonui/svelte?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
 
-79 accessible UI components for Svelte 5, with `bind:` and typed props. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
+79 accessible UI components for Svelte 5, with `bind:` and typed props. Pastel fills, dark borders and hard shadows that press down. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
 
 <a href="https://bonbonui.dev">
   <picture>

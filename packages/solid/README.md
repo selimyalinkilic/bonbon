@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bonbonui/solid?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/solid) [![MIT license](https://img.shields.io/npm/l/@bonbonui/solid?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
 
-79 accessible UI components for Solid 2. Solid renders custom elements natively, so this package holds the JSX types and there is nothing between you and the elements. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
+79 accessible UI components for Solid 2. Solid renders custom elements natively, so this package holds the JSX types and there is nothing between you and the elements. Pastel fills, dark borders and hard shadows that press down. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
 
 <a href="https://bonbonui.dev">
   <picture>

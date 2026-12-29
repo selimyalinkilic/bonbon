@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bonbonui/react?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/react) [![MIT license](https://img.shields.io/npm/l/@bonbonui/react?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
 
-79 accessible UI components for React 19, with typed props and events. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
+79 accessible UI components for React 19, with typed props and events. Pastel fills, dark borders and hard shadows that press down. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
 
 <a href="https://bonbonui.dev">
   <picture>

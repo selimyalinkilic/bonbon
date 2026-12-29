@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bonbonui/angular?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/angular) [![MIT license](https://img.shields.io/npm/l/@bonbonui/angular?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
 
-79 accessible UI components for Angular 22: standalone, typed and ready for forms. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
+79 accessible UI components for Angular 22: standalone, typed and ready for forms. Pastel fills, dark borders and hard shadows that press down. Dark mode, six accents, spring motion, right-to-left and server rendering are built in.
 
 <a href="https://bonbonui.dev">
   <picture>
