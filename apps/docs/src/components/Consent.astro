@@ -1,0 +1,88 @@
+---
+/** Asks once whether visits may be counted. Hidden until the script knows that it has to ask. */
+---
+
+<section class="bb-consent not-content" aria-label="Visitor statistics" hidden>
+  <p>
+    May we count visits with Google Analytics? It sets cookies. No ads, and the site works the same
+    without it. <a href="/privacy/">Privacy</a>
+  </p>
+  <div class="bb-consent__answers">
+    <bb-button size="sm" variant="ghost" data-answer="no">Decline</bb-button>
+    <bb-button size="sm" variant="ghost" data-answer="yes">Accept</bb-button>
+  </div>
+</section>
+
+<style is:global>
+  .bb-consent {
+    position: fixed;
+    z-index: 20;
+    inset-block-end: 1rem;
+    inset-inline: 1rem;
+    max-inline-size: 24rem;
+    margin-inline-start: auto;
+    padding: 1rem;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-md);
+    background: var(--bb-surface);
+    color: var(--bb-ink);
+    box-shadow: var(--bb-shadow-rest);
+  }
+  .bb-consent[hidden] {
+    display: none;
+  }
+  .bb-consent p {
+    margin: 0 0 0.75rem;
+    font: var(--bb-text-body);
+  }
+  .bb-consent a {
+    color: inherit;
+  }
+  .bb-consent__answers {
+    display: flex;
+    gap: 0.75rem;
+  }
+  @media print {
+    .bb-consent {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import 'bonbonui/button';
+
+  import { answer, copied, counted, decide, start, type Answer } from '../scripts/stats.ts';
+
+  const box = document.querySelector<HTMLElement>('.bb-consent');
+  if (box && counted()) {
+    const settings = document.querySelector<HTMLElement>('[data-consent-open]');
+    // The columns of the docs are layers of their own; inside of one the menu would cover the box.
+    document.body.append(box);
+    const given = answer();
+    if (given === 'yes') start();
+    box.hidden = given !== undefined;
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener('click', () => {
+        box.hidden = false;
+        box.querySelector<HTMLElement>('bb-button')?.focus();
+      });
+    }
+    for (const button of box.querySelectorAll<HTMLElement>('[data-answer]'))
+      button.addEventListener('click', () => {
+        decide(button.dataset['answer'] as Answer);
+        // The focus must not fall back to the top of the page.
+        if (box.contains(document.activeElement)) settings?.focus({ preventScroll: true });
+        box.hidden = true;
+      });
+
+    document.addEventListener('bb-copy', (event) =>
+      copied((event as CustomEvent<{ value: string }>).detail.value),
+    );
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('.expressive-code .copy button');
+      if (button) copied(button.dataset['code'] ?? '');
+    });
+  }
+</script>

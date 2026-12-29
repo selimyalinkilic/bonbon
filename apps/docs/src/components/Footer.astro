@@ -1,6 +1,8 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 
+import Consent from './Consent.astro';
+
 // Same-site paths: the footer works on any host the docs are served from.
 const columns = [
   {
@@ -76,5 +78,11 @@ const columns = [
   <div class="bb-footer__legal">
     <span>MIT licensed · © Bonbon contributors</span>
     <span>Fonts: Gabarito, Figtree and JetBrains Mono (SIL OFL)</span>
+    <span class="bb-footer__privacy">
+      <a href="/privacy/">Privacy</a>
+      <button type="button" data-consent-open hidden>Cookie settings</button>
+    </span>
   </div>
 </footer>
+
+<Consent />
