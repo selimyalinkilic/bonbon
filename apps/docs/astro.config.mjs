@@ -22,11 +22,12 @@ export default defineConfig({
     starlight({
       title: 'bonbonUI',
       description:
-        'Pastel Web Components with hard shadows, springy motion and first-class dark mode.',
+        'Web Components with hard shadows, springy motion and dark mode, for HTML, React, Vue, Svelte, Angular and Solid.',
       components: {
         SiteTitle: './src/components/SiteTitle.astro',
         Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',
+        PageTitle: './src/components/PageTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       customCss: [
