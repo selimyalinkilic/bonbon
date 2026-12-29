@@ -1,12 +1,16 @@
 {
   "name": "@bonbonui/icons",
   "version": "0.1.0",
-  "description": "Icon set: per-icon ESM modules, sprite and metadata.",
+  "description": "Line icons as SVG files, a sprite and tree-shakable ES modules, drawn in the color of the text.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "icons",
     "svg",
-    "svg-icons"
+    "svg-icons",
+    "icon-set",
+    "line-icons",
+    "sprite",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",

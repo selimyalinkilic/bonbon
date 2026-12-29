@@ -1,11 +1,15 @@
 {
   "name": "@bonbonui/cli",
   "version": "0.1.0",
-  "description": "The bonbon command line: init, add, eject, theme, doctor.",
+  "description": "Command line for bonbonUI: sets a project up, copies component source, changes the theme and checks the setup.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "cli",
-    "web-components"
+    "setup",
+    "codemod",
+    "theme",
+    "web-components",
+    "ui-library"
   ],
   "type": "module",
   "license": "MIT",

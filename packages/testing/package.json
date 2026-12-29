@@ -1,11 +1,14 @@
 {
   "name": "@bonbonui/testing",
   "version": "0.1.0",
-  "description": "Playwright helpers and matchers for the Bonbon test contract.",
+  "description": "Playwright helpers and matchers for bonbonUI: stable test ids, component states and a way to wait for motion.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "playwright",
     "testing",
+    "e2e",
+    "test-helpers",
+    "matchers",
     "web-components"
   ],
   "type": "module",

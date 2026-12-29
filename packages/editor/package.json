@@ -1,14 +1,17 @@
 {
   "name": "@bonbonui/editor",
   "version": "0.1.0",
-  "description": "Rich text editor and viewer: JSON content, a fixed schema, no raw HTML.",
+  "description": "Rich text editor and viewer as Web Components: JSON content, tables, pictures, a fixed schema and no raw HTML.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
+    "rich-text-editor",
+    "text-editor",
+    "wysiwyg",
     "editor",
     "rich-text",
-    "wysiwyg",
-    "web-components",
-    "prosemirror"
+    "prosemirror",
+    "json",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",

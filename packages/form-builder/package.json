@@ -1,13 +1,16 @@
 {
   "name": "@bonbonui/form-builder",
   "version": "0.1.0",
-  "description": "People put a form together by clicking and dragging; it is stored as JSON, shown by a second element and checked on your server.",
+  "description": "Drag-and-drop form builder as Web Components: forms are stored as JSON, shown by a second element and checked on your server.",
   "keywords": [
-    "bonbon",
-    "form",
+    "bonbonui",
     "form-builder",
+    "form-generator",
+    "forms",
+    "drag-and-drop",
     "survey",
     "json",
+    "validation",
     "web-components"
   ],
   "type": "module",

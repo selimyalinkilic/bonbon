@@ -1,13 +1,20 @@
 {
   "name": "@bonbonui/angular",
   "version": "0.1.0",
-  "description": "Angular wrappers for Bonbon (generated from the Custom Elements Manifest).",
+  "description": "79 accessible Angular UI components with dark mode, standalone and ready for forms.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "angular",
-    "web-components",
-    "ui",
-    "components"
+    "angular-components",
+    "ui-library",
+    "component-library",
+    "ui-components",
+    "design-system",
+    "typescript",
+    "accessibility",
+    "dark-mode",
+    "forms",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",

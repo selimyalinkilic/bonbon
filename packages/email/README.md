@@ -1,6 +1,10 @@
 # @bonbonui/email
 
-Email-safe components, six templates and a renderer in the [Bonbon](https://www.npmjs.com/package/bonbonui) style. Tables and inline styles only: no SVG, no CSS variables, no scripts. For Node 24.
+[![npm version](https://img.shields.io/npm/v/@bonbonui/email?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/email) [![MIT license](https://img.shields.io/npm/l/@bonbonui/email?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+
+Email-safe components, six templates and a renderer in the [bonbonUI](https://www.npmjs.com/package/bonbonui) style. Tables and inline styles only: no SVG, no CSS variables, no scripts. For Node 24.
+
+[![An order confirmation made with the email components](https://bonbonui.dev/share/email.png)](https://bonbonui.dev/email/)
 
 ## Install
 
@@ -29,6 +33,8 @@ Templates: `welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weekly
 ## Links
 
 - [Documentation](https://bonbonui.dev/email/)
+- Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/tokens`](https://www.npmjs.com/package/@bonbonui/tokens)
+- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/email/CHANGELOG.md)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
-MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.
+MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

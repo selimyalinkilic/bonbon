@@ -1,12 +1,16 @@
 {
   "name": "@bonbonui/annotate",
   "version": "0.1.0",
-  "description": "Mark up a picture: arrows, boxes, pen, text, numbers and hidden parts, then take the result as a file.",
+  "description": "Image annotation as a Web Component: arrows, boxes, a pen, text, numbers and hidden parts on a picture or screenshot.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
+    "image-annotation",
     "annotate",
+    "annotation",
     "screenshot",
     "markup",
+    "drawing",
+    "redact",
     "web-components"
   ],
   "type": "module",

@@ -1,13 +1,20 @@
 {
   "name": "@bonbonui/vue",
   "version": "0.1.0",
-  "description": "Vue wrappers for Bonbon (generated from the Custom Elements Manifest).",
+  "description": "79 accessible Vue 3 UI components with dark mode, v-model and typed props.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "vue",
-    "web-components",
-    "ui",
-    "components"
+    "vue3",
+    "vue-components",
+    "ui-library",
+    "component-library",
+    "ui-components",
+    "design-system",
+    "typescript",
+    "accessibility",
+    "dark-mode",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",

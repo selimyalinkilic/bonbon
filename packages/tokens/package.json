@@ -1,13 +1,19 @@
 {
   "name": "@bonbonui/tokens",
   "version": "0.1.0",
-  "description": "Design tokens: CSS variables, themes, TypeScript types.",
+  "description": "Design tokens of bonbonUI: CSS variables, light and dark themes, accents, a Tailwind v4 mapping and TypeScript types.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "design-tokens",
     "css-variables",
+    "css-custom-properties",
     "theme",
-    "dark-mode"
+    "theming",
+    "dark-mode",
+    "light-dark",
+    "tailwind",
+    "tailwindcss",
+    "typescript"
   ],
   "type": "module",
   "license": "MIT",

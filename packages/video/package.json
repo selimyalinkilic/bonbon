@@ -1,13 +1,17 @@
 {
   "name": "@bonbonui/video",
   "version": "0.1.0",
-  "description": "Video player: your own video element with controls that look the same everywhere.",
+  "description": "Video player as a Web Component around your own video element: captions, speed, picture in picture and full screen.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "video",
+    "video-player",
     "player",
+    "html5-video",
     "media",
     "captions",
+    "subtitles",
+    "accessibility",
     "web-components"
   ],
   "type": "module",

@@ -1,13 +1,20 @@
 {
   "name": "@bonbonui/create",
   "version": "0.1.0",
-  "description": "Starts a project with bonbonUI: npm create @bonbonui. Adds ready blocks to one that is there.",
+  "description": "Starts a project with bonbonUI (npm create @bonbonui) for HTML, React, Vue, Svelte, Angular or Solid, and adds ready blocks.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "create",
     "starter",
     "template",
-    "web-components"
+    "scaffold",
+    "blocks",
+    "landing-page",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "solid"
   ],
   "type": "module",
   "license": "MIT",

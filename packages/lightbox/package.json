@@ -1,13 +1,18 @@
 {
   "name": "@bonbonui/lightbox",
   "version": "0.1.0",
-  "description": "Pictures and videos that open large over the page: slideshow, zoom, thumbnails, full screen.",
+  "description": "Lightbox for pictures and videos as a Web Component: slideshow, zoom, thumbnails, full screen, swiping, YouTube and Vimeo.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "lightbox",
     "gallery",
+    "image-gallery",
+    "photo-gallery",
     "slideshow",
+    "zoom",
     "video",
+    "youtube",
+    "vimeo",
     "web-components"
   ],
   "type": "module",

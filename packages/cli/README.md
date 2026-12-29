@@ -1,6 +1,8 @@
 # @bonbonui/cli
 
-The `bonbon` command line: sets [Bonbon](https://www.npmjs.com/package/bonbonui) up in a project, copies components you want to own and checks the setup. Requires Node 24.
+[![npm version](https://img.shields.io/npm/v/@bonbonui/cli?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/cli) [![MIT license](https://img.shields.io/npm/l/@bonbonui/cli?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbon/blob/main/LICENSE)
+
+The `bonbon` command line: sets [bonbonUI](https://www.npmjs.com/package/bonbonui) up in a project, copies components you want to own and checks the setup. Requires Node 24.
 
 ## Use
 
@@ -27,6 +29,8 @@ npx bonbon doctor
 ## Links
 
 - [Documentation](https://bonbonui.dev/cli/)
+- Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/create`](https://www.npmjs.com/package/@bonbonui/create)
+- [Changelog](https://github.com/selimyalinkilic/bonbon/blob/main/packages/cli/CHANGELOG.md)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
-MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.
+MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

@@ -1,12 +1,16 @@
 {
   "name": "@bonbonui/email",
   "version": "0.1.0",
-  "description": "Email-safe components, templates and renderer.",
+  "description": "Email components, templates and a renderer: HTML and plain text with tables and inline styles, for welcome, receipt and password mails.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "email",
     "html-email",
-    "email-templates"
+    "email-templates",
+    "transactional-email",
+    "responsive-email",
+    "newsletter",
+    "template"
   ],
   "type": "module",
   "license": "MIT",
