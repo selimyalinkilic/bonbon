@@ -1,0 +1,50 @@
+name: Bug
+description: Something does not work as the docs say
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or package
+      placeholder: bb-select, @bonbonui/react
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example
+      description: Code that shows it, or a link to a page where it can be seen.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Used with
+      options: [HTML, React, Vue, Svelte, Angular, Solid, Something else]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Safari 26 on iOS
+  - type: checkboxes
+    id: access
+    attributes:
+      label: Accessibility
+      options:
+        - label: This is a barrier for people with a keyboard, a screen reader or other assistive technology.

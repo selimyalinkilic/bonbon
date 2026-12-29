@@ -1,6 +1,8 @@
-# Contributing to Bonbon
+# Contributing to bonbonUI
 
-Thanks for helping. The workflow and conventions are below.
+Thanks for helping. For a small fix, open a pull request right away. For a new component or a larger
+change, open an [issue](https://github.com/sylabhq/bonbonui/issues/new/choose) first, so nobody works
+for nothing. Report security problems [privately](SECURITY.md).
 
 ## Setup
 
@@ -11,9 +13,11 @@ pnpm build && pnpm lint && pnpm typecheck && pnpm test
 
 ## Workflow
 
-- Work on a branch (`feat/short-name`, `fix/short-name`) and open a pull request to `main`.
+- Start from `development` with a branch (`feat/short-name`, `fix/short-name`) and open the pull
+  request into `development`. `main` is what is live on [bonbonui.dev](https://bonbonui.dev).
 - Run the tests of what you changed: `cd packages/core && pnpm test <file>`. Before a pull request
   run `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm test`, one after the other.
+- There is no CI on pull requests at the moment: write the results into the pull request.
 - `pnpm test:e2e` runs the browser tests; `BONBON_BROWSERS=chromium` keeps it to one browser.
 - TypeScript, strict, ESM only, `.js` extensions in relative imports, no default exports, no
   decorators. Styles use tokens only; literal durations in `css` templates are a lint error.
