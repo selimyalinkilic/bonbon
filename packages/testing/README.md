@@ -25,7 +25,7 @@ test('the confirm dialog opens', async ({ page }) => {
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/testing/)
+- [Documentation](https://bonbonui.dev/testing/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

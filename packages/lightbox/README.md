@@ -13,4 +13,4 @@ import '@bonbon-ui/lightbox'; // <bb-lightbox>
 </bb-lightbox>
 ```
 
-Without script the links still open their files. Documentation: https://bonbon.sylab.dev/lightbox/
+Without script the links still open their files. Documentation: https://bonbonui.dev/lightbox/

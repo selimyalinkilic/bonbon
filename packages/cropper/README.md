@@ -16,4 +16,4 @@ import '@bonbon-ui/cropper'; // <bb-cropper>
 const file = await document.querySelector('bb-cropper').toBlob({ width: 512 });
 ```
 
-Nothing is sent anywhere. Documentation: https://bonbon.sylab.dev/cropper/
+Nothing is sent anywhere. Documentation: https://bonbonui.dev/cropper/

@@ -28,7 +28,7 @@ Templates: `welcome`, `verifyEmail`, `passwordReset`, `receiptTemplate`, `weekly
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/email/)
+- [Documentation](https://bonbonui.dev/email/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.

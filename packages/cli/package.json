@@ -15,7 +15,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://bonbon.sylab.dev/cli/",
+  "homepage": "https://bonbonui.dev/cli/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "bin": {
     "bonbon": "./dist/bin.js"

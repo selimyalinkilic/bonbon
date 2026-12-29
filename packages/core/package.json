@@ -21,7 +21,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/core"
   },
-  "homepage": "https://bonbon.sylab.dev/",
+  "homepage": "https://bonbonui.dev/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": [
     "**/*.css",

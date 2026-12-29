@@ -1,6 +1,6 @@
 /**
  * Puts the built docs and playground into one static folder (`_site`), the way
- * bonbon.sylab.dev serves them:
+ * bonbonui.dev serves them:
  *
  *   /             docs (Astro)
  *   /themes/      the theme builder (a docs page)
@@ -11,6 +11,7 @@
  * The fixture pages are built for the site root (`/assets`, `/pages`, which its tests rely on), so
  * their paths are rewritten to `/fixtures/...` here instead of changing its config. The docs are built
  * for `http://localhost:4321` unless DOCS_SITE_URL was set; that is replaced by SITE_URL.
+ * Any address but the public one (the development site) is kept out of search engines.
  */
 import {
   cpSync,
@@ -25,7 +26,8 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const out = join(root, '_site');
-const siteUrl = (process.env.SITE_URL ?? 'https://bonbon.sylab.dev').replace(/\/$/, '');
+const publicUrl = 'https://bonbonui.dev';
+const siteUrl = (process.env.SITE_URL || publicUrl).replace(/\/$/, '');
 
 const parts = [
   { from: 'apps/docs/dist', to: '' },
@@ -75,6 +77,12 @@ const fixtures = rewrite(
   (text) => text.replace(/(["'(=])\/(assets|pages|src)\//g, '$1/fixtures/$2/'),
   ['.html', '.js', '.css'],
 );
+
+if (siteUrl !== publicUrl) {
+  rewrite(out, (text) => text.replace('<head>', '<head><meta name="robots" content="noindex">'), [
+    '.html',
+  ]);
+}
 
 console.log(
   `site: ${out} (docs ${docs} files set to ${siteUrl}, fixtures ${fixtures} files rewritten)`,

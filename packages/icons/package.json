@@ -16,7 +16,7 @@
     "url": "git+https://github.com/selimyalinkilic/bonbon.git",
     "directory": "packages/icons"
   },
-  "homepage": "https://bonbon.sylab.dev/icons/",
+  "homepage": "https://bonbonui.dev/icons/",
   "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
   "sideEffects": false,
   "main": "./dist/index.js",

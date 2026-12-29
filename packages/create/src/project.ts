@@ -249,7 +249,7 @@ function readme(plan: Plan, title: string, files: Record<string, string>): strin
   const blocks = Object.keys(files).some((file) => file.startsWith('src/blocks/'));
   return `# ${plan.name}
 
-Made with [bonbonUI](https://bonbon.sylab.dev), template "${title}".
+Made with [bonbonUI](https://bonbonui.dev), template "${title}".
 
 \`\`\`sh
 ${plan.manager} install
@@ -259,7 +259,7 @@ ${run('dev')}
 \`${run('build')}\` puts the finished site into \`dist\`.
 
 - The page is ${page}.${blocks ? ' Its parts are in `src/blocks`.' : ''}
-- The accent is \`data-accent\` on \`<html>\`; colors, corners and more: [theme builder](https://bonbon.sylab.dev/themes/).
+- The accent is \`data-accent\` on \`<html>\`; colors, corners and more: [theme builder](https://bonbonui.dev/themes/).
 - The names and pictures (\`public/demo\`) are samples: put yours in their place.
 
 Add a ready block, such as the price table:

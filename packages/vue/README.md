@@ -31,7 +31,7 @@ createApp(App).use(BonbonVue).mount('#app');
 
 ## Links
 
-- [Documentation](https://bonbon.sylab.dev/getting-started/vue/)
+- [Documentation](https://bonbonui.dev/getting-started/vue/)
 - [Source and issues](https://github.com/selimyalinkilic/bonbon)
 
 MIT licensed. Bonbon is in `0.x`: a minor version may contain breaking changes.
