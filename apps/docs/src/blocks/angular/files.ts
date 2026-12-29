@@ -8,8 +8,8 @@ import {
   BbMenu,
   BbMenuItem,
   BbProgress,
-} from '@bonbon-ui/angular';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { toast } from 'bonbonui/toast';
 
 const start = [
   { name: 'Price list 2026', kind: 'PDF', accent: 'pink', what: 'PDF, 1.2 MB, today' },

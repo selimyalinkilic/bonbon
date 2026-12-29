@@ -9,9 +9,9 @@ import {
   BbSwitch,
   BbTagInput,
   BbTextarea,
-} from '@bonbon-ui/angular';
-import { BbCropper } from '@bonbon-ui/angular/cropper';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { BbCropper } from '@bonbonui/angular/cropper';
+import { toast } from 'bonbonui/toast';
 
 @Component({
   selector: 'app-profile',

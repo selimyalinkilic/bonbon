@@ -9,7 +9,7 @@ import {
   BbSegment,
   BbSegmented,
   BbTextarea,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 interface Review {
   name: string;

@@ -1,10 +1,10 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/checkbox';
-import 'bonbon-ui/input';
-import 'bonbon-ui/password-input';
-import 'bonbon-ui/timeline';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/checkbox';
+import 'bonbonui/input';
+import 'bonbonui/password-input';
+import 'bonbonui/timeline';
 
 export function SignUp() {
   const submit = (event: SubmitEvent) => {

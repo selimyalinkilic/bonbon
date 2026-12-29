@@ -12,8 +12,8 @@
     Input,
     Option,
     Select,
-  } from '@bonbon-ui/svelte';
-  import type { BbDialog } from 'bonbon-ui/dialog';
+  } from '@bonbonui/svelte';
+  import type { BbDialog } from 'bonbonui/dialog';
 
   interface Task {
     id: number;

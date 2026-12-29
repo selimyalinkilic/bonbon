@@ -27,7 +27,7 @@ adds the theme-init snippet and writes bonbon.theme.css.
 
 Options:
   --skip-install  Do not run the package manager; only write files
-  --no-wrapper    Do not install the framework wrapper (@bonbon-ui/react, vue, ...)
+  --no-wrapper    Do not install the framework wrapper (@bonbonui/react, vue, ...)
   --fonts         Also import the optional font CSS and install the font packages
   --force         Overwrite an existing bonbon.theme.css
 `;
@@ -100,7 +100,7 @@ export function runInit(args: string[], io: Io): number {
   );
 
   // 1. Packages
-  const wanted = [reg.core, '@bonbon-ui/tokens'];
+  const wanted = [reg.core, '@bonbonui/tokens'];
   const wrapper = values['no-wrapper'] ? undefined : wrapperPackage(framework);
   if (wrapper) wanted.push(wrapper);
   if (values.fonts) wanted.push(...FONT_PACKAGES);
@@ -142,11 +142,11 @@ export function runInit(args: string[], io: Io): number {
   const lines: string[] = [];
   if (ssr) lines.push(`import '${reg.core}/ssr/hydrate-support';`);
   lines.push(
-    `import '@bonbon-ui/tokens/tokens.css';`,
-    `import '@bonbon-ui/tokens/themes.css';`,
-    `import '@bonbon-ui/tokens/undefined.css';`,
+    `import '@bonbonui/tokens/tokens.css';`,
+    `import '@bonbonui/tokens/themes.css';`,
+    `import '@bonbonui/tokens/undefined.css';`,
   );
-  if (values.fonts) lines.push(`import '@bonbon-ui/tokens/fonts.css';`);
+  if (values.fonts) lines.push(`import '@bonbonui/tokens/fonts.css';`);
   lines.push(`import '${reg.core}/styles/motion.css';`);
   if (entry) lines.push(`import '${relativeImport(entry, themeRel)}';`);
   const themeInitInHtml = htmlHasHead && !ssr;

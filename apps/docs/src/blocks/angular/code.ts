@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { BbButton, BbCard, BbPinInput } from '@bonbon-ui/angular';
+import { BbButton, BbCard, BbPinInput } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-code',

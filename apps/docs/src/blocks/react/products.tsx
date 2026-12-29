@@ -1,5 +1,5 @@
-import { Badge, Button, Card } from '@bonbon-ui/react';
-import { toast } from 'bonbon-ui/toast';
+import { Badge, Button, Card } from '@bonbonui/react';
+import { toast } from 'bonbonui/toast';
 
 const goods = [
   {

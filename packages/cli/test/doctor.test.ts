@@ -3,11 +3,11 @@ import { describe, it } from 'node:test';
 
 import { bonbon, fakeVite, write } from './helpers.js';
 
-const css = "import '@bonbon-ui/tokens/tokens.css';\nimport '@bonbon-ui/tokens/themes.css';\n";
+const css = "import '@bonbonui/tokens/tokens.css';\nimport '@bonbonui/tokens/themes.css';\n";
 
 describe('bonbon doctor', () => {
   it('passes after init in a project with aligned packages', () => {
-    const p = fakeVite({ deps: { 'bonbon-ui': '0.3.0', '@bonbon-ui/tokens': '0.3.0' } });
+    const p = fakeVite({ deps: { bonbonui: '0.3.0', '@bonbonui/tokens': '0.3.0' } });
     try {
       bonbon(p.dir, 'init', '--skip-install');
       const r = bonbon(p.dir, 'doctor');
@@ -20,25 +20,25 @@ describe('bonbon doctor', () => {
   });
 
   it('fails when the tokens CSS is not imported', () => {
-    const p = fakeVite({ deps: { 'bonbon-ui': '0.3.0' } });
+    const p = fakeVite({ deps: { bonbonui: '0.3.0' } });
     try {
       const r = bonbon(p.dir, 'doctor');
       assert.equal(r.code, 1);
-      assert.match(r.out, /FAIL {2}Tokens CSS: No import of @bonbon-ui\/tokens\/tokens\.css/);
+      assert.match(r.out, /FAIL {2}Tokens CSS: No import of @bonbonui\/tokens\/tokens\.css/);
     } finally {
       p.cleanup();
     }
   });
 
   it('fails when package versions differ', () => {
-    const p = fakeVite({ deps: { 'bonbon-ui': '^0.3.0', '@bonbon-ui/tokens': '0.2.0' } });
+    const p = fakeVite({ deps: { bonbonui: '^0.3.0', '@bonbonui/tokens': '0.2.0' } });
     try {
       write(p.dir, 'src/main.ts', css);
       const r = bonbon(p.dir, 'doctor');
       assert.equal(r.code, 1);
       assert.match(
         r.out,
-        /FAIL {2}Package versions: .*bonbon-ui@0\.3\.0, @bonbon-ui\/tokens@0\.2\.0/,
+        /FAIL {2}Package versions: .*bonbonui@0\.3\.0, @bonbonui\/tokens@0\.2\.0/,
       );
     } finally {
       p.cleanup();
@@ -46,21 +46,21 @@ describe('bonbon doctor', () => {
   });
 
   it('prefers the installed version over the declared range', () => {
-    const p = fakeVite({ deps: { 'bonbon-ui': '^0.3.0', '@bonbon-ui/tokens': '^0.3.0' } });
+    const p = fakeVite({ deps: { bonbonui: '^0.3.0', '@bonbonui/tokens': '^0.3.0' } });
     try {
       write(p.dir, 'src/main.ts', css);
-      write(p.dir, 'node_modules/bonbon-ui/package.json', '{"version":"0.3.1"}');
-      write(p.dir, 'node_modules/@bonbon-ui/tokens/package.json', '{"version":"0.3.0"}');
+      write(p.dir, 'node_modules/bonbonui/package.json', '{"version":"0.3.1"}');
+      write(p.dir, 'node_modules/@bonbonui/tokens/package.json', '{"version":"0.3.0"}');
       const r = bonbon(p.dir, 'doctor');
       assert.equal(r.code, 1);
-      assert.match(r.out, /bonbon-ui@0\.3\.1/);
+      assert.match(r.out, /bonbonui@0\.3\.1/);
     } finally {
       p.cleanup();
     }
   });
 
   describe('SSR projects', () => {
-    const deps = { 'bonbon-ui': '0.3.0', '@bonbon-ui/tokens': '0.3.0', next: '^16.0.0' };
+    const deps = { bonbonui: '0.3.0', '@bonbonui/tokens': '0.3.0', next: '^16.0.0' };
 
     it('fails when components load before hydration support', () => {
       const p = fakeVite({ deps });
@@ -68,13 +68,13 @@ describe('bonbon doctor', () => {
         write(
           p.dir,
           'src/main.ts',
-          `${css}import 'bonbon-ui/switch';\nimport 'bonbon-ui/ssr/hydrate-support';\n`,
+          `${css}import 'bonbonui/switch';\nimport 'bonbonui/ssr/hydrate-support';\n`,
         );
         const r = bonbon(p.dir, 'doctor');
         assert.equal(r.code, 1);
         assert.match(
           r.out,
-          /FAIL {2}Hydration support: src\/main\.ts imports 'bonbon-ui\/switch' before/,
+          /FAIL {2}Hydration support: src\/main\.ts imports 'bonbonui\/switch' before/,
         );
       } finally {
         p.cleanup();
@@ -84,7 +84,7 @@ describe('bonbon doctor', () => {
     it('fails when hydration support is never imported', () => {
       const p = fakeVite({ deps });
       try {
-        write(p.dir, 'src/main.ts', `${css}import 'bonbon-ui';\n`);
+        write(p.dir, 'src/main.ts', `${css}import 'bonbonui';\n`);
         const r = bonbon(p.dir, 'doctor');
         assert.equal(r.code, 1);
         assert.match(r.out, /never imports hydration support/);
@@ -99,7 +99,7 @@ describe('bonbon doctor', () => {
         write(
           p.dir,
           'src/main.ts',
-          `import 'bonbon-ui/ssr/hydrate-support';\n${css}import 'bonbon-ui/switch';\n`,
+          `import 'bonbonui/ssr/hydrate-support';\n${css}import 'bonbonui/switch';\n`,
         );
         const r = bonbon(p.dir, 'doctor');
         assert.equal(r.code, 0, r.out);
@@ -110,9 +110,9 @@ describe('bonbon doctor', () => {
     });
 
     it('does not ask a plain Vite app for hydration support', () => {
-      const p = fakeVite({ deps: { 'bonbon-ui': '0.3.0' } });
+      const p = fakeVite({ deps: { bonbonui: '0.3.0' } });
       try {
-        write(p.dir, 'src/main.ts', `${css}import 'bonbon-ui';\n`);
+        write(p.dir, 'src/main.ts', `${css}import 'bonbonui';\n`);
         assert.match(bonbon(p.dir, 'doctor').out, /PASS {2}Hydration support: not an SSR project/);
       } finally {
         p.cleanup();

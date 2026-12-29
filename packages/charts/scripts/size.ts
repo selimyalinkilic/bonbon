@@ -1,4 +1,4 @@
-/** Checks the size of the package without Lit and bonbon-ui; needs `pnpm build` first. */
+/** Checks the size of the package without Lit and bonbonui; needs `pnpm build` first. */
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
@@ -21,7 +21,7 @@ for (const [file, limit] of Object.entries(LIMITS)) {
         formats: ['es'],
         fileName: () => 'entry.js',
       },
-      rollupOptions: { external: [/^lit($|\/)/, /^bonbon-ui($|\/)/] },
+      rollupOptions: { external: [/^lit($|\/)/, /^bonbonui($|\/)/] },
     },
   });
   const chunk = (Array.isArray(result) ? result : [result])
@@ -31,7 +31,7 @@ for (const [file, limit] of Object.entries(LIMITS)) {
   const size = gzipSync(chunk.code).length / KB;
   const ok = size <= limit;
   console.log(
-    `${ok ? 'ok  ' : 'OVER'} @bonbon-ui/charts ${file} ${size.toFixed(1)} KB (limit ${limit} KB)`,
+    `${ok ? 'ok  ' : 'OVER'} @bonbonui/charts ${file} ${size.toFixed(1)} KB (limit ${limit} KB)`,
   );
   if (!ok) process.exitCode = 1;
 }

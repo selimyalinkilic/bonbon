@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BbAlert, BbButton, BbCard, BbInput } from '@bonbon-ui/angular';
+import { BbAlert, BbButton, BbCard, BbInput } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-password',

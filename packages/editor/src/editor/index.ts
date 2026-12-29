@@ -1,5 +1,5 @@
-import 'bonbon-ui/toolbar';
-import { define } from 'bonbon-ui/internal';
+import 'bonbonui/toolbar';
+import { define } from 'bonbonui/internal';
 
 import { BbEditor } from './class.js';
 

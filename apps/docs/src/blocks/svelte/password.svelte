@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Alert, Button, Card, Input } from '@bonbon-ui/svelte';
-  import type { BbInput } from 'bonbon-ui/input';
+  import { Alert, Button, Card, Input } from '@bonbonui/svelte';
+  import type { BbInput } from 'bonbonui/input';
   import { tick } from 'svelte';
 
   let email = $state('');

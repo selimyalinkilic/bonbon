@@ -1,5 +1,5 @@
-import 'bonbon-ui/button';
-import { BonbonElement, emit, HostLabelMixin } from 'bonbon-ui/internal';
+import 'bonbonui/button';
+import { BonbonElement, emit, HostLabelMixin } from 'bonbonui/internal';
 import { html, nothing, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { repeat } from 'lit/directives/repeat.js';

@@ -4,16 +4,16 @@ description: 'Vue 3 wrappers with v-model support.'
 ---
 
 ```bash
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/vue
+npm install bonbonui @bonbonui/tokens @bonbonui/vue
 ```
 
 ```ts
 // main.ts
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
 import { createApp } from 'vue';
-import { BonbonVue } from '@bonbon-ui/vue';
+import { BonbonVue } from '@bonbonui/vue';
 import App from './App.vue';
 
 createApp(App).use(BonbonVue).mount('#app');
@@ -44,4 +44,4 @@ vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('b
 
 ## Editor
 
-The rich text editor is behind a path of its own: `@bonbon-ui/vue/editor`. See [Editor](/editor/#frameworks).
+The rich text editor is behind a path of its own: `@bonbonui/vue/editor`. See [Editor](/editor/#frameworks).

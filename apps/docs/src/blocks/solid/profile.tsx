@@ -1,19 +1,19 @@
-import '@bonbon-ui/solid';
-import '@bonbon-ui/solid/cropper';
-import '@bonbon-ui/cropper';
-import 'bonbon-ui/button';
-import 'bonbon-ui/country-select';
-import 'bonbon-ui/dialog';
-import 'bonbon-ui/field-group';
-import 'bonbon-ui/file-drop';
-import 'bonbon-ui/input';
-import 'bonbon-ui/switch';
-import 'bonbon-ui/tag-input';
-import 'bonbon-ui/textarea';
-import type { BbCropper } from '@bonbon-ui/cropper';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbFileDrop } from 'bonbon-ui/file-drop';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import '@bonbonui/solid/cropper';
+import '@bonbonui/cropper';
+import 'bonbonui/button';
+import 'bonbonui/country-select';
+import 'bonbonui/dialog';
+import 'bonbonui/field-group';
+import 'bonbonui/file-drop';
+import 'bonbonui/input';
+import 'bonbonui/switch';
+import 'bonbonui/tag-input';
+import 'bonbonui/textarea';
+import type { BbCropper } from '@bonbonui/cropper';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbFileDrop } from 'bonbonui/file-drop';
+import { toast } from 'bonbonui/toast';
 import { createSignal } from 'solid-js';
 
 export function Profile() {

@@ -6,8 +6,8 @@
  */
 /// <reference types="vite/client" />
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import themesCss from '@bonbon-ui/tokens/themes.css?raw';
-import tokensCss from '@bonbon-ui/tokens/tokens.css?raw';
+import themesCss from '@bonbonui/tokens/themes.css?raw';
+import tokensCss from '@bonbonui/tokens/tokens.css?raw';
 
 import type { BbLoadingDots } from '../class.js';
 import '../index.js';

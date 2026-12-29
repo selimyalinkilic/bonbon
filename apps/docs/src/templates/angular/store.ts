@@ -28,7 +28,7 @@ import {
   BbSegmented,
   BbSelect,
   BbSticker,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 import { Checkout } from '../../blocks/angular/checkout';
 

@@ -3,7 +3,7 @@
 const copy = {
   'shell.placeholder.title': 'The tokens package is not available yet',
   'shell.placeholder.body':
-    'This page reads the @bonbon-ui/tokens package. Content appears here once it is built.',
+    'This page reads the @bonbonui/tokens package. Content appears here once it is built.',
   'shell.themeLight': 'Light',
   'shell.themeDark': 'Dark',
   'shell.replay': 'Replay',

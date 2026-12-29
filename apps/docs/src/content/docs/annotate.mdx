@@ -6,18 +6,18 @@ description: 'Marks up a picture with arrows, boxes, a pen, text and numbers, an
 import AnnotateDemo from '../../components/AnnotateDemo.astro';
 import AnnotateTry from '../../components/AnnotateTry.astro';
 
-`@bonbon-ui/annotate` is a package of its own, so apps without it do not load it. It suits bug reports, feedback on a design and notes on a photo.
+`@bonbonui/annotate` is a package of its own, so apps without it do not load it. It suits bug reports, feedback on a design and notes on a photo.
 
 <AnnotateTry />
 
 It stays in your browser: nothing is sent anywhere.
 
 ```sh
-npm install @bonbon-ui/annotate bonbon-ui
+npm install @bonbonui/annotate bonbonui
 ```
 
 ```js
-import '@bonbon-ui/annotate'; // <bb-annotate>
+import '@bonbonui/annotate'; // <bb-annotate>
 
 drop.addEventListener('change', () => annotate.load(drop.files[0]));
 
@@ -94,13 +94,13 @@ A picture from another domain can only be made into a file when that domain allo
 
 ## Frameworks
 
-| Package              | Import                                                                     |
-| -------------------- | -------------------------------------------------------------------------- |
-| `@bonbon-ui/react`   | `import { Annotate } from '@bonbon-ui/react/annotate'`                     |
-| `@bonbon-ui/vue`     | `import { BbAnnotate } from '@bonbon-ui/vue/annotate'`                     |
-| `@bonbon-ui/svelte`  | `import { Annotate } from '@bonbon-ui/svelte/annotate'`                    |
-| `@bonbon-ui/angular` | `import { BONBON_ANNOTATE } from '@bonbon-ui/angular/annotate'`            |
-| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/annotate'` for the types of the tag |
+| Package             | Import                                                                    |
+| ------------------- | ------------------------------------------------------------------------- |
+| `@bonbonui/react`   | `import { Annotate } from '@bonbonui/react/annotate'`                     |
+| `@bonbonui/vue`     | `import { BbAnnotate } from '@bonbonui/vue/annotate'`                     |
+| `@bonbonui/svelte`  | `import { Annotate } from '@bonbonui/svelte/annotate'`                    |
+| `@bonbonui/angular` | `import { BONBON_ANNOTATE } from '@bonbonui/angular/annotate'`            |
+| `@bonbonui/solid`   | `import type {} from '@bonbonui/solid/annotate'` for the types of the tag |
 
 ## Keyboard
 

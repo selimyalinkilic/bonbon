@@ -7,5 +7,5 @@ export default withLitSSR()({
   // The repository lints with the root ESLint config, not with next lint.
   eslint: { ignoreDuringBuilds: true },
   // The workspace packages ship ESM with `.js` extensions; Next compiles them as part of the app.
-  transpilePackages: ['@bonbon-ui/react', 'bonbon-ui'],
+  transpilePackages: ['@bonbonui/react', 'bonbonui'],
 });

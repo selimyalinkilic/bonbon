@@ -17,7 +17,7 @@ describe('bonbon binary', () => {
         });
       const ok = run('add', 'switch');
       assert.equal(ok.status, 0, ok.stderr);
-      assert.equal(ok.stdout, "import 'bonbon-ui/switch';\n");
+      assert.equal(ok.stdout, "import 'bonbonui/switch';\n");
 
       const bad = run('theme', '--accent', 'nope');
       assert.equal(bad.status, 1);

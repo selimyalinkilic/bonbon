@@ -10,8 +10,8 @@ import {
   Table,
   Timeline,
   TimelineItem,
-} from '@bonbon-ui/react';
-import type { BbSidebar } from 'bonbon-ui/sidebar';
+} from '@bonbonui/react';
+import type { BbSidebar } from 'bonbonui/sidebar';
 import { useRef } from 'react';
 
 const columns = [

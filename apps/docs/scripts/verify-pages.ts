@@ -11,7 +11,7 @@ import { loadElements, type DocElement } from './cem.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const skillFile = resolve(root, '../../packages/core/skills/bonbon-ui/SKILL.md');
+const skillFile = resolve(root, '../../packages/core/skills/bonbonui/SKILL.md');
 
 export function skillFrontMatter(
   text: string,

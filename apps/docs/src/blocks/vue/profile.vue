@@ -9,9 +9,9 @@ import {
   BbSwitch,
   BbTagInput,
   BbTextarea,
-} from '@bonbon-ui/vue';
-import { BbCropper } from '@bonbon-ui/vue/cropper';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { BbCropper } from '@bonbonui/vue/cropper';
+import { toast } from 'bonbonui/toast';
 import { ref, useTemplateRef } from 'vue';
 
 const picture = ref('/demo/person-1.svg');

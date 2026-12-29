@@ -7,7 +7,7 @@ import ChartDemo from '../../components/ChartDemo.astro';
 import TryIt from '../../components/TryIt.astro';
 import { chartDemos } from '../../demos/charts.ts';
 
-`@bonbon-ui/charts` is a package of its own, so apps without charts do not load it. Turn the parts of a chart on and off, and point at a bar:
+`@bonbonui/charts` is a package of its own, so apps without charts do not load it. Turn the parts of a chart on and off, and point at a bar:
 
 <TryIt
   tag="bb-bar-chart"
@@ -26,12 +26,12 @@ import { chartDemos } from '../../demos/charts.ts';
 </TryIt>
 
 ```sh
-npm install @bonbon-ui/charts bonbon-ui
+npm install @bonbonui/charts bonbonui
 ```
 
 ```js
-import '@bonbon-ui/charts'; // all four
-import '@bonbon-ui/charts/sparkline'; // or one: bar-chart, line-chart, donut-chart, sparkline
+import '@bonbonui/charts'; // all four
+import '@bonbonui/charts/sparkline'; // or one: bar-chart, line-chart, donut-chart, sparkline
 ```
 
 ## The numbers
@@ -121,13 +121,13 @@ One series takes the accent of the page. Several take pastels in a fixed order, 
 
 ## Frameworks
 
-| Package              | Import                                                                    |
-| -------------------- | ------------------------------------------------------------------------- |
-| `@bonbon-ui/react`   | `import { BarChart, Sparkline } from '@bonbon-ui/react/charts'`           |
-| `@bonbon-ui/vue`     | `import { BbBarChart } from '@bonbon-ui/vue/charts'`                      |
-| `@bonbon-ui/svelte`  | `import { BarChart } from '@bonbon-ui/svelte/charts'`                     |
-| `@bonbon-ui/angular` | `import { BONBON_CHARTS } from '@bonbon-ui/angular/charts'`               |
-| `@bonbon-ui/solid`   | `import type {} from '@bonbon-ui/solid/charts'` for the types of the tags |
+| Package             | Import                                                                   |
+| ------------------- | ------------------------------------------------------------------------ |
+| `@bonbonui/react`   | `import { BarChart, Sparkline } from '@bonbonui/react/charts'`           |
+| `@bonbonui/vue`     | `import { BbBarChart } from '@bonbonui/vue/charts'`                      |
+| `@bonbonui/svelte`  | `import { BarChart } from '@bonbonui/svelte/charts'`                     |
+| `@bonbonui/angular` | `import { BONBON_CHARTS } from '@bonbonui/angular/charts'`               |
+| `@bonbonui/solid`   | `import type {} from '@bonbonui/solid/charts'` for the types of the tags |
 
 ## Keyboard
 

@@ -4,7 +4,7 @@ import { build, failures } from '../src/build.ts';
 const out = resolve(import.meta.dirname, '../dist');
 const entries = await build({ out });
 console.log(
-  `@bonbon-ui/email: wrote ${entries.length} html + ${entries.length} txt to dist/templates`,
+  `@bonbonui/email: wrote ${entries.length} html + ${entries.length} txt to dist/templates`,
 );
 const problems = failures(entries);
 if (problems.length > 0) {

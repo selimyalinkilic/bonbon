@@ -1,5 +1,5 @@
-import { Alert, Button, Card, Input } from '@bonbon-ui/react';
-import type { BbInput } from 'bonbon-ui/input';
+import { Alert, Button, Card, Input } from '@bonbonui/react';
+import type { BbInput } from 'bonbonui/input';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 

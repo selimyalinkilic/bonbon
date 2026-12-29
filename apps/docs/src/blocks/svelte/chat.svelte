@@ -8,8 +8,8 @@
     List,
     ListItem,
     Textarea,
-  } from '@bonbon-ui/svelte';
-  import type { BbTextarea } from 'bonbon-ui/textarea';
+  } from '@bonbonui/svelte';
+  import type { BbTextarea } from 'bonbonui/textarea';
   import { tick } from 'svelte';
 
   interface Message {

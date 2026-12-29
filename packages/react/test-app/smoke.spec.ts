@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('@bonbon-ui/react smoke', () => {
+test.describe('@bonbonui/react smoke', () => {
   test('<Button onClick> runs the handler', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('btn').click();

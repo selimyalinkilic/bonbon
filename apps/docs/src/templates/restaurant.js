@@ -1,4 +1,4 @@
-import '@bonbon-ui/lightbox';
+import '@bonbonui/lightbox';
 
 // The menu. `green` is without meat and fish.
 const plates = {

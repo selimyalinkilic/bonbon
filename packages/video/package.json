@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/video",
+  "name": "@bonbonui/video",
   "version": "0.0.0",
   "description": "Video player: your own video element with controls that look the same everywhere.",
   "keywords": [
@@ -50,7 +50,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

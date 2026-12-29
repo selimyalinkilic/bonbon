@@ -19,12 +19,12 @@ import {
   Stat,
   Sticker,
   Textarea,
-} from '@bonbon-ui/react';
-import { Lightbox } from '@bonbon-ui/react/lightbox';
-import type { BbCelebrate } from 'bonbon-ui/celebrate';
-import type { BbEmptyState } from 'bonbon-ui/empty-state';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+} from '@bonbonui/react';
+import { Lightbox } from '@bonbonui/react/lightbox';
+import type { BbCelebrate } from 'bonbonui/celebrate';
+import type { BbEmptyState } from 'bonbonui/empty-state';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 

@@ -22,10 +22,10 @@ import {
   BbTimeline,
   BbTimelineItem,
   BbToastRegion,
-} from '@bonbon-ui/vue';
-import { BbBarChart, BbSparkline } from '@bonbon-ui/vue/charts';
-import type { BbTable as TableElement, TableColumn } from 'bonbon-ui/table';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { BbBarChart, BbSparkline } from '@bonbonui/vue/charts';
+import type { BbTable as TableElement, TableColumn } from 'bonbonui/table';
+import { toast } from 'bonbonui/toast';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 import Settings from '../../blocks/vue/settings.vue';

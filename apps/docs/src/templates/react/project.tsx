@@ -19,15 +19,15 @@ import {
   SidebarItem,
   Textarea,
   ToastRegion,
-} from '@bonbon-ui/react';
-import type { BbCheckbox } from 'bonbon-ui/checkbox';
-import type { BbDatePicker } from 'bonbon-ui/date-picker';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbDrawer } from 'bonbon-ui/drawer';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSelect } from 'bonbon-ui/select';
-import type { BbSidebar } from 'bonbon-ui/sidebar';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import type { BbCheckbox } from 'bonbonui/checkbox';
+import type { BbDatePicker } from 'bonbonui/date-picker';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbDrawer } from 'bonbonui/drawer';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSelect } from 'bonbonui/select';
+import type { BbSidebar } from 'bonbonui/sidebar';
+import { toast } from 'bonbonui/toast';
 import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 

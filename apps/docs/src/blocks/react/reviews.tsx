@@ -8,9 +8,9 @@ import {
   Segment,
   Segmented,
   Textarea,
-} from '@bonbon-ui/react';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+} from '@bonbonui/react';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { useRef, useState, type FormEvent } from 'react';
 
 interface Review {

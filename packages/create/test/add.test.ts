@@ -15,12 +15,12 @@ function project(t: TestContext, dependencies: Record<string, string>, ...folder
 
 describe('add', () => {
   it('puts a block with its stylesheet into a React project and installs what is missing', async (t) => {
-    const cwd = project(t, { react: '^19.0.0', 'bonbon-ui': '^0.1.0' }, 'src');
+    const cwd = project(t, { react: '^19.0.0', bonbonui: '^0.1.0' }, 'src');
     const { code, out, exec } = await bonbon(cwd, ['add', 'pricing']);
     assert.equal(code, 0);
     assert.match(read(cwd, 'src/blocks/pricing.tsx'), /^import '\.\/pricing\.css';$/m);
     assert.match(read(cwd, 'src/blocks/pricing.css'), /\.pricing/);
-    assert.deepEqual(exec, ['npm install @bonbon-ui/tokens @bonbon-ui/react']);
+    assert.deepEqual(exec, ['npm install @bonbonui/tokens @bonbonui/react']);
     assert.match(out, /import \{ Pricing \} from '\.\/blocks\/pricing';/);
   });
 
@@ -44,7 +44,7 @@ describe('add', () => {
     const cwd = project(t, { svelte: '5', '@sveltejs/kit': '3' }, 'src');
     const { out } = await bonbon(cwd, ['add', 'profile', 'team', '--no-install']);
     assert.ok(filesIn(cwd).includes('static/demo/person-1.svg'));
-    assert.match(out, /Still to do: npm install .*@bonbon-ui\/cropper/);
+    assert.match(out, /Still to do: npm install .*@bonbonui\/cropper/);
   });
 
   it('marks what Next.js has to run in the browser', async (t) => {
@@ -87,8 +87,8 @@ it('withCss puts the stylesheet after the other imports', () => {
 it('packagesOf finds the packages, also behind a wrapper', () => {
   assert.deepEqual(
     packagesOf(
-      `import { a } from '@bonbon-ui/react/charts';\nimport 'bonbon-ui/card';\nimport './x.css';\n@import '@bonbon-ui/tokens/tokens.css';`,
+      `import { a } from '@bonbonui/react/charts';\nimport 'bonbonui/card';\nimport './x.css';\n@import '@bonbonui/tokens/tokens.css';`,
     ),
-    ['@bonbon-ui/charts', '@bonbon-ui/react', '@bonbon-ui/tokens', 'bonbon-ui'],
+    ['@bonbonui/charts', '@bonbonui/react', '@bonbonui/tokens', 'bonbonui'],
   );
 });

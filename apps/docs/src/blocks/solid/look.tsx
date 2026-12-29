@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import '@bonbon-ui/solid/hotspots';
-import '@bonbon-ui/hotspots';
-import 'bonbon-ui/button';
-import { toast } from 'bonbon-ui/toast';
+import '@bonbonui/solid';
+import '@bonbonui/solid/hotspots';
+import '@bonbonui/hotspots';
+import 'bonbonui/button';
+import { toast } from 'bonbonui/toast';
 import { For } from 'solid-js';
 
 const things = [

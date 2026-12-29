@@ -1,7 +1,7 @@
 /**
  * Scaffold a component from tools/scripts/templates/component.
  *
- *   pnpm -F bonbon-ui new:component <name> [--dry-run]
+ *   pnpm -F bonbonui new:component <name> [--dry-run]
  *
  * <name> is kebab-case without the `bb-` prefix. Existing directories are never overwritten.
  * Unit tests (`__tests__/`) belong to the test work packages and are not generated.
@@ -68,7 +68,7 @@ export function main(argv: string[]): number {
     console.log(`created ${shown}`);
   }
   if (!dryRun)
-    console.log('Next: pnpm -F bonbon-ui build && pnpm -F bonbon-ui verify:component ' + name);
+    console.log('Next: pnpm -F bonbonui build && pnpm -F bonbonui verify:component ' + name);
   return 0;
 }
 

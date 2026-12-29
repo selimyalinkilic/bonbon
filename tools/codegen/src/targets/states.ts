@@ -1,7 +1,7 @@
 import type { ElementModel } from '../model.ts';
 import { HEADER, jsdoc, q } from '../util.ts';
 
-/** Typed `data-state` maps for @bonbon-ui/testing: `StateOf<'bb-switch'>` is `'on' | 'off'`. */
+/** Typed `data-state` maps for @bonbonui/testing: `StateOf<'bb-switch'>` is `'on' | 'off'`. */
 export function emitStates(elements: ElementModel[]): string {
   const withStates = elements.filter((e) => e.states.length > 0);
   const rows = withStates.map((e) => `  ${q(e.tag)}: ${e.states.map(q).join(' | ')};`).join('\n');

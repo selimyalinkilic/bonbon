@@ -7,7 +7,7 @@
     PasswordInput,
     Timeline,
     TimelineItem,
-  } from '@bonbon-ui/svelte';
+  } from '@bonbonui/svelte';
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();

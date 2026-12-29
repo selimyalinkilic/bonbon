@@ -9,10 +9,10 @@ import {
   RadioGroup,
   Rating,
   Select,
-} from '@bonbon-ui/react';
-import { Lightbox } from '@bonbon-ui/react/lightbox';
-import type { BbRadio } from 'bonbon-ui/radio';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import { Lightbox } from '@bonbonui/react/lightbox';
+import type { BbRadio } from 'bonbonui/radio';
+import { toast } from 'bonbonui/toast';
 import { useState, type FormEvent } from 'react';
 
 const prices: Record<string, number> = { 250: 10, 500: 18, 1000: 32 };

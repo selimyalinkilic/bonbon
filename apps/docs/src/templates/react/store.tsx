@@ -18,14 +18,14 @@ import {
   Segmented,
   Select,
   Sticker,
-} from '@bonbon-ui/react';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbDrawer } from 'bonbon-ui/drawer';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbNumberField } from 'bonbon-ui/number-field';
-import type { BbRangeSlider } from 'bonbon-ui/range-slider';
-import type { BbSegmented } from 'bonbon-ui/segmented';
-import type { BbSelect } from 'bonbon-ui/select';
+} from '@bonbonui/react';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbDrawer } from 'bonbonui/drawer';
+import type { BbInput } from 'bonbonui/input';
+import type { BbNumberField } from 'bonbonui/number-field';
+import type { BbRangeSlider } from 'bonbonui/range-slider';
+import type { BbSegmented } from 'bonbonui/segmented';
+import type { BbSelect } from 'bonbonui/select';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 

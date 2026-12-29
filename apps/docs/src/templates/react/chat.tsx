@@ -15,14 +15,14 @@ import {
   SidebarItem,
   Switch,
   Textarea,
-} from '@bonbon-ui/react';
-import type { BbCommand } from 'bonbon-ui/command';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbDrawer } from 'bonbon-ui/drawer';
-import type { BbSidebar } from 'bonbon-ui/sidebar';
-import type { BbSwitch } from 'bonbon-ui/switch';
-import type { BbTextarea } from 'bonbon-ui/textarea';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/react';
+import type { BbCommand } from 'bonbonui/command';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbDrawer } from 'bonbonui/drawer';
+import type { BbSidebar } from 'bonbonui/sidebar';
+import type { BbSwitch } from 'bonbonui/switch';
+import type { BbTextarea } from 'bonbonui/textarea';
+import { toast } from 'bonbonui/toast';
 import {
   Fragment,
   useEffect,

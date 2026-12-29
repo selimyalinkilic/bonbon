@@ -28,17 +28,17 @@ interface Result {
 }
 
 const HYDRATE_SPECS = [
-  'bonbon-ui/ssr/hydrate-support',
+  'bonbonui/ssr/hydrate-support',
   '@lit-labs/ssr-client/lit-element-hydrate-support.js',
 ];
-/** `bonbon-ui` subpaths that are not component modules. */
+/** `bonbonui` subpaths that are not component modules. */
 const NON_COMPONENT =
-  /^bonbon-ui\/(?:internal|ssr|motion|theme-init|styles|cdn|custom-elements\.json)/;
-const WRAPPER = /^@bonbon-ui\/(?:react|vue|svelte|angular|solid)(?:\/|$)/;
+  /^bonbonui\/(?:internal|ssr|motion|theme-init|styles|cdn|custom-elements\.json)/;
+const WRAPPER = /^@bonbonui\/(?:react|vue|svelte|angular|solid)(?:\/|$)/;
 
 const isComponentImport = (spec: string): boolean =>
-  spec === 'bonbon-ui' ||
-  (spec.startsWith('bonbon-ui/') && !NON_COMPONENT.test(spec)) ||
+  spec === 'bonbonui' ||
+  (spec.startsWith('bonbonui/') && !NON_COMPONENT.test(spec)) ||
   WRAPPER.test(spec);
 
 function installedVersion(cwd: string, name: string): string | undefined {
@@ -55,21 +55,21 @@ function checkTokens(files: Map<string, string>): Result {
   const title = 'Tokens CSS';
   const find = (needle: string): string | undefined =>
     [...files].find(([, text]) => importSpecifiers(text).some((i) => i.spec.includes(needle)))?.[0];
-  const tokens = find('@bonbon-ui/tokens/tokens.css');
-  const themes = find('@bonbon-ui/tokens/themes.css');
+  const tokens = find('@bonbonui/tokens/tokens.css');
+  const themes = find('@bonbonui/tokens/themes.css');
   if (!tokens) {
     return {
       level: 'fail',
       title,
       detail:
-        "No import of @bonbon-ui/tokens/tokens.css found. Add import '@bonbon-ui/tokens/tokens.css'; to your entry file (bonbon init does this).",
+        "No import of @bonbonui/tokens/tokens.css found. Add import '@bonbonui/tokens/tokens.css'; to your entry file (bonbon init does this).",
     };
   }
   if (!themes) {
     return {
       level: 'warn',
       title,
-      detail: `tokens.css is imported in ${tokens}, but @bonbon-ui/tokens/themes.css is not. Accent, motion, radius and depth need it.`,
+      detail: `tokens.css is imported in ${tokens}, but @bonbonui/tokens/themes.css is not. Accent, motion, radius and depth need it.`,
     };
   }
   return { level: 'pass', title, detail: `tokens.css in ${tokens}, themes.css in ${themes}` };
@@ -78,9 +78,9 @@ function checkTokens(files: Map<string, string>): Result {
 function checkVersions(cwd: string, pkg: PackageJson, cliVersion: string): Result {
   const title = 'Package versions';
   const deps = allDeps(pkg);
-  const names = Object.keys(deps).filter((n) => n === 'bonbon-ui' || n.startsWith('@bonbon-ui/'));
+  const names = Object.keys(deps).filter((n) => n === 'bonbonui' || n.startsWith('@bonbonui/'));
   const found = names
-    .filter((n) => n !== '@bonbon-ui/cli')
+    .filter((n) => n !== '@bonbonui/cli')
     .map((name) => {
       const installed = installedVersion(cwd, name);
       const declared = (deps[name] ?? '').replace(/^[\^~>=<\s]+/, '');
@@ -88,13 +88,13 @@ function checkVersions(cwd: string, pkg: PackageJson, cliVersion: string): Resul
       return { name, version };
     });
   if (found.length === 0) {
-    return { level: 'fail', title, detail: 'bonbon-ui is not in package.json. Run: bonbon init' };
+    return { level: 'fail', title, detail: 'bonbonui is not in package.json. Run: bonbon init' };
   }
-  if (!found.some((f) => f.name === 'bonbon-ui')) {
+  if (!found.some((f) => f.name === 'bonbonui')) {
     return {
       level: 'fail',
       title,
-      detail: 'bonbon-ui is not in package.json, but other Bonbon packages are. Install bonbon-ui.',
+      detail: 'bonbonui is not in package.json, but other Bonbon packages are. Install bonbonui.',
     };
   }
   const known = found.filter((f) => f.version !== undefined);
@@ -140,7 +140,7 @@ function checkHydration(files: Map<string, string>, ssr: string | undefined): Re
       return {
         level: 'fail',
         title,
-        detail: `${file} imports '${component.spec}' before the hydration support. Move import 'bonbon-ui/ssr/hydrate-support'; above every component import.`,
+        detail: `${file} imports '${component.spec}' before the hydration support. Move import 'bonbonui/ssr/hydrate-support'; above every component import.`,
       };
     }
   }
@@ -151,7 +151,7 @@ function checkHydration(files: Map<string, string>, ssr: string | undefined): Re
     return {
       level: 'fail',
       title,
-      detail: `${ssr} project imports components (${componentFiles[0]}) but never imports hydration support. Add import 'bonbon-ui/ssr/hydrate-support'; before the component imports on the client.`,
+      detail: `${ssr} project imports components (${componentFiles[0]}) but never imports hydration support. Add import 'bonbonui/ssr/hydrate-support'; before the component imports on the client.`,
     };
   }
   const apart = componentFiles.filter((f) => f !== hydrateIn);

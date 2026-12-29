@@ -41,7 +41,7 @@ export interface ElementModel {
   className: string;
   /** `bb-radio-group` -> `RadioGroup`. */
   pascal: string;
-  /** Package subpath of the core module that defines the element, for example `bonbon-ui/switch`. */
+  /** Package subpath of the core module that defines the element, for example `bonbonui/switch`. */
   module: string;
   summary: string;
   description: string;
@@ -163,28 +163,28 @@ export function cleanModelEvent(raw: string): string {
 
 /** Elements that are a package of their own: the folder of the class and what to import. */
 const PACKAGES: Record<string, string> = {
-  editor: '@bonbon-ui/editor',
-  'rich-text': '@bonbon-ui/editor/rich-text',
-  lightbox: '@bonbon-ui/lightbox',
-  video: '@bonbon-ui/video',
-  cropper: '@bonbon-ui/cropper',
-  annotate: '@bonbon-ui/annotate',
-  hotspots: '@bonbon-ui/hotspots',
-  hotspot: '@bonbon-ui/hotspots',
-  'form-builder': '@bonbon-ui/form-builder',
-  'form-view': '@bonbon-ui/form-builder/form-view',
-  'bar-chart': '@bonbon-ui/charts/bar-chart',
-  'line-chart': '@bonbon-ui/charts/line-chart',
-  'donut-chart': '@bonbon-ui/charts/donut-chart',
-  sparkline: '@bonbon-ui/charts/sparkline',
+  editor: '@bonbonui/editor',
+  'rich-text': '@bonbonui/editor/rich-text',
+  lightbox: '@bonbonui/lightbox',
+  video: '@bonbonui/video',
+  cropper: '@bonbonui/cropper',
+  annotate: '@bonbonui/annotate',
+  hotspots: '@bonbonui/hotspots',
+  hotspot: '@bonbonui/hotspots',
+  'form-builder': '@bonbonui/form-builder',
+  'form-view': '@bonbonui/form-builder/form-view',
+  'bar-chart': '@bonbonui/charts/bar-chart',
+  'line-chart': '@bonbonui/charts/line-chart',
+  'donut-chart': '@bonbonui/charts/donut-chart',
+  sparkline: '@bonbonui/charts/sparkline',
 };
 
 /** `dist/components/switch/class.js` of the core, `dist/rich-text/class.js` of another package. */
 function moduleOf(path: string): string {
   const core = /components\/([^/]+)\//.exec(path)?.[1];
-  if (core) return `bonbon-ui/${core}`;
+  if (core) return `bonbonui/${core}`;
   const own = /^dist\/([^/]+)\/class\.js$/.exec(path)?.[1];
-  if (!own) return 'bonbon-ui';
+  if (!own) return 'bonbonui';
   const name = PACKAGES[own];
   if (!name) throw new Error(`${path}: add its package to PACKAGES in tools/codegen/src/model.ts`);
   return name;

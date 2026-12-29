@@ -1,11 +1,11 @@
-# @bonbon-ui/editor
+# @bonbonui/editor
 
-A rich text editor and a viewer for what it writes, in the look of `bonbon-ui`.
+A rich text editor and a viewer for what it writes, in the look of `bonbonui`.
 
 ```js
-import '@bonbon-ui/editor'; // <bb-editor> and <bb-rich-text>
-import '@bonbon-ui/editor/rich-text'; // the viewer alone
-import { parseContent } from '@bonbon-ui/editor/schema'; // for the server
+import '@bonbonui/editor'; // <bb-editor> and <bb-rich-text>
+import '@bonbonui/editor/rich-text'; // the viewer alone
+import { parseContent } from '@bonbonui/editor/schema'; // for the server
 ```
 
 ```html

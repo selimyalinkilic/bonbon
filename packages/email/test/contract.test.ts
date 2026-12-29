@@ -11,7 +11,7 @@ import { strings } from '../src/templates/strings.ts';
  * Output contract for every template x locale: file snapshots, layout rules,
  * dark-mode selector pairs and the expected language. Complements email.test.ts.
  * Refresh snapshots only after reviewing the diff:
- *   pnpm -F @bonbon-ui/email exec tsx --test --test-update-snapshots test/contract.test.ts
+ *   pnpm -F @bonbonui/email exec tsx --test --test-update-snapshots test/contract.test.ts
  */
 
 const SNAPSHOTS = fileURLToPath(new URL('./__snapshots__/', import.meta.url));

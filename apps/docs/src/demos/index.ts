@@ -618,7 +618,7 @@ export const demos: Record<string, DemoDef> = {
   rows='[{"id":"a","name":"Coffee","kind":"Warm","price":4.5},{"id":"b","name":"Lemonade","kind":"Cold","price":3},{"id":"c","name":"Cocoa","kind":"Warm","price":12}]'></bb-table>`,
   },
   'bb-copy-button': {
-    html: `<bb-copy-button value="npm i bonbon-ui">Copy the command</bb-copy-button>`,
+    html: `<bb-copy-button value="npm i bonbonui">Copy the command</bb-copy-button>`,
     more: [
       {
         title: 'Next to a text',
@@ -835,7 +835,7 @@ export const demos: Record<string, DemoDef> = {
       {
         title: 'A command to copy',
         stack: true,
-        html: `<bb-code syntax="sh" value="npm install bonbon-ui"></bb-code>`,
+        html: `<bb-code syntax="sh" value="npm install bonbonui"></bb-code>`,
       },
     ],
   },

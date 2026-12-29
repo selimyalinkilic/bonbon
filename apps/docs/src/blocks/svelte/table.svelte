@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Button, Icon, Input, Option, Pagination, Select, Table } from '@bonbon-ui/svelte';
-  import type { BbSelect } from 'bonbon-ui/select';
-  import type { BbTable } from 'bonbon-ui/table';
+  import { Button, Icon, Input, Option, Pagination, Select, Table } from '@bonbonui/svelte';
+  import type { BbSelect } from 'bonbonui/select';
+  import type { BbTable } from 'bonbonui/table';
 
   // Load these from your own server.
   const customers = [

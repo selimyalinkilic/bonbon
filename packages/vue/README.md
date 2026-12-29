@@ -1,22 +1,22 @@
-# @bonbon-ui/vue
+# @bonbonui/vue
 
-Vue 3 wrappers for [Bonbon](https://www.npmjs.com/package/bonbon-ui), with `v-model`. Generated from the Custom Elements Manifest.
+Vue 3 wrappers for [Bonbon](https://www.npmjs.com/package/bonbonui), with `v-model`. Generated from the Custom Elements Manifest.
 
 ## Install
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/vue
+npm install bonbonui @bonbonui/tokens @bonbonui/vue
 ```
 
 ## Use
 
 ```ts
 // main.ts
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
 import { createApp } from 'vue';
-import { BonbonVue } from '@bonbon-ui/vue';
+import { BonbonVue } from '@bonbonui/vue';
 import App from './App.vue';
 
 createApp(App).use(BonbonVue).mount('#app');

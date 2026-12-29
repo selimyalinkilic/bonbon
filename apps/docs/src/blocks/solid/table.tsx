@@ -1,13 +1,13 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/input';
-import 'bonbon-ui/pagination';
-import 'bonbon-ui/select';
-import 'bonbon-ui/table';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSelect } from 'bonbon-ui/select';
-import type { BbTable } from 'bonbon-ui/table';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/icon';
+import 'bonbonui/input';
+import 'bonbonui/pagination';
+import 'bonbonui/select';
+import 'bonbonui/table';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSelect } from 'bonbonui/select';
+import type { BbTable } from 'bonbonui/table';
 import { Show, createMemo, createSignal } from 'solid-js';
 
 // Load these from your own server.

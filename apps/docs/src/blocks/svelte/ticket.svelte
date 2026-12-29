@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, Button, Icon, QrCode } from '@bonbon-ui/svelte';
+  import { Badge, Button, Icon, QrCode } from '@bonbonui/svelte';
 
   interface Props {
     kind?: string;

@@ -20,7 +20,7 @@ import {
   BbSegment,
   BbSegmented,
   BbSticker,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 
 import Ticket from '../../blocks/vue/ticket.vue';

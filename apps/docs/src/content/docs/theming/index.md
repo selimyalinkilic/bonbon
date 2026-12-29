@@ -37,4 +37,4 @@ The global stylesheets declare `@layer bonbon.tokens, bonbon.themes, bonbon.base
 
 ## Fonts
 
-The library never fetches fonts. Tokens name Gabarito (display), Figtree (text) and JetBrains Mono, with system fallbacks. Opt in to self-hosted fonts with `@bonbon-ui/tokens/fonts.css`, or add your own `link` tag.
+The library never fetches fonts. Tokens name Gabarito (display), Figtree (text) and JetBrains Mono, with system fallbacks. Opt in to self-hosted fonts with `@bonbonui/tokens/fonts.css`, or add your own `link` tag.

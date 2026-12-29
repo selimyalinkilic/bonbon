@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/cem-tools",
+  "name": "@bonbonui/cem-tools",
   "version": "0.0.0",
   "private": true,
   "description": "Custom Elements Manifest config, bonbon-tags plugin, validator and size check.",

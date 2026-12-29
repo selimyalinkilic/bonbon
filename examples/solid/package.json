@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/example-solid",
+  "name": "@bonbonui/example-solid",
   "version": "0.0.0",
   "private": true,
   "description": "Solid example: bonbonUI with the Solid JSX types, server rendering through @solidjs/web and a cookie theme.",
@@ -12,10 +12,10 @@
     "start": "tsx src/server.ts"
   },
   "dependencies": {
-    "@bonbon-ui/solid": "workspace:*",
-    "@bonbon-ui/tokens": "workspace:*",
+    "@bonbonui/solid": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
     "@solidjs/web": "~2.0.5",
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "solid-js": "catalog:"
   },
   "devDependencies": {

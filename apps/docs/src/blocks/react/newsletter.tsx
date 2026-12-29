@@ -1,4 +1,4 @@
-import { Button, Input } from '@bonbon-ui/react';
+import { Button, Input } from '@bonbonui/react';
 import { useState, type FormEvent } from 'react';
 
 export function Newsletter() {

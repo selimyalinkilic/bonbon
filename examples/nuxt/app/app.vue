@@ -15,8 +15,8 @@ import {
   BbTabs,
   BbThemeToggle,
   BbToastRegion,
-} from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 
 useHead({ title: 'bonbonUI on Nuxt' });
 

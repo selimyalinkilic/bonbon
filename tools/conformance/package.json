@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/conformance",
+  "name": "@bonbonui/conformance",
   "version": "0.0.0",
   "private": true,
   "description": "Validates accessibility/conformance.yaml and the screen reader results, and renders the conformance report.",

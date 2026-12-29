@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/countdown';
-import 'bonbon-ui/input';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/countdown';
+import 'bonbonui/input';
 import { createSignal } from 'solid-js';
 
 // Your own day here, with its time zone: '2027-06-01T09:00:00Z'.

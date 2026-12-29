@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, Icon, Input, Option, Select, Textarea } from '@bonbon-ui/svelte';
+  import { Button, Card, Icon, Input, Option, Select, Textarea } from '@bonbonui/svelte';
 
   let sent = $state(false);
 

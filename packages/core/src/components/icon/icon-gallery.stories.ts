@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 
-import icons from '@bonbon-ui/icons/icons.json' with { type: 'json' };
+import icons from '@bonbonui/icons/icons.json' with { type: 'json' };
 
 import { setupIconDemo } from './icon-demo.js';
 
@@ -247,7 +247,7 @@ class IconGallery extends LitElement {
                 <pre data-testid="gallery-snippet">
 &lt;bb-icon name="${picked.name}"&gt;&lt;/bb-icon&gt;
 
-import { ${camel(picked.name)} } from '@bonbon-ui/icons';
+import { ${camel(picked.name)} } from '@bonbonui/icons';
 registerIcons({ ${camel(picked.name)} });</pre>`
             : nothing
         }

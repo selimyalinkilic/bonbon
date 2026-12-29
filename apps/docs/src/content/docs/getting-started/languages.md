@@ -27,7 +27,7 @@ Values stay the same in every language: `2026-12-17`, `21:45`, `1.5`.
 The few words an element brings itself, such as "Next month" or "Please fill in this field", are in English. Give your own for any language:
 
 ```js
-import { setStrings } from 'bonbon-ui';
+import { setStrings } from 'bonbonui';
 
 setStrings('de', {
   // for every element that has the text
@@ -38,7 +38,7 @@ setStrings('de', {
 });
 ```
 
-- [`strings.json`](/strings.json) lists every element with its keys and English texts. It is also in the packages, as `bonbon-ui/strings.json`, `@bonbon-ui/editor/strings.json`, `@bonbon-ui/lightbox/strings.json`, `@bonbon-ui/video/strings.json`, `@bonbon-ui/cropper/strings.json`, `@bonbon-ui/annotate/strings.json`, `@bonbon-ui/hotspots/strings.json`, `@bonbon-ui/form-builder/strings.json` and `@bonbon-ui/charts/strings.json`.
+- [`strings.json`](/strings.json) lists every element with its keys and English texts. It is also in the packages, as `bonbonui/strings.json`, `@bonbonui/editor/strings.json`, `@bonbonui/lightbox/strings.json`, `@bonbonui/video/strings.json`, `@bonbonui/cropper/strings.json`, `@bonbonui/annotate/strings.json`, `@bonbonui/hotspots/strings.json`, `@bonbonui/form-builder/strings.json` and `@bonbonui/charts/strings.json`.
 - Keep what stands in braces, such as `{day}`: a value goes there.
 - `de` also serves `de-AT`; add `de-AT` for what is different there. A text you leave out stays English.
 - `setStrings('en', …)` changes the English ones.

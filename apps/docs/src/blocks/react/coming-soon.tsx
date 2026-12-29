@@ -1,4 +1,4 @@
-import { Badge, Button, Countdown, Input } from '@bonbon-ui/react';
+import { Badge, Button, Countdown, Input } from '@bonbonui/react';
 import { useState, type FormEvent } from 'react';
 
 // Your own day here, with its time zone: '2027-06-01T09:00:00Z'.

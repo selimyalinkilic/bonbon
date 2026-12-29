@@ -6,10 +6,10 @@ import {
   Pagination,
   Select,
   Table as DataTable,
-} from '@bonbon-ui/react';
-import type { BbInput } from 'bonbon-ui/input';
-import type { BbSelect } from 'bonbon-ui/select';
-import type { BbTable } from 'bonbon-ui/table';
+} from '@bonbonui/react';
+import type { BbInput } from 'bonbonui/input';
+import type { BbSelect } from 'bonbonui/select';
+import type { BbTable } from 'bonbonui/table';
 import { useMemo, useState } from 'react';
 
 // Load these from your own server.

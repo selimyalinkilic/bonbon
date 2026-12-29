@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/charts",
+  "name": "@bonbonui/charts",
   "version": "0.0.0",
   "description": "Bar, line, donut and spark charts that read well without color.",
   "keywords": [
@@ -71,7 +71,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

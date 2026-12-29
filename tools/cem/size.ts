@@ -14,7 +14,7 @@ export async function gzipBytes(entry: string): Promise<number> {
       target: 'es2023',
       lib: { entry, formats: ['es'], fileName: 'out' },
       rollupOptions: {
-        external: [/^lit(\/|$)/, /^@lit(-labs)?\//, /^@bonbon-ui\//, /internal\//, /motion\//],
+        external: [/^lit(\/|$)/, /^@lit(-labs)?\//, /^@bonbonui\//, /internal\//, /motion\//],
       },
     },
   });

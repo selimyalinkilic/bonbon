@@ -63,7 +63,7 @@ export default defineConfig({
   // The playground shell (WP-05) provides vite.config.ts; until then there is nothing to serve.
   webServer: existsSync('apps/playground/vite.config.ts')
     ? {
-        command: `pnpm --filter @bonbon-ui/playground exec vite preview --port ${port} --strictPort`,
+        command: `pnpm --filter @bonbonui/playground exec vite preview --port ${port} --strictPort`,
         url: `http://localhost:${port}`,
         reuseExistingServer: !process.env['CI'],
         timeout: 120_000,

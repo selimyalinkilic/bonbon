@@ -1,4 +1,4 @@
-import { define } from 'bonbon-ui/internal';
+import { define } from 'bonbonui/internal';
 
 import { BbHotspots } from './class.js';
 

@@ -9,8 +9,8 @@
     Tab,
     TabPanel,
     Tabs,
-  } from '@bonbon-ui/svelte';
-  import { Lightbox } from '@bonbon-ui/svelte/lightbox';
+  } from '@bonbonui/svelte';
+  import { Lightbox } from '@bonbonui/svelte/lightbox';
 
   import Reservation from '../../blocks/svelte/reservation.svelte';
 

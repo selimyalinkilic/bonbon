@@ -1,4 +1,4 @@
-import { toast } from 'bonbon-ui';
+import { toast } from 'bonbonui';
 
 const files = document.querySelector('.files');
 

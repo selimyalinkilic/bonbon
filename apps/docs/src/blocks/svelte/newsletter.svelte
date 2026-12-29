@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Input } from '@bonbon-ui/svelte';
+  import { Button, Input } from '@bonbonui/svelte';
 
   let email = $state('');
 

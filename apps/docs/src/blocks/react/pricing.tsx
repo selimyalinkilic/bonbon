@@ -1,5 +1,5 @@
-import { Badge, Button, Card, Segment, Segmented } from '@bonbon-ui/react';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+import { Badge, Button, Card, Segment, Segmented } from '@bonbonui/react';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { useState } from 'react';
 
 const plans = [

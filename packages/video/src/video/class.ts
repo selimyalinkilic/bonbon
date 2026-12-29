@@ -1,6 +1,6 @@
-import { BonbonElement, clock, emit, isReduced, spoken } from 'bonbon-ui/internal';
-import 'bonbon-ui/loading-dots';
-import 'bonbon-ui/menu';
+import { BonbonElement, clock, emit, isReduced, spoken } from 'bonbonui/internal';
+import 'bonbonui/loading-dots';
+import 'bonbonui/menu';
 import { html, isServer, nothing, svg, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 

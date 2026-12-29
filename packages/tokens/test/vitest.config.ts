@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-// Browser-mode tests (computed style). Run with: pnpm -F @bonbon-ui/tokens test:browser
+// Browser-mode tests (computed style). Run with: pnpm -F @bonbonui/tokens test:browser
 export default defineConfig({
   root: fileURLToPath(new URL('..', import.meta.url)),
   test: {

@@ -4,7 +4,7 @@ description: 'JSX types for the bb-* elements in Solid.'
 ---
 
 ```bash
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/solid
+npm install bonbonui @bonbonui/tokens @bonbonui/solid
 ```
 
 Solid renders custom elements natively. The package adds JSX typings so props and events type-check.
@@ -12,12 +12,12 @@ Set `"jsxImportSource": "@solidjs/web"` in `tsconfig.json` and import the packag
 `bb-*` tags are known to the compiler.
 
 ```tsx
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
-import '@bonbon-ui/solid';
-import 'bonbon-ui/switch';
-import 'bonbon-ui/button';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
+import '@bonbonui/solid';
+import 'bonbonui/switch';
+import 'bonbonui/button';
 
 export function Settings() {
   return (

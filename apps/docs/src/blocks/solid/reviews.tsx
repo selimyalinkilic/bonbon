@@ -1,14 +1,14 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/avatar';
-import 'bonbon-ui/button';
-import 'bonbon-ui/dialog';
-import 'bonbon-ui/input';
-import 'bonbon-ui/progress';
-import 'bonbon-ui/rating';
-import 'bonbon-ui/segmented';
-import 'bonbon-ui/textarea';
-import type { BbDialog } from 'bonbon-ui/dialog';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+import '@bonbonui/solid';
+import 'bonbonui/avatar';
+import 'bonbonui/button';
+import 'bonbonui/dialog';
+import 'bonbonui/input';
+import 'bonbonui/progress';
+import 'bonbonui/rating';
+import 'bonbonui/segmented';
+import 'bonbonui/textarea';
+import type { BbDialog } from 'bonbonui/dialog';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { For, createMemo, createSignal } from 'solid-js';
 
 interface Review {

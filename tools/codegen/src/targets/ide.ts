@@ -37,7 +37,7 @@ export function emitHtmlData(elements: ElementModel[]): string {
 export function emitWebTypes(elements: ElementModel[], version: string): string {
   const data = {
     $schema: 'https://json.schemastore.org/web-types',
-    name: 'bonbon-ui',
+    name: 'bonbonui',
     version,
     'js-types-syntax': 'typescript',
     'description-markup': 'markdown',

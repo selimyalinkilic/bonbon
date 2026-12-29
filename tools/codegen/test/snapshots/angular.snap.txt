@@ -18,7 +18,7 @@ export const BONBON_ALL = [
 /* eslint-disable no-restricted-syntax -- Angular metadata needs decorators */
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output } from '@angular/core';
 
-import 'bonbon-ui/panel';
+import 'bonbonui/panel';
 import { listen, syncProperty } from '../glue.js';
 
 /** A panel with named slots. */
@@ -51,7 +51,7 @@ export class BbPanel {
 import { ChangeDetectionStrategy, Component, Directive, ElementRef, forwardRef, inject, input } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 
-import 'bonbon-ui/toggle';
+import 'bonbonui/toggle';
 import { BonbonValueAccessor, syncProperty } from '../glue.js';
 
 /** Toggle. */

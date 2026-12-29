@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BbButton, BbCard, BbPinInput } from '@bonbon-ui/vue';
+import { BbButton, BbCard, BbPinInput } from '@bonbonui/vue';
 import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 
 const pin = useTemplateRef<InstanceType<typeof BbPinInput>>('pin');

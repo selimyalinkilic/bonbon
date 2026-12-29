@@ -1,21 +1,21 @@
-# @bonbon-ui/angular
+# @bonbonui/angular
 
-Standalone Angular 22 wrappers for [Bonbon](https://www.npmjs.com/package/bonbon-ui), with forms support. Generated from the Custom Elements Manifest.
+Standalone Angular 22 wrappers for [Bonbon](https://www.npmjs.com/package/bonbonui), with forms support. Generated from the Custom Elements Manifest.
 
 ## Install
 
 ```sh
-npm install bonbon-ui @bonbon-ui/tokens @bonbon-ui/angular
+npm install bonbonui @bonbonui/tokens @bonbonui/angular
 ```
 
 ## Use
 
-Add `tokens.css`, `themes.css` and `undefined.css` from `node_modules/@bonbon-ui/tokens/dist/` to `styles` in `angular.json`.
+Add `tokens.css`, `themes.css` and `undefined.css` from `node_modules/@bonbonui/tokens/dist/` to `styles` in `angular.json`.
 
 ```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BbButton, BbSwitch, BbSwitchValueAccessor } from '@bonbon-ui/angular';
+import { BbButton, BbSwitch, BbSwitchValueAccessor } from '@bonbonui/angular';
 
 @Component({
   selector: 'app-settings',

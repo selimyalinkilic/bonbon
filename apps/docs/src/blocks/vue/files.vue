@@ -8,8 +8,8 @@ import {
   BbMenu,
   BbMenuItem,
   BbProgress,
-} from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 import { nextTick, ref, useTemplateRef } from 'vue';
 
 const files = ref([

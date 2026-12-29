@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { BbBadge, BbButton, BbCard } from '@bonbon-ui/angular';
-import { toast } from 'bonbon-ui/toast';
+import { BbBadge, BbButton, BbCard } from '@bonbonui/angular';
+import { toast } from 'bonbonui/toast';
 
 const goods = [
   {

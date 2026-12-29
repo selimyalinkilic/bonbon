@@ -19,8 +19,8 @@ const code: Partial<Awaited<ReturnType<typeof frameworks>>> =
 const some = Object.keys(code).length > 0;
 const inside = itemsOf('blocks').filter(({ slug }) => whole && parts.includes(slug));
 const command = whole
-  ? `npm create @bonbon-ui my-app -- --template ${name}`
-  : `npx @bonbon-ui/create add ${name}`;
+  ? `npm create @bonbonui my-app -- --template ${name}`
+  : `npx @bonbonui/create add ${name}`;
 ---
 
 <div class="blk not-content">
@@ -89,7 +89,7 @@ const command = whole
 </style>
 
 <script>
-  import 'bonbon-ui';
+  import 'bonbonui';
 
   import '../blocks/frames.ts';
 

@@ -10,7 +10,7 @@
     ListItem,
     Segment,
     Segmented,
-  } from '@bonbon-ui/svelte';
+  } from '@bonbonui/svelte';
 
   let items = $state([
     {

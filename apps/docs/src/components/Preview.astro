@@ -1,9 +1,9 @@
 ---
 /** A block or a template alone on a page, for the frames of the docs. */
-import '@bonbon-ui/tokens/fonts.css';
-import '@bonbon-ui/tokens/tokens.css';
-import '@bonbon-ui/tokens/themes.css';
-import '@bonbon-ui/tokens/undefined.css';
+import '@bonbonui/tokens/fonts.css';
+import '@bonbonui/tokens/tokens.css';
+import '@bonbonui/tokens/themes.css';
+import '@bonbonui/tokens/undefined.css';
 
 import { source, type Kind } from '../blocks/source.ts';
 
@@ -35,8 +35,8 @@ const scripts = [...page.parts.map((part) => `../blocks/${part}.js`), `../${kind
   <body data-block={page.slug} data-scripts={scripts.join(' ')}>
     <Fragment set:html={page.html} />
     <script>
-      import 'bonbon-ui';
-      import 'bonbon-ui/icon/lazy';
+      import 'bonbonui';
+      import 'bonbonui/icon/lazy';
 
       const files = import.meta.glob(['../blocks/*.js', '../templates/*.js']);
       // One after the other: the page may count on its blocks.

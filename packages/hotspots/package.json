@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/hotspots",
+  "name": "@bonbonui/hotspots",
   "version": "0.0.0",
   "description": "Points on a picture that open a small box: shop the look, tours of a product, maps.",
   "keywords": [
@@ -50,7 +50,7 @@
     "size": "tsx scripts/size.ts"
   },
   "dependencies": {
-    "bonbon-ui": "workspace:*",
+    "bonbonui": "workspace:*",
     "lit": "catalog:"
   },
   "devDependencies": {

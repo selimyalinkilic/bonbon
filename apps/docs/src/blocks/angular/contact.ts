@@ -7,7 +7,7 @@ import {
   BbOption,
   BbSelect,
   BbTextarea,
-} from '@bonbon-ui/angular';
+} from '@bonbonui/angular';
 
 @Component({
   selector: 'app-contact',

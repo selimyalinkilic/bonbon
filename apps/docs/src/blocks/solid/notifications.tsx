@@ -1,13 +1,13 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/avatar';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/card';
-import 'bonbon-ui/empty-state';
-import 'bonbon-ui/icon';
-import 'bonbon-ui/list';
-import 'bonbon-ui/segmented';
-import type { BbSegmented } from 'bonbon-ui/segmented';
+import '@bonbonui/solid';
+import 'bonbonui/avatar';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/card';
+import 'bonbonui/empty-state';
+import 'bonbonui/icon';
+import 'bonbonui/list';
+import 'bonbonui/segmented';
+import type { BbSegmented } from 'bonbonui/segmented';
 import { For, Show, createMemo, createSignal } from 'solid-js';
 
 const start = [

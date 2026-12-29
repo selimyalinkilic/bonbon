@@ -1,4 +1,4 @@
-// Preview of the built templates (run `pnpm -F @bonbon-ui/email build` first).
+// Preview of the built templates (run `pnpm -F @bonbonui/email build` first).
 const files = import.meta.glob('../dist/templates/*.html', {
   query: '?raw',
   import: 'default',

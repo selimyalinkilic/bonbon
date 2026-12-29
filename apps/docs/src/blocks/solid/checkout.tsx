@@ -1,10 +1,10 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/button';
-import 'bonbon-ui/field-group';
-import 'bonbon-ui/input';
-import 'bonbon-ui/masked-input';
-import 'bonbon-ui/phone-input';
-import 'bonbon-ui/stepper';
+import '@bonbonui/solid';
+import 'bonbonui/button';
+import 'bonbonui/field-group';
+import 'bonbonui/input';
+import 'bonbonui/masked-input';
+import 'bonbonui/phone-input';
+import 'bonbonui/stepper';
 import { createSignal } from 'solid-js';
 
 interface Props {

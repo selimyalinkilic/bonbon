@@ -1,2 +1,2 @@
 /** The cropper package, for its own fixture page only. */
-import '@bonbon-ui/cropper';
+import '@bonbonui/cropper';

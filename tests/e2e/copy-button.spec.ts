@@ -25,7 +25,7 @@ test('answers a click and keeps its width', async ({ page }) => {
   await expect(host.getByRole('status')).toHaveText('Copied');
   expect(await width()).toBe(rest);
   expect(await page.evaluate(() => (window as unknown as { copied: string[] }).copied)).toEqual([
-    'npm i bonbon-ui',
+    'npm i bonbonui',
   ]);
   await expect(host).toHaveBbState('idle');
 });

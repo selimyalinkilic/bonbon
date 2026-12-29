@@ -1,4 +1,4 @@
-/** E2E tests for `@bonbon-ui/charts` on the playground fixture page `/pages/charts.html`. */
+/** E2E tests for `@bonbonui/charts` on the playground fixture page `/pages/charts.html`. */
 import { test, type Page } from '@playwright/test';
 
 import { chart, expect, setMotion } from '../../packages/testing/src/main.js';

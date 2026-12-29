@@ -1,8 +1,8 @@
-import '@bonbon-ui/solid';
-import 'bonbon-ui/badge';
-import 'bonbon-ui/button';
-import 'bonbon-ui/checkbox';
-import 'bonbon-ui/signature';
+import '@bonbonui/solid';
+import 'bonbonui/badge';
+import 'bonbonui/button';
+import 'bonbonui/checkbox';
+import 'bonbonui/signature';
 import { Show, createSignal, flush } from 'solid-js';
 
 export function Contract() {

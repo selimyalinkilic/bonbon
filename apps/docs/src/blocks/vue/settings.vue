@@ -8,8 +8,8 @@ import {
   BbList,
   BbListItem,
   BbSwitch,
-} from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 
 const submit = () => {
   // Send the form to your server, then say that it worked.

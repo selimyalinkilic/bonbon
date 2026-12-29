@@ -1,5 +1,5 @@
-import '@bonbon-ui/cropper';
-import { toast } from 'bonbon-ui';
+import '@bonbonui/cropper';
+import { toast } from 'bonbonui';
 
 const profile = document.querySelector('.profile');
 const picture = profile.querySelector('.profile-picture img');

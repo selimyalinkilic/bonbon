@@ -43,7 +43,7 @@ Because the values come from variables, your component calms down under `data-mo
 
 ## Waiting for motion in tests
 
-While an element animates it carries `data-animating`. Use `waitForMotionIdle` from `@bonbon-ui/testing`, or force `data-motion="reduced"` for stable screenshots. See [Testing](/testing/).
+While an element animates it carries `data-animating`. Use `waitForMotionIdle` from `@bonbonui/testing`, or force `data-motion="reduced"` for stable screenshots. See [Testing](/testing/).
 
 ## Per element
 

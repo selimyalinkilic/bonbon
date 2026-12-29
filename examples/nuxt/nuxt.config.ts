@@ -6,9 +6,9 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   telemetry: false,
   css: [
-    '@bonbon-ui/tokens/tokens.css',
-    '@bonbon-ui/tokens/themes.css',
-    '@bonbon-ui/tokens/undefined.css',
+    '@bonbonui/tokens/tokens.css',
+    '@bonbonui/tokens/themes.css',
+    '@bonbonui/tokens/undefined.css',
     '~/assets/main.css',
   ],
 });

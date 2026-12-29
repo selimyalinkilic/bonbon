@@ -11,7 +11,7 @@ import {
   BbTable,
   BbTimeline,
   BbTimelineItem,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { useTemplateRef } from 'vue';
 
 const columns = [

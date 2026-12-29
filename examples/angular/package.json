@@ -1,5 +1,5 @@
 {
-  "name": "@bonbon-ui/example-angular",
+  "name": "@bonbonui/example-angular",
   "version": "0.0.0",
   "private": true,
   "description": "Angular example: bonbonUI Angular wrappers with server-side rendering, client-side upgrade and a cookie theme.",
@@ -18,9 +18,9 @@
     "@angular/platform-browser": "~22.3.2",
     "@angular/platform-server": "~22.3.2",
     "@angular/ssr": "~22.3.0",
-    "@bonbon-ui/angular": "workspace:*",
-    "@bonbon-ui/tokens": "workspace:*",
-    "bonbon-ui": "workspace:*",
+    "@bonbonui/angular": "workspace:*",
+    "@bonbonui/tokens": "workspace:*",
+    "bonbonui": "workspace:*",
     "rxjs": "~7.8.2"
   },
   "devDependencies": {

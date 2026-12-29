@@ -9,7 +9,7 @@ import {
   BbSegment,
   BbSegmented,
   BbTextarea,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, ref, useTemplateRef } from 'vue';
 
 interface Review {

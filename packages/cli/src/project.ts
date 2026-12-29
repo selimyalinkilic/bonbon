@@ -16,11 +16,11 @@ export type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 export type Framework = 'react' | 'vue' | 'svelte' | 'angular' | 'solid' | 'vanilla';
 
 const WRAPPERS: Record<Exclude<Framework, 'vanilla'>, string> = {
-  react: '@bonbon-ui/react',
-  vue: '@bonbon-ui/vue',
-  svelte: '@bonbon-ui/svelte',
-  angular: '@bonbon-ui/angular',
-  solid: '@bonbon-ui/solid',
+  react: '@bonbonui/react',
+  vue: '@bonbonui/vue',
+  svelte: '@bonbonui/svelte',
+  angular: '@bonbonui/angular',
+  solid: '@bonbonui/solid',
 };
 
 export function readPackageJson(cwd: string): PackageJson {

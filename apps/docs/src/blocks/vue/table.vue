@@ -7,7 +7,7 @@ import {
   BbPagination,
   BbSelect,
   BbTable,
-} from '@bonbon-ui/vue';
+} from '@bonbonui/vue';
 import { computed, ref, watch } from 'vue';
 
 // Load these from your own server.

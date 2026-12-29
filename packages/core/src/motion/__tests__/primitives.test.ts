@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import themesCss from '@bonbon-ui/tokens/themes.css?raw';
-import tokensCss from '@bonbon-ui/tokens/tokens.css?raw';
+import themesCss from '@bonbonui/tokens/themes.css?raw';
+import tokensCss from '@bonbonui/tokens/tokens.css?raw';
 
 import { staggerIndex } from '../js/index.js';
 import motionCss from '../../styles/motion.css?raw';

@@ -5,7 +5,7 @@ export type IconResolver = (name: string) => Promise<IconDefinition | undefined>
 
 let resolver: IconResolver | undefined;
 
-/** Install (or clear) the lazy resolver. `bonbon-ui/icon/lazy` installs one for `@bonbon-ui/icons`. */
+/** Install (or clear) the lazy resolver. `bonbonui/icon/lazy` installs one for `@bonbonui/icons`. */
 export function setIconResolver(fn: IconResolver | undefined): void {
   resolver = fn;
 }

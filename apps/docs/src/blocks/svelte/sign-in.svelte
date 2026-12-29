@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, Checkbox, Divider, Icon, Input, PasswordInput } from '@bonbon-ui/svelte';
+  import { Button, Card, Checkbox, Divider, Icon, Input, PasswordInput } from '@bonbonui/svelte';
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();

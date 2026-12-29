@@ -16,8 +16,8 @@ import {
   BbSidebarItem,
   BbSwitch,
   BbTextarea,
-} from '@bonbon-ui/vue';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/vue';
+import { toast } from 'bonbonui/toast';
 import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 interface Person {

@@ -29,8 +29,8 @@ import {
   BbSidebarItem,
   BbTextarea,
   BbToastRegion,
-} from '@bonbon-ui/angular';
-import { toast } from 'bonbon-ui/toast';
+} from '@bonbonui/angular';
+import { toast } from 'bonbonui/toast';
 
 interface Person {
   name: string;

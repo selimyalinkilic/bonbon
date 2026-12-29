@@ -3,7 +3,7 @@
  * or WhatsApp shows beside a link. They are drawn with the real elements and committed, because the
  * server that builds the site has no browser.
  *
- *   pnpm --filter @bonbon-ui/docs build && pnpm share-images [name ...]
+ *   pnpm --filter @bonbonui/docs build && pnpm share-images [name ...]
  */
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -45,11 +45,11 @@ const calendar = `<bb-calendar value="2027-01-14"></bb-calendar>`;
 const elements = `<div class="columns"><div class="stack">${settings}${upload}${rating}</div>
   <div class="stack">${buttons}${calendar}</div></div>`;
 const code: Record<string, string> = {
-  react: `import { Button } from '@bonbon-ui/react';\n\n<Button onClick={save}>\n  Save\n</Button>`,
-  vue: `import { BbSwitch } from '@bonbon-ui/vue';\n\n<BbSwitch v-model="on">\n  Notifications\n</BbSwitch>`,
-  svelte: `import { Button } from '@bonbon-ui/svelte';\n\n<Button onclick={save}>\n  Save\n</Button>`,
-  angular: `import { BbButton } from '@bonbon-ui/angular';\n\n<bb-button (click)="save()">\n  Save\n</bb-button>`,
-  solid: `import '@bonbon-ui/solid';\nimport 'bonbon-ui/button';\n\n<bb-button onClick={save}>\n  Save\n</bb-button>`,
+  react: `import { Button } from '@bonbonui/react';\n\n<Button onClick={save}>\n  Save\n</Button>`,
+  vue: `import { BbSwitch } from '@bonbonui/vue';\n\n<BbSwitch v-model="on">\n  Notifications\n</BbSwitch>`,
+  svelte: `import { Button } from '@bonbonui/svelte';\n\n<Button onclick={save}>\n  Save\n</Button>`,
+  angular: `import { BbButton } from '@bonbonui/angular';\n\n<bb-button (click)="save()">\n  Save\n</bb-button>`,
+  solid: `import '@bonbonui/solid';\nimport 'bonbonui/button';\n\n<bb-button onClick={save}>\n  Save\n</bb-button>`,
 };
 const codeScene = (text: string) =>
   `<div class="stack wide"><pre>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</pre>
@@ -65,9 +65,7 @@ const cards: Record<string, Card> = {
     heading: 'Docs',
     text: 'Install it, theme it, test it and render it on the server.',
     accent: 'sky',
-    scene: codeScene(
-      `npm i bonbon-ui\n\nimport 'bonbon-ui/button';\n\n<bb-button>Save</bb-button>`,
-    ),
+    scene: codeScene(`npm i bonbonui\n\nimport 'bonbonui/button';\n\n<bb-button>Save</bb-button>`),
   },
   components: {
     heading: 'Components',

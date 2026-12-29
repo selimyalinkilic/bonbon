@@ -1,5 +1,5 @@
-import { Button, Card, List, ListItem, NumberField } from '@bonbon-ui/react';
-import type { BbNumberField } from 'bonbon-ui/number-field';
+import { Button, Card, List, ListItem, NumberField } from '@bonbonui/react';
+import type { BbNumberField } from 'bonbonui/number-field';
 import { useState } from 'react';
 
 const start = [

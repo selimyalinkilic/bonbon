@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from '../scripts/build.ts';
 
 // Snapshots live in test/snapshots. Regenerate only for an intended output change:
-// UPDATE_SNAPSHOTS=1 pnpm -F @bonbon-ui/tokens test
+// UPDATE_SNAPSHOTS=1 pnpm -F @bonbonui/tokens test
 const SNAPSHOT_DIR = fileURLToPath(new URL('./snapshots/', import.meta.url));
 
 function compareSnapshot(name: string, actual: string): void {

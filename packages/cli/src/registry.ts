@@ -41,6 +41,6 @@ export function loadRegistry(): Registry {
     }
   }
   throw new CliError(
-    'The component registry is missing. Run "pnpm -F @bonbon-ui/cli build" to generate dist/registry.json.',
+    'The component registry is missing. Run "pnpm -F @bonbonui/cli build" to generate dist/registry.json.',
   );
 }

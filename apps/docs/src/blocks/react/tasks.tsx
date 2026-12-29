@@ -11,8 +11,8 @@ import {
   Input,
   Option,
   Select,
-} from '@bonbon-ui/react';
-import type { BbDialog } from 'bonbon-ui/dialog';
+} from '@bonbonui/react';
+import type { BbDialog } from 'bonbonui/dialog';
 import { useRef, useState, type FormEvent } from 'react';
 
 interface Task {
