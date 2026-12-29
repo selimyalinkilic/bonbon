@@ -2,9 +2,14 @@
   <a href="https://bonbonui.dev">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/bonbon-dark.png" />
-      <img src="assets/bonbon-light.png" alt="Bonbon components: switches, a calendar, a slider, buttons, an alert and chat bubbles" width="920" />
+      <img src="assets/bonbon-light.png" alt="bonbonUI components: switches, a calendar, a slider, buttons, an alert and chat bubbles" width="920" />
     </picture>
   </a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/bonbonui"><img src="https://img.shields.io/npm/v/bonbonui?color=cbb5ff&labelColor=2b2640" alt="npm version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/bonbonui?color=aeebcf&labelColor=2b2640" alt="MIT license" /></a>
 </p>
 
 <p align="center">
@@ -15,10 +20,12 @@
   <a href="https://bonbonui.dev/themes/">Themes</a>
 </p>
 
-Bonbon is a library of 79 Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
+# bonbonUI
+
+bonbonUI is a library of 79 accessible Web Components with pastel fills, dark borders and hard shadows that press down. The same elements work in plain HTML, React, Vue, Svelte, Angular and Solid.
 
 - **Looks after both themes.** Dark mode, six accents and three motion characters come from CSS variables.
-- **Made for everybody.** Checked against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are tested.
+- **Made for everybody.** Checked against WCAG 2.2 AA rules with axe; keyboard, right-to-left, reduced motion and forced colors are tested. What is still open is in the [conformance report](https://bonbonui.dev/accessibility/).
 - **Renders on the server.** Declarative Shadow DOM, and it works with a strict Content Security Policy.
 - **Gives you a start.** 35 blocks with code for every framework, and nine whole pages to copy.
 
@@ -49,7 +56,7 @@ import 'bonbonui/button';
 ```
 
 > [!NOTE]
-> Bonbon is in `0.x`: a minor version may contain breaking changes.
+> bonbonUI is in `0.x`: a minor version may contain breaking changes.
 
 Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://bonbonui.dev/getting-started/vue/), [Svelte](https://bonbonui.dev/getting-started/svelte/), [Angular](https://bonbonui.dev/getting-started/angular/) and [Solid](https://bonbonui.dev/getting-started/solid/).
 
@@ -58,6 +65,16 @@ Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://b
 | [Landing](https://bonbonui.dev/templates/landing/)               | [Store](https://bonbonui.dev/templates/store/)                     | [Project](https://bonbonui.dev/templates/project/)              |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
 | ![Landing page of a coffee roaster](assets/template-landing.png) | ![Store with filters and product cards](assets/template-store.png) | ![Project board with four columns](assets/template-project.png) |
+
+## Larger elements
+
+Packages of their own, so apps without them do not load them.
+
+| [Editor](https://bonbonui.dev/editor/)                                  | [Charts](https://bonbonui.dev/charts/)                                         |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![Rich text editor with its toolbar](apps/docs/public/share/editor.png) | ![Bar, line and donut charts](apps/docs/public/share/charts.png)               |
+| [**Form builder**](https://bonbonui.dev/form-builder/)                  | [**Annotate**](https://bonbonui.dev/annotate/)                                 |
+| ![A form in the form builder](apps/docs/public/share/form-builder.png)  | ![A screenshot with an arrow and numbers](apps/docs/public/share/annotate.png) |
 
 ## Packages
 

@@ -161,8 +161,8 @@ export const COMPONENT_TARGET: Readonly<Record<string, number>> = {
   code: 8 * KB,
   // bb-button is inside
   tour: 10 * KB,
-  // pointer, keyboard and announcements
-  board: 9 * KB,
+  // pointer, single clicks, keyboard and announcements
+  board: 9.5 * KB,
   // position, volume, speed and the waveform
   audio: 8 * KB,
   // drawing, a typed name and the form

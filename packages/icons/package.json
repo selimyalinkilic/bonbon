@@ -1,23 +1,27 @@
 {
   "name": "@bonbonui/icons",
-  "version": "0.1.0",
-  "description": "Icon set: per-icon ESM modules, sprite and metadata.",
+  "version": "0.2.0",
+  "description": "Line icons as SVG files, a sprite and tree-shakable ES modules, drawn in the color of the text.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "icons",
     "svg",
-    "svg-icons"
+    "svg-icons",
+    "icon-set",
+    "line-icons",
+    "sprite",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/icons"
   },
   "homepage": "https://bonbonui.dev/icons/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

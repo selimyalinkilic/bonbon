@@ -1,5 +1,11 @@
 # @bonbonui/create
 
+## 0.2.0
+
+### Patch Changes
+
+- 108328f: New package descriptions and READMEs, with pictures, install commands and examples.
+
 ## 0.1.0
 
 ### Minor Changes

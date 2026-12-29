@@ -1,24 +1,31 @@
 {
   "name": "@bonbonui/solid",
-  "version": "0.1.0",
-  "description": "Solid JSX types for Bonbon (generated from the Custom Elements Manifest).",
+  "version": "0.2.0",
+  "description": "79 accessible UI components for Solid with dark mode and typed JSX.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "solid",
-    "web-components",
-    "ui",
-    "components"
+    "solidjs",
+    "solid-components",
+    "ui-library",
+    "component-library",
+    "ui-components",
+    "design-system",
+    "typescript",
+    "accessibility",
+    "dark-mode",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/solid"
   },
   "homepage": "https://bonbonui.dev/getting-started/solid/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "sideEffects": [
     "./dist/index.js",
     "./dist/generated/*.js",

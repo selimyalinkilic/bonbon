@@ -203,3 +203,51 @@ test('the card travels to its place when it is dropped', async ({ page }) => {
   expect(Math.abs(ys[0]! - held.y)).toBeLessThan(40);
   expect(ys.at(-1)!).toBeLessThan(held.y - 40);
 });
+
+test.describe('with single clicks', () => {
+  test('a click on the handle, then one on a card of another column', async ({ page }) => {
+    await moves(page);
+    await row(page, 'Order beans').click();
+    await expect(page.getByTestId('work')).toHaveBbState('active');
+    await page.getByText('Print labels').click();
+    await expect
+      .poll(() => cards(page, 'doing'))
+      .toEqual(['Roast batch 12', 'Order beans', 'Print labels']);
+    await expect(page.getByTestId('work')).toHaveBbState('idle');
+    await expect(row(page, 'Order beans')).toBeFocused();
+    expect(await seen(page)).toEqual([{ from: 'todo', to: 'doing', fromIndex: 0, toIndex: 1 }]);
+  });
+
+  test('a click on a column puts the card at its end, also when it is empty', async ({ page }) => {
+    await row(page, 'Order beans').click();
+    await page.getByTestId('done__empty').click();
+    await expect.poll(() => cards(page, 'done')).toEqual(['Order beans']);
+    await row(page, 'Order beans').click();
+    await page.getByTestId('todo__heading').click();
+    await expect.poll(async () => (await cards(page, 'todo')).at(-1)).toBe('Order beans');
+  });
+
+  test('within a column the card takes the place of the one that is clicked', async ({ page }) => {
+    await row(page, 'Order beans').click();
+    await row(page, 'Fix the grinder').click();
+    await expect
+      .poll(() => cards(page, 'todo'))
+      .toEqual(['Fix the grinder', 'Order beans', 'Call the baker']);
+  });
+
+  test('a click on itself, outside, on a button or Escape leaves the order', async ({ page }) => {
+    const before = [await cards(page, 'todo'), await cards(page, 'done')];
+    for (const leave of [
+      () => row(page, 'Order beans').click(),
+      () => page.getByRole('heading').click(),
+      () => page.getByRole('button', { name: 'Add a card' }).click(),
+      () => page.keyboard.press('Escape'),
+    ]) {
+      await row(page, 'Order beans').click();
+      await expect(page.getByTestId('work')).toHaveBbState('active');
+      await leave();
+      await expect(page.getByTestId('work')).toHaveBbState('idle');
+      expect([await cards(page, 'todo'), await cards(page, 'done')]).toEqual(before);
+    }
+  });
+});

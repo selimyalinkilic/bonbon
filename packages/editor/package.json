@@ -1,25 +1,28 @@
 {
   "name": "@bonbonui/editor",
-  "version": "0.1.0",
-  "description": "Rich text editor and viewer: JSON content, a fixed schema, no raw HTML.",
+  "version": "0.2.0",
+  "description": "Rich text editor and viewer as Web Components: JSON content, tables, pictures, a fixed schema and no raw HTML.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
+    "rich-text-editor",
+    "text-editor",
+    "wysiwyg",
     "editor",
     "rich-text",
-    "wysiwyg",
-    "web-components",
-    "prosemirror"
+    "prosemirror",
+    "json",
+    "web-components"
   ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/editor"
   },
   "homepage": "https://bonbonui.dev/editor/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

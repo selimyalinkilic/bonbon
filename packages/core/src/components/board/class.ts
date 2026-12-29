@@ -2,6 +2,7 @@ import { html, isServer, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { BonbonElement } from '../../internal/base.js';
+import { awaitChoice } from '../../internal/choice.js';
 import { isRtl, logicalStep } from '../../internal/dir.js';
 import { emit } from '../../internal/events.js';
 import { toNumber } from '../../internal/number.js';
@@ -220,10 +221,11 @@ interface Move {
 }
 
 /**
- * Cards in columns that can be moved to another place or column, with the pointer or the keyboard.
+ * Cards in columns that can be moved to another place or column: by dragging, with two clicks or the
+ * keyboard.
  *
  * @tag bb-board
- * @summary Kanban board: cards are dragged between columns with mouse, touch or keyboard.
+ * @summary Kanban board: cards move between columns by dragging, with single clicks or with the keyboard.
  * @state idle | active
  * @testid-part base
  * @motion the card tilts and follows the pointer, the others make room, then it lands
@@ -250,6 +252,8 @@ export class BbBoard extends BonbonElement {
 
   #move: Move | undefined;
   #drag: AbortController | undefined;
+  /** Picked up with a click: the next click says where the card goes. */
+  #choice: AbortController | undefined;
 
   constructor() {
     super();
@@ -260,6 +264,8 @@ export class BbBoard extends BonbonElement {
     this.addEventListener('pointerdown', this.#onPointerdown);
     this.addEventListener('keydown', this.#onKeydown);
     this.addEventListener('focusout', this.#onFocusout);
+    this.addEventListener('click', this.#onClick);
+    this.addEventListener('keyup', this.#onKeyup);
   }
 
   override disconnectedCallback(): void {
@@ -398,8 +404,10 @@ export class BbBoard extends BonbonElement {
 
   #reset(): void {
     this.#move = undefined;
+    this.#choice?.abort();
+    this.#choice = undefined;
     for (const column of this.#columns) {
-      for (const name of ['data-sorting', 'data-holding', 'data-target'])
+      for (const name of ['data-sorting', 'data-holding', 'data-target', 'data-choosing'])
         column.removeAttribute(name);
       column._held = -1;
       column._dragged = false;
@@ -427,7 +435,7 @@ export class BbBoard extends BonbonElement {
     this.#say(drop ? 'dropped' : 'cancelled');
     const { element, column, index, to, place } = move;
     const columns = this.#columns;
-    const focused = !!columns[column]?.shadowRoot?.activeElement;
+    const focused = !!this.#choice || !!columns[column]?.shadowRoot?.activeElement;
     const before = new Map(
       [...this.#all()].map(([card, row]) => [card, row.getBoundingClientRect()]),
     );
@@ -611,7 +619,7 @@ export class BbBoard extends BonbonElement {
     const by = logicalStep(key, isRtl(this));
     if (key === ' ' || key === 'Enter') {
       if (!event.repeat) {
-        if (move) void this.#end(true);
+        if (move) this.#dropAt(found.column, found.index);
         else this.#pick(found.column, found.index, false);
       }
     } else if (!move) return;
@@ -649,8 +657,60 @@ export class BbBoard extends BonbonElement {
     window.scrollBy({ top: by(top, move.height, 16, innerHeight - 16) });
   }
 
-  readonly #onFocusout = (): void => {
-    if (this.#move && !this.#move.dragged) void this.#end(false);
+  readonly #onKeyup = (event: KeyboardEvent): void => {
+    // A button clicks itself when Space is let go; the key has done its work.
+    if (event.key === ' ' && this.#find(event)?.handle) event.preventDefault();
+  };
+
+  readonly #onClick = (event: MouseEvent): void => {
+    if (this.disabled) return;
+    const found = this.#find(event);
+    if (!found?.handle) return;
+    if (this.#move) return this.#dropAt(found.column, found.index);
+    // Safari does not focus a button that is clicked, and the arrow keys need it.
+    found.row.querySelector('button')?.focus({ preventScroll: true });
+    this.#choose(found.column, found.index);
+  };
+
+  /** The next click on a card or a column puts the card there, one elsewhere puts it back. */
+  #choose(column: number, index: number): void {
+    this.#pick(column, index, false);
+    if (!this.#move) return;
+    for (const one of this.#columns) one.toggleAttribute('data-choosing', true);
+    this.#choice = new AbortController();
+    awaitChoice(
+      this.#choice.signal,
+      (event) => {
+        const path = event.composedPath();
+        const to = this.#columns.findIndex((one) => path.includes(one));
+        const card = this.#find(event);
+        // A button of the column, such as "Add a card", keeps its click.
+        const control = !card && path.some((el) => el instanceof Element && el.matches(CONTROLS));
+        if (to < 0 || control) {
+          void this.#end(false);
+          return false;
+        }
+        this.#dropAt(to, card?.index);
+        return true;
+      },
+      () => void this.#end(false),
+    );
+  }
+
+  /** To the place of that card, or to the end of the column; on itself it stays where it is. */
+  #dropAt(to: number, index?: number): void {
+    const move = this.#move;
+    if (!move) return;
+    if (to !== move.column || index !== move.index)
+      this.#place(to, index ?? move.lanes[to]!.cards.length);
+    void this.#end(true);
+  }
+
+  readonly #onFocusout = (event: FocusEvent): void => {
+    if (!this.#move || this.#move.dragged) return;
+    const next = event.relatedTarget as Node | null;
+    if (this.#choice && (!next || this.contains(next))) return;
+    void this.#end(false);
   };
 
   readonly #sync = (): void => {

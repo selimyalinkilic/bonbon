@@ -1,28 +1,32 @@
 {
   "name": "bonbonui",
-  "version": "0.1.0",
-  "description": "Web Components core: all bb-* elements, motion primitives, SSR helpers.",
+  "version": "0.2.0",
+  "description": "79 accessible Web Components with dark mode, spring motion and server rendering, for plain HTML, React, Vue, Svelte, Angular and Solid.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
     "web-components",
     "custom-elements",
-    "lit",
-    "ui",
+    "ui-library",
+    "component-library",
+    "ui-components",
     "design-system",
-    "components",
+    "lit",
+    "accessibility",
+    "a11y",
     "dark-mode",
-    "accessibility"
+    "ssr",
+    "neobrutalism"
   ],
   "type": "module",
   "license": "MIT",
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/core"
   },
   "homepage": "https://bonbonui.dev/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "sideEffects": [
     "**/*.css",
     "./dist/index.js",

@@ -1,6 +1,7 @@
 /**
  * Makes the preview pictures of the site (`apps/docs/public/share/*.png`, 1200 x 630): what X, Slack
- * or WhatsApp shows beside a link. They are drawn with the real elements and committed, because the
+ * or WhatsApp shows beside a link, and the top of the package pages on npm. The name `readme` makes
+ * the two pictures at the top of the README instead (`assets/`). They are drawn with the real elements and committed, because the
  * server that builds the site has no browser.
  *
  *   pnpm --filter @bonbonui/docs build && pnpm share-images [name ...]
@@ -10,7 +11,7 @@ import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve } from 'node:path';
 
-import { chromium } from '@playwright/test';
+import { chromium, type Page } from '@playwright/test';
 
 import { shareImages } from '../../apps/docs/src/seo.ts';
 import { templates } from '../../apps/docs/src/templates/index.ts';
@@ -25,7 +26,12 @@ interface Card {
   accent?: string;
   /** The picture on the right side. */
   scene: string;
+  /** Takes a picture of a docs page first; it goes where the scene says `{shot}`. */
+  shot?: { path: string; parts?: string[]; before?: (page: Page) => Promise<void> };
 }
+
+const picture = '<div class="window shot"><img src="{shot}" alt="" /></div>';
+const padded = '<div class="window shot padded"><img src="{shot}" alt="" /></div>';
 
 const frame = (path: string, className = '') =>
   `<div class="window ${className}"><iframe src="${path}" tabindex="-1"></iframe></div>`;
@@ -55,7 +61,93 @@ const codeScene = (text: string) =>
   `<div class="stack wide"><pre>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</pre>
    ${buttons}<div class="columns">${settings}${upload}</div></div>`;
 
+const icons =
+  'alert arrow-right bell bookmark calendar chat check chevron-down circle-check circle-x clock close copy download edit external-link eye-off eye filter heart home inbox info link loader lock mail menu moon more plus search send settings sparkle'.split(
+    ' ',
+  );
+
 const cards: Record<string, Card> = {
+  editor: {
+    heading: 'Rich text editor',
+    text: 'Headings, lists, tables and pictures, stored as JSON.',
+    scene: padded,
+    shot: { path: '/editor/', parts: ['bb-editor'] },
+  },
+  charts: {
+    heading: 'Charts',
+    text: 'Bars, lines, donuts and sparklines that read a table.',
+    accent: 'mint',
+    scene: `<div class="stack">${padded}<div class="columns">${padded}${padded}</div></div>`,
+    shot: { path: '/charts/', parts: ['bb-bar-chart', 'bb-line-chart', 'bb-donut-chart'] },
+  },
+  lightbox: {
+    heading: 'Lightbox',
+    text: 'Pictures and videos, large over the page.',
+    accent: 'sky',
+    scene: picture,
+    shot: {
+      path: '/lightbox/',
+      before: async (page) => {
+        await page.locator('bb-lightbox a').first().click();
+        await page.waitForTimeout(1200);
+      },
+    },
+  },
+  video: {
+    heading: 'Video player',
+    text: 'Your own video element, the same controls in every browser.',
+    accent: 'peach',
+    scene: picture,
+    shot: { path: '/video/', parts: ['bb-video'] },
+  },
+  cropper: {
+    heading: 'Image cropper',
+    text: 'Drag, zoom, turn and flip, then take the file.',
+    accent: 'butter',
+    scene: padded,
+    shot: { path: '/cropper/', parts: ['bb-cropper'] },
+  },
+  annotate: {
+    heading: 'Mark up a picture',
+    text: 'Arrows, boxes, a pen, text, numbers and hidden parts.',
+    accent: 'pink',
+    scene: padded,
+    shot: { path: '/annotate/', parts: ['bb-annotate'] },
+  },
+  hotspots: {
+    heading: 'Hotspots',
+    text: 'Points on a picture that open a small box.',
+    accent: 'mint',
+    scene: picture,
+    shot: {
+      path: '/hotspots/',
+      parts: ['bb-hotspots'],
+      before: async (page) => {
+        await page.locator('bb-hotspot').first().getByRole('button').first().click();
+        await page.waitForTimeout(600);
+      },
+    },
+  },
+  'form-builder': {
+    heading: 'Form builder',
+    text: 'People build the form, you show it and check the answers.',
+    accent: 'sky',
+    scene: padded,
+    shot: { path: '/form-builder/', parts: ['bb-form-builder'] },
+  },
+  icons: {
+    heading: 'Icons',
+    text: 'Line icons that take the color of the text.',
+    accent: 'butter',
+    scene: `<div class="icons">${icons.map((name) => `<span><bb-icon name="${name}"></bb-icon></span>`).join('')}</div>`,
+  },
+  email: {
+    heading: 'Email templates',
+    text: 'Tables and inline styles only, no scripts and no SVG.',
+    accent: 'pink',
+    scene: picture,
+    shot: { path: '/email/', parts: ['iframe'] },
+  },
   home: {
     heading: 'Web Components UI library',
     text: '79 components with hard shadows, springy motion and dark mode.',
@@ -142,6 +234,14 @@ const css = `
   .window { inline-size: 760px; block-size: 520px; overflow: hidden; border: 3px solid var(--bb-line); border-radius: 20px;
     box-shadow: 8px 8px 0 var(--bb-line); background: var(--bb-surface); }
   .window iframe { inline-size: 1280px; block-size: 876px; border: 0; transform: scale(0.594); transform-origin: 0 0; }
+  .shot { inline-size: 634px; block-size: auto; max-block-size: 520px; }
+  .shot img { display: block; inline-size: 100%; }
+  .padded { box-sizing: border-box; padding: 16px; }
+  .columns .shot { inline-size: auto; block-size: 210px; }
+  .columns .shot img { block-size: 100%; object-fit: contain; }
+  .icons { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; font-size: 34px; }
+  .icons span { display: grid; place-items: center; aspect-ratio: 1; border: 2.5px solid var(--bb-line); border-radius: 16px;
+    background: var(--bb-surface); box-shadow: 3px 3px 0 var(--bb-line); }
   .section { inline-size: 620px; block-size: 316px; }
   .section iframe { inline-size: 1100px; transform: scale(0.564); }
   .low { block-size: 190px; }
@@ -176,6 +276,60 @@ const server = createServer((request, response) => {
 await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 
+/** The wide picture at the top of the README, once for each theme of GitHub. */
+async function readme(): Promise<void> {
+  const chips = Object.entries({
+    HTML: 'lilac',
+    React: 'sky',
+    Vue: 'mint',
+    Svelte: 'peach',
+    Angular: 'pink',
+    Solid: 'butter',
+  });
+  const body = `<div class="hero" data-accent="lilac"><div class="side">
+      <span class="name">bonbon<b>UI</b></span>
+      <p>79 Web Components with hard shadows, springy motion and dark mode.</p>
+      <div class="chips">${chips.map(([name, accent]) => `<i style="background: var(--bb-${accent})">${name}</i>`).join('')}</div></div>
+    <div class="stack">${settings}${upload}${rating}</div>
+    <div class="stack">${calendar}${buttons}
+      <bb-alert variant="success" heading="Order received">We roast on Tuesday.</bb-alert></div>
+    <div class="stack">${fields}
+      <div class="chat"><bb-chat-bubble name="Ada">The beans are here!</bb-chat-bubble>
+      <bb-chat-bubble side="end">On my way</bb-chat-bubble></div>
+      <bb-segmented value="week" aria-label="Period"><bb-segment value="day">Day</bb-segment><bb-segment value="week">Week</bb-segment><bb-segment value="month">Month</bb-segment></bb-segmented>
+      <bb-pagination total="5" page="2"></bb-pagination></div></div>`;
+  const heroCss = `.hero { display: grid; grid-template-columns: 310px 235px 320px 300px; gap: 28px; align-items: center;
+      box-sizing: border-box; inline-size: 1380px; block-size: 640px; padding: 36px 44px; background: var(--bb-bg);
+      color: var(--bb-ink); font: 400 16px/1.4 var(--bb-font-sans); }
+    .hero .side { position: static; inline-size: auto; }
+    .hero .name { font: 800 58px/1 var(--bb-font-display); letter-spacing: -0.03em; }
+    .hero p { font-size: 21px; line-height: 1.45; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chips i { padding: 5px 13px; border: 2px solid var(--bb-line); border-radius: 999px; color: #2b2640; font: 700 14px/1.4 var(--bb-font-sans); }
+    .chat { display: grid; gap: 10px; }`;
+  for (const theme of ['light', 'dark'] as const) {
+    const page = await browser.newPage({
+      viewport: { width: 1380, height: 640 },
+      deviceScaleFactor: 2,
+      colorScheme: theme,
+      reducedMotion: 'reduce',
+    });
+    await page.goto(`${origin}/themes/preview/elements/`, { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: css + heroCss });
+    await page.evaluate(
+      ([markup, mode]) => {
+        document.documentElement.dataset['theme'] = mode;
+        document.body.innerHTML = markup!;
+      },
+      [body, theme] as const,
+    );
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: join(root, `assets/bonbon-${theme}.png`) });
+    await page.close();
+    console.log(`readme: bonbon-${theme}.png`);
+  }
+}
+
 const only = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
@@ -185,18 +339,45 @@ try {
     colorScheme: 'light',
     reducedMotion: 'reduce',
   });
+  if (only.includes('readme')) await readme();
   for (const { name } of shareImages) {
     if (only.length && !only.includes(name)) continue;
     const card = cards[name];
     if (!card) throw new Error(`no card for the share image "${name}"`);
+    let { scene } = card;
+    if (card.shot) {
+      const { path, parts, before } = card.shot;
+      const docs = await browser.newPage({
+        viewport: { width: parts ? 1100 : 960, height: parts ? 1400 : 760 },
+        deviceScaleFactor: 2,
+        colorScheme: 'light',
+        reducedMotion: 'reduce',
+      });
+      await docs.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
+      await docs.addStyleTag({
+        content:
+          'header.header { display: none !important; } .bb-demo { background: var(--bb-surface) !important; }',
+      });
+      if (parts) await docs.locator(parts[0]!).first().scrollIntoViewIfNeeded();
+      await before?.(docs);
+      for (const target of parts?.map((part) => docs.locator(part).first()) ?? [docs]) {
+        await docs.waitForTimeout(600);
+        const shot = await target.screenshot();
+        scene = scene.replace('{shot}', `data:image/png;base64,${shot.toString('base64')}`);
+      }
+      await docs.close();
+    }
     // This page has the tokens, the fonts and every element; only its body is replaced.
     await page.goto(`${origin}/themes/preview/elements/`, { waitUntil: 'networkidle' });
     await page.addStyleTag({ content: css });
-    await page.evaluate(({ heading, text, accent, scene }) => {
-      document.body.innerHTML = `<div class="share" data-accent="${accent ?? 'lilac'}"><div class="side">
+    await page.evaluate(
+      ({ heading, text, accent, scene }) => {
+        document.body.innerHTML = `<div class="share" data-accent="${accent ?? 'lilac'}"><div class="side">
           <span class="mark">bonbon<b>UI</b></span><h1>${heading}</h1><p>${text}</p>
           <span class="site">bonbonui.dev</span></div><div class="scene">${scene}</div></div>`;
-    }, card);
+      },
+      { heading: card.heading, text: card.text, accent: card.accent, scene },
+    );
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);

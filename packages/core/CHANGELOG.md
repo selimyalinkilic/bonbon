@@ -1,5 +1,18 @@
 # bonbonui
 
+## 0.2.0
+
+### Minor Changes
+
+- 108328f: `bb-sortable` and `bb-board` also move with single clicks: one on the handle picks the entry up, one on the new place puts it there. Escape or a click outside puts it back. The help text for screen readers (`help`) says so; translate it again if you set your own.
+
+### Patch Changes
+
+- 108328f: New package descriptions and READMEs, with pictures, install commands and examples.
+- Updated dependencies [108328f]
+  - @bonbonui/tokens@0.2.0
+  - @bonbonui/icons@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes

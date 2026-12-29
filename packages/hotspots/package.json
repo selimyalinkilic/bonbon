@@ -1,12 +1,16 @@
 {
   "name": "@bonbonui/hotspots",
-  "version": "0.1.0",
-  "description": "Points on a picture that open a small box: shop the look, tours of a product, maps.",
+  "version": "0.2.0",
+  "description": "Image hotspots as Web Components: points on a picture that open a small box, for shop the look, product tours and maps.",
   "keywords": [
-    "bonbon",
+    "bonbonui",
+    "image-hotspots",
     "hotspots",
     "image-map",
     "shop-the-look",
+    "product-tour",
+    "tooltip",
+    "ecommerce",
     "web-components"
   ],
   "type": "module",
@@ -14,11 +18,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbon.git",
+    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
     "directory": "packages/hotspots"
   },
   "homepage": "https://bonbonui.dev/hotspots/",
-  "bugs": "https://github.com/selimyalinkilic/bonbon/issues",
+  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "customElements": "dist/custom-elements.json",

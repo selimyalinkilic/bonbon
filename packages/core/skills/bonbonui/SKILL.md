@@ -54,7 +54,7 @@ Per framework:
 - `bb-avatar` (`bonbonui/avatar`): Round or square picture of a person with initials as the fallback and an optional status.
 - `bb-avatar-group` (`bonbonui/avatar`): Row of overlapping avatars with a "+3" for the rest.
 - `bb-badge` (`bonbonui/badge`): Static status pill with optional dot, pulse and live announcement.
-- `bb-board` (`bonbonui/board`): Kanban board: cards are dragged between columns with mouse, touch or keyboard.
+- `bb-board` (`bonbonui/board`): Kanban board: cards move between columns by dragging, with single clicks or with the keyboard.
 - `bb-board-column` (`bonbonui/board`): Column with a heading, the number of its cards and an optional limit.
 - `bb-breadcrumbs` (`bonbonui/breadcrumbs`): Breadcrumb navigation around your own links, with a button for the pages between when the way is long.
 - `bb-button` (`bonbonui/button`): Button, link-button or toggle with solid, ghost and danger looks.
@@ -120,7 +120,7 @@ Per framework:
 - `bb-signature` (`bonbonui/signature`): Signature pad as a form control; its value is an SVG picture, and a typed name counts too.
 - `bb-skeleton` (`bonbonui/skeleton`): Placeholder for loading content: lines of text, a circle or a block, with a slow shimmer.
 - `bb-slider` (`bonbonui/slider`): Form-associated slider for a number in a range, with a springy thumb.
-- `bb-sortable` (`bonbonui/sortable`): List with a drag handle on every entry; works with mouse, touch and keyboard.
+- `bb-sortable` (`bonbonui/sortable`): List with a drag handle on every entry; works by dragging, with single clicks and with the keyboard.
 - `bb-stat` (`bonbonui/stat`): Number with a label, the change since last time and room for an icon and a note.
 - `bb-step` (`bonbonui/stepper`): Numbered step with a heading, a description and a line to the next one.
 - `bb-stepper` (`bonbonui/stepper`): Progress through numbered steps, side by side or below each other; done ones can be opened again.
