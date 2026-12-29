@@ -1,7 +1,7 @@
 # Source of the public conformance report (rendered by tools/conformance into the docs).
 # Review it before every minor release: the docs test fails while `version` is behind the packages.
 version: 0.1.0
-reviewed: 2026-12-25
+reviewed: 2026-12-29
 methods:
   - axe in Chromium on every component, in light and dark.
   - Automated checks in Chromium on every component for HTML validity, focus, target size, reflow, text spacing, forced colors, more contrast, reduced motion and right-to-left.
@@ -13,25 +13,26 @@ pending:
 issues:
   - Where `interpolate-size` is missing (Firefox, Safari), accordions open without a height animation.
   - There is no shortcut that jumps to the toast region; Tab reaches it.
+  - Entries of `bb-sortable` and `bb-board` cannot be moved with single clicks, only by dragging or with the keyboard.
 criteria:
   '1.1.1':
     result: supports
     remarks: '`bb-icon` is hidden from assistive technology unless it has a `label`.'
   '1.2.1':
     result: not applicable
-    remarks: 'No audio or video in the library.'
+    remarks: 'The library has players, but no recordings of its own; a text version of a recording is up to the consumer.'
   '1.2.2':
-    result: not applicable
-    remarks: 'No audio or video in the library.'
+    result: supports
+    remarks: '`bb-video` and the lightbox show the caption tracks the consumer supplies.'
   '1.2.3':
     result: not applicable
-    remarks: 'No audio or video in the library.'
+    remarks: 'The library has players, but no recordings of its own; a text version or an audio description is up to the consumer.'
   '1.2.4':
     result: not applicable
-    remarks: 'No audio or video in the library.'
+    remarks: 'The library has players, but no recordings of its own; live captions are up to the consumer.'
   '1.2.5':
     result: not applicable
-    remarks: 'No audio or video in the library.'
+    remarks: 'The library has players, but no recordings of its own; `bb-video` has no control for a separate audio description track.'
   '1.3.1':
     result: supports
     remarks: 'Roles and relationships are checked in the accessibility tree. Not yet confirmed with a screen reader.'
@@ -51,8 +52,8 @@ criteria:
     result: supports
     remarks: 'Selected, checked and error states do not rely on color alone.'
   '1.4.2':
-    result: not applicable
-    remarks: 'Nothing plays sound.'
+    result: supports
+    remarks: 'Sound starts by itself only when the consumer asks for it; `bb-audio` and `bb-video` have buttons for pause and volume.'
   '1.4.3':
     result: supports
     remarks: 'axe on every component page, light and dark. Custom color overrides are up to the consumer.'
@@ -123,8 +124,8 @@ criteria:
     result: supports
     remarks: 'Outline of at least 2 px at 3:1, measured on every interactive component.'
   '2.5.1':
-    result: not applicable
-    remarks: 'No multipoint or path-based gestures are required.'
+    result: supports
+    remarks: '`bb-signature` takes a typed name instead of a drawing. The pen of `bb-annotate` is drawing by hand; its other tools are not.'
   '2.5.2':
     result: supports
     remarks: 'Actions run on release.'
@@ -135,8 +136,8 @@ criteria:
     result: not applicable
     remarks: 'Nothing reacts to device motion.'
   '2.5.7':
-    result: supports
-    remarks: 'Nothing needs dragging.'
+    result: partially supports
+    remarks: '`bb-sortable` and `bb-board` move entries by dragging or with the keyboard, but not with single clicks.'
   '2.5.8':
     result: supports
     remarks: 'At least 24 by 24 CSS pixels, measured.'

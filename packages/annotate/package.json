@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/annotate",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Mark up a picture: arrows, boxes, pen, text, numbers and hidden parts, then take the result as a file.",
   "keywords": [
     "bonbon",

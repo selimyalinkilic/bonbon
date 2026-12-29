@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/testing",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Playwright helpers and matchers for the Bonbon test contract.",
   "keywords": [
     "bonbon",

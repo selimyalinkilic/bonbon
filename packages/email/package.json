@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/email",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Email-safe components, templates and renderer.",
   "keywords": [
     "bonbon",

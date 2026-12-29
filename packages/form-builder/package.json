@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/form-builder",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "People put a form together by clicking and dragging; it is stored as JSON, shown by a second element and checked on your server.",
   "keywords": [
     "bonbon",
