@@ -1,6 +1,6 @@
 # Source of the public conformance report (rendered by tools/conformance into the docs).
 # Review it before every minor release: the docs test fails while `version` is behind the packages.
-version: 0.2.0
+version: 0.3.0
 reviewed: 2026-12-29
 methods:
   - axe in Chromium on every component, in light and dark.

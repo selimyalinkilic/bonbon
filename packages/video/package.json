@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/video",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Video player as a Web Component around your own video element: captions, speed, picture in picture and full screen.",
   "keywords": [
     "bonbonui",

@@ -1,5 +1,20 @@
 # @bonbonui/vue
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [ad8d0bf]
+  - bonbonui@0.3.0
+  - @bonbonui/annotate@0.3.0
+  - @bonbonui/charts@0.3.0
+  - @bonbonui/cropper@0.3.0
+  - @bonbonui/editor@0.3.0
+  - @bonbonui/form-builder@0.3.0
+  - @bonbonui/hotspots@0.3.0
+  - @bonbonui/lightbox@0.3.0
+  - @bonbonui/video@0.3.0
+
 ## 0.2.0
 
 ### Patch Changes
