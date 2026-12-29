@@ -1,6 +1,6 @@
 # @bonbonui/annotate
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/annotate?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/annotate) [![MIT license](https://img.shields.io/npm/l/@bonbonui/annotate?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/annotate?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/annotate) [![MIT license](https://img.shields.io/npm/l/@bonbonui/annotate?color=aeebcf&labelColor=2b2640)](https://github.com/sylabhq/bonbonui/blob/main/LICENSE)
 
 Marks up a picture: arrows, boxes, circles, a pen, text, numbers and hidden parts. Nothing is sent anywhere.
 
@@ -36,7 +36,7 @@ It is a Web Component, so it works in plain HTML and in every framework. React, 
 
 - [Documentation](https://bonbonui.dev/annotate/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/cropper`](https://www.npmjs.com/package/@bonbonui/cropper), [`@bonbonui/hotspots`](https://www.npmjs.com/package/@bonbonui/hotspots)
-- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/annotate/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
+- [Changelog](https://github.com/sylabhq/bonbonui/blob/main/packages/annotate/CHANGELOG.md)
+- [Source and issues](https://github.com/sylabhq/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

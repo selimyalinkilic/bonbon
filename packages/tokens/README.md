@@ -1,6 +1,6 @@
 # @bonbonui/tokens
 
-[![npm version](https://img.shields.io/npm/v/@bonbonui/tokens?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/tokens) [![MIT license](https://img.shields.io/npm/l/@bonbonui/tokens?color=aeebcf&labelColor=2b2640)](https://github.com/selimyalinkilic/bonbonui/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@bonbonui/tokens?color=cbb5ff&labelColor=2b2640)](https://www.npmjs.com/package/@bonbonui/tokens) [![MIT license](https://img.shields.io/npm/l/@bonbonui/tokens?color=aeebcf&labelColor=2b2640)](https://github.com/sylabhq/bonbonui/blob/main/LICENSE)
 
 Design tokens for [bonbonUI](https://www.npmjs.com/package/bonbonui): CSS variables, themes and TypeScript types. Colors use `light-dark()`, so dark mode follows the system unless you set `data-theme`.
 
@@ -56,7 +56,7 @@ import { tokens, cssVar, type Accent } from '@bonbonui/tokens';
 
 - [Documentation](https://bonbonui.dev/theming/)
 - Related packages: [`bonbonui`](https://www.npmjs.com/package/bonbonui), [`@bonbonui/icons`](https://www.npmjs.com/package/@bonbonui/icons)
-- [Changelog](https://github.com/selimyalinkilic/bonbonui/blob/main/packages/tokens/CHANGELOG.md)
-- [Source and issues](https://github.com/selimyalinkilic/bonbonui)
+- [Changelog](https://github.com/sylabhq/bonbonui/blob/main/packages/tokens/CHANGELOG.md)
+- [Source and issues](https://github.com/sylabhq/bonbonui)
 
 MIT licensed. bonbonUI is in `0.x`: a minor version may contain breaking changes.

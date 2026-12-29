@@ -20,11 +20,11 @@
   "author": "Bonbon contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/selimyalinkilic/bonbonui.git",
+    "url": "git+https://github.com/sylabhq/bonbonui.git",
     "directory": "packages/tokens"
   },
   "homepage": "https://bonbonui.dev/theming/",
-  "bugs": "https://github.com/selimyalinkilic/bonbonui/issues",
+  "bugs": "https://github.com/sylabhq/bonbonui/issues",
   "sideEffects": [
     "*.css"
   ],
