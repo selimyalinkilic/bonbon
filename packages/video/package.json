@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/video",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Video player: your own video element with controls that look the same everywhere.",
   "keywords": [
     "bonbon",

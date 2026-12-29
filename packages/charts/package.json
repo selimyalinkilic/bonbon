@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/charts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Bar, line, donut and spark charts that read well without color.",
   "keywords": [
     "bonbon",

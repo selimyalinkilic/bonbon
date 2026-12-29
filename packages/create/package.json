@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/create",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Starts a project with bonbonUI: npm create @bonbonui. Adds ready blocks to one that is there.",
   "keywords": [
     "bonbon",

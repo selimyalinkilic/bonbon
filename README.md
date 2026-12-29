@@ -49,7 +49,7 @@ import 'bonbonui/button';
 ```
 
 > [!NOTE]
-> The first release is not on npm yet. Bonbon is in `0.x`: a minor version may contain breaking changes.
+> Bonbon is in `0.x`: a minor version may contain breaking changes.
 
 Guides for [React](https://bonbonui.dev/getting-started/react/), [Vue](https://bonbonui.dev/getting-started/vue/), [Svelte](https://bonbonui.dev/getting-started/svelte/), [Angular](https://bonbonui.dev/getting-started/angular/) and [Solid](https://bonbonui.dev/getting-started/solid/).
 

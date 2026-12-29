@@ -1,13 +1,30 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { bonbon, fakeVite, write } from './helpers.js';
 
 const css = "import '@bonbonui/tokens/tokens.css';\nimport '@bonbonui/tokens/themes.css';\n";
 
+const { version } = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
 describe('bonbon doctor', () => {
+  it('warns when the packages have another version than the CLI', () => {
+    const p = fakeVite({ deps: { bonbonui: '9.9.9', '@bonbonui/tokens': '9.9.9' } });
+    try {
+      bonbon(p.dir, 'init', '--skip-install');
+      const r = bonbon(p.dir, 'doctor');
+      assert.equal(r.code, 0, r.out + r.err);
+      assert.match(r.out, /WARN {2}Package versions: .*Run the CLI of the same version/);
+    } finally {
+      p.cleanup();
+    }
+  });
+
   it('passes after init in a project with aligned packages', () => {
-    const p = fakeVite({ deps: { bonbonui: '0.3.0', '@bonbonui/tokens': '0.3.0' } });
+    const p = fakeVite({ deps: { bonbonui: version, '@bonbonui/tokens': version } });
     try {
       bonbon(p.dir, 'init', '--skip-install');
       const r = bonbon(p.dir, 'doctor');

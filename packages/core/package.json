@@ -1,6 +1,6 @@
 {
   "name": "bonbonui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Web Components core: all bb-* elements, motion primitives, SSR helpers.",
   "keywords": [
     "bonbon",

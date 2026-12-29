@@ -1,6 +1,6 @@
 {
   "name": "@bonbonui/editor",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rich text editor and viewer: JSON content, a fixed schema, no raw HTML.",
   "keywords": [
     "bonbon",
