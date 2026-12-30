@@ -130,7 +130,12 @@ export function build(srcDir: string, outDir: string): { icons: BuiltIcon[]; spr
   const byName = new Map(built.map((i) => [i.name, i]));
   const aliasIcons: BuiltIcon[] = Object.entries(aliases).map(([name, target]) => {
     const t = byName.get(target)!;
-    return { ...t, name, alias: target, tags: [...new Set([...(extraTags[name] ?? []), ...t.tags])] };
+    return {
+      ...t,
+      name,
+      alias: target,
+      tags: [...new Set([...(extraTags[name] ?? []), ...t.tags])],
+    };
   });
   const all = [...built, ...aliasIcons].sort((a, b) => a.name.localeCompare(b.name));
 

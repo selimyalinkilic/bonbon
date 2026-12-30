@@ -11,3 +11,4 @@ coverage/
 .svelte-kit/
 examples/sveltekit/build/
 .astro/
+packages/email/test/__snapshots__/

@@ -127,9 +127,13 @@ for (const motion of ['mechanical', 'reduced'] as const) {
       await expect
         .poll(async () => (await box(page, `${id}__popover`)).x, { message: id })
         .toBeGreaterThanOrEqual(7.5);
+      const right = async () => {
+        const { x, width } = await box(page, `${id}__popover`);
+        return x + width;
+      };
+      await expect.poll(right, { message: id }).toBeLessThanOrEqual(354);
       const at = await box(page, `${id}__popover`);
       const trigger = await box(page, `${id}-trigger`);
-      expect(at.x + at.width, id).toBeLessThanOrEqual(354);
       await expect(page.getByTestId(id)).toHaveAttribute('data-side', 'bottom');
       expect(at.y - trigger.y - trigger.height, id).toBeLessThan(10);
       await page.keyboard.press('Escape');
