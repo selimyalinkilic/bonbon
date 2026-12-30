@@ -1,15 +1,8 @@
 /** Type-level usage checks: compiled by `tsc` (no emit) as part of `pnpm wrappers`. */
 import type { OutputEmitterRef } from '@angular/core';
 
-import type {
-  BbButton,
-  BbSwitch} from '../src/index.js';
-import {
-  BbDialog,
-  BbSwitchValueAccessor,
-  BONBON_ALL,
-  type StateOf,
-} from '../src/index.js';
+import type { BbButton, BbSwitch } from '../src/index.js';
+import { BbDialog, BbSwitchValueAccessor, BONBON_ALL, type StateOf } from '../src/index.js';
 
 type InputValue<T> = T extends { (): infer V } ? V : never;
 

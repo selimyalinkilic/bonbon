@@ -166,8 +166,10 @@ for (const pattern of patterns) {
       browserName,
     }) => {
       test.skip(
-        process.platform === 'darwin' && browserName === 'webkit',
-        'macOS WebKit does not Tab to buttons by default (Option+Tab); Linux WebKit does',
+        process.platform === 'darwin' &&
+          !process.env['PW_TEST_CONNECT_WS_ENDPOINT'] &&
+          browserName === 'webkit',
+        'macOS WebKit does not Tab to buttons by default (Option+Tab); Linux WebKit, also in a container, does',
       );
       await openPattern(page, pattern, { theme });
       const stops: Stop[] = [];
