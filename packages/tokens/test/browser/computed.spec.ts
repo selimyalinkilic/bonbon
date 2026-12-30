@@ -217,7 +217,7 @@ describe('ready themes', () => {
   });
 
   it('the shadow follows a line color that the page changes', () => {
-    const host = root({ 'data-depth': 'base', 'style': '--bb-line: rgb(1, 2, 3)' });
+    const host = root({ 'data-depth': 'base', style: '--bb-line: rgb(1, 2, 3)' });
     expect(probe(host, FILL).boxShadow).toContain('rgb(1, 2, 3)');
   });
 

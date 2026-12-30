@@ -72,7 +72,9 @@ async function prettierFormatter(): Promise<Formatter | undefined> {
           ? 'typescript'
           : undefined;
       if (!parser) return source;
-      return prettier.format(source, { ...options, parser });
+      // Long type arguments settle only on the second pass, and format:check would report the first.
+      const once = await prettier.format(source, { ...options, parser });
+      return prettier.format(once, { ...options, parser });
     };
   } catch {
     return undefined;
